@@ -264,6 +264,9 @@ export default function Header() {
         {navLinks.map(l => (
           <NavLink key={l.href} href={l.href} label={l.label} onClick={() => setOpen(false)} />
         ))}
+        <a href="/cv.pdf" className="cd-nav-link" onClick={() => setOpen(false)}>
+          {t(portfolioCopy.cv)}
+        </a>
         <ViewModeToggle isHome={isHome} onAfterClick={() => setOpen(false)} />
         <NavCta isHome={isHome} homeContactHref={homeContactHref} onClick={() => setOpen(false)} />
       </div>
