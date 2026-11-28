@@ -393,6 +393,7 @@ jobs:
               # A human merge fires main's push event, which already triggers
               # deploy.yml — dispatching here would queue a duplicate deploy.
               echo "PR #$PR_NUMBER was merged (by a human) while checks were in flight — publishing succeeded."
+              echo "merged=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             # PRs authored by github-actions[bot] get their pull_request
@@ -493,6 +494,7 @@ jobs:
                 if [ "$(gh pr view "$PR_NUMBER" --json state --jq .state 2>/dev/null)" = "MERGED" ]; then
                   # Same as above: the human merge's push event deploys already.
                   echo "PR #$PR_NUMBER merged while a lane was cancelled — publishing succeeded."
+                  echo "merged=true" >> "$GITHUB_OUTPUT"
                   exit 0
                 fi
                 echo "::error::PR lanes did not pass (quality=$quality build=$build) — not publishing."
@@ -521,34 +523,49 @@ jobs:
               echo "dispatched=true" >> "$GITHUB_OUTPUT"
             fi
           fi
+          echo "merged=true" >> "$GITHUB_OUTPUT"
 
-      - name: Verify dispatched deploy
-        # Only a bot merge under GITHUB_TOKEN dispatches a run; a no-op day, a
-        # human merge and a NEWS_PAT merge all leave the push event to deploy.
-        if: steps.publish.outputs.dispatched == 'true'
+      - name: Verify deploy and live parity
+        # Every merge is followed to a live check. A bot merge under
+        # GITHUB_TOKEN dispatches deploy.yml on main; a NEWS_PAT or human merge
+        # leaves it to main's push event for the merge commit. A no-op day has
+        # no merge and skips this step.
+        if: steps.publish.outputs.merged == 'true'
         env:
           GH_TOKEN: ${{ secrets.NEWS_PAT || github.token }}
           GH_REPO: ${{ github.repository }}
+          DISPATCHED: ${{ steps.publish.outputs.dispatched }}
+          PR_NUMBER: ${{ steps.publish.outputs.pr }}
         run: |
           set -euo pipefail
           git fetch origin main --quiet
-          sha=$(git rev-parse origin/main)
-          echo "Following the deploy.yml run dispatched for $sha"
+          if [ "$DISPATCHED" = "true" ]; then
+            sha=$(git rev-parse origin/main)
+            event=workflow_dispatch
+          else
+            sha=$(gh pr view "$PR_NUMBER" --json mergeCommit --jq '.mergeCommit.oid // empty')
+            event=push
+          fi
+          if [ -z "$sha" ]; then
+            echo "::error::PR #$PR_NUMBER reports merged but has no merge commit"
+            exit 1
+          fi
+          echo "Following the deploy.yml $event run for $sha"
           # 25 min covers queueing behind another production deploy
           # (deploy.yml's concurrency group "deploy").
           deadline=$((SECONDS + 1500))
           run_id=""
           while [ -z "$run_id" ]; do
-            found="$(gh run list --workflow deploy.yml --branch main --event workflow_dispatch --limit 10 \
+            found="$(gh run list --workflow deploy.yml --branch main --event "$event" --limit 10 \
               --json databaseId,headSha,createdAt \
               --jq "[.[] | select(.headSha == \"$sha\")] | sort_by(.createdAt) | last // empty | [(.databaseId // \"\"), (.createdAt // \"\")] | @tsv" 2>/dev/null || true)"
             run_id="$(printf '%s' "$found" | cut -f1)"
             if [ -n "$run_id" ]; then break; fi
             if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::error::Deploy did not conclude within 25 minutes (no dispatched run appeared for $sha)"
+              echo "::error::Deploy did not conclude within 25 minutes (no $event run appeared for $sha)"
               exit 1
             fi
-            echo "No dispatched deploy.yml run for $sha yet — retrying in 30s (elapsed ${SECONDS}s)."
+            echo "No deploy.yml $event run for $sha yet — retrying in 30s (elapsed ${SECONDS}s)."
             sleep 30
           done
           url="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${run_id}"
@@ -572,8 +589,17 @@ jobs:
               echo "- **PR**: #${{ steps.publish.outputs.pr }}"
               echo "- **Deploy**: $url"
             } >> "$GITHUB_STEP_SUMMARY"
+            # Our own deploy succeeded: compare against the catalog it shipped.
             git checkout origin/main -- src/lib/news-items.json
             node .github/news/check-news-health.mjs live --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
+          elif [ "$conclusion" = "cancelled" ]; then
+            # The "deploy" group keeps one pending production run: a newer push
+            # replaces ours and deploys main including this commit. Let the live
+            # check decide whether that deploy carried the delta. --ref re-reads
+            # main's catalog on every attempt, so the newer push's own catalog
+            # changes become the reference instead of failing the comparison.
+            echo "::warning::Deploy $run_id was cancelled (superseded by a newer production deploy): $url"
+            node .github/news/check-news-health.mjs live --ref origin/main --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 900
           else
             echo "Deploy $run_id concluded $conclusion"
             echo "::error::Deploy $run_id failed: $url"
@@ -607,19 +633,36 @@ jobs:
       (needs.publish.result == 'success' || needs.publish.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       issues: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
       - name: Close open failure issue on scheduled recovery
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[ops] news-update failed"
         run: |
           set -euo pipefail
-          title="[ops] news-update failed"
-          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          title="$TITLE"
+          existing=$(gh issue list --state open --search "$title in:title" --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
           if [ -z "$existing" ]; then
             echo "No open failure issue to close."
+            exit 0
+          fi
+          # A quiet day skips publish, so a deploy that failed after an earlier
+          # merge could still be missing from production. Close only once live
+          # /news/ matches main's catalog.
+          if ! node .github/news/check-news-health.mjs live --wait-seconds 60; then
+            echo "::warning::Live /news/ does not match main yet — leaving issue #$existing open."
             exit 0
           fi
           gh issue comment "$existing" --body "Recovered cleanly in scheduled \`news-update\` run: $RUN_URL — closing."
@@ -640,14 +683,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: "[ops] news-update failed"
         run: |
           set -euo pipefail
-          title="[ops] news-update failed"
+          title="$TITLE"
           body="Workflow \`news-update\` failed: $RUN_URL"
-          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          existing=$(gh issue list --state open --search "$title in:title" --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
           if [ -n "$existing" ]; then
-            # Dedupe against all comments so an intervening human comment cannot re-notify for the same run.
-            if gh issue view "$existing" --json comments --jq '[.comments[].body] | any(contains(env.RUN_URL))' | grep -q '^true$'; then
+            # Dedupe against the body (first failure) and all comments, so neither the
+            # monitor nor an intervening human comment re-notifies for the same run.
+            if gh issue view "$existing" --json body,comments --jq '[.body, .comments[].body] | any(contains(env.RUN_URL))' | grep -q '^true$'; then
               echo "Issue #$existing already reports $RUN_URL — skipping duplicate comment."
               exit 0
             fi

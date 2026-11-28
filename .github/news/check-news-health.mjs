@@ -83,9 +83,14 @@ export function classifySchedule(
   const completed = sorted.filter((r) => r.status === 'completed')
   const latestCompleted = completed[0] ?? null
   const latestSuccess = completed.find((r) => r.conclusion === 'success') ?? null
-  const lastSuccessAgeHours = latestSuccess
-    ? Number(((nowMs - Date.parse(latestSuccess.updated_at || latestSuccess.created_at)) / 3_600_000).toFixed(1))
+  const lastSuccessAgeMs = latestSuccess
+    ? nowMs - Date.parse(latestSuccess.updated_at || latestSuccess.created_at)
     : null
+  // Rounded for display only; the cutoff below compares the unrounded age.
+  const lastSuccessAgeHours =
+    lastSuccessAgeMs === null || Number.isNaN(lastSuccessAgeMs)
+      ? null
+      : Number((lastSuccessAgeMs / 3_600_000).toFixed(1))
   const startDelayMinutes = sorted[0] ? scheduledDelayMinutes(sorted[0].created_at) : null
 
   if (stalledRuns.length > 0) {
@@ -113,7 +118,7 @@ export function classifySchedule(
     }
   }
 
-  if (!latestSuccess || lastSuccessAgeHours === null || lastSuccessAgeHours > maxAgeHours) {
+  if (!latestSuccess || lastSuccessAgeHours === null || lastSuccessAgeMs > maxAgeHours * 3_600_000) {
     return {
       ok: false,
       status: 'stale',
@@ -174,13 +179,14 @@ export function extractLiveNewsEntries(html) {
 
 /**
  * Compares live `/news/` structured data against `src/lib/news-items.json`
- * (checked-out `main`). Verifies both newest date parity AND that the top
- * `minRecentOverlap` canonical URLs appear live.
+ * (checked-out `main`). Verifies newest date parity AND that the live and repo
+ * canonical URL sets are equal. `expectedUrls` (the submitted delta) only labels
+ * which missing URLs were just submitted; it never narrows the comparison.
  */
 export function verifyLiveNewsCatalog(
   liveHtml,
   repoCatalog,
-  { expectedUrls = null, todayYmd = new Date().toISOString().slice(0, 10), minRecentOverlap = 5 } = {},
+  { expectedUrls = null, todayYmd = new Date().toISOString().slice(0, 10) } = {},
 ) {
   const liveEntries = extractLiveNewsEntries(liveHtml)
   if (liveEntries.length === 0) {
@@ -221,35 +227,31 @@ export function verifyLiveNewsCatalog(
   }
 
   const liveUrlSet = new Set(liveEntries.map((e) => e.url))
-
-  if (Array.isArray(expectedUrls) && expectedUrls.length > 0) {
-    const repoUrlSet = new Set(repoCatalog.map((i) => canonicalNewsUrl(i.url)))
-    // If another scheduled run evicted an older story before deploy finished,
-    // only check URLs still in current main's catalog.
-    const stillInCatalog = expectedUrls.map(canonicalNewsUrl).filter((u) => repoUrlSet.has(u))
-    const missing = stillInCatalog.filter((u) => !liveUrlSet.has(u))
-    if (missing.length > 0) {
-      return {
-        ok: false,
-        reason: `Submitted URL(s) not yet live on /news/: ${missing.join(', ')}`,
-        liveNewestDate,
-        repoNewestDate,
-        ageDays: null,
-      }
+  const repoUrlSet = new Set(repoCatalog.map((i) => canonicalNewsUrl(i.url)))
+  const missing = [...repoUrlSet].filter((u) => !liveUrlSet.has(u))
+  const extra = [...liveUrlSet].filter((u) => !repoUrlSet.has(u))
+  if (missing.length > 0 || extra.length > 0) {
+    // A submitted URL that a later run already evicted is in neither set, so it
+    // is not reported: only URLs still in main's catalog must be live.
+    const submitted = new Set((expectedUrls ?? []).map(canonicalNewsUrl))
+    const missingSubmitted = missing.filter((u) => submitted.has(u))
+    const missingOther = missing.filter((u) => !submitted.has(u))
+    const parts = []
+    if (missingSubmitted.length > 0) {
+      parts.push(`${missingSubmitted.length} submitted URL(s) not yet live: ${listUrls(missingSubmitted)}`)
     }
-  } else {
-    const recentSlice = repoSorted.slice(0, Math.min(minRecentOverlap, repoSorted.length))
-    const missing = recentSlice
-      .map((item) => canonicalNewsUrl(item.url))
-      .filter((u) => !liveUrlSet.has(u))
-    if (missing.length > 0) {
-      return {
-        ok: false,
-        reason: `Recent repo URL(s) missing from live /news/ JSON-LD: ${missing.join(', ')}`,
-        liveNewestDate,
-        repoNewestDate,
-        ageDays: null,
-      }
+    if (missingOther.length > 0) {
+      parts.push(`${missingOther.length} repo URL(s) missing from live: ${listUrls(missingOther)}`)
+    }
+    if (extra.length > 0) {
+      parts.push(`${extra.length} live URL(s) not in the repo catalog: ${listUrls(extra)}`)
+    }
+    return {
+      ok: false,
+      reason: `Live /news/ JSON-LD does not match the repo catalog: ${parts.join('; ')}`,
+      liveNewestDate,
+      repoNewestDate,
+      ageDays: null,
     }
   }
 
@@ -264,6 +266,11 @@ export function verifyLiveNewsCatalog(
     repoNewestDate,
     ageDays,
   }
+}
+
+function listUrls(urls, max = 5) {
+  const shown = urls.slice(0, max).join(', ')
+  return urls.length > max ? `${shown}, … (+${urls.length - max} more)` : shown
 }
 
 function selfTest() {
@@ -357,6 +364,38 @@ function selfTest() {
     throw new Error(`expected latest_failed, got ${JSON.stringify(failed)}`)
   }
 
+  // 4b. The cutoff uses the unrounded age: 36h02m is stale, exactly 36h is not.
+  const justOver = classifySchedule(
+    [
+      {
+        id: 104,
+        status: 'completed',
+        conclusion: 'success',
+        created_at: '2026-11-26T05:50:00Z',
+        updated_at: '2026-11-26T05:58:00Z',
+        html_url: 'https://github.com/ex/runs/104',
+      },
+    ],
+    now,
+  )
+  if (justOver.ok || justOver.status !== 'stale') {
+    throw new Error(`expected 36h02m to be stale, got ${JSON.stringify(justOver)}`)
+  }
+  const exactly = classifySchedule(
+    [
+      {
+        id: 105,
+        status: 'completed',
+        conclusion: 'success',
+        created_at: '2026-11-26T05:50:00Z',
+        updated_at: '2026-11-26T06:00:00Z',
+        html_url: 'https://github.com/ex/runs/105',
+      },
+    ],
+    now,
+  )
+  if (!exactly.ok) throw new Error(`expected exactly 36h to pass, got ${JSON.stringify(exactly)}`)
+
   // 5. Live HTML parity checks
   const makeHtml = (parts) =>
     `<html><head><script type="application/ld+json">${JSON.stringify({
@@ -385,6 +424,48 @@ function selfTest() {
     { todayYmd: '2026-11-27', expectedUrls: ['https://example.com/new/'] },
   )
   if (liveMissingUrl.ok) throw new Error('expected missing submitted URL to fail')
+  if (!liveMissingUrl.reason.includes('submitted URL(s) not yet live')) {
+    throw new Error(`expected the delta to label the missing URL, got ${liveMissingUrl.reason}`)
+  }
+
+  // Six repo items, newest date and five newest URLs live, the sixth missing.
+  const repoSix = Array.from({ length: 6 }, (_, i) => ({
+    date: `2026-11-2${7 - i}`,
+    url: `https://example.com/item-${i}`,
+  }))
+  const liveFive = makeHtml(repoSix.slice(0, 5).map((i) => ({ datePublished: i.date, url: i.url })))
+  const sixthMissing = verifyLiveNewsCatalog(liveFive, repoSix, { todayYmd: '2026-11-27' })
+  if (sixthMissing.ok) throw new Error('expected an older missing URL to fail')
+  const sixthMissingDelta = verifyLiveNewsCatalog(liveFive, repoSix, {
+    todayYmd: '2026-11-27',
+    expectedUrls: [repoSix[0].url],
+  })
+  if (sixthMissingDelta.ok) throw new Error('expected a URL outside the delta to fail too')
+
+  // An extra live URL that the repo no longer has fails.
+  const liveExtra = verifyLiveNewsCatalog(
+    makeHtml([
+      { datePublished: '2026-11-27', url: 'https://example.com/new' },
+      { datePublished: '2026-11-26', url: 'https://example.com/old' },
+      { datePublished: '2026-11-20', url: 'https://example.com/evicted' },
+    ]),
+    repoSample,
+    { todayYmd: '2026-11-27' },
+  )
+  if (liveExtra.ok || !liveExtra.reason.includes('not in the repo catalog')) {
+    throw new Error(`expected an extra live URL to fail, got ${JSON.stringify(liveExtra)}`)
+  }
+
+  // A submitted URL that a later run evicted from main is absent from both sides: ok.
+  const evicted = verifyLiveNewsCatalog(
+    makeHtml([
+      { datePublished: '2026-11-27', url: 'https://example.com/new' },
+      { datePublished: '2026-11-26', url: 'https://example.com/old' },
+    ]),
+    repoSample,
+    { todayYmd: '2026-11-27', expectedUrls: ['https://example.com/new', 'https://example.com/evicted'] },
+  )
+  if (!evicted.ok) throw new Error(`expected an evicted submitted URL to pass, got ${JSON.stringify(evicted)}`)
 
   console.log('self-test OK: check-news-health')
 }
@@ -421,7 +502,26 @@ async function runCli() {
       const delta = JSON.parse(readFileSync(args[deltaFlag + 1], 'utf8'))
       expectedUrls = (delta.items || []).map((i) => i.url)
     }
-    const repoCatalog = JSON.parse(readFileSync('src/lib/news-items.json', 'utf8'))
+    // With `--ref <remote>/<branch>`, the reference catalog is re-read from that ref
+    // before every attempt, so a newer push that lands (and deploys) while this
+    // check waits moves the reference with it instead of failing against a stale
+    // snapshot. Without it, the working-tree file is read once.
+    const refFlag = args.indexOf('--ref')
+    const ref = refFlag !== -1 && args[refFlag + 1] ? args[refFlag + 1] : null
+    const CATALOG_PATH = 'src/lib/news-items.json'
+    let repoCatalog = ref ? null : JSON.parse(readFileSync(CATALOG_PATH, 'utf8'))
+    const refreshCatalog = () => {
+      const slash = ref.indexOf('/')
+      try {
+        if (slash > 0) {
+          execFileSync('git', ['fetch', '--quiet', ref.slice(0, slash), ref.slice(slash + 1)], { stdio: 'ignore' })
+        }
+        repoCatalog = JSON.parse(execFileSync('git', ['show', `${ref}:${CATALOG_PATH}`], { encoding: 'utf8' }))
+      } catch (err) {
+        if (!repoCatalog) throw err
+        console.warn(`::warning::Could not refresh the catalog from ${ref}; using the last copy (${err?.message || err})`)
+      }
+    }
     const urlFlag = args.indexOf('--url')
     const targetUrl = urlFlag !== -1 && args[urlFlag + 1] ? args[urlFlag + 1] : DEFAULT_LIVE_NEWS_URL
 
@@ -429,36 +529,56 @@ async function runCli() {
     const waitSeconds = maxWaitFlag !== -1 ? Number(args[maxWaitFlag + 1]) || 0 : 0
     const deadline = Date.now() + waitSeconds * 1000
 
+    // Each request, body read included, is bounded; a stalled body or a reset
+    // connection is retried like an HTTP error while the wait budget lasts.
+    const REQUEST_TIMEOUT_MS = 30_000
+    const POLL_MS = 15_000
     for (;;) {
-      const res = await fetch(targetUrl, { headers: { 'cache-control': 'no-cache' } })
-      if (!res.ok) {
-        if (Date.now() < deadline) {
-          await new Promise((r) => setTimeout(r, 15_000))
-          continue
+      if (ref) refreshCatalog()
+      const remaining = deadline - Date.now()
+      const timeoutMs = remaining > 0 ? Math.max(5_000, Math.min(REQUEST_TIMEOUT_MS, remaining)) : REQUEST_TIMEOUT_MS
+      let failure = null
+      let html = null
+      try {
+        const res = await fetch(targetUrl, {
+          headers: { 'cache-control': 'no-cache' },
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+        if (res.ok) {
+          html = await res.text()
+        } else {
+          failure = `${targetUrl} returned HTTP ${res.status}`
+          await res.body?.cancel().catch(() => {})
         }
-        console.error(`::error::${targetUrl} returned HTTP ${res.status}`)
-        process.exit(1)
+      } catch (err) {
+        failure =
+          err?.name === 'TimeoutError'
+            ? `${targetUrl} sent no complete response within ${timeoutMs / 1000}s`
+            : `${targetUrl} request failed: ${[err?.message, err?.cause?.code || err?.cause?.message].filter(Boolean).join(': ') || err}`
       }
-      const html = await res.text()
-      const verdict = verifyLiveNewsCatalog(html, repoCatalog, { expectedUrls })
-      if (verdict.ok) {
-        if (verdict.ageDays !== null && verdict.ageDays > 7) {
-          console.warn(`::warning::Newest item is ${verdict.ageDays} days old (quiet days are allowed)`)
+      if (html !== null) {
+        const verdict = verifyLiveNewsCatalog(html, repoCatalog, { expectedUrls })
+        if (verdict.ok) {
+          if (verdict.ageDays !== null && verdict.ageDays > 7) {
+            console.warn(`::warning::Newest item is ${verdict.ageDays} days old (quiet days are allowed)`)
+          }
+          console.log(verdict.reason)
+          return
         }
-        console.log(verdict.reason)
-        return
+        failure = verdict.reason
       }
-      if (Date.now() < deadline) {
-        console.log(`Waiting for CDN propagation (${verdict.reason})...`)
-        await new Promise((r) => setTimeout(r, 15_000))
+      const left = deadline - Date.now()
+      if (left > 0) {
+        console.log(`Waiting for CDN propagation (${failure})...`)
+        await new Promise((r) => setTimeout(r, Math.min(POLL_MS, left)))
         continue
       }
-      console.error(`::error::${verdict.reason}`)
+      console.error(`::error::${failure}`)
       process.exit(1)
     }
   }
 
-  console.error('usage: check-news-health.mjs <schedule|live|--self-test> [--expected-delta <file>] [--wait-seconds <n>]')
+  console.error('usage: check-news-health.mjs <schedule|live|--self-test> [--expected-delta <file>] [--wait-seconds <n>] [--ref <remote>/<branch>]')
   process.exit(2)
 }
 
