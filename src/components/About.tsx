@@ -156,11 +156,33 @@ export default function About() {
     },
     {
       name: { en: 'English', de: 'Englisch', fr: 'Anglais', es: 'Inglés', ar: 'الإنجليزية' },
-      level: t({ en: 'Professional working proficiency', de: 'Verhandlungssicher im Beruf', fr: 'Maîtrise professionnelle', es: 'Competencia profesional', ar: 'إتقان مهني' }),
+      level: t({
+        en: 'B2 (CEFR)',
+        de: 'B2 (GER)',
+        fr: 'B2 (CECR)',
+        es: 'B2 (MCER)',
+        ar: '\u2066B2 (CEFR)\u2069',
+      }),
     },
     {
       name: { en: 'German', de: 'Deutsch', fr: 'Allemand', es: 'Alemán', ar: 'الألمانية' },
-      level: t({ en: 'B1 CEFR - preparing for B2', de: 'B1 CEFR - Vorbereitung auf B2', fr: 'B1 CEFR - préparation au B2', es: 'B1 CEFR - preparando el B2', ar: 'B1 CEFR - أستعد لمستوى B2' }),
+      level: t({
+        en: 'B1 (CEFR, ÖIF certified) · actively improving',
+        de: 'B1 (GER, ÖIF-zertifiziert) · aktiv im Ausbau',
+        fr: 'B1 (CECR, certifié ÖIF) · en progression active',
+        es: 'B1 (MCER, certificado ÖIF) · en mejora continua',
+        ar: '\u2066B1 (CEFR، ÖIF)\u2069 · قيد التطوير المستمر',
+      }),
+    },
+    {
+      name: { en: 'Turkish', de: 'Türkisch', fr: 'Turc', es: 'Turco', ar: 'التركية' },
+      level: t({
+        en: 'Professional working proficiency',
+        de: 'Fließend im beruflichen Umfeld',
+        fr: 'Maîtrise professionnelle',
+        es: 'Competencia profesional',
+        ar: 'إتقان مهني',
+      }),
     },
   ]
 
