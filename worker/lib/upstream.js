@@ -51,6 +51,9 @@ function isErrorEvent(line) {
  * only decodes and parses a line that contains `"error"`. Such a line, when its payload
  * has an `error`, is replaced by the standard error event, and the stream ends.
  */
+/** The SSE line a provider sends after the last chunk of a finished reply. */
+const DONE_EVENT = /(^|\n)data:\s*\[DONE\]\s*(\r?\n|$)/
+
 export function errorEventTransform({ scope, requestId, onReplace = () => {} }) {
   const encoder = new TextEncoder()
   const decoder = new TextDecoder()
@@ -184,6 +187,11 @@ export async function callUpstream({
     if (!response.body) return fail('upstream_error')
     let replaced = false
     let cancelled = false
+    // The site stops reading at `data: [DONE]` and cancels the stream, which can happen
+    // before the provider closes its body. A cancel after [DONE] is a finished reply.
+    let completed = false
+    let tail = ''
+    const doneDecoder = new TextDecoder()
     const reader = response.body
       .pipeThrough(errorEventTransform({ scope: provider, requestId, onReplace: () => (replaced = true) }))
       .getReader()
@@ -198,6 +206,9 @@ export async function callUpstream({
             out.close()
             return
           }
+          const seen = tail + doneDecoder.decode(value, { stream: true })
+          if (DONE_EVENT.test(seen)) completed = true
+          tail = seen.slice(-32)
           out.enqueue(value)
         } catch {
           if (cancelled) return
@@ -210,7 +221,7 @@ export async function callUpstream({
       },
       cancel() {
         cancelled = true
-        finish('client_abort')
+        finish(completed && !replaced ? 'ok' : 'client_abort')
         controller.abort()
         return reader.cancel().catch(() => {})
       },

@@ -1034,6 +1034,40 @@ await test('telemetry: a stream the client cancels records client_abort and canc
   assert.ok(providerCancelled)
 })
 
+await test('telemetry: a cancel after [DONE] records ok, not client_abort', async () => {
+  let providerCancelled = false
+  const w = world({
+    provider: () =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            // A finished answer, then [DONE] split across two chunks; the body stays open.
+            controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"content":"Hi"}}]}\n\ndata: [DO'))
+            controller.enqueue(encoder.encode('NE]\n\n'))
+          },
+          cancel() {
+            providerCancelled = true
+          },
+        }),
+        { status: 200 },
+      ),
+  })
+  const points = events()
+  const res = await send(makeHandler(w), v2Body(), { env: env({ GENIE_EVENTS: points }) })
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let text = ''
+  while (!text.includes('[DONE]')) {
+    const { done, value } = await reader.read()
+    if (done) break
+    text += decoder.decode(value, { stream: true })
+  }
+  await reader.cancel()
+  assert.equal(points.points.length, 1)
+  assert.equal(points.points[0].blobs[3], 'ok')
+  assert.ok(providerCancelled)
+})
+
 await test('telemetry: an error event replaced in a stream records upstream_error', async () => {
   const points = events()
   const w = world({ provider: () => sseResponse(['data: {"error":"x"}\n\n']) })
