@@ -93,12 +93,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         {/* Pre-paint theme and language/direction restore. Must stay inline and
-            blocking so returning visitors never flash the default dark theme or
-            LTR layout. Keep attribute names and fallbacks in sync with
-            src/lib/ThemeContext.tsx and src/lib/i18n.tsx. */}
+            blocking so visitors (including ?lang= share links) never flash the
+            default dark theme or wrong language/direction. Keep precedence,
+            attribute names, and fallbacks in sync with src/lib/ThemeContext.tsx,
+            src/lib/i18n-config.ts, and src/lib/i18n.tsx. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var resolved=(t==='light'||t==='dark')?t:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-theme',resolved);document.documentElement.style.colorScheme=resolved;var r=localStorage.getItem('reduceTransparency');if(r==='true'||r==='false'){document.documentElement.setAttribute('data-reduce-transparency',r);}else if(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches){document.documentElement.setAttribute('data-reduce-transparency','true');}}catch(e){}try{var l=null;try{l=localStorage.getItem('language');}catch(e){}if(l!=='en'&&l!=='de'&&l!=='fr'&&l!=='es'&&l!=='ar'){var m=document.cookie.match(/(?:^|;\\s*)(?:portfolio_lang|language)=([^;]+)/);l=m?m[1]:null;}if(l==='en'||l==='de'||l==='fr'||l==='es'||l==='ar'){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var resolved=(t==='light'||t==='dark')?t:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-theme',resolved);document.documentElement.style.colorScheme=resolved;var r=localStorage.getItem('reduceTransparency');if(r==='true'||r==='false'){document.documentElement.setAttribute('data-reduce-transparency',r);}else if(window.matchMedia&&window.matchMedia('(prefers-reduced-transparency: reduce)').matches){document.documentElement.setAttribute('data-reduce-transparency','true');}}catch(e){}try{var isLang=function(v){return v==='en'||v==='de'||v==='fr'||v==='es'||v==='ar';};var l=null;try{if(window.location&&window.location.search){var q=typeof URLSearchParams==='function'?new URLSearchParams(window.location.search).get('lang'):((window.location.search.match(/(?:^|[?&])lang=([^&]*)/)||[])[1]||null);if(q&&typeof URLSearchParams!=='function'){q=decodeURIComponent(q.replace(/\\+/g,' '));}if(q){q=q.replace(/^\\s+|\\s+$/g,'').toLowerCase();if(isLang(q)){l=q;}}}}catch(e){}if(l){try{localStorage.setItem('language',l);}catch(e){}}else{try{l=localStorage.getItem('language');}catch(e){}if(!isLang(l)){var m=document.cookie.match(/(?:^|;\\s*)(?:portfolio_lang|language)=([^;]+)/);l=m?m[1]:null;}}if(isLang(l)){document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');}}catch(e){}})();`,
           }}
         />
         <link rel="manifest" href="/manifest.json" />
