@@ -432,12 +432,13 @@ body {
 
 .stage-rail-btn {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
+  gap: 0.22rem;
+  min-height: 54px;
   min-width: 0;
-  padding: 0.4rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   border: 0;
   border-block-end: 2px solid transparent;
   background: transparent;
@@ -450,6 +451,14 @@ body {
   overflow-wrap: anywhere;
   cursor: pointer;
   transition: color 150ms, background 150ms, border-color 150ms, box-shadow 150ms;
+}
+
+.stage-rail-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .stage-rail-btn + .stage-rail-btn {
@@ -506,20 +515,29 @@ body {
 }
 
 .stage-rail-metric {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.1rem 0.35rem;
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-variant-numeric: tabular-nums;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--cd-fg3);
-  white-space: nowrap;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+}
+
+.stage-rail-sep {
+  color: var(--cd-fg3);
+  opacity: 0.55;
+  font-weight: 400;
 }
 
 /* The figure's qualifier (spec 008): a registered mean never travels without it. */
 .stage-rail-qual {
-  font-size: 0.62rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.69rem;
   font-weight: 500;
   color: var(--cd-fg3);
 }
@@ -2501,6 +2519,7 @@ body {
   }
 
   .stage-rail-btn {
+    min-height: 44px;
     padding: 0.45rem 0.4rem;
     gap: 0.35rem;
     font-size: 0.8rem;

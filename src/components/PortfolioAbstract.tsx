@@ -301,12 +301,17 @@ export default function PortfolioAbstract() {
                   onClick={() => activateTab(pillar.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
-                  <span className="stage-rail-dot" aria-hidden="true" />
-                  <span className="stage-rail-title">{t(pillar.tabLabel)}</span>
+                  <span className="stage-rail-head">
+                    <span className="stage-rail-dot" aria-hidden="true" />
+                    <span className="stage-rail-title">{t(pillar.tabLabel)}</span>
+                  </span>
                   <span className="stage-rail-metric">
                     <bdi dir="ltr">{t(pillar.metricValue)}</bdi>
                     {pillar.metricQualifier && (
-                      <span className="stage-rail-qual">{t(QUALIFIERS[pillar.metricQualifier].text)}</span>
+                      <>
+                        <span className="stage-rail-sep" aria-hidden="true">·</span>
+                        <span className="stage-rail-qual">{t(QUALIFIERS[pillar.metricQualifier].text)}</span>
+                      </>
                     )}
                   </span>
                 </button>
