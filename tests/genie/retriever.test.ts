@@ -2,8 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { KNOWLEDGE_CHUNKS } from '@/lib/genie/knowledge'
-import { retrieveKnowledgeChunks } from '@/lib/genie/retriever'
-import { sitePrompt } from './site-prompt'
+import { buildSystemPrompt, retrieveKnowledgeChunks } from '@/lib/genie/retriever'
 
 describe('retrieveKnowledgeChunks', () => {
   it('has a knowledge base of at least 16 chunks', () => {
@@ -45,10 +44,10 @@ describe('retrieveKnowledgeChunks', () => {
   }
 })
 
-describe('the composed prompt for a site question', () => {
+describe('buildSystemPrompt', () => {
   for (const lang of ['en', 'de', 'fr', 'es', 'ar'] as const) {
     it(`stays under 8000 characters without the retired email (${lang})`, () => {
-      const prompt = sitePrompt({
+      const prompt = buildSystemPrompt({
         lang,
         query: 'What is the best AUROC on CIFAR-10 and SVHN?',
         section: 'research',
