@@ -16,8 +16,10 @@ export function windowIds(nowMs) {
 }
 
 /**
- * Counts one request when both windows have room. A counter whose window changed starts
- * again at 0. A refused request is not counted.
+ * Counts one request when both windows have room. A counter moving to a newer window starts
+ * again at 0. A request stamped just before a boundary can arrive after one stamped just
+ * after it; it is counted in the newer stored window, so it never resets that count. A
+ * refused request is not counted.
  *
  * @param {{ get(key: string): Promise<unknown>, put(key: string, value: unknown): Promise<void> | void }} store
  * @param {{ caps: { fiveHour: number, day: number }, now: number }} options
@@ -25,16 +27,20 @@ export function windowIds(nowMs) {
  */
 export async function consume(store, { caps, now }) {
   const ids = windowIds(now)
+  const windows = {}
   const counts = {}
   let retryAfterMs = 0
   for (const [kind, length] of KINDS) {
     const saved = /** @type {{ id?: number, count?: number } | undefined} */ (await store.get(kind))
-    const count = saved && saved.id === ids[kind] && Number.isInteger(saved.count) ? saved.count : 0
+    const savedId = saved && Number.isInteger(saved.id) ? saved.id : -Infinity
+    const id = Math.max(savedId, ids[kind])
+    const count = savedId === id && Number.isInteger(saved?.count) ? saved.count : 0
+    windows[kind] = id
     counts[kind] = count
-    if (count >= caps[kind]) retryAfterMs = Math.max(retryAfterMs, (ids[kind] + 1) * length - now)
+    if (count >= caps[kind]) retryAfterMs = Math.max(retryAfterMs, (id + 1) * length - now)
   }
   if (retryAfterMs > 0) return { ok: false, retryAfterSeconds: Math.max(1, Math.ceil(retryAfterMs / 1000)) }
-  for (const [kind] of KINDS) await store.put(kind, { id: ids[kind], count: counts[kind] + 1 })
+  for (const [kind] of KINDS) await store.put(kind, { id: windows[kind], count: counts[kind] + 1 })
   return { ok: true }
 }
 

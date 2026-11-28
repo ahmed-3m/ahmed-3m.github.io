@@ -90,6 +90,7 @@ export function createHandler({
      * @param {{ waitUntil(promise: Promise<unknown>): void }} [ctx]
      */
     async fetch(request, env = {}, ctx) {
+      const receivedAt = now()
       const requestId = randomId()
       const settings = readSettings(env)
       const origin = request.headers.get('Origin') || ''
@@ -192,6 +193,7 @@ export function createHandler({
         requestId,
         headers,
         now,
+        startedAt: receivedAt,
         onDone: ({ outcome, ttfbMs, totalMs }) => record(outcome, { ttfbMs, totalMs }),
       })
     },

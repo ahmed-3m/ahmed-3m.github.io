@@ -265,6 +265,17 @@ GROUP BY hour, provider
 ORDER BY hour
 ```
 
+Requests per day by format, for the v1 removal gate (T052; v1 should be near zero for 7 days):
+
+```sql
+SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, blob5 AS format,
+       SUM(_sample_interval) AS requests
+FROM genie_events
+WHERE timestamp > NOW() - INTERVAL '14' DAY
+GROUP BY day, format
+ORDER BY day, format
+```
+
 Median time to first byte per provider and lane, for answered requests:
 
 ```sql

@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict'
 
 import entry, { GenieBudget as ExportedGenieBudget } from './chat-proxy.js'
-import { FIVE_HOUR_MS, GenieBudget } from './lib/budget.js'
+import { FIVE_HOUR_MS, GenieBudget, consume } from './lib/budget.js'
 import { clientKey } from './lib/client-key.js'
 import { composePrompt } from './lib/compose-prompt.js'
 import { createHandler } from './lib/handler.js'
@@ -659,6 +659,17 @@ await test('stream: an error event split across two chunks is still replaced', a
   assert.ok(!out.includes('"content":"b"'))
 })
 
+await test('stream: an error key written as a JSON escape is still replaced', async () => {
+  const out = (await throughTransform([`data: {"\\u0065rror":{"message":"${FAKE_SECRET}"}}\n\n`])).toString('utf8')
+  assert.ok(out.includes('"code":"upstream_error"'))
+  assert.ok(!out.includes(FAKE_SECRET))
+})
+
+await test('stream: a delta with an escaped character passes through', async () => {
+  const text = 'data: {"choices":[{"delta":{"content":"caf\\u00e9"}}]}\n\n'
+  assert.equal((await throughTransform([text])).toString('utf8'), text)
+})
+
 await test('stream: a last error line without a newline is replaced', async () => {
   const out = (await throughTransform(['data: {"error":"boom"}'])).toString('utf8')
   assert.ok(out.includes('"code":"upstream_error"') && !out.includes('boom'))
@@ -817,6 +828,8 @@ await test('prompt: validatePromptFile accepts the bundle and rejects broken fil
     { ...bundle, maxChars: '7500' },
   ]
   for (const file of broken) assert.ok(validatePromptFile(file).length > 0, JSON.stringify(file)?.slice(0, 80))
+  assert.ok(validatePromptFile({ ...bundle, maxChars: 100_000 }).length > 0, 'a file cannot raise the 7,500 cap')
+  assert.deepEqual(validatePromptFile({ ...bundle, maxChars: 7_500 }), [])
 })
 
 // ---------------------------------------------------------------- budgets (R6, SC-003)
@@ -838,6 +851,18 @@ await test('SC-003: with a Z.ai cap of 3 the 4th request is refused, Groq answer
   time = windowEnd
   assert.equal((await send(handler, v2Body(), { env: e })).status, 200, 'a new 5-hour window')
   assert.equal(w.calls.provider.length, 5)
+})
+
+await test('budget: a late request stamped in the old window keeps the newer window capped', async () => {
+  const saved = new Map()
+  const store = { get: async (k) => saved.get(k), put: async (k, v) => void saved.set(k, v) }
+  const caps = { fiveHour: 2, day: 100 }
+  const boundary = (Math.floor(T0 / FIVE_HOUR_MS) + 1) * FIVE_HOUR_MS
+  assert.equal((await consume(store, { caps, now: boundary + 1 })).ok, true, 'first request in the new window')
+  assert.equal((await consume(store, { caps, now: boundary - 1 })).ok, true, 'late request, counted in the new window')
+  assert.equal(saved.get('fiveHour').id, Math.floor(boundary / FIVE_HOUR_MS), 'the stored window stays the newer one')
+  const third = await consume(store, { caps, now: boundary + 2 })
+  assert.equal(third.ok, false, 'the newer window still enforces its cap')
 })
 
 await test('budget: a full daily count refuses in a fresh 5-hour window', async () => {
@@ -926,6 +951,17 @@ await test('deadline: no response headers before FIRST_BYTE_MS gives 504 upstrea
     await new Promise((resolve) => setTimeout(resolve, 20))
     assert.deepEqual(points.points.map((p) => p.blobs[3]), ['upstream_timeout'], 'exactly one point')
   }
+})
+
+await test('deadline: setup time before the upstream call comes out of the first-byte deadline', async () => {
+  const w = world({ provider: () => new Promise(() => {}) })
+  let calls = 0
+  // The request arrives at T0; every later clock read is 10 s on (a slow prompt or budget call).
+  const handler = makeHandler(w, { now: () => (calls++ === 0 ? T0 : T0 + 10_000) })
+  const started = Date.now()
+  const res = await send(handler, v2Body(), { env: env({ FIRST_BYTE_MS: '10000' }) })
+  await errorOf(res, { status: 504, code: 'upstream_timeout', scope: 'zai' })
+  assert.ok(Date.now() - started < 1_000, 'no time is left, so the deadline ends at once')
 })
 
 await test('deadline: a stream past TOTAL_MS ends with an upstream_timeout event', async () => {

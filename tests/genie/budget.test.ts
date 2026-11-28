@@ -91,6 +91,18 @@ describe('consume', () => {
     assert.deepEqual(await consume(s, { caps: both, now: T0 }), { ok: false, retryAfterSeconds: (dayEnd - T0) / 1000 })
   })
 
+  it('counts a late request from the old window in the newer stored window', async () => {
+    // A request stamped just before a boundary can reach the object after one stamped just
+    // after it. It must not reset the newer window, or that window could pass its cap.
+    const s = store()
+    const caps = { fiveHour: 2, day: 100 }
+    const boundary = (Math.floor(T0 / FIVE_HOUR_MS) + 1) * FIVE_HOUR_MS
+    assert.equal((await consume(s, { caps, now: boundary + 1 })).ok, true)
+    assert.equal((await consume(s, { caps, now: boundary - 1 })).ok, true)
+    assert.deepEqual(s.map.get('fiveHour'), { id: Math.floor(boundary / FIVE_HOUR_MS), count: 2 })
+    assert.equal((await consume(s, { caps, now: boundary + 2 })).ok, false)
+  })
+
   it('treats a damaged stored count as zero', async () => {
     const s = store()
     s.map.set('fiveHour', { id: windowIds(T0).fiveHour, count: 'many' })

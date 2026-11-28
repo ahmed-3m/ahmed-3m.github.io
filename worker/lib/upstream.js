@@ -25,6 +25,12 @@ export function upstreamBody({ provider, lane, settings, prompt, turns, stream }
 
 const NEWLINE = 0x0a
 const ERROR_MARK = '"error"'
+const ESCAPE_MARK = String.raw`\u`
+
+/** Text that could hold an `error` key: the plain key, or any JSON escape that could spell it. */
+function mayCarryError(text) {
+  return text.includes(ERROR_MARK) || text.includes(ESCAPE_MARK)
+}
 
 function concat(a, b) {
   if (!a.byteLength) return b
@@ -34,10 +40,13 @@ function concat(a, b) {
   return out
 }
 
-/** True for a `data:` line whose JSON payload has a truthy top-level `error`. */
+/**
+ * True for a `data:` line whose JSON payload has a truthy top-level `error`. A line is parsed
+ * when it contains `"error"` or a `\u` escape, since JSON allows a key spelled `"\u0065rror"`.
+ */
 function isErrorEvent(line) {
   const text = line.endsWith('\r') ? line.slice(0, -1) : line
-  if (!text.startsWith('data:') || !text.includes(ERROR_MARK)) return false
+  if (!text.startsWith('data:') || !mayCarryError(text)) return false
   try {
     const payload = JSON.parse(text.slice(5).trim())
     return !!payload && typeof payload === 'object' && !!payload.error
@@ -46,14 +55,15 @@ function isErrorEvent(line) {
   }
 }
 
-/**
- * Passes a provider's event stream through byte for byte. It works on whole lines, and
- * only decodes and parses a line that contains `"error"`. Such a line, when its payload
- * has an `error`, is replaced by the standard error event, and the stream ends.
- */
 /** The SSE line a provider sends after the last chunk of a finished reply. */
 const DONE_EVENT = /(^|\n)data:\s*\[DONE\]\s*(\r?\n|$)/
 
+/**
+ * Passes a provider's event stream through byte for byte. It works on whole lines, and
+ * only decodes and parses a line that could carry an error (see `isErrorEvent`). Such a
+ * line, when its payload has an `error`, is replaced by the standard error event, and the
+ * stream ends.
+ */
 export function errorEventTransform({ scope, requestId, onReplace = () => {} }) {
   const encoder = new TextEncoder()
   const decoder = new TextDecoder()
@@ -63,7 +73,7 @@ export function errorEventTransform({ scope, requestId, onReplace = () => {} }) 
   const process = (bytes, controller) => {
     // Complete lines only: a multi-byte character never contains a newline byte.
     const text = decoder.decode(bytes)
-    if (!text.includes(ERROR_MARK)) {
+    if (!mayCarryError(text)) {
       controller.enqueue(bytes)
       return
     }
@@ -127,9 +137,13 @@ export async function callUpstream({
   requestId,
   headers,
   now = () => Date.now(),
+  startedAt,
   onDone = () => {},
 }) {
   const started = now()
+  // Both deadlines count from when the Worker received the request (`startedAt`), so the
+  // prompt wait and the budget call come out of them and the Worker still answers first.
+  const setupMs = Math.max(0, started - (startedAt ?? started))
   const controller = new AbortController()
   let timedOut = false
   let finished = false
@@ -137,11 +151,11 @@ export async function callUpstream({
   const firstByteTimer = setTimeout(() => {
     timedOut = true
     controller.abort()
-  }, settings.firstByteMs)
+  }, Math.max(0, settings.firstByteMs - setupMs))
   const totalTimer = setTimeout(() => {
     timedOut = true
     controller.abort()
-  }, settings.totalMs)
+  }, Math.max(0, settings.totalMs - setupMs))
   // Rejects when the call is aborted, so a stuck read or fetch still ends.
   const aborted = new Promise((_resolve, reject) => {
     controller.signal.addEventListener('abort', () => reject(new Error('aborted')))

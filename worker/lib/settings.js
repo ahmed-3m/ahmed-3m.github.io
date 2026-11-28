@@ -25,7 +25,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   zaiCapDay: 300,
   groqCap5h: 200,
   groqCapDay: 600,
-  // Upstream deadlines (research R10), inside the site's own 20 s and 60 s.
+  // Upstream deadlines (research R10), counted from when the Worker receives the request,
+  // so they end inside the site's own 20 s and 60 s even after a slow prompt or budget call.
   firstByteMs: 18_000,
   totalMs: 58_000,
   // The budget call's timeout. Conservative until the latency is measured (T038, T042).
