@@ -18,12 +18,13 @@ export async function GET() {
       const tagsXml = (item.tags ?? [])
         .map((tag) => `<category>${escapeXml(tag)}</category>`)
         .join('\n      ')
-      const summary = `[${item.source} · ${categoryLabel}] ${item.take}`
+      const permalink = `${baseUrl}/news/#${encodeURIComponent(item.id)}`
+      const summary = `[${item.source} · ${categoryLabel}] ${item.take} — Take & feed: ${permalink}`
       return `
     <item>
       <title>${wrapCdata(item.headline)}</title>
       <link>${escapeXml(item.url)}</link>
-      <guid isPermaLink="false">${escapeXml(`${baseUrl}/news/#${item.id}`)}</guid>
+      <guid isPermaLink="false">${escapeXml(permalink)}</guid>
       <description>${wrapCdata(summary)}</description>
       <pubDate>${new Date(`${item.date}T00:00:00Z`).toUTCString()}</pubDate>
       <category>${escapeXml(categoryLabel)}</category>${tagsXml ? `\n      ${tagsXml}` : ''}

@@ -56,7 +56,10 @@ Read the JSON (and AGENTS.md if needed) before researching. Do not edit TypeScri
    - `date`: the article's publication date, ISO `YYYY-MM-DD`, a real calendar day,
      never in the future (UTC).
    - `take.en`: 1-2 sentences in Ahmed's voice — a real opinion, not a summary. Tie to
-     reliability/evaluation/production where it fits naturally.
+     reliability/evaluation/production where it fits naturally. State a concrete
+     engineering implication, evaluation caveat, or production tradeoff; avoid generic
+     hype filler ("exciting milestone", "game-changer", "opens new possibilities",
+     "major step forward").
    - `take.de`, `take.fr`, `take.es`, `take.ar`: required translations of `take.en` into
      German, French, Spanish, and Arabic (Modern Standard Arabic). Idiomatic and
      professional, not word-for-word; keep every number, model name, benchmark name,
