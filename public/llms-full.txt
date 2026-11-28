@@ -175,7 +175,7 @@ What actually moved the needle: decoupling Stage-1 localization (YOLOv8m) from S
 
 ## News
 
-The portfolio also runs a daily-updated news page at https://ahmed-3m.github.io/news/ — curated AI and agentic-AI news, each item with a short personal take (bias toward agentic AI, autonomous agents, tool use, and agent frameworks). Collected and published by an automated agent pipeline; consult the page itself for current items.
+The portfolio also runs a daily-updated 200-item news archive at https://ahmed-3m.github.io/news/ — curated AI and agentic-AI news, each item with a localized personal take and canonical topic tags (`mcp`, `coding-agents`, `multi-agent`, `evaluation`, `guardrails`, `agent-security`, `open-weights`, etc.), filterable via URL query parameters (`?category=agentic|ai`, `?tag=...`, `?source=...`, `?q=...`). Collected and published by an automated agent pipeline; consult the page itself for current items.
 
 ---
 
