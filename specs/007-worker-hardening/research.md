@@ -137,7 +137,9 @@ is the longest the binding supports, which keeps the privacy notice ("kept for a
 - **Windows** are fixed and in UTC. A pure function, `windowIds(nowMs)`, returns
   `{ fiveHour: Math.floor(nowMs / 18_000_000), day: Math.floor(nowMs / 86_400_000) }`. Tests inject the clock, so
   the window reset in the US2 test needs no waiting.
-- **Check and count are one call:** `consume({ caps, now })`. It resets a counter whose window ID changed, refuses
+- **Check and count are one call:** `consume({ caps, now })`. It resets a counter that moves to a newer window
+  ID. A late request stamped in an older window than the stored one is counted in the stored window and resets
+  nothing, so the cap holds across a boundary. It refuses
   when either count has reached its cap, and otherwise adds 1 to both. A Durable Object handles one request at a
   time, so the check and the increment cannot interleave. It returns `{ ok, retryAfterSeconds }`, the time to the
   end of the window that is full.
@@ -213,7 +215,8 @@ The Worker never forwards a provider's error body. A provider status of 4xx or 5
 provider body is read and dropped.
 
 **Errors inside a stream.** A provider can send an error as an event inside a `200` stream. The Worker passes the
-stream through a small transform that looks only at event lines containing `"error"`. Such an event is replaced
+stream through a small transform that looks only at event lines containing `"error"` or a `\u` escape (JSON allows a key written as `"\u0065rror"`),
+and parses those. Such an event is replaced
 with one standard error event (`data: {"error":{"code":"upstream_error",…},"scope":…,"requestId":…}`), and the stream
 ends. Today's site already reads `chunk.error.message` there. Other events pass through unchanged. The transform
 works on whole lines and does not parse events that cannot contain an error, to keep CPU time low (R0: 10 ms).
@@ -266,7 +269,8 @@ and median time to first byte.
 - **First byte:** 18 s. If no response headers arrive in time, the Worker aborts and answers `upstream_timeout`.
 - **Total:** 58 s. If a stream runs longer, it is aborted and ends with a standard `upstream_timeout` error event.
 
-Both are settings.
+Both are settings. Both count from when the Worker receives the request, not from the upstream call, so the
+prompt fetch (up to 2 s on a cold isolate) and the budget call come out of them.
 
 **Why.** The site aborts at 20 s (first byte) and 60 s (total). If the Worker used the same limits, the site would
 always give up first and never see the Worker's timeout error.

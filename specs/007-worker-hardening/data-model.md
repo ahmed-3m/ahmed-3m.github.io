@@ -101,7 +101,8 @@ Kept in the `GenieBudget` Durable Object, one instance per provider (R6).
 | `dayCount` | integer | Reset to 0 when the window changes. |
 
 **State changes.** One `consume({ caps, now })` call per request:
-- if a window ID changed, that count is reset;
+- if the request's window ID is newer than the stored one, that count is reset;
+- if it is older (a late request), it is counted in the stored window, which is not reset;
 - if either count has reached its cap, the call is refused with the seconds until that window ends;
 - otherwise both counts go up by 1.
 

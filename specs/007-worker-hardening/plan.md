@@ -34,7 +34,8 @@ The figure check from spec 008 scans this file.
 **Part 2.**
 - Per-provider 5-hour and daily budgets, counted in a SQLite Durable Object that fails closed.
 - A stop switch kept as a secret, so a deploy cannot undo it.
-- Upstream deadlines set just inside the site's own.
+- Upstream deadlines set just inside the site's own. They count from when the Worker receives the request, so the
+  prompt fetch and the budget call come out of them and the Worker's timeout still arrives before the site's.
 - Content-free telemetry in Analytics Engine.
 
 **Then:**
@@ -183,7 +184,7 @@ Five PRs, in the order FR-017 requires. Each one branches off `main` and is merg
 |---|---|---|---|
 | 1 | Site publishes the prompt file. Rules move to `prompt-rules.ts`, with no change to the prompt text. The figure check scans the file. The site-health check is added. | US1 scenario 8; FR-001, FR-002, FR-021; 008 T047 | The site deploys on merge. |
 | 2 | Worker US1: composer, v2 and v1, client key and limit, error structure, stream error events, committed bundled copy, self-test rewrite, README. | US1; FR-003 to FR-012, FR-018, FR-020, FR-023 | The owner deploys the Worker, after the key and terms actions. |
-| 3 | Worker US2: budget Durable Object, stop switch, deadlines, telemetry. Privacy notice in five languages. README. | US2; FR-013 to FR-016, FR-022 | The site deploys on merge, then the owner deploys the Worker. |
+| 3 | Worker US2: budget Durable Object, stop switch, deadlines, telemetry. Privacy notice in five languages. README. | US2; FR-013 to FR-016, FR-022 | The site deploys on merge. The owner deploys the Worker once PR 4 is live, so a budget or stop-switch `503` meets the site's unavailable handling, not the generic error. |
 | 4 | Site US3: v2 requests with entry IDs, code-based error handling, input limit, composer and rules out of the client bundle, export check. | US3 scenarios 1–3; FR-019, SC-006 | The site deploys on merge. |
 | 5 | Worker drops v1. The self-test expects v1 to be rejected. | US3 scenario 4; FR-017 step 4 | The owner deploys, at least 7 days after PR 4 is live. |
 

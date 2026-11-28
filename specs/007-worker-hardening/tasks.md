@@ -164,7 +164,7 @@ hold no message text, IP address or user agent (SC-007).
 
 ### Tests for User Story 2 (write first; they fail until T033–T037)
 
-- [x] T031 [P] [US2] Write `tests/genie/budget.test.ts` against `worker/lib/budget.js` with an in-memory store: `windowIds` at and around window edges; `consume` allows N, refuses N+1 with `retryAfterSeconds` to the end of the full window, and does not count a refused call; the 5-hour and daily counts reset separately; a full daily count refuses even in a fresh 5-hour window.
+- [x] T031 [P] [US2] Write `tests/genie/budget.test.ts` against `worker/lib/budget.js` with an in-memory store: `windowIds` at and around window edges; `consume` allows N, refuses N+1 with `retryAfterSeconds` to the end of the full window, and does not count a refused call; the 5-hour and daily counts reset separately; a full daily count refuses even in a fresh 5-hour window; a new-window request followed by a late old-window request leaves the newer window enforcing its cap.
 - [x] T032 [US2] Add to `worker/chat-proxy.selftest.mjs`, with a fake budget stub and a fake `GENIE_EVENTS` binding:
   - **SC-003:** cap 3 on Z.ai: request 4 gets `503 budget_exhausted`, `scope: 'zai'` and `retryAfter`; Groq answers; after the clock passes the window, Z.ai answers again;
   - **fail closed:** a budget stub that throws or never answers gives `503 unavailable` with scope `worker`, and no provider is called;
@@ -182,7 +182,7 @@ hold no message text, IP address or user agent (SC-007).
 - [x] T037 [US2] Export `GenieBudget` from `worker/chat-proxy.js`. In `worker/wrangler.toml`, add the `GENIE_BUDGET` Durable Object binding, `[[migrations]] tag = "v1"` with `new_sqlite_classes = ["GenieBudget"]`, the `GENIE_EVENTS` Analytics Engine binding (dataset `genie_events`) and the T035 vars. Check `compatibility_date = "2024-01-01"` with `wrangler dev` and `wrangler deploy --dry-run` (research R0); move it forward only if a binding needs it, and then read the compatibility flags between the two dates.
 - [x] T038 [US2] Measure the budget call's added latency with `npx wrangler dev --config worker/wrangler.toml` (the owner fills `worker/.dev.vars` if a run needs keys; an agent never handles them). Record the measurement in `worker/README.md`. Lower `BUDGET_TIMEOUT_MS` from its starting value only if it stays well above the measured value; the production measurement in T042 decides the final value.
 - [x] T039 [P] [US2] Update the "Chat assistant" privacy text in `src/components/LegalContent.tsx` in all five languages, Arabic included (FR-022): the Worker records only counts and timings, never messages or IP addresses. Keep the statement that the IP address is kept for at most one hour. Check the chat panel's AI notice in `src/components/ChatBotPanel.tsx` for the same claim and keep both consistent.
-- [x] T040 [P] [US2] Update `worker/README.md`: budgets and caps, the stop switch (`wrangler secret put GENIE_STOP`, delete to resume), the deadlines, the telemetry fields, and example Analytics Engine SQL queries for counts per provider and outcome per day, budget refusals and median time to first byte.
+- [x] T040 [P] [US2] Update `worker/README.md`: budgets and caps, the stop switch (`wrangler secret put GENIE_STOP`, delete to resume), the deadlines, the telemetry fields, and example Analytics Engine SQL queries for counts per provider and outcome per day, budget refusals, median time to first byte, and requests per day by format (`blob5`) for T052.
 - [x] T041 [US2] (PR 3 is #319, stacked on #318.) Run every command in the list above and the self-test. Check the privacy notice with the UI verification checklist in `AGENTS.md`: light and dark theme, and `ar` (reset `language` to `en` afterwards). Open PR 3.
 - [ ] T042 [US2] **Owner**, after PR 3 merges: wait until the site deploy with the new privacy notice is live; confirm the cap values in `worker/wrangler.toml`; deploy the Worker (the migration runs with it); enable Analytics Engine if the dashboard asks; create an API token with Analytics read rights; run one README query to check that points arrive; measure the budget call's latency in production once (research R6) and, if it is close to `BUDGET_TIMEOUT_MS`, raise the timeout and record both numbers in `worker/README.md` (an agent can make that README and settings change in a follow-up PR); run the site-health workflow by hand (SC-008).
 
@@ -222,7 +222,7 @@ deployed (FR-017 step 3).
 
 **Purpose**: US3 scenario 4, FR-017 step 4. Start no earlier than 7 days after PR 4 is live.
 
-- [ ] T052 [US3] **Owner**: confirm that PR 4 has been live for at least 7 days, and check with the README query that `format = 'v1'` points have dropped to near zero.
+- [ ] T052 [US3] **Owner**: confirm that PR 4 has been live, and PR 3's Worker deployed (T042), for at least 7 days, and check with the README query that `format = 'v1'` points have dropped to near zero.
 - [ ] T053 [US3] In `worker/lib/request.js`, remove the v1 adapter: a body with `messages` and no `version` gets `400 invalid_request`. In `worker/chat-proxy.selftest.mjs`, replace the v1 cases with one that expects the rejection, and keep the system-text cases for v2. Update `worker/README.md` and `specs/007-worker-hardening/contracts/worker-api.md` to drop v1. Run the self-test and `npm test`. Open PR 5.
 - [ ] T054 [US3] **Owner**, after PR 5 merges: deploy the Worker and run the site-health workflow by hand (SC-008).
 
@@ -243,9 +243,9 @@ deployed (FR-017 step 3).
 - **Setup (Phase 1)**: none. T001 must run before any code change.
 - **Foundational (Phase 2)**: depends on Phase 1. It is PR 1, and blocks every story.
 - **US1 (Phase 3)**: depends on PR 1 being merged (it imports `buildPromptFile()` and the fixture). It is PR 2. The owner deploys it after T030's key steps.
-- **US2 (Phase 4)**: depends on PR 2 merged (it extends the handler). It is PR 3. Its Worker deploy waits for its own site deploy (the privacy notice).
+- **US2 (Phase 4)**: depends on PR 2 merged (it extends the handler). It is PR 3. Its Worker deploy waits for its own site deploy (the privacy notice) and for PR 4 to be live.
 - **US3 site switch (Phase 5)**: depends on PR 2 being deployed (FR-017 step 3), not on PR 3. It is PR 4.
-- **US3 v1 removal (Phase 6)**: depends on PR 4 live for at least 7 days. It is PR 5.
+- **US3 v1 removal (Phase 6)**: depends on PR 4 live and PR 3's Worker deployed (T042) for at least 7 days, since the v1 count comes from PR 3's telemetry. It is PR 5.
 - **Polish (Phase 7)**: within the PR each task belongs to.
 
 ### Within phases

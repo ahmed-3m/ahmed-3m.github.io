@@ -221,8 +221,9 @@ none. A mocked chat flow in the browser test sends a request in the new format a
 
 **Limits and errors**
 
-- **FR-010**: The Worker MUST limit each client to at most 8 model requests per minute. A client is one IPv4
-  address or one IPv6 /64.
+- **FR-010**: The Worker MUST limit each client to about 8 model requests per minute at each Cloudflare location.
+  The rate-limit binding counts per location and is approximate, so this is not a strict global limit. A client is
+  one IPv4 address or one IPv6 /64.
 - **FR-011**: Every error response MUST use one structure:
   - a code from a fixed list (invalid request, origin not allowed, rate limited, budget exhausted, upstream error,
     upstream timeout, unavailable);
