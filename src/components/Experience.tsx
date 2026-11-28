@@ -28,13 +28,13 @@ const experiences: Array<{
 }> = [
   {
     date: copy.may2026ToPresent,
-    role: { en: 'Solo Developer & Project Lead', de: 'Solo-Entwickler & Projektleiter', fr: 'Développeur solo & chef de projet', es: 'Desarrollador en solitario y líder de proyecto', ar: 'مطور منفرد وقائد مشروع' },
+    role: { en: 'Independent Developer (Side Project)', de: 'Eigenständiger Entwickler (Nebenprojekt)', fr: 'Développeur indépendant (projet personnel)', es: 'Desarrollador independiente (proyecto propio)', ar: 'مطور مستقل (مشروع جانبي)' },
     company: {
-      en: 'Sihem (side project) · tech2b incubator, Linz',
-      de: 'Sihem (Nebenprojekt) · tech2b-Inkubator, Linz',
-      fr: 'Sihem (projet personnel) · incubateur tech2b, Linz',
-      es: 'Sihem (proyecto propio) · incubadora tech2b, Linz',
-      ar: 'Sihem (مشروع جانبي) · حاضنة tech2b، لينتس',
+      en: 'Sihem · tech2b incubator, Linz',
+      de: 'Sihem · tech2b-Inkubator, Linz',
+      fr: 'Sihem · incubateur tech2b, Linz',
+      es: 'Sihem · incubadora tech2b, Linz',
+      ar: 'Sihem · حاضنة tech2b، لينتس',
     },
     desc: {
       en: 'Design and run the full cloud stack behind a habits and daily-routine assistant, delivered as a Telegram bot and an installable web app: managed PostgreSQL with row-level security, Deno/TypeScript serverless functions, scheduled jobs, pgvector memory, and GitHub Actions deploys. LLM calls route across several providers with escalation and failover.',
@@ -48,14 +48,14 @@ const experiences: Array<{
   },
   {
     date: copy.may2026ToPresent,
-    role: { en: 'AI Consultant, LLMs & AI Agents', de: 'KI-Berater für LLMs und KI-Agenten', fr: 'Consultant IA, LLM et agents IA', es: 'Consultor de IA, LLM y agentes de IA', ar: 'استشاري ذكاء اصطناعي، نماذج لغوية كبيرة ووكلاء ذكاء اصطناعي' },
+    role: { en: 'Freelance AI Developer & Consultant (LLMs & Agents)', de: 'Freiberuflicher KI-Entwickler & Berater (LLMs & Agenten)', fr: 'Développeur & consultant IA indépendant (LLM & agents)', es: 'Desarrollador y consultor de IA autónomo (LLM y agentes)', ar: 'مطور ومستشار ذكاء اصطناعي مستقل (نماذج لغوية ووكلاء)' },
     company: { en: 'Freelance · Remote', de: 'Freiberuflich · Remote', fr: 'Indépendant · À distance', es: 'Autónomo · En remoto', ar: 'عمل حر · عن بُعد' },
     desc: {
-      en: 'Advise small and medium-sized businesses on AI integration, workflow automation, and applications built with large language models.',
-      de: 'Berate kleine und mittlere Unternehmen bei der KI-Integration, der Automatisierung von Arbeitsabläufen und Anwendungen mit großen Sprachmodellen.',
-      fr: 'Je conseille les petites et moyennes entreprises sur l’intégration de l’IA, l’automatisation des processus et les applications fondées sur de grands modèles de langage.',
-      es: 'Asesoro a pequeñas y medianas empresas sobre integración de IA, automatización de flujos de trabajo y aplicaciones basadas en grandes modelos de lenguaje.',
-      ar: 'أقدّم المشورة للشركات الصغيرة والمتوسطة بشأن دمج الذكاء الاصطناعي وأتمتة سير العمل وتطبيقات النماذج اللغوية الكبيرة.',
+      en: 'Advise and support small and medium-sized businesses on AI integration, workflow automation, and LLM applications.',
+      de: 'Berate und unterstütze kleine und mittlere Unternehmen bei KI-Integration, Workflow-Automatisierung und LLM-Anwendungen.',
+      fr: 'Conseil et accompagnement de petites et moyennes entreprises en intégration de l’IA, automatisation des processus et applications LLM.',
+      es: 'Asesoro y apoyo a pequeñas y medianas empresas en integración de IA, automatización de flujos de trabajo y aplicaciones basadas en LLM.',
+      ar: 'أقدّم المشورة والدعم للشركات الصغيرة والمتوسطة في دمج الذكاء الاصطناعي وأتمتة سير العمل وتطبيقات النماذج اللغوية الكبيرة.',
     },
     active: true,
   },

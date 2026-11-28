@@ -2,7 +2,7 @@
 
 > AI/ML Engineer based in Linz, Austria. M.Sc. in Artificial Intelligence from Johannes Kepler University Linz (Oct 2020 - Sep 2026; Defensio 25 Sep 2026, thesis graded 1, supervised by Prof. Sepp Hochreiter). Specializing in computer vision, industrial ML, diffusion models, out-of-distribution detection, LLM products (Sihem), and deterministic agent tooling (mergeproof).
 
-Last updated: 2026-11-27
+Last updated: 2026-11-28
 
 ## Identity
 
@@ -45,8 +45,8 @@ Last updated: 2026-11-27
 
 ## Experience
 
-- **Solo Developer & Project Lead, Sihem** (May 2026 – Present, personal side project, accepted into the tech2b incubator, Linz): Designs and runs the full cloud stack behind a habits and daily-routine assistant (Telegram bot + installable web app): Supabase Postgres with row-level security, Deno/TypeScript serverless functions, scheduled jobs, pgvector memory, GitHub Actions deploys, multi-provider LLM routing with escalation and failover. In invitation-only beta at @sihem_ai_bot.
-- **AI Consultant, LLMs & AI Agents** (May 2026 – Present, freelance, remote): Advises small and medium-sized businesses on AI integration, workflow automation, and large language model applications.
+- **Independent Developer (Side Project), Sihem** (May 2026 – Present, accepted into the tech2b incubator, Linz): Designs and runs the full cloud stack behind a habits and daily-routine assistant (Telegram bot + installable web app): Supabase Postgres with row-level security, Deno/TypeScript serverless functions, scheduled jobs, pgvector memory, GitHub Actions deploys, multi-provider LLM routing with escalation and failover. In invitation-only beta at @sihem_ai_bot.
+- **Freelance AI Developer & Consultant (LLMs & Agents)** (May 2026 – Present, remote): Advises and supports small and medium-sized businesses on AI integration, workflow automation, and LLM applications.
 - **M.Sc. thesis research — Johannes Kepler University Linz** (submitted Jul 2026): Continued the PROFACTOR research under Prof. Sepp Hochreiter and earned a thesis grade of 1. Class-conditional separation loss raised mean CIFAR-10 airplane-vs-rest AUROC from 92.52% to 99.03% (3-seed mean) and reduced the standard deviation from 11.07 to 0.07 percentage points. On the public FTI_Zer0P set, under five-fold cross-validation, the diffusion baseline reached 0.8673 ± 0.0230 AUROC and no separation-loss setting improved on it significantly after Holm correction (a statistical adjustment for multiple comparisons).
 - **Master's Thesis Researcher (AI/ML) — PROFACTOR GmbH** (Apr–Nov 2024, Steyr · Remote): Built a two-stage YOLOv8m detector and conditional diffusion pipeline (6,408 128×128 crops across 573 source-image groups) for experimental inkjet print inspection during a research contract on the Zer0P project.
 - **AI Research Intern, Karunya Institute of Technology and Sciences** (Aug 2023 – Oct 2023, Coimbatore, India): RNN/CNN architectures for EEG motor imagery classification.
