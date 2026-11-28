@@ -60,7 +60,8 @@ Build notes:
 | `src/lib/ThemeContext.tsx` | Theme store (`localStorage['theme']` + `prefers-color-scheme`), sets `data-theme` on `<html>` |
 | `src/lib/ood-explorer-data.ts` | **Single source of truth for thesis numbers** (benchmarks, histograms, λ sweep, K ablation, inkjet CV) |
 | `src/lib/news-items.json` | News catalog (see the news protocol below) |
-| `src/lib/genie/` | Genie chatbot logic, kept free of React so `npm test` can import it: `prompts.ts` (suggested questions, prepared replies, follow-ups, lane routing), `reply.ts` (answer at once or ask the model; BigModel → Groq → prepared-reply fallback), `providers.ts` (proxy requests, SSE parsing, typed errors), `retriever.ts` + `knowledge.ts` (system prompt), `markdown.ts`, `links.ts`. `src/components/ChatBotPanel.tsx` keeps only the UI state |
+| `src/lib/genie/` | Genie chatbot logic, kept free of React so `npm test` can import it: `prompts.ts` (suggested questions, prepared replies, follow-ups, lane routing), `reply.ts` (answer at once or ask the model; BigModel → Groq → prepared-reply fallback), `providers.ts` (proxy requests, SSE parsing, typed errors), `retriever.ts` + `knowledge.ts` (system prompt), `prompt-rules.ts` (the prompt template, its slots and the length cap), `prompt-file.ts` (builds and validates the published prompt file), `markdown.ts`, `links.ts`. `src/components/ChatBotPanel.tsx` keeps only the UI state |
+| `src/app/genie/prompt.json/route.ts` | Static route that publishes `/genie/prompt.json`, the prompt file the chat Worker will compose Genie's system prompt from (spec 007; today the browser still sends the prompt). The figure check scans it (`scanPromptFile` in `tools/claims/scan-export.mjs`) |
 | `public/` | Static assets, CV, thesis PDF, research figures, `llms.txt` |
 | `worker/` | Cloudflare Worker chat proxy (`chat-proxy.js`, `wrangler.toml`) and self-test |
 | `tools/` | Build-time emitters (homepage news, sitemap alias), export verifier, Playwright smoke gate, and `test-hooks.mjs` (maps the `@/` alias for `npm test`) |
@@ -232,8 +233,9 @@ sanctioned exception to the "agents never merge their own PRs" rule.
 ### Claim integrity (numbers on the site)
 
 - Never invent or round up a metric. Thesis figures come from
-  `src/lib/ood-explorer-data.ts`; CV and claims reconciliation lives in `specs/001-*`
-  and `specs/002-*`.
+  `src/lib/ood-explorer-data.ts`; the claim rules live in `specs/001-*`, and the claims
+  matrix and ground truth in `specs/002-*` remain the reference (the remaining tasks
+  there wait for the owner's answers).
 - Keep qualifiers next to headline numbers. Example: the hero's **99.03% ± 0.07 AUROC
   is the 3-seed mean** at λ = 0.02 (`CIFAR_LAMBDA_SWEEP`). The histogram in
   `HeroSignal` is the **single seed-42 run (98.98%)**. When both appear, label which
@@ -244,6 +246,15 @@ sanctioned exception to the "agents never merge their own PRs" rule.
   `ood-explorer-data.ts`, means must keep their spread and qualifier, and links must be
   on the allowlist. When a reply needs a new number, derive it from the data file
   instead of typing it.
+- Figures come from `@/lib/claims` (the registry built on `ood-explorer-data.ts`, spec
+  008). Components never import `@/lib/claims/check`, `/retired` or `/read-figures`;
+  ESLint blocks it.
+- The figure check runs in `npm test` (source copy, llms*.txt, README, hero SVGs, OG
+  cards) and `npm run verify:export` (also the built pages and JS bundles). It fails on
+  unregistered, retired, spread-less or unqualified figures, in all 5 languages.
+- Today's findings sit in `tools/claims/baseline.json`, which only shrinks: never add an
+  entry; fix the copy and delete its entry. See
+  [specs/008-claims-registry/quickstart.md](specs/008-claims-registry/quickstart.md).
 
 ### Verifying UI changes
 
