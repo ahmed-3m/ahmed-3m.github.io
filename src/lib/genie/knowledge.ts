@@ -143,7 +143,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Profile, Experience & Education',
     facts:
-      'Ahmed Mohammed is an AI/ML engineer based in Linz, Austria, open to full-time AI/ML roles. Current work: Solo Developer & Project Lead for Sihem (May 2026–Present, accepted into the tech2b incubator in Linz), alongside freelance AI consulting on LLMs, integrations, and workflow automation (May 2026–Present). Previously: Master’s Thesis Researcher at PROFACTOR GmbH (Apr–Nov 2024, Zer0P industrial vision), continued at JKU Linz. M.Sc. in Artificial Intelligence at JKU Linz (Oct 2020–Sep 2026; Defensio 25 Sep 2026; thesis submitted Jul 2026, supervised by Prof. Sepp Hochreiter, grade 1). B.Sc. in Mechatronics Engineering at Eastern Mediterranean University (Feb 2015–Jan 2018; SCARA robot dynamic tracking capstone graded Excellent). Earlier: AI Research Intern at Karunya Institute (Aug–Oct 2023, EEG motor imagery RNN/CNN) and Electronics Technician at Ledzone (Sep 2018–Oct 2020, Istanbul, Arduino/PCB).',
+      'Ahmed Mohammed is an AI/ML engineer based in Linz, Austria, open to full-time AI/ML roles. Current work: Independent Developer on Sihem, a side project (May 2026–Present, accepted into the tech2b incubator in Linz), alongside freelance AI development and consulting on LLM applications, AI integration, and workflow automation (May 2026–Present). Previously: Master’s Thesis Researcher at PROFACTOR GmbH (Apr–Nov 2024, Zer0P industrial vision), continued at JKU Linz. M.Sc. in Artificial Intelligence at JKU Linz (Oct 2020–Sep 2026; Defensio 25 Sep 2026; thesis submitted Jul 2026, supervised by Prof. Sepp Hochreiter, grade 1). B.Sc. in Mechatronics Engineering at Eastern Mediterranean University (Feb 2015–Jan 2018; SCARA robot dynamic tracking capstone graded Excellent). Earlier: AI Research Intern at Karunya Institute (Aug–Oct 2023, EEG motor imagery RNN/CNN) and Electronics Technician at Ledzone (Sep 2018–Oct 2020, Istanbul, Arduino/PCB).',
     links: [BACKGROUND_URL, CV_URL],
   },
   {
@@ -398,7 +398,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Sihem Overview, Stage & Platforms',
     facts:
-      'Sihem is Ahmed’s proactive personal-mentor and daily-routines assistant (Solo Developer & Project Lead, May 2026–Present), accepted into the tech2b incubator in Linz. The Telegram bot (@sihem_ai_bot) and installable web app (sihem-pwa.pages.dev) are in invitation-only beta. A native Android client built in Kotlin and Jetpack Compose is in private testing. The public case study includes an interactive 3-scenario illustrative beta walkthrough.',
+      'Sihem is a proactive personal-mentor and daily-routines assistant that Ahmed develops independently as a side project (May 2026–Present), accepted into the tech2b incubator in Linz. The Telegram bot (@sihem_ai_bot) and installable web app (sihem-pwa.pages.dev) are in invitation-only beta. A native Android client built in Kotlin and Jetpack Compose is in private testing. The public case study includes an interactive 3-scenario illustrative beta walkthrough.',
     links: [SIHEM_URL, SIHEM_APP_URL, SIHEM_TELEGRAM_URL],
   },
   {
