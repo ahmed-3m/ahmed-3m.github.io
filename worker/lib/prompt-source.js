@@ -29,6 +29,9 @@ function slotProblems(label, text, expected) {
   return problems
 }
 
+/** The prompt cap (FR-004). A fetched file may lower it, never raise it. */
+export const MAX_PROMPT_CHARS = 7_500
+
 /**
  * Rules 1 to 7 of contracts/prompt-file.md, plus the field types the composer relies on.
  * Returns one message per broken rule; empty when the file can be used.
@@ -37,7 +40,9 @@ export function validatePromptFile(file) {
   if (!isObject(file)) return ['the file is not an object']
   const problems = []
   if (file.version !== 1) problems.push('version is not 1')
-  if (!Number.isInteger(file.maxChars) || file.maxChars < 100) problems.push('maxChars is not a whole number of at least 100')
+  if (!Number.isInteger(file.maxChars) || file.maxChars < 100 || file.maxChars > MAX_PROMPT_CHARS) {
+    problems.push(`maxChars is not a whole number from 100 to ${MAX_PROMPT_CHARS}`)
+  }
   if (!isString(file.links)) problems.push('links is not text')
   if (!isString(file.rules)) problems.push('rules is not text')
   else problems.push(...slotProblems('rules', file.rules, PROMPT_SLOTS))

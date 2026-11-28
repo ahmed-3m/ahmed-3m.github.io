@@ -44,7 +44,8 @@ The values above are illustrative. The real `rules`, `links` and `languages` tex
 
 ## Rules a valid file meets
 
-1. `version` is `1`.
+1. `version` is `1`. `maxChars` is a whole number from 100 to 7,500, so a fetched file can lower the prompt cap
+   but never raise it. `rules`, `entryFormat` and `links` are text, and so is every entry field the composer reads.
 2. `rules` contains each of `{{language}}`, `{{section}}`, `{{pathname}}`, `{{entries}}` and `{{links}}` exactly
    once, and no other `{{…}}`.
 3. `entryFormat` contains `{{title}}`, `{{facts}}` and `{{links}}` exactly once each.
@@ -54,8 +55,10 @@ The values above are illustrative. The real `rules`, `links` and `languages` tex
    list has more than 4 IDs.
 7. Every `languages` key is one of the site's five languages, and all five are present.
 
-The Worker checks rules 1 to 7 before using a fetched file. The site-health canary checks rules 1, 2 and 6. A unit
-test checks all of them on `buildPromptFile()`.
+The Worker checks rules 1 to 7 before using a fetched file. A unit test checks all of them on `buildPromptFile()`.
+The site-health canary is a lighter check of the live file (research R14): `version` is 1, `entries` is not empty,
+`rules` contains every slot, and every `defaults` ID is an entry. It does not check that a slot appears exactly
+once or that every section has a `defaults` key; the Worker's own check covers those before it uses a file.
 
 ## Versioning
 
