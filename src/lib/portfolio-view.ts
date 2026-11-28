@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
+import { readHistoryStateForUpdate } from './history-state'
 import {
   PORTFOLIO_VIEW_STORAGE_KEY,
   buildHomeHref,
@@ -27,33 +28,8 @@ function emit() {
   for (const listener of listeners) listener()
 }
 
-function buildCustomHistoryState(
-  source: Record<string, unknown> | null | undefined,
-  portfolioView: PortfolioView,
-): Record<string, unknown> {
-  const isPatchedByNext =
-    typeof window !== 'undefined' &&
-    typeof History !== 'undefined' &&
-    window.history.replaceState !== History.prototype.replaceState
-
-  // During initial `useLayoutEffect` (before Next.js `AppRouter`'s `useEffect`
-  // patches `history.replaceState`), preserve `__NA` and `__PRIVATE_NEXTJS_INTERNALS_TREE`
-  // verbatim so client-side Back navigation never falls back to a full reload.
-  if (!isPatchedByNext) {
-    return { ...(source ?? {}), portfolioView }
-  }
-
-  // Once Next.js's `pushState`/`replaceState` wrapper is active, omit `__NA` / `_N`
-  // so the wrapper copies its latest internal tree AND updates `canonicalUrl`.
-  const next: Record<string, unknown> = {}
-  if (source) {
-    for (const [key, value] of Object.entries(source)) {
-      if (key === '__NA' || key === '_N' || key === '__N' || key === '__PRIVATE_NEXTJS_INTERNALS_TREE') continue
-      next[key] = value
-    }
-  }
-  next.portfolioView = portfolioView
-  return next
+function buildCustomHistoryState(portfolioView: PortfolioView): Record<string, unknown> {
+  return { ...readHistoryStateForUpdate(), portfolioView }
 }
 
 function readStoredView(storage?: Pick<Storage, 'getItem'> | null): PortfolioView | null {
@@ -115,7 +91,7 @@ function syncFromLocation() {
     const nextHref = `${url.pathname}${url.search}${url.hash}`
     const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (nextHref !== currentHref || historyState?.portfolioView !== next) {
-      const nextState = buildCustomHistoryState(historyState, next)
+      const nextState = buildCustomHistoryState(next)
       window.history.replaceState(nextState, '', nextHref)
     }
   }
@@ -148,11 +124,11 @@ export function setPortfolioView(next: PortfolioView, updateUrl = true, hash?: s
       window.history.state && typeof window.history.state === 'object'
         ? (window.history.state as Record<string, unknown>)
         : null
-    const nextState = buildCustomHistoryState(baseState, next)
+    const nextState = buildCustomHistoryState(next)
     if (url.search !== prevSearch) {
       if (isHomePathname(url.pathname) && baseState?.portfolioView !== previousView) {
         window.history.replaceState(
-          buildCustomHistoryState(baseState, previousView),
+          buildCustomHistoryState(previousView),
           '',
           `${url.pathname}${prevSearch}${prevHash}`,
         )

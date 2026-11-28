@@ -1,12 +1,15 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, Suspense, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { readHistoryStateForUpdate } from './history-state'
 import {
   getDirection,
   LANGUAGE_COOKIE,
   LANGUAGE_QUERY_PARAM,
   LANGUAGE_STORAGE_KEY,
   languageOptions,
+  parseQueryLanguage,
   resolveInitialLanguage,
   translateValue,
   type Language,
@@ -62,7 +65,7 @@ function clearLanguageQueryParam(): void {
     params.delete(LANGUAGE_QUERY_PARAM)
     const search = params.toString()
     const nextUrl = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`
-    window.history.replaceState(window.history.state, '', nextUrl)
+    window.history.replaceState(readHistoryStateForUpdate(), '', nextUrl)
   } catch {
     // Ignore restricted history environments.
   }
@@ -76,9 +79,28 @@ function writeLanguageCookie(nextLang: Language): void {
   }
 }
 
+function QueryLanguageSync({ onLanguageChange }: { onLanguageChange: (lang: Language) => void }) {
+  const searchParams = useSearchParams()
+  const queryLanguage = parseQueryLanguage(searchParams.toString())
+
+  useEffect(() => {
+    // A pending router render can still carry the locale just removed by the selector.
+    if (queryLanguage && queryLanguage === parseQueryLanguage(window.location.search)) {
+      onLanguageChange(queryLanguage)
+    }
+  }, [onLanguageChange, queryLanguage])
+
+  return null
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Language>('en')
   const [restored, setRestored] = useState(false)
+
+  const applyQueryLanguage = useCallback((nextLang: Language) => {
+    writeStoredLanguage(nextLang)
+    setLang(nextLang)
+  }, [])
 
   useEffect(() => {
     const { lang: initialLang, fromQuery } = resolveInitialLanguage({
@@ -121,6 +143,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   return (
     <I18nContext.Provider value={{ lang, setLanguage, toggleLang, t }}>
+      <Suspense fallback={null}>
+        <QueryLanguageSync onLanguageChange={applyQueryLanguage} />
+      </Suspense>
       {children}
     </I18nContext.Provider>
   )

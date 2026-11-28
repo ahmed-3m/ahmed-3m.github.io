@@ -957,12 +957,59 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
             failures.push(`${label}: clicking Back to home on /news/ reset homepage to concise view instead of keeping full view`)
           }
         }
+
+        // Shared locale links stay intact while filtering and on client-side history changes.
+        await page.goto(`${origin}/news/?lang=ar&ref=smoke#main`, { waitUntil: 'load', timeout: 20_000 })
+        await page.locator('html[lang="ar"][dir="rtl"]').waitFor()
+        await waitForSettledLayout(page)
+        if (new URL(page.url()).searchParams.get('lang') !== 'ar') {
+          throw new Error('News hydration removed the shared language')
+        }
+
+        await page.locator('.news-tags-cloud .news-tag-chip').first().click()
+        await page.waitForURL((url) => url.searchParams.has('tag'))
+        const filteredUrl = new URL(page.url())
+        if (filteredUrl.searchParams.get('lang') !== 'ar' ||
+            filteredUrl.searchParams.get('ref') !== 'smoke' || filteredUrl.hash !== '#main') {
+          throw new Error('News filtering changed the language, unrelated query string, or fragment')
+        }
+
+        await page.evaluate(() => {
+          window.__smokeSpaSentinel = 'alive'
+          const url = new URL(window.location.href)
+          url.searchParams.set('lang', 'de')
+          window.history.pushState({ localeSmoke: true }, '', url)
+        })
+        await page.locator('html[lang="de"][dir="ltr"]').waitFor()
+        await page.locator('.cd-lang-trigger').click()
+        await page.locator('.cd-lang-option').filter({ has: page.locator('[lang="en"]') }).click()
+        await page.locator('html[lang="en"][dir="ltr"]').waitFor()
+        await page.waitForURL((url) => !url.searchParams.has('lang'))
+
+        const expectedUrl = new URL(filteredUrl)
+        expectedUrl.searchParams.delete('lang')
+        if (page.url() !== expectedUrl.href || !(await page.evaluate(() => history.state?.localeSmoke))) {
+          throw new Error('Language picker changed the active filters, fragment, or custom history state')
+        }
+
+        await page.goBack({ waitUntil: 'load', timeout: 10_000 })
+        await page.locator('html[lang="ar"][dir="rtl"]').waitFor()
+        if (page.url() !== filteredUrl.href || (await page.evaluate(() => window.__smokeSpaSentinel)) !== 'alive') {
+          throw new Error('Browser Back did not restore the explicit Arabic URL in the same document')
+        }
+
+        await page.goForward({ waitUntil: 'load', timeout: 10_000 })
+        await page.waitForURL(expectedUrl.href)
+        if ((await page.evaluate(() => window.__smokeSpaSentinel)) !== 'alive') {
+          throw new Error('Browser Forward reloaded the document after choosing a language')
+        }
         recordCollectedErrors(errors, label, failures)
       } catch (err) {
         failures.push(`${label}: ${err instanceof Error ? err.message : String(err)}`)
         recordCollectedErrors(errors, label, failures)
       }
     }
+
   } finally {
     await context.close()
   }
