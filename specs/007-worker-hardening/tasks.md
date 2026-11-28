@@ -15,11 +15,12 @@ with `node:assert/strict`, under `tests/`, run by `npm test`. The Worker self-te
 
 **Delivery** (plan.md, "Delivery"). Five PRs, in the order FR-017 requires:
 - **PR 1** = Phases 1–2. The site publishes the prompt file. The site deploys on merge.
-- **PR 2** = Phase 3 (User Story 1). The Worker composes its own prompt and accepts v1 and v2. The owner deploys it.
+- **PR 2** = Phase 3 (User Story 1). The Worker composes its own prompt and accepts v1 and v2. The owner deploys it from `main`
+  before PR 3 merges.
 - **PR 3** = Phase 4 (User Story 2). Budgets, stop switch, deadlines, telemetry, privacy notice. The site deploys on
-  merge, then the owner deploys the Worker.
+  merge. The owner deploys the Worker once PR 4 is live.
 - **PR 4** = Phase 5 (User Story 3, site switch). The site deploys on merge.
-- **PR 5** = Phase 6 (User Story 3, v1 removal), at least 7 days after PR 4 is live. The owner deploys it.
+- **PR 5** = Phase 6 (User Story 3, v1 removal), once PR 4 has been live and PR 3's Worker deployed for at least 7 days. The owner deploys it.
 
 Branch each PR fresh from `origin/main`, never from the spec branch. Agents never merge their own PRs.
 
@@ -220,7 +221,7 @@ deployed (FR-017 step 3).
 
 ## Phase 6: User Story 3 — The Worker drops the old format (PR 5)
 
-**Purpose**: US3 scenario 4, FR-017 step 4. Start no earlier than 7 days after PR 4 is live.
+**Purpose**: US3 scenario 4, FR-017 step 4. Start no earlier than 7 days after PR 4 is live and PR 3's Worker (T042) is deployed.
 
 - [ ] T052 [US3] **Owner**: confirm that PR 4 has been live, and PR 3's Worker deployed (T042), for at least 7 days, and check with the README query that `format = 'v1'` points have dropped to near zero.
 - [ ] T053 [US3] In `worker/lib/request.js`, remove the v1 adapter: a body with `messages` and no `version` gets `400 invalid_request`. In `worker/chat-proxy.selftest.mjs`, replace the v1 cases with one that expects the rejection, and keep the system-text cases for v2. Update `worker/README.md` and `specs/007-worker-hardening/contracts/worker-api.md` to drop v1. Run the self-test and `npm test`. Open PR 5.

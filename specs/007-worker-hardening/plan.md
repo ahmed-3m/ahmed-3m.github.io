@@ -183,15 +183,15 @@ Five PRs, in the order FR-017 requires. Each one branches off `main` and is merg
 | PR | Scope | Stories and FRs | Deploy after merge |
 |---|---|---|---|
 | 1 | Site publishes the prompt file. Rules move to `prompt-rules.ts`, with no change to the prompt text. The figure check scans the file. The site-health check is added. | US1 scenario 8; FR-001, FR-002, FR-021; 008 T047 | The site deploys on merge. |
-| 2 | Worker US1: composer, v2 and v1, client key and limit, error structure, stream error events, committed bundled copy, self-test rewrite, README. | US1; FR-003 to FR-012, FR-018, FR-020, FR-023 | The owner deploys the Worker, after the key and terms actions. |
+| 2 | Worker US1: composer, v2 and v1, client key and limit, error structure, stream error events, committed bundled copy, self-test rewrite, README. | US1; FR-003 to FR-012, FR-018, FR-020, FR-023 | The owner deploys the Worker from `main`, after the key and terms actions and before PR 3 merges. |
 | 3 | Worker US2: budget Durable Object, stop switch, deadlines, telemetry. Privacy notice in five languages. README. | US2; FR-013 to FR-016, FR-022 | The site deploys on merge. The owner deploys the Worker once PR 4 is live, so a budget or stop-switch `503` meets the site's unavailable handling, not the generic error. |
 | 4 | Site US3: v2 requests with entry IDs, code-based error handling, input limit, composer and rules out of the client bundle, export check. | US3 scenarios 1–3; FR-019, SC-006 | The site deploys on merge. |
-| 5 | Worker drops v1. The self-test expects v1 to be rejected. | US3 scenario 4; FR-017 step 4 | The owner deploys, at least 7 days after PR 4 is live. |
+| 5 | Worker drops v1. The self-test expects v1 to be rejected. | US3 scenario 4; FR-017 step 4 | The owner deploys, once PR 4 has been live and PR 3's Worker deployed for at least 7 days. |
 
 **Notes.**
 - **PR 3 builds on PR 2's handler,** so it comes second. PR 2 can be deployed and run on its own (US1 ships alone).
 - **The privacy notice must be live before telemetry is deployed.** PR 3's site change goes live on merge, before
-  the owner deploys the Worker.
+  the owner deploys the Worker, which waits until PR 4 is live as well.
 - **After each Worker deploy,** the owner runs the site-health workflow by hand (SC-008).
 
 ## Decisions (approved by the owner, 2026-11-28)
