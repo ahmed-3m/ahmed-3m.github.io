@@ -64,6 +64,7 @@ jobs:
           node .github/news/parse-agent-stdout.mjs --self-test
           node .github/news/classify-agent-failure.mjs --self-test
           node .github/news/prepare-research-context.mjs --self-test
+          node .github/news/check-news-health.mjs --self-test
 
       - name: Unit tests
         run: npm test
