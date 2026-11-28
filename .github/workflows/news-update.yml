@@ -589,7 +589,9 @@ jobs:
               echo "- **PR**: #${{ steps.publish.outputs.pr }}"
               echo "- **Deploy**: $url"
             } >> "$GITHUB_STEP_SUMMARY"
-            node .github/news/check-news-health.mjs live --ref origin/main --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
+            # Our own deploy succeeded: compare against the catalog it shipped.
+            git checkout origin/main -- src/lib/news-items.json
+            node .github/news/check-news-health.mjs live --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
           elif [ "$conclusion" = "cancelled" ]; then
             # The "deploy" group keeps one pending production run: a newer push
             # replaces ours and deploys main including this commit. Let the live
