@@ -94,7 +94,7 @@ that the streamed reply is shown. Error handling for each code is covered in `te
 
 The owner does these steps. An agent never handles keys or deploys the Worker.
 
-**Before the first deploy (after PR 2 merges):**
+**Before the first deploy (after PR 2 merges, and before PR 3 merges, so that `main` holds PR 2's Worker):**
 1. Create separate Z.ai and Groq keys, with spend limits where the provider offers them.
 2. Check the Z.ai Coding Plan terms for serving a public website, and whether Groq billing is on.
 3. From `worker/`, set the keys with `npx wrangler secret put ZAI_API_KEY` and
@@ -105,7 +105,8 @@ The owner does these steps. An agent never handles keys or deploys the Worker.
 2. Run the site-health workflow by hand. The preflight and the prompt file must pass (SC-008).
 3. Ask Genie one question on the live site and check that the answer is focused on the question.
 
-**PR 3 deploy:**
+**PR 3 deploy**, only once PR 4 is live, so that a budget or stop-switch `503` meets the site's unavailable
+handling rather than the generic error:
 1. Confirm the cap values in `worker/wrangler.toml`.
 2. The deploy runs the Durable Object migration (`new_sqlite_classes = ["GenieBudget"]`).
 3. Enable Analytics Engine if the dashboard asks. Create an API token with Analytics read rights for queries.
@@ -123,4 +124,4 @@ Enter `on` when asked. The site falls back to prepared answers. To resume:
 npx wrangler secret delete GENIE_STOP
 ```
 
-**PR 5**, at least 7 days after PR 4 is live: merge the removal of the v1 format, then deploy the Worker.
+**PR 5**, once PR 4 has been live and PR 3's Worker deployed for at least 7 days: merge the removal of the v1 format, then deploy the Worker.
