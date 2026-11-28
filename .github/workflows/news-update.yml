@@ -589,15 +589,15 @@ jobs:
               echo "- **PR**: #${{ steps.publish.outputs.pr }}"
               echo "- **Deploy**: $url"
             } >> "$GITHUB_STEP_SUMMARY"
-            git checkout origin/main -- src/lib/news-items.json
-            node .github/news/check-news-health.mjs live --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
+            node .github/news/check-news-health.mjs live --ref origin/main --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
           elif [ "$conclusion" = "cancelled" ]; then
             # The "deploy" group keeps one pending production run: a newer push
             # replaces ours and deploys main including this commit. Let the live
-            # check decide whether that deploy carried the delta.
+            # check decide whether that deploy carried the delta. --ref re-reads
+            # main's catalog on every attempt, so the newer push's own catalog
+            # changes become the reference instead of failing the comparison.
             echo "::warning::Deploy $run_id was cancelled (superseded by a newer production deploy): $url"
-            git checkout origin/main -- src/lib/news-items.json
-            node .github/news/check-news-health.mjs live --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 900
+            node .github/news/check-news-health.mjs live --ref origin/main --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 900
           else
             echo "Deploy $run_id concluded $conclusion"
             echo "::error::Deploy $run_id failed: $url"

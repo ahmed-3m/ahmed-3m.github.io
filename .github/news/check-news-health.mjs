@@ -502,7 +502,26 @@ async function runCli() {
       const delta = JSON.parse(readFileSync(args[deltaFlag + 1], 'utf8'))
       expectedUrls = (delta.items || []).map((i) => i.url)
     }
-    const repoCatalog = JSON.parse(readFileSync('src/lib/news-items.json', 'utf8'))
+    // With `--ref <remote>/<branch>`, the reference catalog is re-read from that ref
+    // before every attempt, so a newer push that lands (and deploys) while this
+    // check waits moves the reference with it instead of failing against a stale
+    // snapshot. Without it, the working-tree file is read once.
+    const refFlag = args.indexOf('--ref')
+    const ref = refFlag !== -1 && args[refFlag + 1] ? args[refFlag + 1] : null
+    const CATALOG_PATH = 'src/lib/news-items.json'
+    let repoCatalog = ref ? null : JSON.parse(readFileSync(CATALOG_PATH, 'utf8'))
+    const refreshCatalog = () => {
+      const slash = ref.indexOf('/')
+      try {
+        if (slash > 0) {
+          execFileSync('git', ['fetch', '--quiet', ref.slice(0, slash), ref.slice(slash + 1)], { stdio: 'ignore' })
+        }
+        repoCatalog = JSON.parse(execFileSync('git', ['show', `${ref}:${CATALOG_PATH}`], { encoding: 'utf8' }))
+      } catch (err) {
+        if (!repoCatalog) throw err
+        console.warn(`::warning::Could not refresh the catalog from ${ref}; using the last copy (${err?.message || err})`)
+      }
+    }
     const urlFlag = args.indexOf('--url')
     const targetUrl = urlFlag !== -1 && args[urlFlag + 1] ? args[urlFlag + 1] : DEFAULT_LIVE_NEWS_URL
 
@@ -515,6 +534,7 @@ async function runCli() {
     const REQUEST_TIMEOUT_MS = 30_000
     const POLL_MS = 15_000
     for (;;) {
+      if (ref) refreshCatalog()
       const remaining = deadline - Date.now()
       const timeoutMs = remaining > 0 ? Math.max(5_000, Math.min(REQUEST_TIMEOUT_MS, remaining)) : REQUEST_TIMEOUT_MS
       let failure = null
@@ -558,7 +578,7 @@ async function runCli() {
     }
   }
 
-  console.error('usage: check-news-health.mjs <schedule|live|--self-test> [--expected-delta <file>] [--wait-seconds <n>]')
+  console.error('usage: check-news-health.mjs <schedule|live|--self-test> [--expected-delta <file>] [--wait-seconds <n>] [--ref <remote>/<branch>]')
   process.exit(2)
 }
 
