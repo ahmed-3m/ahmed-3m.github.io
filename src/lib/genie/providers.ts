@@ -57,6 +57,7 @@ export const MAX_TURNS = 16
 export const MAX_USER_TURN_CHARS = 2_000
 export const MAX_ASSISTANT_TURN_CHARS = 8_000
 export const MAX_ENTRY_IDS = 4
+const MAX_REQUEST_BODY_BYTES = 64_000
 
 export function shortenReply(reply: string): string {
   if (reply.length <= MAX_REPLY_CHARS) return reply
@@ -238,9 +239,8 @@ export function linkAbortSignals(externalSignal: AbortSignal | undefined, contro
 }
 
 /**
- * The v2 request body. Keeps the last 16 turns and cuts any turn over the Worker's
- * limit (the input already stops at 2,000 characters), so a long conversation is never
- * refused as invalid. The pathname is sent normalized, as the prompt file lists paths.
+ * The v2 request body. Keeps the most recent turns within the Worker's count, character,
+ * and UTF-8 body limits. The pathname is normalized to match the published prompt file.
  */
 export function buildChatRequest({
   messages,
@@ -255,7 +255,7 @@ export function buildChatRequest({
   provider: 'zai' | 'groq'
   stream: boolean
 }) {
-  return {
+  const body = {
     version: 2 as const,
     turns: messages.slice(-MAX_TURNS).map(({ role, content }) => ({
       role,
@@ -269,6 +269,14 @@ export function buildChatRequest({
     entryIds: context.entryIds.slice(0, MAX_ENTRY_IDS),
     stream,
   }
+
+  // UTF-8 and JSON escaping can push individually valid turns over the wire limit.
+  // The latest turn contains the current question and must stay in the request.
+  const encoder = new TextEncoder()
+  while (body.turns.length > 1 && encoder.encode(JSON.stringify(body)).byteLength > MAX_REQUEST_BODY_BYTES) {
+    body.turns.shift()
+  }
+  return body
 }
 
 type ProviderOptions = {

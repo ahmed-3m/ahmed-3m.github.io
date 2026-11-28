@@ -142,6 +142,24 @@ describe('the site against the Worker (v2)', () => {
     })
   }
 
+  it('fits long multibyte conversations into the Worker body limit while keeping the question', async () => {
+    const calls = connect()
+    const history = Array.from({ length: 14 }, (_, index) => ({
+      role: index % 2 === 0 ? 'user' as const : 'assistant' as const,
+      content: index % 2 === 0 ? '測'.repeat(2_000) : '"'.repeat(3_500),
+    }))
+    const longConversation = [...history, ...messages]
+
+    const reply = await fetchGroq({ messages: longConversation, context, proxyUrl: PROXY_URL, lane: 'fast' })
+
+    assert.equal(reply.content, 'Hello there')
+    assert.equal(calls.length, 1)
+    const forwarded = calls[0].body.messages.slice(1)
+    assert.ok(forwarded.length < longConversation.length)
+    assert.deepEqual(forwarded, longConversation.slice(-forwarded.length))
+    assert.deepEqual(forwarded.at(-1), messages[0])
+  })
+
   it('the Worker composes every recorded prompt from what the site sends', async () => {
     const cases: {
       input: { lang: Language; query: string; history?: { role: string; content: string }[]; section: string; pathname: string }
