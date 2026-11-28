@@ -773,7 +773,13 @@ body::before {
 .cd-skill-cat-name { font-size: 12px; font-weight: 600; color: var(--cd-fg1); margin-bottom: 12px; letter-spacing: 0.01em; }
 
 /* Languages */
-.cd-lang-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cd-lang-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) {
+  .cd-lang-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cd-lang-row { grid-template-columns: minmax(0, 1fr); }
+}
 .cd-lang-card {
   min-width: 0; overflow-wrap: break-word;
   background: var(--cd-surf); border: 1px solid var(--cd-b0);
@@ -1578,7 +1584,6 @@ body::before {
   .cd-education-grid { grid-template-columns: minmax(0, 1fr); }
   .cd-education-card { padding: 18px; }
   .cd-skills-grid { grid-template-columns: minmax(0, 1fr); }
-  .cd-lang-row { grid-template-columns: minmax(0, 1fr); }
 
   /* Writing */
   .cd-writing-grid { grid-template-columns: minmax(0, 1fr); }

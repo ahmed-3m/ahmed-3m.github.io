@@ -122,7 +122,7 @@ export function PersonSchema() {
       '@type': 'ContactPoint',
       email: 'ahmed.mo.0595@gmail.com',
       contactType: 'professional inquiry',
-      availableLanguage: ['English', 'Arabic', 'German'],
+      availableLanguage: ['English', 'Arabic', 'German', 'Turkish'],
     },
     makesOffer: {
       '@type': 'Offer',
