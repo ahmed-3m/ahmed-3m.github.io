@@ -1,12 +1,16 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, Suspense, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { readHistoryStateForUpdate } from './history-state'
 import {
   getDirection,
-  isLanguage,
   LANGUAGE_COOKIE,
+  LANGUAGE_QUERY_PARAM,
   LANGUAGE_STORAGE_KEY,
   languageOptions,
+  parseQueryLanguage,
+  resolveInitialLanguage,
   translateValue,
   type Language,
   type TranslationMap,
@@ -24,22 +28,24 @@ interface I18nContextType {
 
 const I18nContext = createContext<I18nContextType | undefined>(undefined)
 
-function readStoredLanguage(): Language | null {
+function readLocalStorageLanguage(): string | null {
   try {
-    const saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
-    return isLanguage(saved) ? saved : null
+    return window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
   } catch {
-    try {
-      const prefix = `${LANGUAGE_COOKIE}=`
-      const match = document.cookie
-        .split(';')
-        .map((part) => part.trim())
-        .find((part) => part.startsWith(prefix))
-      const cookieLang = match?.slice(prefix.length)
-      return isLanguage(cookieLang) ? cookieLang : null
-    } catch {
-      return null
-    }
+    return null
+  }
+}
+
+function readCookieLanguage(): string | null {
+  try {
+    const prefix = `${LANGUAGE_COOKIE}=`
+    const match = document.cookie
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith(prefix))
+    return match ? match.slice(prefix.length) : null
+  } catch {
+    return null
   }
 }
 
@@ -51,6 +57,20 @@ function writeStoredLanguage(nextLang: Language): void {
   }
 }
 
+function clearLanguageQueryParam(): void {
+  if (typeof window === 'undefined') return
+  try {
+    const params = new URLSearchParams(window.location.search)
+    if (!params.has(LANGUAGE_QUERY_PARAM)) return
+    params.delete(LANGUAGE_QUERY_PARAM)
+    const search = params.toString()
+    const nextUrl = `${window.location.pathname}${search ? `?${search}` : ''}${window.location.hash}`
+    window.history.replaceState(readHistoryStateForUpdate(), '', nextUrl)
+  } catch {
+    // Ignore restricted history environments.
+  }
+}
+
 function writeLanguageCookie(nextLang: Language): void {
   try {
     document.cookie = `${LANGUAGE_COOKIE}=${nextLang}; path=/; max-age=31536000; samesite=lax`
@@ -59,14 +79,40 @@ function writeLanguageCookie(nextLang: Language): void {
   }
 }
 
+function QueryLanguageSync({ onLanguageChange }: { onLanguageChange: (lang: Language) => void }) {
+  const searchParams = useSearchParams()
+  const queryLanguage = parseQueryLanguage(searchParams.toString())
+
+  useEffect(() => {
+    // A pending router render can still carry the locale just removed by the selector.
+    if (queryLanguage && queryLanguage === parseQueryLanguage(window.location.search)) {
+      onLanguageChange(queryLanguage)
+    }
+  }, [onLanguageChange, queryLanguage])
+
+  return null
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Language>('en')
   const [restored, setRestored] = useState(false)
 
+  const applyQueryLanguage = useCallback((nextLang: Language) => {
+    writeStoredLanguage(nextLang)
+    setLang(nextLang)
+  }, [])
+
   useEffect(() => {
-    const saved = readStoredLanguage()
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is unavailable during static-export build, so the initial render must default to 'en' and we hydrate the saved language on mount.
-    if (saved) setLang(saved)
+    const { lang: initialLang, fromQuery } = resolveInitialLanguage({
+      search: window.location.search,
+      stored: readLocalStorageLanguage(),
+      cookie: readCookieLanguage(),
+    })
+    if (fromQuery) {
+      writeStoredLanguage(initialLang)
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- URL search and storage are unavailable during static-export build, so the initial render must default to 'en' and we hydrate the resolved language on mount.
+    if (initialLang !== 'en') setLang(initialLang)
     // Batched with setLang above, so the sync effect below first runs with the restored language.
     setRestored(true)
   }, [])
@@ -84,6 +130,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLanguage = (nextLang: Language) => {
     setLang(nextLang)
     writeStoredLanguage(nextLang)
+    clearLanguageQueryParam()
   }
 
   const toggleLang = () => {
@@ -96,6 +143,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   return (
     <I18nContext.Provider value={{ lang, setLanguage, toggleLang, t }}>
+      <Suspense fallback={null}>
+        <QueryLanguageSync onLanguageChange={applyQueryLanguage} />
+      </Suspense>
       {children}
     </I18nContext.Provider>
   )

@@ -40,6 +40,20 @@ describe('news-filter-url query synchronization', () => {
     )
   })
 
+  it('preserves locale and other query parameters when filters change or reset', () => {
+    const initialSearch = '?lang=ar&category=agentic&q=old&ref=a&ref=b'
+    const filtered = serializeNewsFilterSearch(
+      { ...DEFAULT_NEWS_FILTER_STATE, searchQuery: 'diffusion' },
+      initialSearch,
+    )
+    assert.equal(filtered, '?lang=ar&ref=a&ref=b&q=diffusion')
+    assert.equal(
+      serializeNewsFilterSearch(DEFAULT_NEWS_FILTER_STATE, filtered),
+      '?lang=ar&ref=a&ref=b',
+    )
+    assert.equal(canonicalizeNewsFilterSearch(filtered), '?q=diffusion')
+  })
+
   it('canonicalizes equivalent search strings consistently for self-write detection', () => {
     const written = serializeNewsFilterSearch({
       filter: 'all',

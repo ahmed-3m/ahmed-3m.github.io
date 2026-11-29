@@ -4,6 +4,7 @@ export type TranslationMap = Record<Language, string>
 
 export const LANGUAGE_STORAGE_KEY = 'language'
 export const LANGUAGE_COOKIE = 'language'
+export const LANGUAGE_QUERY_PARAM = 'lang'
 
 export const languageOptions: Array<{ code: Language; label: string; short: string }> = [
   { code: 'en', label: 'English', short: 'EN' },
@@ -31,6 +32,26 @@ export const languageName: Record<Language, string> = {
 
 export function isLanguage(value: string | null | undefined): value is Language {
   return Boolean(value && languageOptions.some(({ code }) => code === value))
+}
+
+export function parseQueryLanguage(search: string | null | undefined): Language | null {
+  if (!search) return null
+  const raw = new URLSearchParams(search).get(LANGUAGE_QUERY_PARAM)
+  if (!raw) return null
+  const normalized = raw.trim().toLowerCase()
+  return isLanguage(normalized) ? normalized : null
+}
+
+export function resolveInitialLanguage(options: {
+  search?: string | null
+  stored?: string | null
+  cookie?: string | null
+}): { lang: Language; fromQuery: boolean } {
+  const queryLang = parseQueryLanguage(options.search)
+  if (queryLang) return { lang: queryLang, fromQuery: true }
+  if (isLanguage(options.stored)) return { lang: options.stored, fromQuery: false }
+  if (isLanguage(options.cookie)) return { lang: options.cookie, fromQuery: false }
+  return { lang: 'en', fromQuery: false }
 }
 
 export function translateValue(lang: Language, copy: TranslationMap | string, de?: string): string {
