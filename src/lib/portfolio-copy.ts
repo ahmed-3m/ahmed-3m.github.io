@@ -20,12 +20,19 @@ export const diffusionExplorerHref = '/case-studies/diffusion-ood/#ood-explorer'
 
 export const portfolioCopy = {
   role: { en: 'AI/ML Engineer', de: 'KI- und ML-Ingenieur', fr: 'Ingénieur IA et ML', es: 'Ingeniero de IA y ML', ar: 'مهندس ذكاء اصطناعي وتعلّم آلي' },
+  seeEvaluation: {
+    en: "See evaluation",
+    de: "Auswertung ansehen",
+    fr: "Voir l’évaluation",
+    es: "Ver la evaluación",
+    ar: "عرض التقييم",
+  },
   lede: {
-    en: 'I build reliable vision and agentic AI systems pairing probabilistic models with deterministic guardrails across print inspection, diffusion OOD detection, and LLM/agent tooling.',
-    de: 'Ich entwickle zuverlässige Bildverarbeitungs- und agentische KI-Systeme, die probabilistische Modelle mit deterministischen Guardrails verbinden – von Druckprüfung und Diffusions-OOD-Erkennung bis zu LLM- und Agent-Tooling.',
-    fr: 'Je conçois des systèmes fiables de vision et d’IA agentique alliant modèles probabilistes et garde-fous déterministes, de l’inspection d’impression à la détection OOD par diffusion et à l’outillage LLM/agents.',
-    es: 'Desarrollo sistemas fiables de visión e IA agéntica que combinan modelos probabilísticos con controles deterministas, desde inspección de impresión y detección OOD por difusión hasta herramientas para LLM y agentes.',
-    ar: 'أبني أنظمة موثوقة للرؤية والذكاء الاصطناعي الوكيلي تجمع بين النماذج الاحتمالية والضوابط الحتمية، من فحص الطباعة وكشف \u2066OOD\u2069 بالانتشار إلى أدوات \u2066LLM\u2069 والوكلاء.',
+    en: "I build computer vision systems to inspect manufactured products and recognize unfamiliar images. I also build AI assistants for planning and customer support.",
+    de: "Ich entwickle Bildverarbeitungssysteme, die gefertigte Produkte prüfen und unbekannte Bilder erkennen. Außerdem entwickle ich KI-Assistenten für die Planung und den Kundenservice.",
+    fr: "Je développe des systèmes de vision qui inspectent des produits manufacturés et repèrent les images inhabituelles. Je crée aussi des assistants IA pour la planification et le service client.",
+    es: "Desarrollo sistemas de visión artificial para inspeccionar productos manufacturados y reconocer imágenes desconocidas. También creo asistentes de IA para la planificación y la atención al cliente.",
+    ar: "أطوّر أنظمة رؤية حاسوبية لفحص المنتجات المصنّعة والتعرّف على الصور غير المألوفة. وأبني أيضًا مساعدين بالذكاء الاصطناعي للتخطيط وخدمة العملاء.",
   },
   location: { en: 'Linz, Austria', de: 'Linz, Österreich', fr: 'Linz, Autriche', es: 'Linz, Austria', ar: 'لينتس، النمسا' },
   availability: {
@@ -243,21 +250,35 @@ export const portfolioCopy = {
   },
 } satisfies Record<string, TranslationMap>
 
+export const inkjetContribution = {
+  en: "I annotated print images in Roboflow and built a YOLO-only inspection system. In my master’s thesis, I used YOLO to locate printed features and a conditional diffusion model to score each one for defects.",
+  de: "Ich annotierte Druckbilder in Roboflow und entwickelte ein Prüfsystem allein mit YOLO. In meiner Masterarbeit lokalisierte ich Druckmerkmale mit YOLO und bewertete sie mit einem bedingten Diffusionsmodell auf Fehler.",
+  fr: "J’ai annoté des images dans Roboflow et développé un système d’inspection avec YOLO seul. Dans mon mémoire de master, j’ai utilisé YOLO pour localiser les motifs imprimés et un modèle de diffusion conditionnel pour évaluer les défauts de chaque motif.",
+  es: "Anoté imágenes de impresión en Roboflow y desarrollé un sistema de inspección solo con YOLO. En mi tesis de máster utilicé YOLO para localizar los elementos impresos y un modelo de difusión condicional para evaluar los defectos de cada uno.",
+  ar: "وسمت صور المطبوعات في Roboflow وبنيت نظام فحص يعتمد على YOLO وحده. وفي رسالة الماجستير استخدمت YOLO لتحديد مواضع العناصر المطبوعة ونموذج انتشار شرطي لتقييم العيوب في كل عنصر.",
+} satisfies TranslationMap
+
 export const selectedWork = [
   {
     slug: 'inkjet-ood',
-    href: '/case-studies/inkjet-ood/#evaluation',
+    href: '/case-studies/inkjet-ood/',
     visual: true,
     context: { en: 'PROFACTOR · Industrial computer vision', de: 'PROFACTOR · Industrielle Bildverarbeitung', fr: 'PROFACTOR · Vision industrielle', es: 'PROFACTOR · Visión industrial', ar: 'PROFACTOR · الرؤية الحاسوبية الصناعية' },
-    title: { en: 'Finding defects in inkjet printing', de: 'Fehler im Tintenstrahldruck erkennen', fr: 'Détecter les défauts d’impression jet d’encre', es: 'Detectar defectos en la impresión por inyección de tinta', ar: 'اكتشاف عيوب الطباعة بنفث الحبر' },
-    summary: {
-      en: 'During a 2024 research contract with PROFACTOR, I built a vision pipeline to locate printed features and flag unusual patterns. I continued the work in my master’s thesis at JKU Linz.',
-      de: 'Während eines Forschungsvertrags mit PROFACTOR im Jahr 2024 entwickelte ich eine Bildverarbeitung, die gedruckte Elemente lokalisiert und auffällige Muster markiert. Die Arbeit führte ich in meiner Masterarbeit an der JKU Linz fort.',
-      fr: 'Lors d’un contrat de recherche avec PROFACTOR en 2024, j’ai développé un système de vision qui localise les éléments imprimés et signale les motifs inhabituels. J’ai poursuivi ce travail dans mon mémoire de master à la JKU Linz.',
-      es: 'Durante un contrato de investigación con PROFACTOR en 2024, desarrollé un sistema de visión que localiza los elementos impresos y señala patrones inusuales. Continué el trabajo en mi tesis de máster en la JKU Linz.',
-      ar: 'خلال عقد بحثي مع PROFACTOR عام 2024، طوّرت نظام رؤية يحدّد مواقع العناصر المطبوعة ويشير إلى الأنماط غير المألوفة. واصلت هذا العمل في رسالة الماجستير بجامعة يوهانس كيبلر في لينتس.',
+    title: {
+      en: "Inspecting inkjet prints at PROFACTOR",
+      de: "Prüfung von Tintenstrahldrucken bei PROFACTOR",
+      fr: "Inspection d’impressions jet d’encre chez PROFACTOR",
+      es: "Inspección de impresiones de inyección de tinta en PROFACTOR",
+      ar: "فحص مطبوعات نفث الحبر في PROFACTOR",
     },
-    link: { en: 'See the industrial evaluation', de: 'Industrielle Evaluation ansehen', fr: 'Voir l’évaluation industrielle', es: 'Ver la evaluación industrial', ar: 'اطّلع على التقييم الصناعي' },
+    summary: inkjetContribution,
+    link: {
+      en: "See both inspection approaches",
+      de: "Beide Prüfverfahren ansehen",
+      fr: "Voir les deux méthodes d’inspection",
+      es: "Ver ambos métodos de inspección",
+      ar: "عرض طريقتَي الفحص",
+    },
     metricValue: bareMap('inkjet.baseline'),
     metricLabel: {
       en: 'AUROC · FTI_Zer0P 5-fold CV baseline',
@@ -270,7 +291,7 @@ export const selectedWork = [
   },
   {
     slug: 'diffusion-ood',
-    href: '/case-studies/diffusion-ood/#evaluation',
+    href: '/case-studies/diffusion-ood/',
     context: { en: 'JKU Linz · Master’s research', de: 'JKU Linz · Masterarbeit', fr: 'JKU Linz · Recherche de master', es: 'JKU Linz · Investigación de máster', ar: 'جامعة يوهانس كيبلر في لينتس · بحث الماجستير' },
     title: { en: 'Recognizing unfamiliar images', de: 'Unbekannte Bilder erkennen', fr: 'Reconnaître les images inhabituelles', es: 'Reconocer imágenes desconocidas', ar: 'التعرّف على الصور غير المألوفة' },
     summary: {
@@ -341,6 +362,34 @@ export interface FocusPillar {
 
 export const focusPillars: readonly FocusPillar[] = [
   {
+    id: 'inkjet-ood',
+    tabLabel: { en: 'Inkjet QC', de: 'Inkjet QC', fr: 'Inkjet QC', es: 'Inkjet QC', ar: 'جودة Inkjet' },
+    title: {
+      en: 'Two-stage industrial defect inspection',
+      de: 'Zweistufige industrielle Fehlerprüfung',
+      fr: 'Inspection industrielle des défauts en deux étapes',
+      es: 'Inspección industrial de defectos en dos etapas',
+      ar: 'فحص صناعي للعيوب على مرحلتين',
+    },
+    metricValue: bareMap('inkjet.baseline'),
+    metricQualifier: 'fiveFoldCv',
+    metricSub: {
+      en: 'YOLO + diffusion · AUROC · FTI_Zer0P 5-fold CV baseline (separation loss non-significant after Holm correction)',
+      de: 'YOLO + Diffusion · AUROC · FTI_Zer0P 5-fach-CV-Baseline (Separation Loss nach Holm-Korrektur nicht signifikant)',
+      fr: 'YOLO + diffusion · AUROC · baseline CV 5 plis FTI_Zer0P (separation loss non significative après correction de Holm)',
+      es: 'YOLO + difusión · AUROC · baseline CV 5 pliegues FTI_Zer0P (separation loss no significativa tras corrección de Holm)',
+      ar: 'YOLO + الانتشار · \u2066AUROC · FTI_Zer0P\u2069 خط أساس تحقق \u20665\u2069 طيات (خسارة الفصل غير دالة إحصائياً بعد تصحيح \u2066Holm\u2069)',
+    },
+    ctaLabel: {
+      en: 'See industrial evaluation',
+      de: 'Industrielle Evaluation ansehen',
+      fr: 'Voir l’évaluation industrielle',
+      es: 'Ver la evaluación industrial',
+      ar: 'اطّلع على التقييم الصناعي',
+    },
+    href: '/case-studies/inkjet-ood/#evaluation',
+  },
+  {
     id: 'diffusion-ood',
     tabLabel: { en: 'Diffusion OOD', de: 'Diffusion OOD', fr: 'Diffusion OOD', es: 'Difusión OOD', ar: 'كشف OOD بالانتشار' },
     title: {
@@ -367,34 +416,6 @@ export const focusPillars: readonly FocusPillar[] = [
       ar: 'افتح مستكشف OOD التفاعلي',
     },
     href: diffusionExplorerHref,
-  },
-  {
-    id: 'inkjet-ood',
-    tabLabel: { en: 'Inkjet QC', de: 'Inkjet QC', fr: 'Inkjet QC', es: 'Inkjet QC', ar: 'جودة Inkjet' },
-    title: {
-      en: 'Two-stage industrial defect inspection',
-      de: 'Zweistufige industrielle Fehlerprüfung',
-      fr: 'Inspection industrielle des défauts en deux étapes',
-      es: 'Inspección industrial de defectos en dos etapas',
-      ar: 'فحص صناعي للعيوب على مرحلتين',
-    },
-    metricValue: bareMap('inkjet.baseline'),
-    metricQualifier: 'fiveFoldCv',
-    metricSub: {
-      en: 'AUROC · FTI_Zer0P 5-fold CV baseline (separation loss non-significant after Holm correction)',
-      de: 'AUROC · FTI_Zer0P 5-fach-CV-Baseline (Separation Loss nach Holm-Korrektur nicht signifikant)',
-      fr: 'AUROC · baseline CV 5 plis FTI_Zer0P (separation loss non significative après correction de Holm)',
-      es: 'AUROC · baseline CV 5 pliegues FTI_Zer0P (separation loss no significativa tras corrección de Holm)',
-      ar: '\u2066AUROC · FTI_Zer0P\u2069 خط أساس تحقق \u20665\u2069 طيات (خسارة الفصل غير دالة إحصائياً بعد تصحيح \u2066Holm\u2069)',
-    },
-    ctaLabel: {
-      en: 'See industrial evaluation',
-      de: 'Industrielle Evaluation ansehen',
-      fr: 'Voir l’évaluation industrielle',
-      es: 'Ver la evaluación industrial',
-      ar: 'اطّلع على التقييم الصناعي',
-    },
-    href: '/case-studies/inkjet-ood/#evaluation',
   },
   {
     id: 'sihem',
