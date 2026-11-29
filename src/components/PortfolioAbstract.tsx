@@ -9,6 +9,7 @@ import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { getAllBlogPostsMeta } from '@/lib/blog-posts-meta'
 import { BENCHMARK_DATASETS, INKJET_OVERALL_SWEEP } from '@/lib/ood-explorer-data'
 import { diffusionExplorerHref, focusPillars, portfolioCopy as copy, selectedWork } from '@/lib/portfolio-copy'
+import FrontDeskButton from '@/components/FrontDeskButton'
 import MergeproofDemo from '@/components/MergeproofDemo'
 
 const gateCopy = {
@@ -240,6 +241,7 @@ export default function PortfolioAbstract() {
           <Link className="stage-cta-contact" href="#contact">
             {t(copy.contact)}
           </Link>
+          <FrontDeskButton variant="link" compact className="stage-cta-contact" />
         </div>
 
         <div className="stage-telemetry-ribbon">
