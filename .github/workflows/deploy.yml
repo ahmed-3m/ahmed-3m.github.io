@@ -35,7 +35,9 @@ concurrency:
 jobs:
   quality:
     # Skips only on PR close (that run exists just so concurrency cancels an
-    # in-flight PR run at merge time).
+    # in-flight PR run at merge time) and for events on an already closed or
+    # merged PR (e.g. a later title/body edit), which no longer gate a merge
+    # and whose merge ref may be gone.
     #
     # Every other run, title/body edits included, MUST do the real work.
     # Required checks are read only from the newest check suite (= newest
@@ -48,7 +50,7 @@ jobs:
     # `build` at all and the PR stays BLOCKED until the next push (tried
     # on #341). So an edit run rebuilds the same commit and reports a real
     # verdict.
-    if: github.event.action != 'closed'
+    if: github.event.action != 'closed' && github.event.pull_request.state != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -87,7 +89,7 @@ jobs:
   build:
     needs: quality
     # Same rule as `quality` (see the comment there).
-    if: github.event.action != 'closed'
+    if: github.event.action != 'closed' && github.event.pull_request.state != 'closed'
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
