@@ -194,7 +194,7 @@ hold no message text, IP address or user agent (SC-007).
   - *the caps in `worker/wrangler.toml` match T035;*
   - *an empty POST still returns `400 invalid_request` with an `X-Request-Id` header;*
   - *the README query returned `zai / ok / v2 = 2`, matching two live v2 questions;*
-  - *budget latency: no separate figure. Both live requests returned 200, and the faster reached its first byte in 1.16 s end to end, model included, so the budget call is well under `BUDGET_TIMEOUT_MS` (2000), which stays unchanged;*
+  - *budget latency: no exact production figure; the owner accepted this bound in its place on 2026-11-29. A budget call slower than `BUDGET_TIMEOUT_MS` fails the request closed (`worker/README.md`, step 7), and both live requests returned 200, so both budget calls were under 2000 ms. The faster one reached its first byte in 1.16 s end to end, model included. `BUDGET_TIMEOUT_MS` stays at 2000;*
   - *site-health run 46204025723 passed.*
 
 **Checkpoint**: model use has a ceiling, can be stopped without a deploy, and is visible without visitor data.
