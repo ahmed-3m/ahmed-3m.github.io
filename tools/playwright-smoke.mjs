@@ -1089,6 +1089,18 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
         }
 
         await page.evaluate(() => {
+          Object.defineProperty(navigator, 'clipboard', {
+            configurable: true,
+            value: { writeText: async (value) => { window.__smokeNewsLink = value } },
+          })
+        })
+        const card = page.locator('article.portfolio-feed-card[id]').first()
+        const itemId = await card.getAttribute('id')
+        await card.locator('button[aria-label]').click()
+        const copiedTarget = `https://ahmed-3m.github.io/news/?lang=ar#${encodeURIComponent(itemId)}`
+        await page.waitForFunction((target) => window.__smokeNewsLink === target, copiedTarget, { timeout: 5_000 })
+
+        await page.evaluate(() => {
           window.__smokeSpaSentinel = 'alive'
           const url = new URL(window.location.href)
           url.searchParams.set('lang', 'de')

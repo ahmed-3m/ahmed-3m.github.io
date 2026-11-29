@@ -3,9 +3,9 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, Calendar, Search, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Calendar, Check, Link2, Rss, Search, X } from 'lucide-react'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
-import { languageLocale } from '@/lib/i18n-config'
+import { languageLocale, parseQueryLanguage } from '@/lib/i18n-config'
 import { readHistoryStateForUpdate } from '@/lib/history-state'
 import {
   canonicalizeNewsFilterSearch,
@@ -13,6 +13,11 @@ import {
   serializeNewsFilterSearch,
   type NewsFilterCategory,
 } from '@/lib/news-filter-url'
+import {
+  buildNewsPermalink,
+  parseNewsHashTarget,
+  requiredVisibleCountForHash,
+} from '@/lib/news-permalink'
 import { getAllNews, newsCategoryLabels } from '@/lib/news-items'
 import { useHomeHref } from '@/lib/portfolio-view'
 import { serializeJsonLd } from '@/lib/serialize-json-ld'
@@ -118,6 +123,16 @@ const copy = {
     ar: 'إعادة ضبط التصفية',
   },
   readSource: { en: 'Read source', de: 'Quelle lesen', fr: 'Lire la source', es: 'Leer la fuente', ar: 'اقرأ المصدر' },
+  rssFeed: { en: 'RSS feed', de: 'RSS-Feed', fr: 'Flux RSS', es: 'Feed RSS', ar: 'خلاصة RSS' },
+  copyLink: { en: 'Copy link', de: 'Link kopieren', fr: 'Copier le lien', es: 'Copiar enlace', ar: 'نسخ الرابط' },
+  copiedLink: { en: 'Copied', de: 'Kopiert', fr: 'Copié', es: 'Copiado', ar: 'تم النسخ' },
+  copyLinkAria: {
+    en: 'Copy permalink to this take',
+    de: 'Direktlink zu dieser Einordnung kopieren',
+    fr: 'Copier le lien direct vers cette analyse',
+    es: 'Copiar enlace directo a este análisis',
+    ar: 'نسخ الرابط المباشر لهذا التعليق',
+  },
   showMore: {
     en: 'Show more ({count} remaining)',
     de: 'Mehr anzeigen ({count} weitere)',
@@ -156,7 +171,10 @@ export default function NewsPageClient() {
   const [showAllTags, setShowAllTags] = useState(false)
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [hydratedUrl, setHydratedUrl] = useState(false)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
   const lastFilterSearchRef = useRef<string | null>(null)
+  const pendingHashScrollRef = useRef<string | null>(null)
+  const copyTimerRef = useRef<number | null>(null)
   const locale = languageLocale[lang]
 
   const all = useMemo(() => getAllNews(lang), [lang])
@@ -228,6 +246,78 @@ export default function NewsPageClient() {
     [filteredItems, visibleCount],
   )
   const remainingCount = Math.max(0, filteredItems.length - visibleItems.length)
+
+  // Clean up any pending copy-feedback timer on unmount.
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  // Auto-expand pagination and scroll to `#<id>` deep links (including RSS permalinks).
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const filteredIds = filteredItems.map((item) => item.id)
+    const revealHashTarget = () => {
+      const targetId = parseNewsHashTarget(window.location.hash)
+      if (!targetId) return
+      if (!filteredIds.includes(targetId)) return
+      pendingHashScrollRef.current = targetId
+      queueMicrotask(() => {
+        setVisibleCount((prev) => requiredVisibleCountForHash(filteredIds, targetId, PAGE_SIZE, prev))
+      })
+    }
+    revealHashTarget()
+    window.addEventListener('hashchange', revealHashTarget)
+    return () => window.removeEventListener('hashchange', revealHashTarget)
+  }, [filteredItems])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const targetId = pendingHashScrollRef.current
+    if (!targetId) return
+    const el = document.getElementById(targetId)
+    if (!el) return
+    pendingHashScrollRef.current = null
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }, [visibleItems])
+
+  const handleCopyLink = useCallback(async (id: string) => {
+    const permalink = buildNewsPermalink(id, parseQueryLanguage(window.location.search))
+    let copied = false
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(permalink)
+        copied = true
+      }
+    } catch {
+      copied = false
+    }
+    if (!copied && typeof document !== 'undefined') {
+      try {
+        const textarea = document.createElement('textarea')
+        textarea.value = permalink
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        copied = document.execCommand('copy')
+        document.body.removeChild(textarea)
+      } catch {
+        copied = false
+      }
+    }
+    if (copied) {
+      setCopiedId(id)
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedId((current) => (current === id ? null : current))
+        copyTimerRef.current = null
+      }, 2000)
+    }
+  }, [])
 
   const filters = useMemo<Array<{ key: Filter; label: TranslationMap; count: number }>>(() => {
     let aiCount = 0
@@ -340,7 +430,16 @@ export default function NewsPageClient() {
           {t(copy.backHome)}
         </Link>
 
-        <h1 className="mb-2 text-4xl font-bold">{t(copy.title)}</h1>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-4xl font-bold">{t(copy.title)}</h1>
+          <a
+            href="/news/feed.xml"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cd-b1)] bg-[var(--cd-surf)] px-3 py-1 text-xs font-medium text-[var(--cd-fg2)] transition-colors hover:border-[var(--cd-accent)] hover:text-[var(--cd-accent)]"
+          >
+            <Rss size={13} aria-hidden="true" />
+            <span>{t(copy.rssFeed)}</span>
+          </a>
+        </div>
         <p className="mb-6 text-[var(--cd-fg2)]">{t(copy.subtitle)}</p>
 
         <div className="news-filter-panel">
@@ -481,7 +580,8 @@ export default function NewsPageClient() {
               {visibleItems.map((item) => (
                 <article
                   key={item.id}
-                  className="portfolio-feed-card"
+                  id={item.id}
+                  className="portfolio-feed-card scroll-mt-24"
                 >
                   <div className="mb-3 flex flex-wrap items-center gap-4 text-sm text-[var(--cd-fg3)]">
                     <time dateTime={item.date} className="flex items-center gap-1">
@@ -530,15 +630,37 @@ export default function NewsPageClient() {
                       })}
                     </div>
 
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-medium text-[var(--cd-accent)] shrink-0"
-                    >
-                      {t(copy.readSource)}
-                      <ArrowUpRight size={16} />
-                    </a>
+                    <div className="flex items-center gap-4 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void handleCopyLink(item.id)
+                        }}
+                        aria-label={`${t(copy.copyLinkAria)}: ${item.headline}`}
+                        className="inline-flex items-center gap-1 text-sm text-[var(--cd-fg3)] transition-colors hover:text-[var(--cd-accent)]"
+                      >
+                        {copiedId === item.id ? (
+                          <>
+                            <Check size={14} aria-hidden="true" />
+                            <span>{t(copy.copiedLink)}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Link2 size={14} aria-hidden="true" />
+                            <span>{t(copy.copyLink)}</span>
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-[var(--cd-accent)] shrink-0"
+                      >
+                        {t(copy.readSource)}
+                        <ArrowUpRight size={16} />
+                      </a>
+                    </div>
                   </div>
                 </article>
               ))}

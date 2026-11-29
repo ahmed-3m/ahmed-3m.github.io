@@ -251,6 +251,7 @@ jobs:
           await writeFile(deltaPath, JSON.stringify({ items: accepted }) + '\n')
           EOF
           node .github/news/news-selftest.mjs
+          node .github/news/format-social-draft.mjs --self-test
           node .github/news/check-news-links.mjs --self-test
           node .github/news/check-news-links.mjs --delta "$RUNNER_TEMP/news-delta.json" --drop-failed
           items_count="$(node -e "const d = JSON.parse(require('fs').readFileSync(process.env.RUNNER_TEMP + '/news-delta.json','utf8')); console.log(d.items.length)")"
@@ -588,7 +589,9 @@ jobs:
               echo "### Publish & deploy"
               echo "- **PR**: #${{ steps.publish.outputs.pr }}"
               echo "- **Deploy**: $url"
+              echo ""
             } >> "$GITHUB_STEP_SUMMARY"
+            node .github/news/format-social-draft.mjs "$RUNNER_TEMP/news-delta.json" >> "$GITHUB_STEP_SUMMARY" || true
             # Our own deploy succeeded: compare against the catalog it shipped.
             git checkout origin/main -- src/lib/news-items.json
             node .github/news/check-news-health.mjs live --expected-delta "$RUNNER_TEMP/news-delta.json" --wait-seconds 180
