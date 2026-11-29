@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img alt="Ahmed Mohammed — AI/ML engineer in Linz. Computer vision, diffusion and OOD research, production AI systems. 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean), +6.5 pp over baseline." src=".github/readme/hero-dark.svg" width="100%">
+    <img alt="Ahmed Mohammed — AI/ML engineer in Linz. Industrial computer vision, diffusion and OOD research, production AI systems. Inspecting inkjet prints at PROFACTOR with two approaches: YOLO only, and YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -19,7 +19,7 @@
 
 ## AI/ML engineer — research that ships.
 
-I'm an AI/ML engineer in **Linz, Austria**. I build reliable vision and agentic AI systems that pair probabilistic models with deterministic guardrails — across industrial print inspection, diffusion OOD detection, and LLM/agent tooling.
+I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to inspect manufactured products and recognize unfamiliar images. I also build AI assistants for planning and customer support.
 
 - **M.Sc. in Artificial Intelligence, JKU Linz** — graduated September 2026 (Defensio 25 Sep 2026). Thesis on conditional diffusion models for out-of-distribution (OOD) detection, supervised by **Prof. Sepp Hochreiter**, **graded 1** (top mark).
 - **Background:** mechatronics and electronics before AI, so I bring a hardware and systems view to computer vision and production ML.
@@ -45,6 +45,17 @@ I'm an AI/ML engineer in **Linz, Austria**. I build reliable vision and agentic 
 <table>
   <tr>
     <td width="50%" valign="top">
+      <sub><code>PROFACTOR · INDUSTRIAL COMPUTER VISION</code></sub>
+      <h3>Inspecting inkjet prints at PROFACTOR</h3>
+      I annotated print images in Roboflow and built a YOLO-only inspection system. In my master's thesis, I used YOLO to locate printed features and a conditional diffusion model to score each one for defects.<br><br>
+      Thesis pipeline (InkjetOOD): YOLOv8m localizes 8 print feature types into 6,408 128×128 crops across 573 source-image groups, then a multi-head conditional diffusion model scores each crop.<br><br>
+      <b>0.8673 ± 0.0230 AUROC</b><br>
+      <sub>Public FTI_Zer0P dataset · five-fold cross-validation · λ = 0 baseline. The separation loss showed no reliable gain in this evaluation.</sub><br><br>
+      <a href="https://ahmed-3m.github.io/case-studies/inkjet-ood/">See both inspection approaches</a> ·
+      <a href="https://github.com/ahmed-3m/InkjetOOD">Code</a> ·
+      <a href="https://huggingface.co/ahmed-3m/InkjetOOD">Weights</a>
+    </td>
+    <td width="50%" valign="top">
       <sub><code>MASTER'S THESIS · JKU LINZ · GRADED 1</code></sub>
       <h3>DiffusionOOD</h3>
       Trains an image model to flag pictures from outside a familiar category. A class-conditional separation loss made results stable across random seeds.<br><br>
@@ -53,16 +64,6 @@ I'm an AI/ML engineer in **Linz, Austria**. I build reliable vision and agentic 
       <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/">Case study</a> ·
       <a href="https://github.com/ahmed-3m/DiffusionOOD">Code</a> ·
       <a href="https://huggingface.co/ahmed-3m/DiffusionOOD">Weights and raw scores</a>
-    </td>
-    <td width="50%" valign="top">
-      <sub><code>THESIS TRACK 2 · INDUSTRIAL CV · PROFACTOR</code></sub>
-      <h3>InkjetOOD</h3>
-      A two-stage system for defects in industrial inkjet printing: YOLOv8m localizes 8 print feature types into 6,408 128×128 crops across 573 source-image groups, then a multi-head conditional diffusion model scores each crop.<br><br>
-      <b>0.8673 ± 0.0230 AUROC</b><br>
-      <sub>Public FTI_Zer0P dataset · five-fold cross-validation · λ = 0 baseline. The separation loss showed no reliable gain in this evaluation.</sub><br><br>
-      <a href="https://ahmed-3m.github.io/case-studies/inkjet-ood/">Case study</a> ·
-      <a href="https://github.com/ahmed-3m/InkjetOOD">Code</a> ·
-      <a href="https://huggingface.co/ahmed-3m/InkjetOOD">Weights</a>
     </td>
   </tr>
   <tr>
