@@ -10,6 +10,9 @@ on:
     # and the PR could never merge. `ready_for_review` refreshes checks on
     # draft→ready. `closed` exists only so concurrency cancels an in-flight
     # PR run at merge time (its jobs skip instantly).
+    # `types` cannot filter `edited` down to base changes, so every title/body
+    # edit (CodeRabbit, Cursor, Dependabot, humans) also starts a run, and
+    # that run does the full quality/build work; see `quality` below for why.
     types: [opened, synchronize, reopened, edited, ready_for_review, closed]
   workflow_dispatch:
 
@@ -24,16 +27,30 @@ concurrency:
   # builds, and a superseded PR run (new push to the same PR) is cancelled
   # instead of burning CI minutes on now-outdated commits. Title/body-only
   # edits get a lane of their own: Dependabot edits the PR body right after
-  # pushing, and that skip-only run must not cancel the real build.
+  # pushing, and that edit run must not cancel the build already running for
+  # the same commit (it rebuilds that commit in parallel instead).
   group: ${{ github.event_name != 'pull_request' && 'deploy' || (github.event.action == 'edited' && !github.event.changes.base) && format('pr-{0}-edit-{1}', github.event.number, github.run_id) || format('pr-{0}', github.event.number) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
-    # Skips the work for runs that exist only to keep check reporting correct
-    # or to cancel superseded runs: title/body edits (edited without a base
-    # change) and PR closes. Skipped jobs still report to branch protection.
-    if: github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)
+    # Skips only on PR close (that run exists just so concurrency cancels an
+    # in-flight PR run at merge time) and for events on an already closed or
+    # merged PR (e.g. a later title/body edit), which no longer gate a merge
+    # and whose merge ref may be gone.
+    #
+    # Every other run, title/body edits included, MUST do the real work.
+    # Required checks are read only from the newest check suite (= newest
+    # run) of this workflow on the head commit, and a job skipped by `if`
+    # reports "Success" even when required. On #340 (head f830a47) run
+    # 46303257809 failed `build`; CodeRabbit edited the PR body two minutes
+    # later, and that edit run, which used to skip both jobs, became the
+    # newest suite and turned the PR CLEAN. Giving the skipped jobs another
+    # name does not help either: the newest suite then has no `quality` /
+    # `build` at all and the PR stays BLOCKED until the next push (tried
+    # on #341). So an edit run rebuilds the same commit and reports a real
+    # verdict.
+    if: github.event.action != 'closed' && github.event.pull_request.state != 'closed'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -71,7 +88,8 @@ jobs:
 
   build:
     needs: quality
-    if: github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)
+    # Same rule as `quality` (see the comment there).
+    if: github.event.action != 'closed' && github.event.pull_request.state != 'closed'
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
