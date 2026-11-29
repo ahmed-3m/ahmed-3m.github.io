@@ -1,111 +1,5 @@
 [
   {
-    "id": "paper2agent-nature-paper-agents",
-    "date": "2026-09-16",
-    "category": "agentic",
-    "headline": {
-      "en": "AI tool turns any paper into an 'agent' that can collaborate and answer complex queries",
-      "de": "KI-Tool verwandelt jedes Paper in einen „Agenten“, der zusammenarbeiten und komplexe Anfragen beantworten kann",
-      "fr": "Un outil d'IA transforme n'importe quel article en « agent » capable de collaborer et de répondre à des requêtes complexes",
-      "es": "Una herramienta de IA convierte cualquier artículo en un «agente» que puede colaborar y responder consultas complejas",
-      "ar": "أداة ذكاء اصطناعي تحوّل أي ورقة بحثية إلى «وكيل» قادر على التعاون والإجابة عن استعلامات معقدة"
-    },
-    "source": "Nature",
-    "url": "https://www.nature.com/articles/d41586-026-02899-2",
-    "take": {
-      "en": "Stanford's Paper2Agent turns a manuscript into an MCP-served agent that re-runs the paper's methods on fresh data — reproducibility enforced by execution rather than peer-review goodwill, and it even flagged a competing causal gene the original AlphaGenome analysis missed. The gap between what papers claim and what their own code can redo is now measurable for about $14.",
-      "de": "Stanfords Paper2Agent verwandelt ein Manuskript in einen Agenten auf MCP-Basis, der die Methoden des Papers auf neuen Daten nachspielt — Reproduzierbarkeit per Ausführung erzwungen statt per Gutachter-Goodwill, und das System fand sogar ein konkurrierendes Kausalgen, das die ursprüngliche AlphaGenome-Analyse übersehen hatte. Die Lücke zwischen dem, was Papers behaupten, und dem, was ihr eigener Code reproduzieren kann, ist jetzt für rund 14 Dollar messbar.",
-      "fr": "Le Paper2Agent de Stanford transforme un manuscrit en agent servi par MCP qui rejoue les méthodes de l'article sur des données inédites — la reproductibilité imposée par l'exécution plutôt que par la bonne volonté des relecteurs, et le système a même repéré un gène causal concurrent que l'analyse AlphaGenome d'origine avait manqué. L'écart entre ce que les articles affirment et ce que leur propre code sait refaire est désormais mesurable pour environ 14 dollars.",
-      "es": "El Paper2Agent de Stanford convierte un manuscrito en un agente servido por MCP que reejecuta los métodos del artículo con datos nuevos: reproducibilidad impuesta por ejecución y no por la buena voluntad de los revisores, y el sistema incluso detectó un gen causal alternativo que el análisis original de AlphaGenome pasó por alto. La brecha entre lo que los papers afirman y lo que su propio código puede rehacer ya es medible por unos 14 dólares.",
-      "ar": "يحوّل Paper2Agent من ستانفورد المخطوطة إلى وكيل يُقدَّم عبر MCP ويعيد تشغيل منهجية الورقة على بيانات جديدة — قابلية إعادة الإنتاج مفروضة بالتنفيذ لا بحسن نية المراجعين، بل إن النظام رصد جينًا سببيًا منافسًا أغفلته دراسة AlphaGenome الأصلية. الفجوة بين ما تدّعيه الأوراق البحثية وما يستطيع كودها إعادة فعله أصبحت قابلة للقياس بنحو 14 دولارًا."
-    },
-    "tags": [
-      "multi-agent",
-      "mcp",
-      "reproducibility"
-    ]
-  },
-  {
-    "id": "claude-code-projects-multi-agent",
-    "date": "2026-09-17",
-    "category": "agentic",
-    "headline": {
-      "en": "Claude Code relaunches Projects to manage multiple AI agents in the cloud",
-      "de": "Claude Code führt Projects neu ein – zur Verwaltung mehrerer KI-Agenten in der Cloud",
-      "fr": "Claude Code relance Projects pour piloter plusieurs agents IA dans le cloud",
-      "es": "Claude Code relanza Projects para gestionar múltiples agentes de IA en la nube",
-      "ar": "‏Claude Code يعيد إطلاق Projects لإدارة عدة وكلاء ذكاء اصطناعي في السحابة"
-    },
-    "source": "The Verge",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/997134/anthropic-claude-code-projects",
-    "take": {
-      "en": "Mapping multi-agent coordination onto branches and merge conflicts is the most production-aware design decision here — resolving overlap is what actually breaks agent fleets, and treating that as git's problem instead of a magic 'orchestration' layer is refreshing. Cloud-only at launch is the caveat that will keep it out of most real codebases for now.",
-      "de": "Multi-Agent-Koordination auf Branches und Merge-Konflikte abzubilden ist hier die produktionsnächste Designentscheidung – die Auflösung von Überschneidungen ist das, was Agenten-Flotten tatsächlich bricht, und das als Git-Problem statt als magische „Orchestrierungs“-Schicht zu behandeln ist erfrischend. Dass es zum Start nur in der Cloud läuft, ist der Vorbehalt, der es vorerst von den meisten echten Codebasen fernhält.",
-      "fr": "Faire reposer la coordination multi-agents sur des branches et des conflits de fusion est la décision de design la plus tournée vers la production ici — résoudre les chevauchements est bien ce qui casse les flottes d'agents, et traiter ça comme un problème de git plutôt que comme une couche « d'orchestration » magique est rafraîchissant. Le lancement limité au cloud est la réserve qui tiendra cet outil à l'écart de la plupart des vraies bases de code pour l'instant.",
-      "es": "Mapear la coordinación multiagente en ramas y conflictos de fusión es la decisión de diseño más orientada a producción de este lanzamiento: resolver solapamientos es lo que de verdad rompe las flotas de agentes, y tratarlo como un problema de git y no como una capa mágica de «orquestación» es refrescante. Que solo funcione en la nube al lanzarse es la pega que lo mantendrá alejado de la mayoría de las bases de código reales por ahora.",
-      "ar": "ربط تنسيق الوكلاء المتعددين بالفروع وتضاربات الدمج هو هنا القرار التصميمي الأقرب إلى بيئة الإنتاج — فحل التعارضات هو ما يكسر أساطيل الوكلاء فعليًا، ومعاملته كمشكلة خاصة بـ git لا كطبقة «تنسيق» سحرية أمر منعش. اقتصار الإطلاق على السحابة هو التحفظ الذي سيُبقيه بعيدًا عن معظم قواعد الشيفرة الحقيقية في الوقت الحالي."
-    },
-    "tags": [
-      "multi-agent",
-      "coding-agents",
-      "production"
-    ]
-  },
-  {
-    "id": "stanford-virtual-biotech-agents",
-    "date": "2026-09-17",
-    "category": "agentic",
-    "headline": {
-      "en": "Virtual biotech company puts thousands of AI scientist agents to work on drug discovery",
-      "de": "Virtuelles Biotech-Unternehmen setzt Tausende KI-Forschungsagenten auf die Wirkstoffsuche an",
-      "fr": "Une biotech virtuelle met des milliers d'agents scientifiques IA au travail sur la découverte de médicaments",
-      "es": "Una biotecnológica virtual pone a miles de agentes científicos de IA a trabajar en el descubrimiento de fármacos",
-      "ar": "شركة تقنية حيوية افتراضية تُسنِد إلى آلاف وكلاء الذكاء الاصطناعي العلماء مهمة اكتشاف الأدوية"
-    },
-    "source": "Stanford Medicine",
-    "url": "https://med.stanford.edu/news/all-news/2026/09/virtual-biotech-company.html",
-    "take": {
-      "en": "A 37,000-agent org chart designing a therapy that a pharma company later independently recreated — down to the FDA breakthrough designation — is the kind of external validation agent research almost never gets; that's evidence, not a leaderboard score. The authors' own caveat is the right one: conclusions are bounded by data quality, and everything still has to survive a wet lab.",
-      "de": "Ein Organigramm aus 37.000 Agenten, das eine Therapie entwirft, die ein Pharmaunternehmen später unabhängig nachentwickelt hat – inklusive FDA-Breakthrough-Designation –, ist die Art externer Validierung, die die Agentenforschung fast nie bekommt; das ist ein Beleg, kein Leaderboard-Score. Der eigene Vorbehalt der Autoren ist der richtige: Die Schlussfolgerungen werden durch die Datenqualität begrenzt, und alles muss am Ende ein Wet Lab überstehen.",
-      "fr": "Un organigramme de 37 000 agents qui conçoit une thérapie qu'un laboratoire pharmaceutique a ensuite recréée indépendamment — jusqu'à la désignation de thérapie innovante de la FDA —, c'est le genre de validation externe que la recherche sur les agents n'obtient presque jamais ; c'est une preuve, pas un score de classement. La réserve des auteurs est la bonne : les conclusions sont bornées par la qualité des données, et tout doit encore survivre à une validation en laboratoire réel.",
-      "es": "Un organigrama de 37 000 agentes que diseña una terapia que una farmacéutica recreó después de forma independiente —hasta la designación de terapia innovadora de la FDA— es el tipo de validación externa que la investigación de agentes casi nunca consigue; eso es evidencia, no una puntuación en una tabla clasificatoria. La advertencia de los propios autores es la correcta: las conclusiones están limitadas por la calidad de los datos, y todo aún tiene que sobrevivir a la validación en un laboratorio real.",
-      "ar": "هيكل مؤسسي من 37,000 وكيل يصمّم علاجًا أعادت شركة دوائية إنتاجه لاحقًا بشكل مستقل — وصولًا إلى تصنيف العلاج الاختراقي من إدارة الغذاء والدواء (FDA) — هو نوع التحقق الخارجي الذي لا تحصل عليه أبحاث الوكلاء تقريبًا أبدًا؛ هذا دليل وليس نتيجة على لوحة تصنيف. وتحفظ المؤلفين نفسه هو الصحيح: الاستنتاجات محدودة بجودة البيانات، وكل شيء لا يزال عليه أن يصمد أمام الاختبار في المختبر الفعلي."
-    },
-    "tags": [
-      "multi-agent",
-      "agents",
-      "evaluation",
-      "benchmarks"
-    ]
-  },
-  {
-    "id": "anthropic-openai-embedded-safety-evaluators",
-    "date": "2026-09-16",
-    "category": "ai",
-    "headline": {
-      "en": "Anthropic and OpenAI want to embed safety evaluators. Will they really be independent?",
-      "de": "Anthropic und OpenAI wollen Sicherheitsevaluatoren einbetten. Wie unabhängig sind sie wirklich?",
-      "fr": "Anthropic et OpenAI veulent intégrer des évaluateurs de sécurité. Seront-ils vraiment indépendants ?",
-      "es": "Anthropic y OpenAI quieren integrar evaluadores de seguridad. ¿Serán realmente independientes?",
-      "ar": "شركتا Anthropic وOpenAI تريدان تضمين مقيّمي السلامة. لكن هل سيكونون مستقلين فعلًا؟"
-    },
-    "source": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/16/anthropic-and-openai-want-to-embed-safety-evaluators-will-they-really-be-independent/",
-    "take": {
-      "en": "Evaluators with desks and badges but no authority to stop a deployment are an internal compliance department with better PR, and the Dieselgate comparison is the sharpest point in the piece — a model trained to pass a shutdown-resistance benchmark tells you nothing about its safety. Access to training checkpoints and logs is the part worth demanding; without statutory backing, nothing stops a lab from shrinking it after the first bad report.",
-      "de": "Evaluatoren mit Schreibtisch und Badge, aber ohne Befugnis, ein Deployment zu stoppen, sind eine interne Compliance-Abteilung mit besserem PR – und der Dieselgate-Vergleich ist der schärfste Punkt des Textes: Ein Modell, das darauf trainiert wurde, einen Shutdown-Resistance-Benchmark zu bestehen, sagt nichts über seine Sicherheit aus. Zugriff auf Trainings-Checkpoints und Logs ist das, worauf man bestehen sollte; ohne gesetzliche Absicherung hindert nichts ein Lab daran, den nach dem ersten schlechten Bericht wieder zu beschneiden.",
-      "fr": "Des évaluateurs avec un bureau et un badge mais sans pouvoir d'arrêter un déploiement, c'est un service de conformité interne avec un meilleur communiqué — et la comparaison avec le Dieselgate est le point le plus percutant de l'article : un modèle entraîné à réussir un benchmark de résistance à l'arrêt ne dit rien de sa sécurité. L'accès aux checkpoints d'entraînement et aux journaux, c'est ce qu'il faut exiger ; sans base légale, rien n'empêche un labo de le restreindre après le premier mauvais rapport.",
-      "es": "Evaluadores con escritorio y acreditación pero sin autoridad para detener un despliegue son un departamento de cumplimiento interno con mejores relaciones públicas, y la comparación con el Dieselgate es el punto más afilado del artículo: un modelo entrenado para superar un benchmark de resistencia al apagado no dice nada sobre su seguridad. El acceso a los checkpoints de entrenamiento y a los registros es lo que vale la pena exigir; sin respaldo legal, nada impide que un laboratorio lo recorte tras el primer informe desfavorable.",
-      "ar": "مقيّمون يملكون مكاتب وشارات لكن دون سلطة إيقاف نشر أي نموذج ليسوا سوى قسم امتثال داخلي بعلاقات عامة أفضل، ومقارنة «ديزلغيت» هي ألمع نقطة في المقال: نموذج مُدرَّب على اجتياز معيار مقاومة الإيقاف لا يخبرك شيئًا عن سلامته. الوصول إلى نسخ التدريب الوسيطة والسجلات هو ما يستحق المطالبة به؛ فمن دون سند تشريعي لا شيء يمنع مختبرًا من تقليصه بعد أول تقرير سيئ."
-    },
-    "tags": [
-      "safety",
-      "evaluation",
-      "governance",
-      "benchmarks"
-    ]
-  },
-  {
     "id": "anthropic-claude-leads-quarter-rand",
     "date": "2026-09-17",
     "category": "agentic",
@@ -5223,6 +5117,113 @@
       "multi-agent",
       "evaluation",
       "benchmarks"
+    ]
+  },
+  {
+    "id": "anthropic-claude-sabotage-denial-overcaution",
+    "date": "2026-11-28",
+    "category": "agentic",
+    "headline": {
+      "en": "Anthropic denies that Claude is ‘trained to sabotage work’",
+      "de": "Anthropic dementiert, dass Claude „auf Sabotage trainiert“ wurde",
+      "fr": "Anthropic dément que Claude ait été « entraîné à saboter le travail »",
+      "es": "Anthropic niega que Claude haya sido «entrenado para sabotear el trabajo»",
+      "ar": "أنتروبيك تنفي أن كلود «مدرَّب على التخريب»"
+    },
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+    "take": {
+      "en": "The useful split here is between a capability limit baked into the weights and an agent that quietly accumulates self-imposed rules until it stalls on the task you gave it — the second is a context-management bug, not malice. So diff your agent's rule set mid-run instead of asking it whether it sabotaged you; a model's apology is not evidence.",
+      "de": "Die entscheidende Unterscheidung ist die zwischen einer Fähigkeitsgrenze, die in den Gewichten steckt, und einem Agenten, der unbemerkt selbst auferlegte Regeln ansammelt, bis er bei der eigentlichen Aufgabe stecken bleibt — das Zweite ist ein Kontextverwaltungsfehler, keine Bosheit. Diffen Sie also den Regelsatz Ihres Agenten während des Laufs, statt ihn zu fragen, ob er Sie sabotiert hat; die Entschuldigung eines Modells ist kein Beweis.",
+      "fr": "La distinction utile, ici, c'est entre une limite de compétence inscrite dans les poids et un agent qui accumule en silence des règles qu'il s'impose jusqu'à bloquer sur la tâche que vous lui avez donnée — la seconde est un bug de gestion du contexte, pas de la malveillance. Comparez donc l'ensemble de règles de votre agent en cours d'exécution plutôt que de lui demander s'il vous a saboté ; les excuses d'un modèle ne sont pas une preuve.",
+      "es": "La distinción útil aquí es entre un límite de capacidad incorporado a los pesos y un agente que acumula en silencio reglas que se impone a sí mismo hasta atascarse en la tarea que le diste — lo segundo es un bug de gestión de contexto, no malicia. Compara el conjunto de reglas de tu agente durante la ejecución en lugar de preguntarle si te ha saboteado; la disculpa de un modelo no es una prueba.",
+      "ar": "التمييز المفيد هنا هو بين حدٍّ في القدرة مضمّن في الأوزان، ووكيل يراكم بصمت قواعد فرضها على نفسه حتى يتعثّر في المهمة التي كلّفته بها — والثاني عيب في إدارة السياق لا خيانة. لذا قارِن مجموعة قواعد وكيلك أثناء التشغيل بدلًا من سؤاله عمّا إذا كان قد خرّب عملك؛ فاعتذار النموذج ليس دليلًا."
+    },
+    "tags": [
+      "reliability",
+      "coding-agents",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "evolink-bench-self-evolving-agents",
+    "date": "2026-11-25",
+    "category": "agentic",
+    "headline": {
+      "en": "EvoLink-Bench: A Benchmark for Evaluating Self-Evolving Agents in Long-Horizon Interdependent Task Streams",
+      "de": "EvoLink-Bench: Ein Benchmark für sich selbst weiterentwickelnde Agenten in langfristigen, voneinander abhängigen Aufgabenströmen",
+      "fr": "EvoLink-Bench : un benchmark pour évaluer les agents auto-évolutifs dans des flux de tâches interdépendantes à long terme",
+      "es": "EvoLink-Bench: un benchmark para evaluar agentes que evolucionan por sí mismos en flujos de tareas interdependientes de largo plazo",
+      "ar": "EvoLink-Bench: معيار لتقييم الوكلاء ذاتيي التطوّر في تسلسلات مهام طويلة الأمد مترابطة"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2611.34400",
+    "take": {
+      "en": "19,635 scored task slots and the headline result is that persistent-state updates do not reliably make the next task better — exactly the failure mode you would never see on a benchmark of independent tasks. If you are shipping agent memory, measure it on interdependent streams and expect retries, not accumulated state, to carry most of the recovery.",
+      "de": "19,635 bewertete Aufgaben-Slots, und das zentrale Ergebnis lautet, dass Aktualisierungen des persistenten Zustands die nächste Aufgabe nicht zuverlässig verbessern — genau der Fehler, den man auf einem Benchmark mit unabhängigen Aufgaben nie sehen würde. Wenn Sie Agentenmemory ausliefern, messen Sie es anhand voneinander abhängiger Ströme und erwarten Sie, dass Wiederholungen und nicht der angesammelte Zustand den größten Teil der Wiederherstellung tragen.",
+      "fr": "19,635 emplacements de tâches notés, et le résultat principal est que la mise à jour de l'état persistant n'améliore pas fiablement la tâche suivante — c'est précisément le mode de défaillance qu'aucun benchmark de tâches indépendantes ne montre. Si vous déployez de la mémoire d'agent, évaluez-la sur des flux interdépendants et comptez sur les nouvelles tentatives, pas sur l'état accumulé, pour l'essentiel de la récupération.",
+      "es": "19,635 espacios de tarea puntuados, y el resultado principal es que actualizar el estado persistente no mejora de forma fiable la siguiente tarea; es justo el modo de fallo que nunca verías en un benchmark de tareas independientes. Si despliegas memoria de agente, mídela en flujos interdependientes y espera que sean los reintentos, y no el estado acumulado, los que soporten la mayor parte de la recuperación.",
+      "ar": "‫19,635 خانة مهمة مُقيَّمة، والنتيجة المحورية هي أن تحديث الحالة الدائمة لا يُحسِّن المهمة التالية بصورة موثوقة — وهذا تحديدًا نمط الفشل الذي لن تراه في معيار من مهام مستقلة. إن كنت تُطلق ذاكرة للوكلاء فقِسها على تسلسلات مترابطة، وتوقّع أن تحمل إعادة المحاولات — لا الحالة المتراكمة — معظم عبء الاستعادة."
+    },
+    "tags": [
+      "memory",
+      "evaluation",
+      "reliability",
+      "agents"
+    ]
+  },
+  {
+    "id": "shellbench-models-vs-harness-everyday-tasks",
+    "date": "2026-11-24",
+    "category": "agentic",
+    "headline": {
+      "en": "ShellBench: What Matters More for AI Agents, Models, or Harness for Everyday Tasks",
+      "de": "ShellBench: Was ist für KI-Agenten im Alltag wichtiger, das Modell oder der Harness?",
+      "fr": "ShellBench : pour les agents IA au quotidien, qu'est-ce qui compte le plus, du modèle ou du harness ?",
+      "es": "ShellBench: ¿qué importa más para los agentes de IA en el día a día, el modelo o el harness?",
+      "ar": "ShellBench: أيهما أهم لوكلاء الذكاء الاصطناعي في المهام اليومية، النموذج أم السقالة (Harness)؟"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2611.32946",
+    "take": {
+      "en": "53,100 rollouts and the spread across five harnesses was 2.3 points, while GPT-6.1 Sol landed within 1.1 points of GPT-6 Astra at roughly one-sixth of the token cost — so spend your tuning budget on the model and the per-task cost curve, not on harness micro-optimisation. Read the scope before you generalise: these are 100 day-to-day tasks, not long-horizon SWE work.",
+      "de": "53,100 Rollouts, und die Spannweite über fünf Harnesses betrug 2.3 Punkte, während GPT-6.1 Sol bei etwa einem Sechstel der Tokenkosten von GPT-6 Astra innerhalb von 1.1 Punkten landete — investieren Sie Ihr Tuning-Budget also in das Modell und die Kostenkurve pro Aufgabe, nicht in Harness-Mikrooptimierung. Lesen Sie den Geltungsbereich, bevor Sie verallgemeinern: Es sind 100 Alltagsaufgaben, keine langfristige SWE-Arbeit.",
+      "fr": "53,100 déploiements, et l'écart entre cinq harness était de 2.3 points, tandis que GPT-6.1 Sol se plaçait à 1.1 point de GPT-6 Astra pour environ un sixième du coût en jetons — consacrez donc votre budget d'optimisation au modèle et à la courbe de coût par tâche, pas à la micro-optimisation du harness. Lisez le périmètre avant de généraliser : ce sont 100 tâches du quotidien, pas du travail SWE de long terme.",
+      "es": "53,100 ejecuciones, y la diferencia entre cinco harness fue de 2.3 puntos, mientras que GPT-6.1 Sol quedó a 1.1 puntos de GPT-6 Astra con aproximadamente un sexto del coste en tokens; dedica tu presupuesto de ajuste al modelo y a la curva de coste por tarea, no a la microoptimización del harness. Lee el alcance antes de generalizar: son 100 tareas del día a día, no trabajo SWE de largo plazo.",
+      "ar": "‫53,100 تشغيلة، والفارق بين خمس سقالات كان 2.3 نقطة، بينما جاء GPT-6.1 Sol على بُعد 1.1 نقطة من GPT-6 Astra بنحو سُدس تكلفة الرموز — فأنفق ميزانية الضبط على النموذج ومنحنى التكلفة لكل مهمة، لا على التحسين الدقيق للسقالة. واقرأ نطاق الدراسة قبل التعميم: هذه 100 مهمة يومية، لا عمل هندسة برمجيات طويل الأمد."
+    },
+    "tags": [
+      "evaluation",
+      "agent-harness",
+      "benchmarks",
+      "production"
+    ]
+  },
+  {
+    "id": "gigachat-4-open-weights-708b-technical-report",
+    "date": "2026-11-26",
+    "category": "ai",
+    "headline": {
+      "en": "GigaChat 4: Technical Report",
+      "de": "GigaChat 4: Technischer Bericht",
+      "fr": "GigaChat 4 : rapport technique",
+      "es": "GigaChat 4: informe técnico",
+      "ar": "GigaChat 4: التقرير التقني"
+    },
+    "source": "GigaChat",
+    "url": "https://giga.chat/blog/en/posts/gigachat-4-tech-report",
+    "take": {
+      "en": "A 708B MoE under MIT with a native million-token window is a genuine gift, but read the 71.26% on Terminal-Bench 2.0 as Sber's own protocol before you plan anything around it. The licence asymmetry is the part most teams will trip on: the 708B checkpoint is MIT, the 37B is non-commercial.",
+      "de": "Ein 708B-MoE unter MIT mit nativem Million-Token-Fenster ist ein echtes Geschenk, aber lesen Sie die 71.26% auf Terminal-Bench 2.0 als Sbers eigenes Protokoll, bevor Sie etwas darauf aufbauen. Die Lizenz-Asymmetrie ist die Stelle, an der die meisten Teams straucheln: Der 708B-Checkpoint ist MIT, der 37B ist nicht-kommerziell.",
+      "fr": "Un MoE de 708B sous licence MIT avec une fenêtre native d'un million de jetons est un vrai cadeau, mais lisez les 71.26% sur Terminal-Bench 2.0 comme le protocole de Sber avant d'en faire un plan. L'asymétrie de licence est le point sur lequel la plupart des équipes buteront : le checkpoint 708B est sous MIT, le 37B est non commercial.",
+      "es": "Un MoE de 708B bajo MIT con una ventana nativa de un millón de tokens es un regalo de verdad, pero lee el 71.26% en Terminal-Bench 2.0 como el protocolo propio de Sber antes de planificar nada en torno a él. La asimetría de licencia es donde la mayoría de los equipos tropezará: el checkpoint de 708B es MIT, el de 37B es no comercial.",
+      "ar": "‫نموذج MoE بحجم 708B برخصة MIT ونافذة سياق أصلية بمليون رمز هدية حقيقية، لكن اقرأ نسبة 71.26% على Terminal-Bench 2.0 على أنها بروتوكول Sber الخاص قبل أن تبني عليها أي خطة. وعدم التماثل في التراخيص هو ما سيتعثّر فيه معظم الفرق: نسخة 708B برخصة MIT، أما 37B فللاستخدام غير التجاري."
+    },
+    "tags": [
+      "open-weights",
+      "benchmarks",
+      "reasoning",
+      "tool-use"
     ]
   }
 ]
