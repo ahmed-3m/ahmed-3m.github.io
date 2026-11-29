@@ -43,9 +43,12 @@ jobs:
     # body two minutes later, and the edit run's skipped `quality`/`build`
     # replaced the failure and turned the PR CLEAN. The `name` below is the
     # same predicate as `if`, so only runs that do the work report under the
-    # required names; skip-only runs report as e.g. "quality (skipped, PR
-    # edited)", which branch protection ignores. Keep `name` and `if` (here
-    # and in `build`) in sync.
+    # required names. GitHub does not evaluate `name` for a job skipped by
+    # `if`: the check shows the raw expression text instead (seen on #341).
+    # That long, odd-looking skipped check is expected and harmless, because
+    # it is not a required name. The `format(...)` branch keeps the name
+    # non-required if GitHub ever starts evaluating it. Keep `name` and `if`
+    # (here and in `build`) in sync.
     name: ${{ (github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)) && 'quality' || format('quality (skipped, PR {0})', github.event.action) }}
     if: github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)
     runs-on: ubuntu-latest
