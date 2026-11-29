@@ -10,6 +10,9 @@ on:
     # and the PR could never merge. `ready_for_review` refreshes checks on
     # draft→ready. `closed` exists only so concurrency cancels an in-flight
     # PR run at merge time (its jobs skip instantly).
+    # `types` cannot filter `edited` down to base changes, so every title/body
+    # edit (CodeRabbit, Dependabot, humans) also starts a run. Those runs skip
+    # the work AND report under a different check name; see `quality` below.
     types: [opened, synchronize, reopened, edited, ready_for_review, closed]
   workflow_dispatch:
 
@@ -30,9 +33,20 @@ concurrency:
 
 jobs:
   quality:
-    # Skips the work for runs that exist only to keep check reporting correct
-    # or to cancel superseded runs: title/body edits (edited without a base
-    # change) and PR closes. Skipped jobs still report to branch protection.
+    # Skips the work for runs that exist only for concurrency: title/body
+    # edits (edited without a base change) and PR closes.
+    #
+    # A job skipped by `if` reports "Success", even as a required check, and
+    # the newest check run of a name on a commit is the one branch protection
+    # reads. So a skip-only run must NOT report as `quality`/`build`: on #340
+    # (head f830a47) run 46303257809 failed `build`, CodeRabbit edited the
+    # body two minutes later, and the edit run's skipped `quality`/`build`
+    # replaced the failure and turned the PR CLEAN. The `name` below is the
+    # same predicate as `if`, so only runs that do the work report under the
+    # required names; skip-only runs report as e.g. "quality (skipped, PR
+    # edited)", which branch protection ignores. Keep `name` and `if` (here
+    # and in `build`) in sync.
+    name: ${{ (github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)) && 'quality' || format('quality (skipped, PR {0})', github.event.action) }}
     if: github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)
     runs-on: ubuntu-latest
     steps:
@@ -71,6 +85,8 @@ jobs:
 
   build:
     needs: quality
+    # Same `name`/`if` pair as `quality` (see the comment there).
+    name: ${{ (github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)) && 'build' || format('build (skipped, PR {0})', github.event.action) }}
     if: github.event.action != 'closed' && (github.event.action != 'edited' || github.event.changes.base != null)
     runs-on: ubuntu-24.04
     steps:
