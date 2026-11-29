@@ -77,7 +77,7 @@ I'm an AI/ML engineer in **Linz, Austria**. I build reliable vision and agentic 
     <td width="50%" valign="top">
       <sub><code>DEVELOPER TOOL · OPEN SOURCE</code></sub>
       <h3>mergeproof</h3>
-      A zero-dependency deterministic merge gate for AI-agent pull requests. It makes 0 LLM calls and returns <code>MERGE</code>, <code>RETRY</code>, or <code>HUMAN</code> against configured merge requirements — for example, flagging edits to existing tests for human review. Try it in the live client-side PR gate playground on the portfolio (0 LLM calls). Passing checks does not guarantee defect-free code.<br><br>
+      A zero-dependency deterministic merge gate for AI-agent pull requests. It makes 0 LLM calls and returns <code>MERGE</code>, <code>RETRY</code>, or <code>HUMAN</code> against configured merge requirements — for example, flagging edits to existing tests for human review. Try it in the illustrative client-side PR gate playground (preset scenarios, 0 LLM calls). Passing checks does not guarantee defect-free code.<br><br>
       <a href="https://ahmed-3m.github.io/?view=full#mergeproof-playground">Interactive playground</a> ·
       <a href="https://github.com/ahmed-3m/mergeproof">Code</a> ·
       <a href="https://github.com/ahmed-3m/mergeproof#quick-start">See example</a> ·
@@ -148,11 +148,11 @@ The model scores an image by how well a class-conditional diffusion model recons
   <tr>
     <td valign="top">
       <b>Languages</b><br>
-      English, German, French, Spanish, and Arabic, with pre-paint theme and <code>lang</code>/<code>dir</code> restoration and a full right-to-left layout for Arabic.
+      English, German, French, Spanish, and Arabic, with pre-paint theme and <code>lang</code>/<code>dir</code> restoration, shareable <code>?lang=</code> links, and a full right-to-left layout for Arabic.
     </td>
     <td valign="top">
       <b>Live pieces</b><br>
-      Dedicated <a href="https://ahmed-3m.github.io/about/">About</a>, <a href="https://ahmed-3m.github.io/research/">Research</a>, <a href="https://ahmed-3m.github.io/blog/">Blog</a>, <a href="https://ahmed-3m.github.io/news/">News</a>, <a href="https://ahmed-3m.github.io/impressum/">Impressum</a>, and <a href="https://ahmed-3m.github.io/privacy/">Privacy</a> routes, an interactive thesis explorer, a live client-side <a href="https://ahmed-3m.github.io/?view=full#mergeproof-playground"><code>mergeproof</code> PR gate playground</a> (0 LLM calls), an interactive 3-scenario illustrative Sihem beta walkthrough on <a href="https://ahmed-3m.github.io/case-studies/sihem/"><code>/case-studies/sihem/</code></a>, a <a href="worker/chat-proxy.js">Cloudflare Worker–proxied</a> chat assistant (Genie) with curated fallback answers, a live AI front-desk voice/avatar call demo, <a href="public/llms.txt"><code>llms.txt</code></a> / <a href="public/llms-full.txt"><code>llms-full.txt</code></a> context files, and a daily agent-curated AI news feed.
+      Dedicated <a href="https://ahmed-3m.github.io/about/">About</a>, <a href="https://ahmed-3m.github.io/research/">Research</a>, <a href="https://ahmed-3m.github.io/blog/">Blog</a>, <a href="https://ahmed-3m.github.io/news/">News</a>, <a href="https://ahmed-3m.github.io/impressum/">Impressum</a>, and <a href="https://ahmed-3m.github.io/privacy/">Privacy</a> routes, an interactive thesis explorer, an illustrative client-side <a href="https://ahmed-3m.github.io/?view=full#mergeproof-playground"><code>mergeproof</code> PR gate playground</a> (preset scenarios, 0 LLM calls), an interactive 3-scenario illustrative Sihem beta walkthrough on <a href="https://ahmed-3m.github.io/case-studies/sihem/"><code>/case-studies/sihem/</code></a>, a <a href="worker/chat-proxy.js">Cloudflare Worker–proxied</a> chat assistant (Genie) with curated fallback answers, a live AI front-desk voice/avatar call demo, <a href="public/llms.txt"><code>llms.txt</code></a> / <a href="public/llms-full.txt"><code>llms-full.txt</code></a> context files, and a daily agent-curated AI news feed with <a href="https://ahmed-3m.github.io/news/feed.xml">RSS</a>.
     </td>
   </tr>
 </table>
