@@ -1,3 +1,4 @@
+import { inkjetContribution } from '@/lib/portfolio-copy'
 import type { TranslationMap } from '@/lib/i18n-config'
 
 export const caseStudyOverview = {
@@ -9,13 +10,7 @@ export const caseStudyOverview = {
       es: 'Los pequeños defectos en patrones impresos sobre componentes de construcción son difíciles de ver. El sistema también debe manejar varios patrones con pocos ejemplos de defectos.',
       ar: 'يصعب رصد العيوب الصغيرة في الأنماط المطبوعة على مكوّنات البناء بالعين. ويجب أن يتعامل نظام الفحص مع أنماط متعددة وأمثلة قليلة على العيوب.',
     },
-    contribution: {
-      en: 'I annotated print images at PROFACTOR and built a two-stage pipeline that first locates printed features, then scores each one for defects.',
-      de: 'Bei PROFACTOR habe ich Druckbilder annotiert und eine zweistufige Pipeline gebaut. Sie lokalisiert gedruckte Merkmale und bewertet sie anschließend auf Fehler.',
-      fr: 'Chez PROFACTOR, j’ai annoté les images et créé une chaîne en deux étapes qui localise les éléments imprimés avant d’évaluer chacun d’eux.',
-      es: 'En PROFACTOR, anoté imágenes y creé un sistema de dos etapas que localiza los elementos impresos y evalúa cada uno en busca de defectos.',
-      ar: 'في PROFACTOR، علّمت صور الطباعة وبنيت نظامًا من مرحلتين يحدد العناصر المطبوعة أولًا، ثم يقيّم كل عنصر بحثًا عن عيوب.',
-    },
+    contribution: inkjetContribution,
     outcome: {
       en: 'The study established a baseline on five held-out folds. The training change that improved the CIFAR-10 experiment yielded no reliable gain on these print samples.',
       de: 'Die Studie ermittelte einen Referenzwert auf fünf zurückgehaltenen Teilmengen. Die Trainingsänderung aus dem CIFAR-10-Versuch brachte bei den Druckproben keinen verlässlichen Gewinn.',

@@ -552,6 +552,7 @@ body {
 
 .stage-panel {
   display: grid;
+  grid-template-areas: "figure description";
   grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
 }
 
@@ -564,6 +565,7 @@ body {
 }
 
 .stage-canvas {
+  grid-area: figure;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -959,6 +961,7 @@ body {
 }
 
 .stage-dossier {
+  grid-area: description;
   min-width: 0;
   border-inline-start: 1px solid var(--stage-glass-hairline);
   padding: 0.65rem 1.05rem;
@@ -2474,12 +2477,13 @@ body {
 
 @media (max-width: 900px) {
   .stage-panel {
+    grid-template-areas: "description" "figure";
     grid-template-columns: minmax(0, 1fr);
   }
 
   .stage-dossier {
     border-inline-start: 0;
-    border-block-start: 1px solid var(--stage-glass-hairline);
+    border-block-end: 1px solid var(--stage-glass-hairline);
   }
 
   .stage-closing-grid {

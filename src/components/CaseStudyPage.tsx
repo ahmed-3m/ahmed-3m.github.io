@@ -39,6 +39,27 @@ const decisions = {
 const OodDemo = dynamic(() => import('./OodDemo'))
 
 const labels = {
+  thesisApproach: {
+    en: "Thesis approach: YOLO and conditional diffusion",
+    de: "Ansatz der Masterarbeit: YOLO und bedingte Diffusion",
+    fr: "Méthode du mémoire : YOLO et diffusion conditionnelle",
+    es: "Método de la tesis: YOLO y difusión condicional",
+    ar: "منهج الرسالة: YOLO والانتشار الشرطي",
+  },
+  inspectionQuestion: {
+    en: "What does a defect look like on your line, and how does your team check for it today?",
+    de: "Wie sieht ein Fehler auf Ihrer Produktionslinie aus und wie prüft Ihr Team ihn heute?",
+    fr: "À quoi ressemble un défaut sur votre ligne et comment votre équipe le repère-t-elle aujourd’hui ?",
+    es: "¿Qué aspecto tiene un defecto en su línea y cómo lo detecta su equipo hoy?",
+    ar: "كيف يبدو العيب على خط الإنتاج لديكم، وكيف يفحصه فريقكم اليوم؟",
+  },
+  discussInspection: {
+    en: "Discuss an inspection project",
+    de: "Ein Prüfprojekt besprechen",
+    fr: "Discuter d’un projet d’inspection",
+    es: "Hablar de un proyecto de inspección",
+    ar: "لنتحدث عن مشروع فحص",
+  },
   back: { en: 'Back to portfolio', de: 'Zurück zum Portfolio', fr: 'Retour au portfolio', es: 'Volver al portfolio', ar: 'العودة إلى البورتفوليو' },
   walkthrough: { en: 'Scenario walkthrough', de: 'Szenario-Walkthrough', fr: 'Parcours de scénarios', es: 'Recorrido de escenarios', ar: 'جولة السيناريوهات' },
   problem: { en: 'Problem', de: 'Problem', fr: 'Problème', es: 'Problema', ar: 'المشكلة' },
@@ -118,7 +139,7 @@ export default function CaseStudyPage({
         </div>
 
         <section className="portfolio-case-section">
-          <h2>{t(labels.approach)}</h2>
+          <h2>{t(track === 'industrial' ? labels.thesisApproach : labels.approach)}</h2>
           <ul className="list-disc space-y-2 ps-5">
             {study.approach.map((item) => <li key={item.en}>{t(item)}</li>)}
           </ul>
@@ -212,6 +233,15 @@ export default function CaseStudyPage({
               ))}
             </ul>
           </section>
+        )}
+
+        {track === 'industrial' && (
+          <div className="portfolio-case-section">
+            <p>{t(labels.inspectionQuestion)}</p>
+            <a className="portfolio-text-link" href="mailto:ahmed.mo.0595@gmail.com">
+              {t(labels.discussInspection)}
+            </a>
+          </div>
         )}
 
         {track === 'cifar' && <OodDemo id="ood-explorer" heading="h2" />}

@@ -29,6 +29,13 @@ const copy = {
     es: 'Abierto a roles de IA/ML, colaboraciones de investigación y alianzas de producto.',
     ar: 'متاح لأدوار الذكاء الاصطناعي، وتعاونات البحث، وشراكات المنتجات.',
   },
+  shopExample: {
+    en: "The Elbostan shop bot answers customer questions about prices, opening hours, and delivery.",
+    de: "Der Chatbot von Elbostan beantwortet Kundenfragen zu Preisen, Öffnungszeiten und Lieferung.",
+    fr: "Le bot de la boutique Elbostan répond aux questions sur les prix, les horaires et la livraison.",
+    es: "El bot de la tienda Elbostan responde a preguntas sobre precios, horarios y entregas.",
+    ar: "يجيب مساعد متجر البستان عن أسئلة العملاء حول الأسعار وساعات العمل والتوصيل.",
+  },
   workPermit: {
     en: 'Based in Linz, Austria · Eligible for Austria’s Rot-Weiß-Rot Karte für Studienabsolventen (no labour-market test).',
     de: 'Standort Linz, Österreich · Berechtigt für die Rot-Weiß-Rot-Karte für Studienabsolventen (ohne Arbeitsmarktprüfung).',
@@ -40,6 +47,12 @@ const copy = {
 
 export default function Contact({ full = false }: { full?: boolean }) {
   const { t } = useI18n()
+
+  const shopExample = (
+    <a className="portfolio-text-link" href="https://github.com/ahmed-3m/Elbostan-Pazar-bot">
+      {t(copy.shopExample)}
+    </a>
+  )
 
   if (full) {
     return (
@@ -56,6 +69,7 @@ export default function Contact({ full = false }: { full?: boolean }) {
           <p className="cd-contact-sub" style={{ marginBottom: 8 }}>{t(copy.sub)}</p>
           <p className="mb-9 text-sm text-[var(--cd-fg3)]">{t(copy.workPermit)}</p>
 
+          <p className="mb-4">{shopExample}</p>
           <div className="cd-contact-links">
             {socials.map((social) => (
               <a key={social.href} href={social.href} target="_blank" rel="noopener noreferrer" className="cd-contact-link">
@@ -81,6 +95,7 @@ export default function Contact({ full = false }: { full?: boolean }) {
         <div>
           <h2 id="portfolio-contact-title">{t(copy.title)}</h2>
           <p className="portfolio-contact-sub">{t(copy.sub)}</p>
+          <p className="mt-2">{shopExample}</p>
           <p className="mt-1.5 max-w-[56ch] text-sm leading-snug text-[var(--cd-fg3)]">{t(copy.workPermit)}</p>
         </div>
         <a href="mailto:ahmed.mo.0595@gmail.com" className="portfolio-contact-email">

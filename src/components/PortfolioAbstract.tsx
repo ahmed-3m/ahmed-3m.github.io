@@ -3,14 +3,12 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, ArrowUpRight, Layers, Terminal, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Terminal, X } from 'lucide-react'
 import { QUALIFIERS } from '@/lib/claims'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { getAllBlogPostsMeta } from '@/lib/blog-posts-meta'
 import { BENCHMARK_DATASETS, INKJET_OVERALL_SWEEP } from '@/lib/ood-explorer-data'
 import { diffusionExplorerHref, focusPillars, portfolioCopy as copy, selectedWork } from '@/lib/portfolio-copy'
-import { usePortfolioView } from '@/lib/portfolio-view'
-import FrontDeskButton from '@/components/FrontDeskButton'
 import MergeproofDemo from '@/components/MergeproofDemo'
 
 const gateCopy = {
@@ -176,9 +174,7 @@ const latestWritingCopy = {
 export default function PortfolioAbstract() {
   const { lang, t } = useI18n()
   const latestPosts = getAllBlogPostsMeta(lang).slice(0, 3)
-  const { setView } = usePortfolioView()
-  const [activeTab, setActiveTab] = useState<(typeof focusPillars)[number]['id']>('diffusion-ood')
-  const [hasVisitedInkjet, setHasVisitedInkjet] = useState(false)
+  const [activeTab, setActiveTab] = useState<(typeof focusPillars)[number]['id']>(focusPillars[0].id)
   const [diffusionView, setDiffusionView] = useState<'histogram' | 'diagram'>('histogram')
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const specimenDialog = useRef<HTMLDialogElement>(null)
@@ -193,11 +189,6 @@ export default function PortfolioAbstract() {
   const yMax = Math.max(...hist.id_pct, ...hist.ood_pct)
   const tauX = HIST_PAD_X + ((ds.tauTpr95 - hist.lo) / (hist.hi - hist.lo)) * (HIST_W - HIST_PAD_X * 2)
   const inkjet = INKJET_OVERALL_SWEEP['0.0']
-
-  const activateTab = (id: typeof activeTab) => {
-    setActiveTab(id)
-    if (id === 'inkjet-ood') setHasVisitedInkjet(true)
-  }
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const count = focusPillars.length
@@ -217,7 +208,7 @@ export default function PortfolioAbstract() {
     if (nextIndex === null) return
     event.preventDefault()
     const nextPillar = focusPillars[nextIndex]
-    activateTab(nextPillar.id)
+    setActiveTab(nextPillar.id)
     tabRefs.current[nextIndex]?.focus()
   }
 
@@ -246,22 +237,9 @@ export default function PortfolioAbstract() {
           <a className="stage-cta-cv" href="/cv.pdf">
             {t(copy.cv)}
           </a>
-          <button
-            type="button"
-            className="stage-cta-full"
-            onClick={() => {
-              setView('full')
-              window.scrollTo({ top: 0 })
-            }}
-          >
-            <Layers size={16} strokeWidth={2.2} aria-hidden="true" />
-            <span>{t(copy.fullPortfolio)}</span>
-            <ArrowRight size={16} strokeWidth={2.2} className="stage-cta-arrow rtl:rotate-180" aria-hidden="true" />
-          </button>
           <Link className="stage-cta-contact" href="#contact">
             {t(copy.contact)}
           </Link>
-          <FrontDeskButton variant="link" compact className="stage-cta-contact" />
         </div>
 
         <div className="stage-telemetry-ribbon">
@@ -281,6 +259,14 @@ export default function PortfolioAbstract() {
           <h2 id="portfolio-work-title">{t(copy.work)}</h2>
         </div>
 
+        <ul className="mb-3 flex flex-wrap gap-x-5 gap-y-1">
+          {selectedWork.map((work) => (
+            <li key={work.slug}>
+              <Link className="portfolio-text-link" href={work.href}>{t(work.title)}</Link>
+            </li>
+          ))}
+        </ul>
+
         <div className="stage-theater">
           <div role="tablist" aria-label={t(copy.stageTablistAria)} className="stage-rail">
             {focusPillars.map((pillar, index) => {
@@ -298,7 +284,7 @@ export default function PortfolioAbstract() {
                   aria-controls={`stage-panel-${pillar.id}`}
                   tabIndex={isSelected ? 0 : -1}
                   className={`stage-rail-btn${isSelected ? ' is-active' : ''}`}
-                  onClick={() => activateTab(pillar.id)}
+                  onClick={() => setActiveTab(pillar.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
                   <span className="stage-rail-head">
@@ -333,6 +319,50 @@ export default function PortfolioAbstract() {
                 hidden={!isSelected}
                 className="stage-panel"
               >
+                <div className="stage-dossier">
+                  <h3>{t(work.title)}</h3>
+                  <p className="stage-dossier-meta">{t(work.context)}</p>
+
+                  <p className="stage-dossier-summary">{t(work.summary)}</p>
+
+                  <div className="stage-dossier-kpi">
+                    <strong className="stage-dossier-num">
+                      <bdi dir="ltr">{t(pillar.metricValue)}</bdi>
+                    </strong>
+                    <p className="stage-dossier-qual">{t(pillar.metricSub)}</p>
+                  </div>
+
+                  <div className="cd-proj-tags">
+                    {work.tags.map((tag) => {
+                      const isStringTag = typeof tag === 'string'
+                      return (
+                        <span
+                          key={isStringTag ? tag : tag.en}
+                          className={isStringTag ? 'cd-proj-tag' : 'cd-proj-tag stage-tag--prose'}
+                        >
+                          {isStringTag ? tag : t(tag)}
+                        </span>
+                      )
+                    })}
+                  </div>
+
+                  <div className="stage-dossier-actions">
+                    <Link className="portfolio-text-link" href={work.href}>
+                      <span>{t(work.link)}</span>
+                      <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
+                    </Link>
+                    {pillar.id !== 'sihem' && (
+                      <Link className="portfolio-text-link" href={`${work.href}#evaluation`}>{t(copy.seeEvaluation)}</Link>
+                    )}
+                    {pillar.id === 'diffusion-ood' && (
+                      <Link className="portfolio-text-link" href={diffusionExplorerHref}>
+                        <span>{t(copy.explorer)}</span>
+                        <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
                 <div className="stage-canvas">
                   {pillar.id === 'diffusion-ood' && (
                     <>
@@ -423,7 +453,7 @@ export default function PortfolioAbstract() {
                     </>
                   )}
 
-                  {pillar.id === 'inkjet-ood' && hasVisitedInkjet && (
+                  {pillar.id === 'inkjet-ood' && (
                     <>
                       <div className="stage-canvas-head">
                         <p className="stage-canvas-cap">{t(copy.inkjetCaption)}</p>
@@ -584,47 +614,6 @@ export default function PortfolioAbstract() {
                       </dl>
                     </>
                   )}
-                </div>
-
-                <div className="stage-dossier">
-                  <h3>{t(work.title)}</h3>
-                  <p className="stage-dossier-meta">{t(work.context)}</p>
-
-                  <div className="stage-dossier-kpi">
-                    <strong className="stage-dossier-num">
-                      <bdi dir="ltr">{t(pillar.metricValue)}</bdi>
-                    </strong>
-                    <p className="stage-dossier-qual">{t(pillar.metricSub)}</p>
-                  </div>
-
-                  <p className="stage-dossier-summary">{t(work.summary)}</p>
-
-                  <div className="cd-proj-tags">
-                    {work.tags.map((tag) => {
-                      const isStringTag = typeof tag === 'string'
-                      return (
-                        <span
-                          key={isStringTag ? tag : tag.en}
-                          className={isStringTag ? 'cd-proj-tag' : 'cd-proj-tag stage-tag--prose'}
-                        >
-                          {isStringTag ? tag : t(tag)}
-                        </span>
-                      )
-                    })}
-                  </div>
-
-                  <div className="stage-dossier-actions">
-                    <Link className="portfolio-text-link" href={work.href}>
-                      <span>{t(work.link)}</span>
-                      <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
-                    </Link>
-                    {pillar.id === 'diffusion-ood' && (
-                      <Link className="portfolio-text-link" href={diffusionExplorerHref}>
-                        <span>{t(copy.explorer)}</span>
-                        <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
-                      </Link>
-                    )}
-                  </div>
                 </div>
               </div>
             )
