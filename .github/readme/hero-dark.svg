@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="t d">
   <title id="t">Ahmed Mohammed — AI/ML Engineer, Linz</title>
-  <desc id="d">Industrial computer vision, diffusion and OOD research, production AI systems. M.Sc. AI, JKU Linz. Panel: inspecting inkjet prints at PROFACTOR with two approaches, a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model: 0.8673 ± 0.0230 AUROC on the public FTI_Zer0P dataset (5-fold CV, λ = 0 baseline). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean).</desc>
+  <desc id="d">AI/ML Engineer. Industrial CV, Diffusion OOD, Production AI. M.Sc. AI, JKU Linz. Panel: inspecting inkjet prints at PROFACTOR with two approaches, a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model: 0.8673 ± 0.0230 AUROC on the public FTI_Zer0P dataset (5-fold CV, λ = 0 baseline). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean).</desc>
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M32 0H0V32" fill="none" stroke="#e8eaf0" stroke-opacity="0.035" stroke-width="1"/>
@@ -33,11 +33,8 @@
 
   <!-- titles -->
   <rect x="64" y="332" width="3" height="82" rx="1.5" fill="#00d4ff"/>
-  <text font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="500" fill="#a8b2c4">
-    <tspan x="84" y="352">Industrial Computer Vision</tspan>
-    <tspan x="84" y="380">Diffusion &amp; OOD Research</tspan>
-    <tspan x="84" y="408">Production AI Systems</tspan>
-  </text>
+  <text x="84" y="362" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="26" font-weight="600" fill="#00d4ff">AI/ML Engineer</text>
+  <text x="84" y="398" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#a8b2c4">Industrial CV / Diffusion OOD / Production AI</text>
 
   <!-- inspection panel -->
   <rect x="704" y="48" width="528" height="372" rx="16" fill="#0e1117" stroke="#1c2030"/>
