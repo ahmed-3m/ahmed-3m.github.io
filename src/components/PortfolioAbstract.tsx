@@ -529,7 +529,10 @@ export default function PortfolioAbstract() {
 
                       <dl className="stage-telemetry-grid">
                         <div className="stage-telemetry-cell">
-                          <dt><bdi dir="ltr">AUROC</bdi></dt>
+                          <dt>
+                            <bdi dir="ltr">AUROC</bdi>
+                            <span className="stage-telemetry-qual"> · {t(QUALIFIERS.fiveFoldCv.text)}</span>
+                          </dt>
                           <dd><bdi dir="ltr">{`${inkjet.aurocMean.toFixed(4)} ± ${inkjet.aurocStd.toFixed(4)}`}</bdi></dd>
                         </div>
                         <div className="stage-telemetry-cell">
