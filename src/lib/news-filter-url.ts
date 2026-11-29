@@ -42,8 +42,9 @@ export function parseNewsFilterSearch(search: string): NewsFilterState {
   return { filter, selectedTags, selectedSource, searchQuery }
 }
 
-export function serializeNewsFilterSearch(state: NewsFilterState): string {
-  const params = new URLSearchParams()
+export function serializeNewsFilterSearch(state: NewsFilterState, currentSearch = ''): string {
+  const params = new URLSearchParams(currentSearch)
+  for (const key of ['category', 'tag', 'source', 'q']) params.delete(key)
   if (state.filter !== 'all') params.set('category', state.filter)
   if (state.selectedTags.length > 0) params.set('tag', state.selectedTags.join(','))
   if (state.selectedSource !== 'all') params.set('source', state.selectedSource)

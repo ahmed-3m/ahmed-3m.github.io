@@ -18,6 +18,17 @@ describe('news permalink helpers', () => {
     )
   })
 
+  it('puts the shared locale before the article fragment', () => {
+    assert.equal(
+      buildNewsPermalink('openai-agent-sdk-2026', 'ar'),
+      'https://ahmed-3m.github.io/news/?lang=ar#openai-agent-sdk-2026',
+    )
+    assert.equal(
+      buildNewsPermalink('id with space', 'en'),
+      'https://ahmed-3m.github.io/news/?lang=en#id%20with%20space',
+    )
+  })
+
   it('parses valid hashes and ignores empty or malformed ones', () => {
     assert.equal(parseNewsHashTarget('#my-news-id'), 'my-news-id')
     assert.equal(parseNewsHashTarget('my-news-id'), 'my-news-id')

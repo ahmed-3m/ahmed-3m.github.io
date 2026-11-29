@@ -31,8 +31,8 @@ I'm an AI/ML engineer in **Linz, Austria**. I build reliable vision and agentic 
 
 | When | Role | Where |
 | :--- | :--- | :--- |
-| May 2026 – present | **Solo developer & project lead** for Sihem, a planning and daily-routine assistant | tech2b incubator, Linz |
-| May 2026 – present | **Freelance AI consultant** for small and medium-sized businesses, covering AI integration, workflow automation, and LLM applications | Remote |
+| May 2026 – present | **Independent developer (side project)** for Sihem, a planning and daily-routine assistant | tech2b incubator, Linz |
+| May 2026 – present | **Freelance AI developer & consultant (LLMs & agents)** for small and medium-sized businesses, covering AI integration, workflow automation, and LLM applications | Remote |
 | Jul 2026 | **M.Sc. thesis submitted** on diffusion-based OOD detection for inkjet print quality control | Johannes Kepler University Linz |
 | Apr – Nov 2024 | **Machine vision research contract** on the Zer0P project. Built a two-stage pipeline for inspecting experimental inkjet prints. | PROFACTOR GmbH, Steyr (remote) |
 | Aug – Oct 2023 | **AI research intern**: RNN/CNN models for EEG motor-imagery classification | Karunya Institute of Technology and Sciences, India |

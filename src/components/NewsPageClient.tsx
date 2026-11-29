@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, Calendar, Check, Link2, Rss, Search, X } from 'lucide-react'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
-import { languageLocale } from '@/lib/i18n-config'
+import { languageLocale, parseQueryLanguage } from '@/lib/i18n-config'
+import { readHistoryStateForUpdate } from '@/lib/history-state'
 import {
   canonicalizeNewsFilterSearch,
   parseNewsFilterSearch,
@@ -171,8 +172,7 @@ export default function NewsPageClient() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const [hydratedUrl, setHydratedUrl] = useState(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
-  const hydratedRef = useRef(false)
-  const lastWrittenSearchRef = useRef<string | null>(null)
+  const lastFilterSearchRef = useRef<string | null>(null)
   const pendingHashScrollRef = useRef<string | null>(null)
   const copyTimerRef = useRef<number | null>(null)
   const locale = languageLocale[lang]
@@ -181,18 +181,14 @@ export default function NewsPageClient() {
 
   const syncFiltersFromSearch = useCallback((rawSearch: string) => {
     const incomingCanonical = canonicalizeNewsFilterSearch(rawSearch)
-    if (hydratedRef.current && lastWrittenSearchRef.current === incomingCanonical) {
-      lastWrittenSearchRef.current = null
-      return
-    }
-    lastWrittenSearchRef.current = null
+    if (lastFilterSearchRef.current === incomingCanonical) return
+    lastFilterSearchRef.current = incomingCanonical
     const parsed = parseNewsFilterSearch(rawSearch)
     setFilter(parsed.filter)
     setSelectedTags(parsed.selectedTags)
     setSelectedSource(parsed.selectedSource)
     setSearchQuery(parsed.searchQuery)
     setVisibleCount(PAGE_SIZE)
-    hydratedRef.current = true
     setHydratedUrl(true)
   }, [])
 
@@ -209,22 +205,13 @@ export default function NewsPageClient() {
   // Keep URL query params in sync via replaceState so Back always returns home in one click.
   useEffect(() => {
     if (!hydratedUrl || typeof window === 'undefined') return
-    const nextSearch = serializeNewsFilterSearch({
-      filter,
-      selectedTags,
-      selectedSource,
-      searchQuery,
-    })
+    const state = { filter, selectedTags, selectedSource, searchQuery }
+    const nextSearch = serializeNewsFilterSearch(state, window.location.search)
     const nextHref = `${window.location.pathname}${nextSearch}${window.location.hash}`
     const currentHref = `${window.location.pathname}${window.location.search}${window.location.hash}`
     if (nextHref !== currentHref) {
-      lastWrittenSearchRef.current = nextSearch
-      // When Next.js's `replaceState` wrapper is active, pass `null` rather than
-      // `window.history.state` (which carries `__NA: true`) so the wrapper copies
-      // its internal tree automatically AND updates `useSearchParams()`.
-      const isPatchedByNext =
-        typeof History !== 'undefined' && window.history.replaceState !== History.prototype.replaceState
-      window.history.replaceState(isPatchedByNext ? null : window.history.state, '', nextHref)
+      lastFilterSearchRef.current = serializeNewsFilterSearch(state)
+      window.history.replaceState(readHistoryStateForUpdate(), '', nextHref)
     }
   }, [hydratedUrl, filter, selectedTags, selectedSource, searchQuery])
 
@@ -297,7 +284,7 @@ export default function NewsPageClient() {
   }, [visibleItems])
 
   const handleCopyLink = useCallback(async (id: string) => {
-    const permalink = buildNewsPermalink(id)
+    const permalink = buildNewsPermalink(id, parseQueryLanguage(window.location.search))
     let copied = false
     try {
       if (navigator.clipboard?.writeText) {

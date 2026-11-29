@@ -94,7 +94,7 @@ that the streamed reply is shown. Error handling for each code is covered in `te
 
 The owner does these steps. An agent never handles keys or deploys the Worker.
 
-**Before the first deploy (after PR 2 merges, and before PR 3 merges, so that `main` holds PR 2's Worker):**
+**Before the first deploy (PR 2's Worker).** PR 3 (#319) merged before this deploy, so deploy from commit `712d35e`, the last `main` commit without PR 3's Worker, not from `main`:
 1. Create separate Z.ai and Groq keys, with spend limits where the provider offers them.
 2. Check the Z.ai Coding Plan terms for serving a public website, and whether Groq billing is on.
 3. From `worker/`, set the keys with `npx wrangler secret put ZAI_API_KEY` and

@@ -1,8 +1,11 @@
+import { LANGUAGE_QUERY_PARAM, type Language } from './i18n-config'
+
 export const NEWS_BASE_URL = 'https://ahmed-3m.github.io/news/'
 
-/** Build the canonical deep-link URL for a single item on /news/. */
-export function buildNewsPermalink(id: string): string {
-  return `${NEWS_BASE_URL}#${encodeURIComponent(id)}`
+/** Link to a single item, preserving an explicit locale when provided. */
+export function buildNewsPermalink(id: string, language?: Language | null): string {
+  const query = language ? `?${LANGUAGE_QUERY_PARAM}=${language}` : ''
+  return `${NEWS_BASE_URL}${query}#${encodeURIComponent(id)}`
 }
 
 /** Decode a URL hash (e.g. "#my-item-id") into a trimmed item id, or null. */
