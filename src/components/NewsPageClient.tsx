@@ -126,13 +126,6 @@ const copy = {
   rssFeed: { en: 'RSS feed', de: 'RSS-Feed', fr: 'Flux RSS', es: 'Feed RSS', ar: 'خلاصة RSS' },
   copyLink: { en: 'Copy link', de: 'Link kopieren', fr: 'Copier le lien', es: 'Copiar enlace', ar: 'نسخ الرابط' },
   copiedLink: { en: 'Copied', de: 'Kopiert', fr: 'Copié', es: 'Copiado', ar: 'تم النسخ' },
-  copyLinkAria: {
-    en: 'Copy permalink to this take',
-    de: 'Direktlink zu dieser Einordnung kopieren',
-    fr: 'Copier le lien direct vers cette analyse',
-    es: 'Copiar enlace directo a este análisis',
-    ar: 'نسخ الرابط المباشر لهذا التعليق',
-  },
   showMore: {
     en: 'Show more ({count} remaining)',
     de: 'Mehr anzeigen ({count} weitere)',
@@ -636,7 +629,7 @@ export default function NewsPageClient() {
                         onClick={() => {
                           void handleCopyLink(item.id)
                         }}
-                        aria-label={`${t(copy.copyLinkAria)}: ${item.headline}`}
+                        aria-label={`${t(copy.copyLink)}: ${item.headline}`}
                         className="inline-flex items-center gap-1 text-sm text-[var(--cd-fg3)] transition-colors hover:text-[var(--cd-accent)]"
                       >
                         {copiedId === item.id ? (

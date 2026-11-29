@@ -19,7 +19,7 @@ export async function GET() {
         .map((tag) => `<category>${escapeXml(tag)}</category>`)
         .join('\n      ')
       const permalink = `${baseUrl}/news/#${encodeURIComponent(item.id)}`
-      const summary = `[${item.source} · ${categoryLabel}] ${item.take} — Take & feed: ${permalink}`
+      const summary = `[${escapeXml(item.source)} · ${escapeXml(categoryLabel)}] ${escapeXml(item.take)} — <a href="${escapeXml(permalink)}">Take &amp; feed</a>`
       return `
     <item>
       <title>${wrapCdata(item.headline)}</title>
