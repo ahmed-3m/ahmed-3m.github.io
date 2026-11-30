@@ -141,6 +141,40 @@ jobs:
             --exclude=.github \
             .
 
+      # Optional: add files from a private repo to the Pages artifact without committing
+      # them here. The repo (and with it the URL path) comes from a secret, so it never
+      # appears in this public file or in the logs. Skipped for PRs and when the secrets
+      # are not set; a fetch failure only warns, so the portfolio itself always deploys.
+      - name: Add private extras
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          EXTRAS_REPO: ${{ secrets.PRIVATE_EXTRAS_REPO }}
+          EXTRAS_TOKEN: ${{ secrets.PRIVATE_EXTRAS_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${EXTRAS_REPO:-}" ] || [ -z "${EXTRAS_TOKEN:-}" ]; then
+            echo "Private extras not configured; skipping."
+            exit 0
+          fi
+          name="${EXTRAS_REPO##*/}"
+          echo "::add-mask::${name}"
+          work="$(mktemp -d)"
+          if ! git clone --quiet --depth 1 \
+            "https://x-access-token:${EXTRAS_TOKEN}@github.com/${EXTRAS_REPO}.git" \
+            "$work/src" > /dev/null 2>&1; then
+            echo "::warning::Private extras could not be fetched; deploying without them."
+            rm -rf "$work"
+            exit 0
+          fi
+          mkdir -p "$work/stage/${name}"
+          git -C "$work/src" archive --format=tar HEAD | tar -x -C "$work/stage/${name}"
+          rm -f "$work/stage/${name}/start.bat" "$work/stage/${name}/.gitignore"
+          tar --append --file "$RUNNER_TEMP/github-pages.tar" \
+            --directory "$work/stage" "./${name}"
+          rm -rf "$work"
+          echo "Private extras added."
+
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
