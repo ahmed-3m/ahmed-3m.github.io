@@ -145,12 +145,18 @@ jobs:
       # them here. The repo (and with it the URL path) comes from a secret, so it never
       # appears in this public file or in the logs. Skipped for PRs and when the secrets
       # are not set; a fetch failure only warns, so the portfolio itself always deploys.
+      # Optional settings for the extras (PRIVATE_EXTRAS_VAULT) are published only encrypted:
+      # vault.json is AES-256-GCM with a key derived from PRIVATE_EXTRAS_VAULT_PASSPHRASE
+      # (PBKDF2-SHA256, 600k rounds, random salt), and the extras decrypt it in the browser
+      # after the passphrase is typed. Neither value is ever written in plain text.
       - name: Add private extras
         if: github.event_name != 'pull_request'
         shell: bash
         env:
           EXTRAS_REPO: ${{ secrets.PRIVATE_EXTRAS_REPO }}
           EXTRAS_TOKEN: ${{ secrets.PRIVATE_EXTRAS_TOKEN }}
+          EXTRAS_VAULT: ${{ secrets.PRIVATE_EXTRAS_VAULT }}
+          EXTRAS_VAULT_PASSPHRASE: ${{ secrets.PRIVATE_EXTRAS_VAULT_PASSPHRASE }}
         run: |
           set -euo pipefail
           if [ -z "${EXTRAS_REPO:-}" ] || [ -z "${EXTRAS_TOKEN:-}" ]; then
@@ -170,6 +176,26 @@ jobs:
           mkdir -p "$work/stage/${name}"
           git -C "$work/src" archive --format=tar HEAD | tar -x -C "$work/stage/${name}"
           rm -f "$work/stage/${name}/start.bat" "$work/stage/${name}/.gitignore"
+          if [ -n "${EXTRAS_VAULT:-}" ] && [ -n "${EXTRAS_VAULT_PASSPHRASE:-}" ]; then
+            if [ "${#EXTRAS_VAULT_PASSPHRASE}" -lt 20 ]; then
+              echo "::warning::Encrypted extras settings skipped: the passphrase must be at least 20 characters."
+            elif node - > "$work/vault.tmp" 2> /dev/null <<'JS'
+          const c = require('node:crypto');
+          const salt = c.randomBytes(16), iv = c.randomBytes(12), iter = 600000;
+          const pass = process.env.EXTRAS_VAULT_PASSPHRASE.normalize('NFC').trim();
+          const key = c.pbkdf2Sync(pass, salt, iter, 32, 'sha256');
+          const ci = c.createCipheriv('aes-256-gcm', key, iv);
+          const ct = Buffer.concat([ci.update(process.env.EXTRAS_VAULT, 'utf8'), ci.final(), ci.getAuthTag()]);
+          const b = (x) => x.toString('base64');
+          process.stdout.write(JSON.stringify({ v: 1, kdf: 'PBKDF2-SHA256', iter, salt: b(salt), iv: b(iv), ct: b(ct) }));
+          JS
+            then
+              mv "$work/vault.tmp" "$work/stage/${name}/vault.json"
+              echo "Encrypted extras settings added."
+            else
+              echo "::warning::Encrypted extras settings could not be created; deploying without them."
+            fi
+          fi
           tar --append --file "$RUNNER_TEMP/github-pages.tar" \
             --directory "$work/stage" "./${name}"
           rm -rf "$work"
