@@ -177,24 +177,30 @@ jobs:
           git -C "$work/src" archive --format=tar HEAD | tar -x -C "$work/stage/${name}"
           rm -f "$work/stage/${name}/start.bat" "$work/stage/${name}/.gitignore"
           if [ -n "${EXTRAS_VAULT:-}" ] && [ -n "${EXTRAS_VAULT_PASSPHRASE:-}" ]; then
-            if [ "${#EXTRAS_VAULT_PASSPHRASE}" -lt 20 ]; then
-              echo "::warning::Encrypted extras settings skipped: the passphrase must be at least 20 characters."
-            elif node - > "$work/vault.tmp" 2> /dev/null <<'JS'
+            # The length rule applies to the passphrase as it is used for the key
+            # (NFC, without spaces or line breaks at the ends), so padding can't
+            # hide a short one. Exit code 64 = too short.
+            vault_status=0
+            node - > "$work/vault.tmp" 2> /dev/null <<'JS' || vault_status=$?
           const c = require('node:crypto');
-          const salt = c.randomBytes(16), iv = c.randomBytes(12), iter = 600000;
           const pass = process.env.EXTRAS_VAULT_PASSPHRASE.normalize('NFC').trim();
+          if ([...pass].length < 20) process.exit(64);
+          const salt = c.randomBytes(16), iv = c.randomBytes(12), iter = 600000;
           const key = c.pbkdf2Sync(pass, salt, iter, 32, 'sha256');
           const ci = c.createCipheriv('aes-256-gcm', key, iv);
           const ct = Buffer.concat([ci.update(process.env.EXTRAS_VAULT, 'utf8'), ci.final(), ci.getAuthTag()]);
           const b = (x) => x.toString('base64');
           process.stdout.write(JSON.stringify({ v: 1, kdf: 'PBKDF2-SHA256', iter, salt: b(salt), iv: b(iv), ct: b(ct) }));
           JS
-            then
+            if [ "$vault_status" -eq 0 ]; then
               mv "$work/vault.tmp" "$work/stage/${name}/vault.json"
               echo "Encrypted extras settings added."
+            elif [ "$vault_status" -eq 64 ]; then
+              echo "::warning::Encrypted extras settings skipped: the passphrase must be at least 20 characters, not counting spaces at the start or end."
             else
               echo "::warning::Encrypted extras settings could not be created; deploying without them."
             fi
+            rm -f "$work/vault.tmp"
           fi
           tar --append --file "$RUNNER_TEMP/github-pages.tar" \
             --directory "$work/stage" "./${name}"
