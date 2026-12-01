@@ -45,13 +45,6 @@ const copy = {
     es: 'Sistemas de IA en producción',
     ar: 'أنظمة ذكاء اصطناعي إنتاجية',
   },
-  body: {
-    en: 'AI/ML engineer building reliable vision and agentic AI systems by pairing probabilistic models with deterministic guardrails—across print inspection, diffusion OOD detection, and LLM/agent tooling.',
-    de: 'AI/ML Engineer für zuverlässige Bildverarbeitungs- und agentische KI-Systeme, die probabilistische Modelle mit deterministischen Guardrails verbinden – von Druckprüfung und Diffusions-OOD-Erkennung bis zu LLM- und Agent-Tooling.',
-    fr: 'Ingénieur IA/ML, je conçois des systèmes fiables de vision et d’IA agentique associant modèles probabilistes et garde-fous déterministes, entre inspection d’impression, détection OOD par diffusion et outillage LLM/agents.',
-    es: 'Ingeniero de IA/ML que construye sistemas fiables de visión e IA agéntica combinando modelos probabilísticos con controles deterministas, desde inspección de impresión y detección OOD por difusión hasta herramientas para LLM y agentes.',
-    ar: 'مهندس ذكاء اصطناعي وتعلّم آلي أبني أنظمة موثوقة للرؤية والذكاء الاصطناعي الوكيلي، أجمع فيها بين النماذج الاحتمالية والضوابط الحتمية من فحص الطباعة وكشف \u2066OOD\u2069 بالانتشار إلى أدوات \u2066LLM\u2069 والوكلاء.',
-  },
   viewWork: { en: 'View work', de: 'Arbeiten ansehen', fr: 'Voir les projets', es: 'Ver trabajos', ar: 'عرض الأعمال' },
   sections: { en: 'Portfolio sections', de: 'Portfolio-Bereiche', fr: 'Sections du portfolio', es: 'Secciones del portafolio', ar: 'أقسام الملف الشخصي' },
   experience: { en: 'Experience', de: 'Erfahrung', fr: 'Expérience', es: 'Experiencia', ar: 'الخبرة' },
@@ -109,7 +102,7 @@ export default function Hero() {
               <span>{t(copy.title2)}</span>
               <span>{t(copy.title3)}</span>
             </div>
-            <p className="cd-hero-body" data-speakable>{t(copy.body)}</p>
+            <p className="cd-hero-body" data-speakable>{t(portfolioCopy.lede)}</p>
             <div className="cd-hero-ctas">
               <a href="#projects" className="cd-btn-primary cd-hero-work">{t(copy.viewWork)} <span className="inline-block rtl:rotate-180" aria-hidden="true">&rarr;</span></a>
               <RequestCvButton />

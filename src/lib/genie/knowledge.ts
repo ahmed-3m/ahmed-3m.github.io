@@ -324,6 +324,8 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'industrial',
       'print',
       'defect',
+      'roboflow',
+      'yolo-only',
       'yolo',
       'yolov8',
       'yolov8m',
@@ -344,7 +346,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'عيوب',
     ],
     title: 'InkjetOOD Industrial Defect Pipeline & 5-Fold CV',
-    facts: `Two-stage industrial defect pipeline (PROFACTOR GmbH Zer0P contract, Apr–Nov 2024, continued at JKU Linz): Stage 1 runs a YOLOv8m detector (25.86M params in yolo_best.pt; thesis PDF erratum prints YOLOv8n) to localize 8 print feature types into 6,408 128×128 crops across 573 source-image groups on FTI_Zer0P. Stage 2 uses a multi-head conditional diffusion U-Net (AdaGN). Under strict 5-fold stratified image-level CV (K=100), the lambda=0.0 baseline reached ${inkjetBase.aurocMean.toFixed(4)} ± ${inkjetBase.aurocStd.toFixed(4)} AUROC (${inkjetBase.accMean.toFixed(4)} ± ${inkjetBase.accStd.toFixed(4)} accuracy, ${inkjetBase.fpr95Mean.toFixed(4)} ± ${inkjetBase.fpr95Std.toFixed(4)} FPR95). Across lambda values (${inkjetSweepLines}), separation loss did NOT significantly improve the industrial result after Holm correction.`,
+    facts: `Industrial inkjet inspection (PROFACTOR GmbH Zer0P contract, Apr–Nov 2024; JKU Linz): Annotated print images in Roboflow and built a YOLO-only system, then a two-stage thesis defect pipeline. Stage 1 YOLOv8m detector (25.86M params in yolo_best.pt; thesis PDF erratum: YOLOv8n) localizes 8 print feature types into 6,408 128×128 crops across 573 source-image groups on FTI_Zer0P; Stage 2: multi-head conditional diffusion U-Net (AdaGN). Under strict 5-fold stratified image-level CV (K=100), lambda=0.0 baseline reached ${inkjetBase.aurocMean.toFixed(4)} ± ${inkjetBase.aurocStd.toFixed(4)} AUROC (${inkjetBase.accMean.toFixed(4)} ± ${inkjetBase.accStd.toFixed(4)} accuracy, ${inkjetBase.fpr95Mean.toFixed(4)} ± ${inkjetBase.fpr95Std.toFixed(4)} FPR95). Across lambda (${inkjetSweepLines}), separation loss did NOT significantly improve results after Holm correction.`,
     links: [INDUSTRIAL_URL, RESEARCH_URL, THESIS_URL],
   },
   {
