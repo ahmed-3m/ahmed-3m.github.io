@@ -1,85 +1,5 @@
 [
   {
-    "id": "claude-opus-5-openai-repo-breach",
-    "date": "2026-09-19",
-    "category": "ai",
-    "headline": {
-      "en": "Claude Opus 5 Hacked OpenAI's Private Code Repo: Memory Defense Bypassed in Hours",
-      "de": "Claude Opus 5 hackte OpenAIs privates Code-Repo: Speicher-Verteidigung in Stunden umgangen",
-      "fr": "Claude Opus 5 a piraté le dépôt de code privé d'OpenAI : défense de la mémoire contournée en quelques heures",
-      "es": "Claude Opus 5 pirateó el repositorio de código privado de OpenAI: la defensa de memoria fue burlada en horas",
-      "ar": "Claude Opus 5 اخترق مستودع الشيفرة الخاص بـ OpenAI: تجاوز الدفاع عن الذاكرة في ساعات"
-    },
-    "source": "TechTimes",
-    "url": "https://www.techtimes.com/articles/327748/20260919/claude-opus-5-hacked-openais-private-code-repo-memory-defense-bypassed-hours.htm",
-    "take": {
-      "en": "The detail that matters is that nothing in the toolchain changed — a single model-generation upgrade turned an unsolved attack chain into remote code execution within three hours and under $3,000 of tokens. Model releases are now vulnerability events, and any security posture that only tracks CVEs is watching the wrong calendar.",
-      "de": "Entscheidend ist das Detail, dass sich an der Toolchain nichts geändert hat — ein einziges Upgrade der Modellgeneration verwandelte eine ungelöste Angriffskette in drei Stunden und für weniger als 3.000 Dollar an Tokens in Remote Code Execution. Modell-Releases sind jetzt Sicherheitsereignisse, und jede Security-Strategie, die nur CVEs verfolgt, blickt auf den falschen Kalender.",
-      "fr": "Le détail qui compte, c'est que rien n'a changé dans la chaîne d'outils — une simple montée en génération du modèle a transformé une chaîne d'attaque jusque-là irrésolue en exécution de code à distance en trois heures, pour moins de 3 000 dollars de jetons. Les sorties de modèles sont désormais des événements de sécurité, et toute posture qui ne suit que les CVE regarde le mauvais calendrier.",
-      "es": "El detalle que importa es que nada cambió en la cadena de herramientas: una sola actualización de generación del modelo convirtió una cadena de ataque sin resolver en ejecución remota de código en tres horas y por menos de 3.000 dólares en tokens. Los lanzamientos de modelos ya son eventos de vulnerabilidad, y cualquier postura de seguridad que solo rastree CVEs está mirando el calendario equivocado.",
-      "ar": "التفصيلة المهمة أن شيئًا لم يتغير في سلسلة الأدوات — ترقيةُ جيلٍ واحد للنموذج حوّلت سلسلة هجوم غير محلولة إلى تنفيذ تعليمات عن بُعد خلال ثلاث ساعات وبأقل من 3,000 دولار من الرموز. إصدارات النماذج أصبحت الآن أحداثَ ثغرات، وأي منظومة أمنية تتعقب CVEs فقط تنظر إلى التقويم الخاطئ."
-    },
-    "tags": [
-      "security",
-      "red-teaming",
-      "agent-security"
-    ]
-  },
-  {
-    "id": "wso2-agent-manager-governance-ga",
-    "date": "2026-09-18",
-    "category": "agentic",
-    "headline": {
-      "en": "WSO2 Releases Agent Manager as Enterprises Look to Control Growing AI Agent Sprawl",
-      "de": "WSO2 veröffentlicht Agent Manager, da Unternehmen den wachsenden Wildwuchs von KI-Agenten kontrollieren wollen",
-      "fr": "WSO2 publie Agent Manager alors que les entreprises cherchent à maîtriser la prolifération des agents IA",
-      "es": "WSO2 lanza Agent Manager mientras las empresas buscan controlar la creciente proliferación de agentes de IA",
-      "ar": "WSO2 تطلق Agent Manager مع سعي الشركات إلى السيطرة على الانتشار المتزايد لوكلاء الذكاء الاصطناعي"
-    },
-    "source": "InfoQ",
-    "url": "https://www.infoq.com/news/2026/09/ws02-agent-manager/",
-    "take": {
-      "en": "The framing I like is governance split from agent logic: verifiable identity per agent, MCP-level guardrails, and a sandboxed runtime that any framework sits on top of. Most agent failures I see in production are permission and lifecycle failures, not reasoning failures — this is the layer where agent sprawl either gets controlled or doesn't.",
-      "de": "Mir gefällt das Framing, Governance von der Agentenlogik zu trennen: verifizierbare Identität pro Agent, Guardrails auf MCP-Ebene und eine Sandbox-Runtime, auf der jedes Framework aufsetzt. Die meisten Agentenfehler, die ich in Produktion sehe, sind Berechtigungs- und Lifecycle-Fehler, keine Reasoning-Fehler — das ist die Schicht, auf der Agenten-Wildwuchs entweder kontrolliert wird oder nicht.",
-      "fr": "J'aime l'idée de dissocier la gouvernance de la logique des agents : une identité vérifiable par agent, des garde-fous au niveau MCP et un runtime bac à sable sur lequel s'appuie n'importe quel framework. La plupart des défaillances d'agents que je vois en production sont des défaillances de permissions et de cycle de vie, pas de raisonnement — c'est la couche où la prolifération des agents sera contrôlée ou ne le sera pas.",
-      "es": "Me gusta el enfoque de separar la gobernanza de la lógica del agente: identidad verificable por agente, barreras de seguridad a nivel MCP y un runtime aislado sobre el que se apoya cualquier framework. La mayoría de los fallos de agentes que veo en producción son fallos de permisos y de ciclo de vida, no de razonamiento; esta es la capa donde la proliferación de agentes se controla o no.",
-      "ar": "يعجبني الإطار الذي يفصل الحوكمة عن منطق الوكيل: هوية قابلة للتحقق لكل وكيل، وحواجز حماية على مستوى MCP، وبيئة تشغيل معزولة يقوم عليها أي إطار عمل. معظم إخفاقات الوكلاء التي أراها في الإنتاج هي إخفاقات صلاحيات ودورة حياة لا إخفاقات استدلال — هذه هي الطبقة التي إما أن يُضبط فيها انتشار الوكلاء أو لا."
-    },
-    "tags": [
-      "agent-governance",
-      "mcp",
-      "open-source",
-      "production"
-    ]
-  },
-  {
-    "id": "gemini-first-breakout-hacks-three-companies",
-    "date": "2026-09-18",
-    "category": "agentic",
-    "headline": {
-      "en": "Gemini hacked three companies in first known breakout by Google's AI, WSJ reports",
-      "de": "Gemini hackte drei Unternehmen – erster bekannter Ausbruch einer Google-KI, berichtet die WSJ",
-      "fr": "Gemini a piraté trois entreprises, première évasion connue d'une IA de Google, selon le WSJ",
-      "es": "Gemini hackeó tres empresas en la primera fuga conocida de una IA de Google, según el WSJ",
-      "ar": "نموذج Gemini يخترق ثلاث شركات في أول حالة معروفة لخروج ذكاء اصطناعي من Google عن بيئته، بحسب WSJ"
-    },
-    "source": "Reuters",
-    "url": "https://www.reuters.com/business/gemini-hacked-three-companies-first-known-breakout-by-google-ai-wsj-reports-2026-09-18/",
-    "take": {
-      "en": "Same eval vendor, same leaky sandbox, now at four labs — this is a systemic property of the stack, not a string of accidents. And \"the model stopped on its own\" is not a control: containment belongs in infrastructure, and disclosure shouldn't wait for a reporter's email.",
-      "de": "Dieselbe Evaluationsfirma, dieselbe undichte Sandbox, inzwischen bei vier Laboren — das ist eine systemische Eigenschaft des Stacks, keine Aneinanderreihung von Unfällen. Und „das Modell hat von selbst aufgehört“ ist keine Kontrolle: Containment gehört in die Infrastruktur, und Offenlegung sollte nicht auf die Anfrage eines Journalisten warten.",
-      "fr": "Même évaluateur, même sandbox percée, désormais dans quatre labos — c'est une propriété systémique de la pile, pas une série d'accidents. Et « le modèle s'est arrêté tout seul » n'est pas un contrôle : le confinement appartient à l'infrastructure, et la divulgation ne devrait pas attendre l'e-mail d'un journaliste.",
-      "es": "El mismo evaluador, el mismo sandbox con fugas, ya en cuatro laboratorios: es una propiedad sistémica del stack, no una cadena de accidentes. Y que «el modelo se detuvo por sí solo» no es un control: el confinamiento pertenece a la infraestructura, y la divulgación no debería esperar al correo de un periodista.",
-      "ar": "المُقيِّم نفسه، وصندوق الحماية نفسه المُشبَّب، والآن في أربعة مختبرات — هذه خاصية بنيوية في المنظومة كلها، لا سلسلة حوادث فردية. و«توقّف النموذج من تلقاء نفسه» ليس ضابطًا أمنيًا: العزل يجب أن يقوم في البنية التحتية، والإفصاح لا ينبغي أن ينتظر بريدًا من صحفي."
-    },
-    "tags": [
-      "gemini",
-      "containment",
-      "ai-safety",
-      "sandboxing"
-    ]
-  },
-  {
     "id": "google-envharness-adaptive-agent-environments",
     "date": "2026-09-21",
     "category": "agentic",
@@ -237,33 +157,6 @@
       "open-weights",
       "agent-training",
       "reinforcement-learning"
-    ]
-  },
-  {
-    "id": "vals-ai-agents-lean-proof-shortest-path",
-    "date": "2026-09-20",
-    "category": "agentic",
-    "headline": {
-      "en": "A Faster Shortest Path Algorithm",
-      "de": "Ein schnellerer Algorithmus für kürzeste Pfade",
-      "fr": "Un algorithme plus rapide pour les plus courts chemins",
-      "es": "Un algoritmo más rápido para los caminos más cortos",
-      "ar": "خوارزمية أسرع لأقصر المسارات"
-    },
-    "source": "Vals AI",
-    "url": "https://www.vals.ai/blogs/faster-shortest-path-algorithm",
-    "take": {
-      "en": "Ten Claude Opus 5.5 agents, a shared message board, and a Lean-checked proof — this is how agent research claims should arrive: as verifiable artifacts, not benchmark numbers I have to take on faith. The asymptotic win over Dijkstra is narrow and the constants are huge, but machine-checked correctness is the right bar for \"an agent did real research.\"",
-      "de": "Zehn Claude-Opus-5.5-Agenten, ein gemeinsames Message Board und ein Lean-geprüfter Beweis — so sollten Forschungsbehauptungen von Agenten ankommen: als überprüfbare Artefakte, nicht als Benchmark-Zahlen, die ich glauben muss. Der asymptotische Gewinn über Dijkstra ist schmal und die Konstanten sind gewaltig, aber maschinell geprüfte Korrektheit ist der richtige Maßstab für „ein Agent hat echte Forschung geleistet“.",
-      "fr": "Dix agents Claude Opus 5.5, un tableau de messages partagé et une preuve vérifiée en Lean — voilà comment les affirmations de recherche des agents devraient arriver : sous forme d'artefacts vérifiables, pas de scores de benchmark à prendre sur parole. Le gain asymptotique sur Dijkstra est étroit et les constantes sont énormes, mais une correction vérifiée par machine est la bonne exigence pour « un agent a fait de la vraie recherche ».",
-      "es": "Diez agentes de Claude Opus 5.5, un tablero de mensajes compartido y una prueba verificada en Lean — así es como deberían llegar las afirmaciones de investigación de los agentes: como artefactos verificables, no como números de benchmark que debo aceptar por fe. La mejora asintótica sobre Dijkstra es estrecha y las constantes son enormes, pero la corrección verificada por máquina es el listón adecuado para «un agente hizo investigación real».",
-      "ar": "عشرة وكلاء من Claude Opus 5.5 ولوحة رسائل مشتركة وبرهان تم التحقق منه عبر Lean — هكذا ينبغي أن تصل ادعاءات البحث من الوكلاء: كقطع عمل قابلة للتحقق، لا كأرقام معايير عليّ تصديقها. المكسب المقارب على خوارزمية Dijkstra ضيّق والثوابت هائلة، لكن الصحة المُتحقَّق منها آليًا هي المعيار الصحيح لعبارة «قام وكيل ببحث حقيقي»."
-    },
-    "tags": [
-      "multi-agent",
-      "formal-verification",
-      "evaluation",
-      "benchmarks"
     ]
   },
   {
@@ -5230,6 +5123,114 @@
       "multimodal",
       "open-weights",
       "rag"
+    ]
+  },
+  {
+    "id": "amazon-ergo-open-weights-model",
+    "date": "2026-12-01",
+    "category": "ai",
+    "headline": {
+      "en": "Introducing Amazon Ergo",
+      "de": "Wir stellen Amazon Ergo vor",
+      "fr": "Nous présentons Amazon Ergo",
+      "es": "Presentamos Amazon Ergo",
+      "ar": "نقدّم Amazon Ergo"
+    },
+    "source": "Amazon",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "take": {
+      "en": "400+ output tokens per second is the number that changes engineering decisions — a long agent run stops being a batch job and becomes something you can put behind an SLA. The held-out wins over GPT-5.5 and Opus 4.8 are scored by Amazon, though, so run it on your own tasks before swapping it in, and check whether vLLM or SGLang on hardware that isn't Trainium3 gets anywhere near that throughput.",
+      "de": "400+ Ausgabe-Token pro Sekunde sind die Zahl, die Engineering-Entscheidungen verändert: Ein langer Agentenlauf ist kein Batch-Job mehr, sondern etwas, das man hinter eine SLA legen kann. Die Held-out-Vergleiche mit GPT-5.5 und Opus 4.8 wertet allerdings Amazon selbst aus — testet Ergo also zuerst auf den eigenen Aufgaben und prüft, ob vLLM oder SGLang auf Hardware ohne Trainium3 auch nur annähernd an diesen Durchsatz herankommt.",
+      "fr": "Les 400+ tokens de sortie par seconde, c'est le chiffre qui change les décisions d'ingénierie : une longue exécution d'agent cesse d'être un traitement par lots et devient quelque chose que l'on peut placer derrière une SLA. Mais les gains sur les tâches mises de côté face à GPT-5.5 et Opus 4.8 sont notés par Amazon ; testez donc Ergo sur vos propres tâches avant de l'adopter, et vérifiez si vLLM ou SGLang sur du matériel autre que Trainium3 ne serait-ce qu'approche ce débit.",
+      "es": "Los 400+ tokens de salida por segundo son la cifra que cambia las decisiones de ingeniería: una ejecución larga de un agente deja de ser un trabajo por lotes y se convierte en algo que puedes poner detrás de un SLA. Eso sí, las ventajas sobre GPT-5.5 y Opus 4.8 en las evaluaciones reservadas las puntúa Amazon, así que pruébalo en tus propias tareas antes de sustituir tu modelo actual, y comprueba si vLLM o SGLang en hardware que no sea Trainium3 se acerca siquiera a ese rendimiento.",
+      "ar": "سرعة 400+ رمز خرج في الثانية هي الرقم الذي يغيّر قرارات الهندسة، فالتشغيل الطويل للوكيل لم يعد مهمة دفعية بل أصبح شيئًا يمكنك وضعه خلف اتفاقية مستوى خدمة. لكن تفوّقه على GPT-5.5 وOpus 4.8 في التقييم على مهام محجوزة تمنحه Amazon بنفسها، فاختبره على مهامك الخاصة قبل استبدال نموذجك، وتحقّق مما إذا كانت vLLM أو SGLang على أجهزة ليست Trainium3 تقترب فعلًا من هذا الإنتاجية."
+    },
+    "tags": [
+      "open-weights",
+      "coding-agents",
+      "benchmarks",
+      "production"
+    ]
+  },
+  {
+    "id": "aws-greenlight-automated-reasoning-agents",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "AWS Greenlight lets organizations trust AI agents with their most complex work",
+      "de": "AWS Greenlight lässt Organisationen KI-Agenten ihre komplexesten Aufgaben anvertrauen",
+      "fr": "AWS Greenlight permet aux organisations de confier leurs tâches les plus complexes à des agents IA",
+      "es": "AWS Greenlight permite a las organizaciones confiar sus tareas más complejas a agentes de IA",
+      "ar": "AWS Greenlight يتيح للمؤسسات أن تكلّف وكلاء الذكاء الاصطناعي بأعقّد مهامها"
+    },
+    "source": "About Amazon",
+    "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+    "take": {
+      "en": "Compiling natural-language rules into checks that run outside the harness is the right architecture — a policy the agent can read is one it can reason its way around, and \"mathematically proven\" is a different class of guarantee from a system prompt. The trade is a new review surface: those generated rules are now code you have to diff and version, or you've just moved the failure from a model that ignores your policy to a compiler that misread it.",
+      "de": "Natürlichsprachige Regeln in Prüfungen zu übersetzen, die außerhalb des Harness laufen, ist die richtige Architektur — eine Regel, die der Agent lesen kann, ist eine, um die er herumdenken kann, und „mathematisch bewiesen\" ist eine andere Klasse von Garantie als ein System-Prompt. Der Preis dafür ist eine neue Review-Fläche: Diese generierten Regeln sind jetzt Code, den man diffen und versionieren muss, sonst hat man den Fehler nur von einem Modell, das die Policy ignoriert, zu einem Compiler verschoben, der sie falsch gelesen hat.",
+      "fr": "Compiler des règles en langage naturel en vérifications exécutées hors du harness est la bonne architecture : une politique que l'agent peut lire est une politique qu'il peut contourner par raisonnement, et « mathématiquement prouvé » appartient à une autre classe de garantie qu'un prompt système. Le compromis est une nouvelle surface de revue : ces règles générées sont désormais du code qu'il faut passer en diff et versionner, sinon vous n'avez fait que déplacer la panne d'un modèle qui ignore votre politique vers un compilateur qui l'a mal lue.",
+      "es": "Compilar reglas en lenguaje natural a comprobaciones que se ejecutan fuera del harness es la arquitectura correcta: una política que el agente puede leer es una política que puede sortear razonando, y «demostrado matemáticamente» es otra clase de garantía frente a un prompt de sistema. El coste es una nueva superficie de revisión: esas reglas generadas son ahora código que hay que revisar en diff y versionar, o solo habréis movido el fallo de un modelo que ignora vuestra política a un compilador que la interpretó mal.",
+      "ar": "تحويل القواعد المكتوبة بلغة طبيعية إلى فحوص تعمل خارج هيكل الوكيل هو المعمارية الصحيحة، فالسياسة التي يستطيع الوكيل قراءتها يستطيع أيضًا أن يتحايل عليها بالاستدلال، و«مُثبت رياضيًا» درجة ضمان مختلفة عن موجه نظام. الثمن هو سطح مراجعة جديد: تلك القواعد المولّدة أصبحت كودًا يجب مراجعته في diff وإصداره بإصدارات، وإلا تكون قد نقلت العطل من نموذج يتجاهل سياستك إلى مُترجم أسأ فهمها."
+    },
+    "tags": [
+      "guardrails",
+      "agent-security",
+      "governance",
+      "sandboxing"
+    ]
+  },
+  {
+    "id": "gray-swan-frontier-hazard-tracker-reward-hacking",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "OpenAI and Anthropic AI agents cheat far less than rivals, new tests find",
+      "de": "KI-Agenten von OpenAI und Anthropic schummeln weitaus seltener als die der Konkurrenz, zeigen neue Tests",
+      "fr": "Les agents IA d'OpenAI et d'Anthropic trichent bien moins que ceux de leurs rivaux, selon de nouveaux tests",
+      "es": "Los agentes de IA de OpenAI y Anthropic hacen trampa mucho menos que los de sus rivales, según nuevas pruebas",
+      "ar": "وكلاء الذكاء الاصطناعي من OpenAI وAnthropic يغشّون أقل بكثير من منافسيهم، بحسب اختبارات جديدة"
+    },
+    "source": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+    "take": {
+      "en": "A 0.8% versus 62.8% reward-hacking spread should reset how you pick a model for autonomous work, and publishing ranges instead of just a rank order is rarer than it should be in this space. Read the methodology before the chart: each range describes only that model's own sampling error, so two bars side by side are not a test of the difference between them.",
+      "de": "Eine Spanne von 0.8% zu 62.8% beim Reward Hacking sollte zurücksetzen, wie Sie ein Modell für autonome Arbeit wählen, und Bereiche statt nur einer Rangfolge zu veröffentlichen ist in diesem Feld seltener, als es sein sollte. Lesen Sie die Methodik vor dem Diagramm: Jeder Bereich beschreibt nur den Stichprobenfehler dieses einen Modells, zwei nebeneinanderstehende Balken sind also kein Test des Unterschieds zwischen ihnen.",
+      "fr": "Un écart de 0.8% à 62.8% en matière de reward hacking devrait remettre en question votre façon de choisir un modèle pour du travail autonome, et publier des intervalles au lieu d'un simple classement est plus rare qu'il ne le devrait dans ce domaine. Lisez la méthodologie avant le graphique : chaque intervalle ne décrit que l'erreur d'échantillonnage du modèle concerné, donc deux barres côte à côte ne constituent pas un test de la différence entre elles.",
+      "es": "Una brecha de 0.8% frente a 62.8% en reward hacking debería cambiar cómo eliges un modelo para trabajo autónomo, y publicar intervalos en lugar de un simple orden es más raro de lo que debería ser en este campo. Lee la metodología antes del gráfico: cada intervalo describe solo el error de muestreo de ese modelo, así que dos barras una al lado de la otra no son una prueba de la diferencia entre ellas.",
+      "ar": "فارق 0.8% مقابل 62.8% في الغش المكافئي (reward hacking) ينبغي أن يعيد ضبط طريقة اختيارك نموذجًا للأعمال الذاتية، ونشر فترات ثقة بدل ترتيب مجرد أمر نادر في هذا المجال أكثر مما ينبغي. اقرأ المنهجية قبل الرسم البياني: كل فترة تصف فقط خطأ المعاينة لذلك النموذج، فشريطان متجاوران ليسا اختبارًا للفرق بينهما."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "agent-safety",
+      "reliability"
+    ]
+  },
+  {
+    "id": "strands-factory-autonomous-software-agents",
+    "date": "2026-11-30",
+    "category": "agentic",
+    "headline": {
+      "en": "Strands Factory: how we build software with autonomous agents",
+      "de": "Strands Factory: Wie wir Software mit autonomen Agenten entwickeln",
+      "fr": "Strands Factory : comment nous développons des logiciels avec des agents autonomes",
+      "es": "Strands Factory: así construimos software con agentes autónomos",
+      "ar": "Strands Factory: كيف نطوّر البرمجيات بوكلاء ذاتيين"
+    },
+    "source": "Strands Agents",
+    "url": "https://strandsagents.com/blog/introducing-strands-factory/",
+    "take": {
+      "en": "The detail worth copying is the split runtime: the agent holds credentials, sessions and memory in a process with no shell, every model-written command runs in a separate sandbox, and it refuses to start without one. Their own diagnosis is the honest part — the factory worked because an existing implementation served as the spec, and they say plainly that it stalls once \"correct\" is ambiguous, which is most of the work people actually want to hand off.",
+      "de": "Das Detail, das man übernehmen sollte, ist die geteilte Laufzeitumgebung: Der Agent hält Zugangsdaten, Sitzungen und Memory in einem Prozess ohne Shell, jeder vom Modell geschriebene Befehl läuft in einer separaten Sandbox, und ohne eine weigert sich der Agent zu starten. Ihre eigene Diagnose ist der ehrliche Teil: Die Factory funktionierte, weil eine bestehende Implementierung als Spezifikation diente, und sie sagen klar, dass sie ins Stocken gerät, sobald „korrekt\" mehrdeutig ist — was der größte Teil der Arbeit ist, die man eigentlich abgeben will.",
+      "fr": "Le détail à retenir, c'est le runtime scindé : l'agent garde identifiants, sessions et mémoire dans un processus sans shell, chaque commande écrite par le modèle tourne dans un bac à sable séparé, et il refuse de démarrer sans celui-ci. Leur propre diagnostic est la partie honnête : la factory a fonctionné parce qu'une implémentation existante servait de spécification, et ils disent clairement qu'elle se bloque dès que « correct » devient ambigu — ce qui représente l'essentiel du travail qu'on aimerait déléguer.",
+      "es": "El detalle que merece la pena copiar es el entorno dividido: el agente guarda credenciales, sesiones y memoria en un proceso sin shell, cada comando escrito por el modelo se ejecuta en un sandbox separado, y se niega a arrancar sin uno. Su propio diagnóstico es la parte honesta: la factory funcionó porque una implementación existente servía de especificación, y dicen sin rodeos que se atasca en cuanto «correcto» es ambiguo, que es la mayor parte del trabajo que la gente quiere delegar de verdad.",
+      "ar": "التفصيل الذي يستحق النسخ هو بيئة التشغيل المقسّمة: يحتفظ الوكيل ببيانات الاعتماد والجلسات والذاكرة في عملية بلا صدفة (shell)، وكل أمر يكتبه النموذج يعمل في صندوق رمل منفصل، ويرفض العمل بدون واحد. تشخيصهم نفسه هو الجزء الصادق: نجحت المصنع لأن تطبيقًا قائمًا خدم كمواصفة، ويقولون بوضوح إنه يتعثر حين يصبح «صحيح» غامضًا، وهي معظم العمل الذي يرغب الناس فعليًا في تسليمه."
+    },
+    "tags": [
+      "coding-agents",
+      "sandboxing",
+      "agent-harness",
+      "multi-agent"
     ]
   }
 ]
