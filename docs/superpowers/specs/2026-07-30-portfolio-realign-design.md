@@ -37,6 +37,10 @@ across both, and untouched by this work.
 
 ## 2. ⛔ Blocker — resolve before writing any code
 
+> **Resolved (2026-12-02):** Ahmed confirmed the address is `ahmed.mo.0595@gmail.com`.
+> The other address came from Claude Code session context and must not be used. See
+> CLAUDE.md, "Contact email".
+
 **The email address is not confirmed.** v1 §4.7/§4.8/§4.9 propagate
 `ahmed.mo.0595@gmail.com` to **17 locations**, including JSON-LD `email`, the
 RSS `managingEditor`, the `<noscript>` block, Contact, and Footer.

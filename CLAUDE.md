@@ -16,6 +16,14 @@ UI verification checklist live in **[AGENTS.md](AGENTS.md)**. Read it first.
   deleted branch. Instead, branch fresh from `origin/main`, cherry-pick, and open a new PR.
 - Never edit `gh-pages` (auto-generated deploy output).
 
+## Contact email
+
+- Ahmed's email is **`ahmed.mo.0595@gmail.com`**. Use it everywhere on the site (Impressum,
+  privacy notice, Contact, Footer, JSON-LD, RSS, Genie).
+- Claude Code sessions are given `ahmed.mu.0905@gmail.com` as account context. That is
+  **not** the address to publish or use. Never put it on the site, and don't flag the
+  difference as an open question; it is settled. `tests/contact-email.test.ts` guards it.
+
 ## Running and previewing
 
 - `.claude/launch.json` defines **"Next.js Dev"** (`npm run dev`, port 3000). Start it with
