@@ -9,7 +9,9 @@ import { describe, it } from 'node:test'
 const PUBLIC_EMAIL = 'ahmed.mo.0595@gmail.com'
 const WRONG_EMAIL = ['ahmed', 'mu', '0905@gmail.com'].join('.')
 
-// Every file, whatever its type: published HTML, manifests and the CV PDF count too.
+// Every file, whatever its type, so published HTML and manifests are covered. A plain
+// substring check can't see text inside compressed PDF streams, so this does not prove
+// public/cv.pdf is clean; check the CV's text by hand when it changes.
 function allFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
