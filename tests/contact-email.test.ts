@@ -9,11 +9,11 @@ import { describe, it } from 'node:test'
 const PUBLIC_EMAIL = 'ahmed.mo.0595@gmail.com'
 const WRONG_EMAIL = ['ahmed', 'mu', '0905@gmail.com'].join('.')
 
-function sourceFiles(dir: string): string[] {
+// Every file, whatever its type: published HTML, manifests and the CV PDF count too.
+function allFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
-    if (statSync(path).isDirectory()) return sourceFiles(path)
-    return /\.(tsx?|mjs|js|json|md|txt|xml)$/.test(name) ? [path] : []
+    return statSync(path).isDirectory() ? allFiles(path) : [path]
   })
 }
 
@@ -24,7 +24,7 @@ describe('contact email', () => {
   })
 
   it('no site source or public file uses the session account address', () => {
-    for (const file of [...sourceFiles('src'), ...sourceFiles('public')]) {
+    for (const file of [...allFiles('src'), ...allFiles('public')]) {
       assert.ok(!readFileSync(file, 'utf8').includes(WRONG_EMAIL), `${file} contains ${WRONG_EMAIL}`)
     }
   })
