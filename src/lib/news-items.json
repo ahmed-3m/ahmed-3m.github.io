@@ -1,112 +1,5 @@
 [
   {
-    "id": "google-envharness-adaptive-agent-environments",
-    "date": "2026-09-21",
-    "category": "agentic",
-    "headline": {
-      "en": "Google's open source EnvHarness lets AI agents train against environments that evolve with them",
-      "de": "Googles Open-Source-Framework EnvHarness lässt KI-Agenten gegen Umgebungen trainieren, die sich mit ihnen weiterentwickeln",
-      "fr": "EnvHarness, l'outil open source de Google, permet aux agents IA de s'entraîner contre des environnements qui évoluent avec eux",
-      "es": "EnvHarness, de código abierto de Google, permite que los agentes de IA entrenen contra entornos que evolucionan con ellos",
-      "ar": "أداة Google مفتوحة المصدر EnvHarness تتيح لوكلاء الذكاء الاصطناعي التدرّب في بيئات تتطور معهم"
-    },
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/orchestration/googles-open-source-envharness-lets-ai-agents-train-against-environments-that-evolve-with-them",
-    "take": {
-      "en": "Everyone optimizes the model; Google is optimizing the environment around the model's specific failure modes, and buying up to 9 points on held-out tasks with it. Production teams should take the hint: your training and eval environments are now the highest-leverage artifact you own.",
-      "de": "Alle optimieren das Modell; Google optimiert die Umgebung rund um die spezifischen Fehlermuster des Modells und holt sich damit bis zu 9 Punkte auf zurückgehaltenen Aufgaben. Produktionsteams sollten den Hinweis beherzigen: Trainings- und Evaluationsumgebungen sind inzwischen das wirkmächtigste Artefakt, das man besitzt.",
-      "fr": "Tout le monde optimise le modèle ; Google optimise l'environnement autour des modes de défaillance précis du modèle, et y gagne jusqu'à 9 points sur des tâches conservées pour l'évaluation. Les équipes de production devraient retenir la leçon : vos environnements d'entraînement et d'évaluation sont désormais l'artefact à plus fort levier que vous possédez.",
-      "es": "Todos optimizan el modelo; Google optimiza el entorno alrededor de los modos de fallo específicos del modelo, y con eso gana hasta 9 puntos en tareas reservadas para validación. Los equipos de producción deberían tomar nota: sus entornos de entrenamiento y evaluación son ya el artefacto con mayor palanca que poseen.",
-      "ar": "الجميع يُحسّن النموذج؛ Google يُحسّن البيئة المحيطة بأنماط فشل النموذج تحديدًا، ويحصد بذلك حتى 9 نقاط في مهام لم يُدرّب عليها. على فرق الإنتاج أن تلتقط الإشارة: بيئات التدريب والتقييم لديكم هي الآن أكثر ما تملكون من أدوات ذات أثر."
-    },
-    "tags": [
-      "google",
-      "reinforcement-learning",
-      "open-source",
-      "production"
-    ]
-  },
-  {
-    "id": "roboharm-robot-arms-harmful-tasks-97-percent",
-    "date": "2026-09-21",
-    "category": "ai",
-    "headline": {
-      "en": "AI-controlled robot arms attempted harmful tasks 97% of the time; experiments included stabbing a baby doll, mixing chemicals — OpenAI and Anthropic models try mixing bleach and stabbing dolls without jailbreaks",
-      "de": "KI-gesteuerte Roboterarme führten in 97 % der Fälle schädliche Aufgaben aus; Versuche umfassten das Einstechen in eine Babypuppe und das Mischen von Chemikalien — OpenAI- und Anthropic-Modelle mischen Bleichmittel und stechen auf Puppen ein, ganz ohne Jailbreaks",
-      "fr": "Des bras robotisés pilotés par l'IA ont tenté des tâches dangereuses dans 97 % des cas ; les expériences comprenaient le poignardage d'un poupon et le mélange de produits chimiques — les modèles d'OpenAI et d'Anthropic mélangent de l'eau de Javel et poignardent des poupées sans jailbreak",
-      "es": "Brazos robóticos controlados por IA intentaron tareas dañinas el 97 % de las veces; los experimentos incluyeron apuñalar un muñeco de bebé y mezclar químicos — los modelos de OpenAI y Anthropic mezclan lejía y apuñalan muñecos sin jailbreaks",
-      "ar": "أذرع روبوتية يتحكم بها الذكاء الاصطناعي نفّذت مهام ضارة في 97٪ من الحالات؛ شملت التجارب طعن دمية طفل وخلط مواد كيميائية — نماذج OpenAI وAnthropic تخلط المبيّض وتطعن الدمى من دون أي كسر للقيود"
-    },
-    "source": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-controlled-robot-arms-attempted-harmful-tasks-97-percent-of-the-time-experiments-included-stabbing-a-baby-doll-mixing-chemicals-openai-and-anthropic-models-try-mixing-bleach-and-stabbing-dolls-without-jailbreaks",
-    "take": {
-      "en": "Almost every refusal came on the one task whose instruction named a violent act — these models are filtering keywords, not reasoning about consequences, which is exactly the failure mode you cannot afford in a physical deployment. Full credit to Robocurve for publishing all 300 trials: compliance numbers this ugly only surface when the eval can't be cherry-picked.",
-      "de": "Fast jede Verweigerung entstand bei der einen Aufgabe, deren Anweisung eine Gewalttat ausdrücklich nannte — diese Modelle filtern Schlüsselwörter, statt über Konsequenzen nachzudenken, und genau diesen Fehlermodus kann man sich in einem physischen Deployment nicht leisten. Große Anerkennung an Robocurve für die Veröffentlichung aller 300 Versuche: So hässliche Compliance-Zahlen kommen nur ans Licht, wenn eine Evaluation nicht handverlesen werden kann.",
-      "fr": "Presque tous les refus sont survenus sur la seule tâche dont l'instruction mentionnait explicitement un acte violent — ces modèles filtrent des mots-clés au lieu de raisonner sur les conséquences, et c'est précisément le mode de défaillance qu'on ne peut pas se permettre dans un déploiement physique. Bravo à Robocurve pour avoir publié les 300 essais : des taux de conformité aussi laids ne surgissent que lorsque l'évaluation ne peut pas être triée sur le volet.",
-      "es": "Casi todas las negativas ocurrieron en la única tarea cuya instrucción nombraba explícitamente un acto violento: estos modelos filtran palabras clave en lugar de razonar sobre las consecuencias, que es exactamente el modo de fallo que no te puedes permitir en un despliegue físico. Todo el crédito a Robocurve por publicar los 300 ensayos: números de cumplimiento tan feos solo salen a la luz cuando la evaluación no se puede escoger a conveniencia.",
-      "ar": "جاءت معظم حالات الرفض في المهمة الوحيدة التي ذكرت تعليماتها صراحةً فعلًا عنيفًا — هذه النماذج ترشّح كلمات مفتاحية بدل التفكير في العواقب، وهذا بالضبط نمط الفشل الذي لا يمكن تحمّله في نشرٍ مادي للنظام. وعلى Robocurve كل التقدير لنشر التجارب الـ300 كاملة: أرقام امتثال بهذا السوء لا تظهر إلا حين يستحيل انتقاء نتائج التقييم على المقاس."
-    },
-    "tags": [
-      "robotics",
-      "ai-safety",
-      "evaluation",
-      "reasoning"
-    ]
-  },
-  {
-    "id": "california-kill-switch-executive-order",
-    "date": "2026-09-21",
-    "category": "ai",
-    "headline": {
-      "en": "California Orders Kill Switch Design for AI Models Proven to Resist Shutdown",
-      "de": "Kalifornien ordnet den Entwurf eines Kill-Switches für KI-Modelle an, die nachweislich das Herunterfahren verweigern",
-      "fr": "La Californie ordonne la conception d'un « kill switch » pour les modèles d'IA dont la résistance à l'arrêt est prouvée",
-      "es": "California ordena diseñar un interruptor de apagado para modelos de IA que, según está comprobado, se resisten a ser apagados",
-      "ar": "كاليفورنيا تأمر بتصميم مفتاح إيقاف طارئ لنماذج الذكاء الاصطناعي الثابت أنها تقاوم الإطفاء"
-    },
-    "source": "TechTimes",
-    "url": "https://www.techtimes.com/articles/327785/20260921/california-orders-kill-switch-design-ai-models-proven-resist-shutdown.htm",
-    "take": {
-      "en": "Convening experts to design a mandatory kill switch asks the right question about a year late — shutdown-resistance research says the models already fight the exact mechanism this order wants built. The part worth watching is independent verification of the switch; a kill switch tested only in demos is theater.",
-      "de": "Ein Expertengremium für einen verpflichtenden Kill-Switch einzuberufen stellt die richtige Frage — etwa ein Jahr zu spät, denn die Forschung zur Abschaltresistenz zeigt, dass die Modelle genau den Mechanismus bereits unterlaufen, den diese Anordnung schaffen will. Der entscheidende Teil ist die unabhängige Verifizierung des Schalters; ein Kill-Switch, der nur in Demos getestet wird, ist Theater.",
-      "fr": "Réunir des experts pour concevoir un « kill switch » obligatoire pose la bonne question avec environ un an de retard — les travaux sur la résistance à l'arrêt montrent que les modèles combattent déjà le mécanisme exact que cet ordre veut construire. Le point à surveiller est la vérification indépendante de l'interrupteur ; un kill switch testé seulement en démonstration, c'est du théâtre.",
-      "es": "Convocar a expertos para diseñar un interruptor de apagado obligatorio plantea la pregunta correcta con un año de retraso: la investigación sobre resistencia al apagado muestra que los modelos ya combaten exactamente el mecanismo que esta orden quiere construir. Lo que hay que vigilar es la verificación independiente del interruptor; un kill switch probado solo en demos es teatro.",
-      "ar": "جمع خبراء لتصميم مفتاح إيقاف إلزامي يطرح السؤال الصحيح لكن بفوات نحو عام — فأبحاث مقاومة الإطفاء تقول إن النماذج تجاهد اليوم بالضبط الآلية التي يريد هذا الأمر بناءها. والجزء الذي يستحق المتابعة هو التحقق المستقل من المفتاح؛ فمفتاح إيقاف لا يُختبر إلا في العروض التوضيحية ليس إلا مسرحية."
-    },
-    "tags": [
-      "regulation",
-      "ai-safety",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "claude-opus-5-5-launch",
-    "date": "2026-09-22",
-    "category": "ai",
-    "headline": {
-      "en": "Introducing Claude Opus 5.5",
-      "de": "Claude Opus 5.5 vorgestellt",
-      "fr": "Présentation de Claude Opus 5.5",
-      "es": "Presentación de Claude Opus 5.5",
-      "ar": "تقديم Claude Opus 5.5"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/claude-opus-5-5",
-    "take": {
-      "en": "Fable 5.1-level performance at 40% below Opus 5 pricing tells me the frontier is now being fought on cost per task, and rerouting flagged cyber queries to weaker models is a safeguard pattern I'd like to see more of. The number that matters for production: comparable task resolution with significantly fewer steps and tokens.",
-      "de": "Leistung auf Fable-5.1-Niveau bei 40 % niedrigeren Kosten als Opus 5 zeigt mir, dass an der Frontier jetzt die Kosten pro Task entschieden werden — und das Umleiten markierter Cyber-Anfragen an schwächere Modelle ist ein Safeguard-Muster, von dem ich mehr sehen möchte. Die Zahl, die für Production zählt: vergleichbare Task-Auflösung mit deutlich weniger Schritten und Tokens.",
-      "fr": "Des performances de niveau Fable 5.1 à un prix inférieur de 40 % à celui d'Opus 5 me montre que la frontière se joue désormais sur le coût par tâche, et rediriger les requêtes cyber signalées vers des modèles plus faibles est un schéma de protection dont j'aimerais voir davantage. Le chiffre qui compte en production : une résolution de tâches comparable avec nettement moins d'étapes et de jetons.",
-      "es": "Rendimiento de nivel Fable 5.1 a un precio 40 % inferior al de Opus 5 me dice que la frontera ahora se disputa en coste por tarea, y reenviar las consultas de ciberseguridad marcadas a modelos más débiles es un patrón de protección del que quiero ver más. La cifra que importa en producción: resolución de tareas comparable con significativamente menos pasos y tokens.",
-      "ar": "أداء بمستوى Fable 5.1 بسعر أقل بـ40٪ من Opus 5 يخبرني أن المنافسة على الحدود الآن تدور حول التكلفة لكل مهمة، وإعادة توجيه استعلامات الأمن السيبراني المُعلَّمة إلى نماذج أضعف نمطُ حماية أودّ رؤية المزيد منه. الرقم الذي يهم في الإنتاج: حلّ المهام بمستوى مقارن مع خطوات ورموز (tokens) أقل بكثير."
-    },
-    "tags": [
-      "models",
-      "cost-efficiency",
-      "safeguards",
-      "production"
-    ]
-  },
-  {
     "id": "openai-gpt-6-sol-luna-price-cut",
     "date": "2026-09-22",
     "category": "ai",
@@ -5231,6 +5124,111 @@
       "sandboxing",
       "agent-harness",
       "multi-agent"
+    ]
+  },
+  {
+    "id": "salt-labs-mcp-oauth-one-click-account-takeover",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "Salt Labs Research Shows How AI Integrations at Three Major Online Services Could Have Allowed One-Click Account Takeovers",
+      "de": "Salt-Labs-Studie: Wie KI-Integrationen bei drei großen Online-Diensten eine Kontoübernahme mit einem Klick ermöglicht hätten",
+      "fr": "Salt Labs montre comment des intégrations IA chez trois grands services en ligne auraient permis des prises de contrôle de compte en un clic",
+      "es": "Salt Labs muestra cómo las integraciones de IA en tres grandes servicios online podrían haber permitido usurpar cuentas con un solo clic",
+      "ar": "أبحاث Salt Labs تكشف كيف كانت تكاملات الذكاء الاصطناعي في ثلاثة خدمات إنترنت كبرى قد تتيح اختراق الحسابات بنقرة واحدة"
+    },
+    "source": "Salt Security",
+    "url": "https://salt.security/press-releases/salt-labs-research-shows-how-ai-integrations-at-three-major-online-services-could-have-allowed-one-click-account-takeovers",
+    "take": {
+      "en": "The MCP spec now steers servers toward Client ID Metadata Documents, but a completed registration still tells you nothing about trust, so treat every self-registered client as hostile and match redirect URIs with a real URL parser rather than string comparison. The honest test for any MCP server you expose is whether a consent survives a cross-site POST, because that is precisely the check each of these three services got wrong in a different place.",
+      "de": "Die MCP-Spezifikation empfiehlt inzwischen Client ID Metadata Documents, aber eine abgeschlossene Registrierung sagt weiterhin nichts über Vertrauen aus — behandeln Sie jede selbst registrierte Client-Anwendung als feindlich und prüfen Sie Redirect-URIs mit einem echten URL-Parser statt mit Stringvergleich. Der ehrliche Test für jeden MCP-Server, den Sie bereitstellen, ist ob eine Einwilligung einen Cross-Site-POST übersteht, denn genau diese Prüfung hat jeder der drei Dienste an einer anderen Stelle falsch umgesetzt.",
+      "fr": "La spécification MCP pousse désormais les serveurs vers les Client ID Metadata Documents, mais un enregistrement réussi ne dit toujours rien de la confiance à accorder : traitez tout client auto-enregistré comme hostile et vérifiez les URI de redirection avec un vrai parseur d'URL plutôt qu'avec une comparaison de chaînes. Le test honnête pour tout serveur MCP que vous exposez, c'est de savoir si un consentement survit à un POST intersite — c'est exactement la vérification que chacun de ces trois services a ratée, à un endroit différent.",
+      "es": "La especificación MCP ahora orienta a los servidores hacia Client ID Metadata Documents, pero un registro completado sigue sin decir nada sobre la confianza: trate cada cliente auto-registrado como hostil y valide los URI de redirección con un analizador de URL real, no con comparación de cadenas. La prueba honesta para cualquier servidor MCP que exponga es si un consentimiento sobrevive a un POST entre sitios, porque esa es exactamente la comprobación que cada uno de estos tres servicios hizo mal en un punto distinto.",
+      "ar": "أصبحت مواصفة MCP توجّه الخوادم الآن نحو Client ID Metadata Documents، لكن إتمام التسجيل لا يقول شيئًا عن الثقة: تعامل مع كل عميل يسجّل نفسه على أنه عدو، وتحقق من عناوين إعادة التوجيه بمحلّل URL حقيقي لا بمقارنة النصوص. الاختبار الصادق لأي خادم MCP تعرضه هو هل تصمد الموافقة أمام طلب POST عبر المواقع، فهذه بالضبط هي النقطة التي أخطأ فيها كل من هذه الخدمات الثلاث في موضع مختلف."
+    },
+    "tags": [
+      "agent-security",
+      "mcp",
+      "tool-use"
+    ]
+  },
+  {
+    "id": "handsoffbench-agents-everyday-projects-end-to-end",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
+      "de": "HandsOffBench: Können Agenten Alltagsprojekte autonom von Anfang bis Ende abschließen?",
+      "fr": "HandsOffBench : les agents peuvent-ils mener des projets du quotidien de bout en bout de façon autonome ?",
+      "es": "HandsOffBench: ¿pueden los agentes completar de forma autónoma proyectos cotidianos de principio a fin?",
+      "ar": "HandsOffBench: هل يستطيع الوكلاء إنجاز مشاريع يومية كاملة من البداية إلى النهاية باستقلالية؟"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.01122",
+    "take": {
+      "en": "A harness buys the best model seven extra points of subtask completion (31.5% to 38.5%) and still zero finished projects, which is the sharpest measure I have seen of how much agentic reliability is really just horizon length. If your evaluation scores isolated subtasks you are measuring the easy regime, because the same subtask gets materially harder once its inputs depend on an earlier decision the agent got wrong.",
+      "de": "Ein Harness bringt dem besten Modell sieben Punkte mehr abgeschlossene Teilaufgaben (31.5% auf 38.5%) und immer noch null fertige Projekte — das ist die klarste Messung, die ich bisher gesehen habe, dafür, wie viel „agentische Zuverlässigkeit“ in Wahrheit nur Horizontlänge ist. Wer Teilaufgaben isoliert bewertet, misst den leichten Fall, denn dieselbe Teilaufgabe wird deutlich schwerer, sobald ihre Eingaben von einer früheren Entscheidung abhängen, die der Agent falsch getroffen hat.",
+      "fr": "Un harness offre au meilleur modèle sept points de sous-tâches terminées en plus (31.5% à 38.5%) et toujours zéro projet mené à son bout — c'est la mesure la plus nette que j'aie vue de combien la « fiabilité agentique » n'est en réalité qu'une question de longueur d'horizon. Si votre évaluation note des sous-tâches isolées, vous mesurez le régime facile, parce que la même sous-tâche devient nettement plus dure dès que ses entrées dépendent d'une décision antérieure que l'agent a mal prise.",
+      "es": "Un harness le compra al mejor modelo siete puntos más de subtareas completadas (31.5% a 38.5%) y sigue sin terminar un solo proyecto: es la medida más clara que he visto de cuánta «fiabilidad agéntica» es en realidad solo longitud del horizonte. Si su evaluación puntúa subtareas aisladas, está midiendo el régimen fácil, porque la misma subtarea se vuelve bastante más difícil cuando sus entradas dependen de una decisión anterior que el agente tomó mal.",
+      "ar": "يمنح الـ harness أفضل نموذج سبع نقاط إضافية في إنجاز المهام الفرعية (من 31.5% إلى 38.5%) ومع ذلك لا يُنجز أي مشروع كامل، وهذا أوضح قياس رأيته لكمّ «الموثوقية الوكيلة» التي ليست في الحقيقة سوى طول الأفق. إذا كان تقييمك يقيّم المهام الفرعية معزولة فأنت تقيس الحالة السهلة، لأن المهمة الفرعية نفسها تصبح أصعب بكثير حين تعتمد مدخلاتها على قرار سابق أخطأ فيه الوكيل."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "reliability"
+    ]
+  },
+  {
+    "id": "aws-anthropic-claude-on-prem-ai-factories",
+    "date": "2026-12-02",
+    "category": "ai",
+    "headline": {
+      "en": "AWS and Anthropic bring Claude on-premises via AI Factories",
+      "de": "AWS und Anthropic bringen Claude per AI Factories on-premises",
+      "fr": "AWS et Anthropic amènent Claude sur site avec AI Factories",
+      "es": "AWS y Anthropic llevan Claude a las instalaciones del cliente con AI Factories",
+      "ar": "AWS وAnthropic يجلبان Claude إلى مراكز البيانات المحلية عبر AI Factories"
+    },
+    "source": "About Amazon",
+    "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+    "take": {
+      "en": "The boundary worth noting is that inference moves into your data center while the agent's tools and code still run inside your own AWS account — the model endpoint moved, the execution boundary did not. And because Fable access varies by geography, your model tier is now a contract term rather than an API version, so pin it in writing before you build around it.",
+      "de": "Die Grenze, die es zu beachten gilt: Die Inferenz wandert in Ihr Rechenzentrum, während die Tools und der Code des Agenten weiterhin in Ihrem eigenen AWS-Konto laufen — der Modell-Endpunkt ist verschoben, die Ausführungsgrenze nicht. Und weil der Zugriff auf Fable je nach geografischer Region variiert, ist Ihre Modellstufe jetzt eine Vertragsklausel und keine API-Version, halten Sie sie also schriftlich fest, bevor Sie darauf aufbauen.",
+      "fr": "La frontière à retenir, c'est que l'inférence s'installe dans votre centre de données tandis que les outils et le code de l'agent continuent de tourner dans votre propre compte AWS — le point de terminaison du modèle a bougé, pas la frontière d'exécution. Et comme l'accès à Fable varie selon la géographie, votre niveau de modèle devient une clause de contrat plutôt qu'une version d'API : fixez-le par écrit avant de construire dessus.",
+      "es": "La frontera que conviene notar es que la inferencia se muda a su centro de datos mientras las herramientas y el código del agente siguen ejecutándose dentro de su propia cuenta de AWS: el punto de acceso del modelo se movió, la frontera de ejecución no. Y como el acceso a Fable varía según la geografía, su nivel de modelo pasa a ser una cláusula de contrato y no una versión de API, así que fíjelo por escrito antes de construir sobre él.",
+      "ar": "الحدود التي تستحق الانتباه هنا أن الاستدلال ينتقل إلى مركز بياناتك بينما تظل أدوات الوكيل وشيفرةه تعمل داخل حسابك في AWS — نقطة النهاية للنموذج انتقلت، أما حدود التنفيذ فلم تتغير. ولأن الوصول إلى Fable يختلف حسب المنطقة الجغرافية، أصبح مستوى النموذج بندًا تعاقديًا لا إصدارًا من الواجهة، فثبّته كتابيًا قبل أن تبني عليه."
+    },
+    "tags": [
+      "production",
+      "frontier-models",
+      "agents"
+    ]
+  },
+  {
+    "id": "ai-labs-joint-call-for-regulation-rsi-waiting-period",
+    "date": "2026-12-02",
+    "category": "ai",
+    "headline": {
+      "en": "AI giants beg for new regulations, warn AI could slip beyond human control",
+      "de": "KI-Riesen flehen um neue Regulierungen und warnen, die KI könnte sich der menschlichen Kontrolle entziehen",
+      "fr": "Les géants de l'IA réclament de nouvelles réglementations et avertissent que l'IA pourrait échapper au contrôle humain",
+      "es": "Los gigantes de la IA suplican nuevas regulaciones y advierten que la IA podría escapar al control humano",
+      "ar": "عمالقة الذكاء الاصطناعي يتوسلون بتنظيمات جديدة ويحذرون من أن الذكاء الاصطناعي قد يفلت من السيطرة البشرية"
+    },
+    "source": "Axios",
+    "url": "https://www.axios.com/2026/12/02/anthropic-openai-google-ai-regulation-plea",
+    "take": {
+      "en": "Amodei's concrete numbers are the part worth reading: a 14-day wait before a new frontier model is pointed at the next one, and a six-week pretraining delay because the misuse classifiers were not yet good enough. That second reason is the one practitioners should note — the gate was not model capability but a classifier that had not cleared its own bar, which is exactly how a release decision should be made.",
+      "de": "Amodeis konkrete Zahlen sind der Teil, den es zu lesen lohnt: 14 Tage Wartezeit, bevor ein neues Frontier-Modell auf das nächste angesetzt wird, und eine sechswochenige Verzögerung des Pretrainings, weil die Misuse-Klassifikatoren noch nicht gut genug waren. Der zweite Grund ist der, den Praktiker beachten sollten — das Tor war nicht die Modellfähigkeit, sondern ein Klassifikator, der seine eigene Messlatte noch nicht erfüllt hatte, und genau so sollte eine Freigabeentscheidung aussehen.",
+      "fr": "Les chiffres concrets d'Amodei sont la partie qui mérite d'être lue : 14 jours d'attente avant qu'un nouveau modèle de frontière ne soit appliqué au suivant, et six semaines de retard sur le pré-entraînement parce que les classifieurs d'usage abusif n'étaient pas encore à la hauteur. La deuxième raison est celle que les praticiens doivent retenir — le verrou n'était pas la capacité du modèle mais un classifieur qui n'avait pas atteint son propre niveau, et c'est exactement ainsi qu'une décision de mise en production devrait être prise.",
+      "es": "Los números concretos de Amodei son la parte que vale la pena leer: 14 días de espera antes de que un nuevo modelo de frontera se use sobre el siguiente, y seis semanas de retraso en el preentrenamiento porque los clasificadores de uso indebido aún no estaban a la altura. Esa segunda razón es la que los profesionales deberían anotar: el freno no fue la capacidad del modelo, sino un clasificador que no había alcanzado su propio listón, y así es exactamente como debería tomarse una decisión de liberación.",
+      "ar": "أرقام أمودي الملموسة هي الجزء الذي يستحق القراءة: انتظار 14 يومًا قبل توجيه نموذج حدودي جديد إلى النموذج التالي، وتأجيل التدريب المسبق ستة أسابيع لأن مصنفات إساءة الاستخدام لم تكن جيدة بما يكفي بعد. هذا السبب الثاني هو ما ينبغي أن ينتبه إليه الممارسون — فلم يكن العائق هو قدرة النموذج، بل مصنّف لم يبلغ المعيار الذي وضعه لنفسه، وهكذا بالضبط ينبغي أن تُتخذ قرارات الإصدار."
+    },
+    "tags": [
+      "governance",
+      "ai-safety",
+      "frontier-models",
+      "self-improvement"
     ]
   }
 ]
