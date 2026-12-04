@@ -7,17 +7,18 @@ const particleCount = 34
 
 type Props = {
   launcherRef: RefObject<HTMLButtonElement | null>
-  panelRef: RefObject<HTMLDivElement | null>
+  dialogRef: RefObject<HTMLDivElement | null>
 }
 
-export default function GenieOpening({ launcherRef, panelRef }: Props) {
+export default function GenieOpening({ launcherRef, dialogRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const canvas = canvasRef.current
     const orb = launcherRef.current?.querySelector('.genie-mark')?.getBoundingClientRect()
-    const panel = panelRef.current?.getBoundingClientRect()
+    // The wrapper stays in place while the inner panel scales and slides.
+    const panel = dialogRef.current?.getBoundingClientRect()
     if (motion.matches || !canvas || !orb || !panel) return
 
     const ctx = canvas.getContext('2d')
@@ -33,8 +34,8 @@ export default function GenieOpening({ launcherRef, panelRef }: Props) {
     const height = Math.min(window.innerHeight, Math.max(from.y, to.y) + 76) - top
     if (width <= 0 || height <= 0) return
     const scale = Math.min(window.devicePixelRatio || 1, 2)
-    const light = root.dataset.theme === 'light'
-    const palette = light ? ['#006c91', '#1388a7', '#ac660b'] : ['#68defa', '#8e9bff', '#ffd277']
+    const theme = getComputedStyle(root)
+    const palette = ['--cd-accent', '--cd-accent-h', '--cd-warn'].map((token) => theme.getPropertyValue(token).trim())
 
     Object.assign(canvas.style, {
       left: `${left}px`,
@@ -136,7 +137,7 @@ export default function GenieOpening({ launcherRef, panelRef }: Props) {
       motion.removeEventListener('change', stop)
       window.removeEventListener('resize', stop)
     }
-  }, [launcherRef, panelRef])
+  }, [launcherRef, dialogRef])
 
   return <canvas ref={canvasRef} className="genie-opening" aria-hidden="true" />
 }
