@@ -1327,6 +1327,11 @@ body::before {
   pointer-events: none;
 }
 
+[data-theme='light'] .genie-mark {
+  --lamp-gold-light: color-mix(in srgb, var(--cd-warn) 55%, var(--cd-surf));
+  --lamp-gold-shadow: color-mix(in srgb, var(--cd-warn) 70%, var(--cd-fg1));
+}
+
 .genie-lamp-coin {
   position: absolute;
   inset: 0;
