@@ -235,7 +235,10 @@ export function FullProjects() {
             </div>
             <div className="cd-proj-metric-big">
               <div className="cd-pc-metric">
-                <bdi dir="ltr">{ood.number}{ood.unit} <span>± {ood.spread}{ood.unit}</span></bdi>
+                <bdi dir="ltr">
+                  <span className="cd-proj-metric-value">{ood.number}{ood.unit}</span>{' '}
+                  <span className="cd-proj-metric-spread">± {ood.spread}{ood.unit}</span>
+                </bdi>
                 <span className="cd-proj-metric-caption">{t(copy.oodMetric)}</span>
               </div>
               <div className="cd-proj-actions" style={{ display: 'flex', gap: 12, marginTop: 12, flexWrap: 'wrap' }}>

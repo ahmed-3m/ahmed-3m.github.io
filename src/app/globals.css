@@ -876,7 +876,10 @@ body::before {
   font-size: 24px; font-weight: 600; color: var(--cd-accent); letter-spacing: -0.02em;
 }
 .cd-pc-metric span { font-size: 13px; color: var(--cd-fg3); font-weight: 400; }
-.cd-proj-metric-big .cd-pc-metric bdi { white-space: nowrap; }
+.cd-proj-metric-big .cd-pc-metric .cd-proj-metric-value {
+  font-size: inherit; color: inherit; font-weight: inherit; white-space: nowrap;
+}
+.cd-proj-metric-big .cd-pc-metric .cd-proj-metric-spread { white-space: nowrap; }
 .cd-proj-metric-caption { display: block; margin-block-start: 10px; line-height: 1.5; }
 
 /* ── TIMELINE ── */
