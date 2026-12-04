@@ -38,6 +38,148 @@ export interface LocalizedBlogPostMeta extends BlogPostMetaTranslation {
 
 export const blogPostsMeta: BlogPostMeta[] = [
   {
+    "slug": "multilingual-claim-verification-and-zero-leak-llm-proxies",
+    "date": "2026-12-04",
+    "lastModified": "2026-12-04",
+    "translations": {
+      "en": {
+        "title": "Multilingual Claim Verification and Zero-Leak LLM Proxies",
+        "excerpt": "How Spec 008 enforces multilingual figure integrity across five locales, SVGs, OG PNG locks, and llms.txt, paired with Spec 007's zero-leak Cloudflare Worker chat proxy, Durable Object budgets, and content-free telemetry.",
+        "tags": [
+          "LLM Systems",
+          "Verification",
+          "Cloudflare Workers",
+          "TypeScript",
+          "Static Export",
+          "i18n"
+        ],
+        "readingTime": "10 min read",
+        "faq": [
+          {
+            "question": "How does Spec 008 verify numbers across five languages on a single-locale static export?",
+            "answer": "Next.js static export emits English HTML, while German, French, Spanish, and Arabic strings live in TypeScript maps and client bundles. Spec 008 pairs a TypeScript AST source scanner over every locale map with an export scanner over built HTML, JS bundles, llms.txt, SVGs, and Genie's prompt.json."
+          },
+          {
+            "question": "Why does the Cloudflare Worker compose Genie's system prompt instead of accepting one from the browser?",
+            "answer": "An Origin header check alone can be spoofed outside browsers, turning a proxy with a system prompt field into an open model relay. In Spec 007, the client sends only a v2 selector payload (turns, lane, provider, context, and up to 4 entry IDs), while the Worker builds the prompt from published or bundled rules."
+          },
+          {
+            "question": "How do Durable Object budgets and ESLint import boundaries fail closed?",
+            "answer": "Each provider uses a SQLite-backed GenieBudget Durable Object for atomic 5-hour and daily UTC counters, returning HTTP 503 if the cap is reached or the binding times out. At build time, ESLint no-restricted-imports and verify-export keep retired figures and Genie rule sentences out of client JS bundles."
+          }
+        ]
+      },
+      "de": {
+        "title": "Mehrsprachige Claim-Verifikation und Zero-Leak-LLM-Proxys",
+        "excerpt": "Wie Spec 008 numerische Konsistenz über fünf Sprachen, SVGs, OG-PNG-Locks und llms.txt deterministisch prüft – kombiniert mit Spec 007 für einen Zero-Leak-Cloudflare-Worker-Proxy, Durable-Object-Budgets und inhaltsfreie Telemetrie.",
+        "tags": [
+          "LLM-Systeme",
+          "Verifikation",
+          "Cloudflare Workers",
+          "TypeScript",
+          "Static Export",
+          "i18n"
+        ],
+        "readingTime": "10 Min. Lesezeit",
+        "faq": [
+          {
+            "question": "Wie prüft Spec 008 Zahlen über fünf Sprachen hinweg bei einem einsprachigen Static Export?",
+            "answer": "Der statische Next.js-Export erzeugt englisches HTML, während deutsche, französische, spanische und arabische Texte in TypeScript-Maps und Client-Bundles liegen. Spec 008 kombiniert einen TypeScript-AST-Scanner für alle Sprachmaps mit einem Export-Scanner für HTML, JS-Bundles, llms.txt, SVGs und prompt.json."
+          },
+          {
+            "question": "Warum baut der Cloudflare Worker den System-Prompt selbst zusammen, statt ihn vom Browser anzunehmen?",
+            "answer": "Ein Origin-Header lässt sich außerhalb des Browsers fälschen, sodass ein Proxy mit offenem System-Prompt-Feld zum freien Relay wird. In Spec 007 sendet der Client nur ein v2-Selektor-Payload (Turns, Lane, Provider, Kontext und bis zu 4 Entry-IDs); der Worker komponiert den Prompt serverseitig."
+          },
+          {
+            "question": "Wie greifen Durable-Object-Budgets und ESLint-Importgrenzen im Fehlerfall?",
+            "answer": "Pro Provider zählt ein SQLite-basiertes GenieBudget Durable Object atomar 5-Stunden- und Tagesfenster in UTC und antwortet bei Limit oder Timeout mit HTTP 503 (Fail-Closed). Zur Build-Zeit halten ESLint no-restricted-imports und verify-export zurückgezogene Kennzahlen sowie Genie-Regelsätze aus den Client-JS-Bundles fern."
+          }
+        ]
+      },
+      "fr": {
+        "title": "Vérification multilingue des métriques et proxies LLM sans fuite",
+        "excerpt": "Comment Spec 008 garantit l'intégrité des chiffres sur cinq langues, SVG, verrous PNG OpenGraph et llms.txt, combiné à Spec 007 pour un proxy Cloudflare Worker sans fuite, des budgets Durable Object et une télémétrie sans contenu.",
+        "tags": [
+          "Systèmes LLM",
+          "Vérification",
+          "Cloudflare Workers",
+          "TypeScript",
+          "Export statique",
+          "i18n"
+        ],
+        "readingTime": "10 min de lecture",
+        "faq": [
+          {
+            "question": "Comment Spec 008 vérifie-t-il cinq langues sur un export statique généré en anglais ?",
+            "answer": "L'export statique Next.js produit du HTML en anglais, tandis que les versions allemande, française, espagnole et arabe résident dans des objets TypeScript et les bundles clients. Spec 008 associe un scanner AST TypeScript sur chaque langue à un scanner d'export sur HTML, JS, llms.txt, SVG et prompt.json."
+          },
+          {
+            "question": "Pourquoi le Cloudflare Worker compose-t-il lui-même le prompt système au lieu de le recevoir du navigateur ?",
+            "answer": "Une vérification de l'en-tête Origin peut être forgée hors navigateur, transformant un proxy acceptant un prompt système en relais ouvert. Dans Spec 007, le client envoie uniquement un payload sélecteur v2 (tours, voie, fournisseur, contexte et jusqu'à 4 identifiants), et le Worker assemble le prompt."
+          },
+          {
+            "question": "Comment les budgets Durable Object et les règles ESLint échouent-ils de manière sûre ?",
+            "answer": "Chaque fournisseur dispose d'un Durable Object GenieBudget sur SQLite qui compte de façon atomique les fenêtres UTC de 5 heures et quotidiennes, renvoyant HTTP 503 si le plafond est atteint ou expire. Au build, ESLint no-restricted-imports et verify-export excluent métriques retirées et règles Genie des bundles clients."
+          }
+        ]
+      },
+      "es": {
+        "title": "Verificación multilingüe de métricas y proxies LLM sin fugas",
+        "excerpt": "Cómo Spec 008 aplica verificación determinista de cifras en cinco idiomas, SVG, bloqueos PNG OpenGraph y llms.txt, junto con Spec 007: un proxy Cloudflare Worker sin fugas, presupuestos en Durable Objects y telemetría sin contenido.",
+        "tags": [
+          "Sistemas LLM",
+          "Verificación",
+          "Cloudflare Workers",
+          "TypeScript",
+          "Exportación estática",
+          "i18n"
+        ],
+        "readingTime": "10 min de lectura",
+        "faq": [
+          {
+            "question": "¿Cómo verifica Spec 008 cinco idiomas en una exportación estática generada en inglés?",
+            "answer": "La exportación estática de Next.js emite HTML en inglés, mientras que alemán, francés, español y árabe viven en mapas TypeScript y bundles de cliente. Spec 008 combina un escáner AST de TypeScript sobre todos los mapas con un escáner de exportación sobre HTML, JS, llms.txt, SVG y prompt.json."
+          },
+          {
+            "question": "¿Por qué el Cloudflare Worker compone el prompt del sistema en lugar de aceptarlo desde el navegador?",
+            "answer": "Comprobar la cabecera Origin se puede falsificar fuera del navegador, convirtiendo un proxy con campo de prompt del sistema en un repetidor abierto. En Spec 007, el cliente envía solo un payload selector v2 (turnos, vía, proveedor, contexto y hasta 4 IDs) y el Worker compone el prompt."
+          },
+          {
+            "question": "¿Cómo fallan de forma segura los presupuestos en Durable Objects y las reglas de ESLint?",
+            "answer": "Cada proveedor usa un Durable Object GenieBudget sobre SQLite para contar atómicamente ventanas UTC de 5 horas y diarias, devolviendo HTTP 503 si se agota el límite o hay timeout. En compilación, ESLint no-restricted-imports y verify-export bloquean cifras retiradas y reglas de Genie en los bundles JS."
+          }
+        ]
+      },
+      "ar": {
+        "title": "التحقق متعدد اللغات من الادعاءات الرقمية ووكلاء LLM بلا تسريب",
+        "excerpt": "كيف يفرض Spec 008 اتساق الأرقام عبر خمس لغات وملفات SVG وأقفال صور OpenGraph وllms.txt، مقترناً ببنية Spec 007 لبروكسي Cloudflare Worker بلا تسريب وميزانيات Durable Objects وقياس أداء خالٍ من المحتوى.",
+        "tags": [
+          "أنظمة LLM",
+          "التحقق",
+          "Cloudflare Workers",
+          "TypeScript",
+          "التصدير الساكن",
+          "i18n"
+        ],
+        "readingTime": "10 دقائق قراءة",
+        "faq": [
+          {
+            "question": "كيف يتحقق Spec 008 من الأرقام بخمس لغات في تصدير ساكن يُبنى بالإنجليزية؟",
+            "answer": "ينتج التصدير الساكن لـ Next.js صفحات HTML بالإنجليزية بينما تبقى نصوص الألمانية والفرنسية والإسبانية والعربية داخل خرائط TypeScript وحزم المتصفح. يجمع Spec 008 بين ماسح AST لـ TypeScript عبر كل اللغات وماسح التصدير لـ HTML وحزم JS وllms.txt وSVG وprompt.json."
+          },
+          {
+            "question": "لماذا يؤلف Cloudflare Worker موجه النظام بنفسه بدلاً من استلامه من المتصفح؟",
+            "answer": "يمكن تزوير ترويسة Origin خارج المتصفح، ما يحوّل أي بروكسي يقبل موجه نظام إلى مرحّل مفتوح. في Spec 007 يرسل العميل حمولة v2 تحتوي فقط على المحادثة والمسار والمزود والسياق وحتى 4 معرفات، بينما يؤلف العامل الموجه خادمياً."
+          },
+          {
+            "question": "كيف تفشل ميزانيات Durable Objects وقيود ESLint بشكل آمن عند الخطأ؟",
+            "answer": "يعتمد كل مزود على كائن GenieBudget Durable Object مدعوم بـ SQLite لحساب نوافذ 5 ساعات واليوم بتوقيت UTC ذرياً، ويعيد HTTP 503 عند نفاد الميزانية أو انتهاء المهلة. وعند البناء تمنع قواعد ESLint no-restricted-imports وأداة verify-export تسرب الأرقام المتقاعدة أو جمل قواعد Genie لحزم المتصفح."
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "deterministic-guardrails-for-llm-and-agent-systems",
     "date": "2026-11-25",
     "ogImage": "/og-deterministic-guardrails.png",

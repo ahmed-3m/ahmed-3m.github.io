@@ -53,6 +53,10 @@ describe('Genie system prompt baseline', () => {
       it('gives the recorded prompt end to end', () => {
         assert.equal(sitePrompt(input), prompt)
       })
+
+      it('fits under PROMPT_MAX_CHARS without truncation', () => {
+        assert.ok(prompt.length < file.maxChars && !prompt.endsWith('…'))
+      })
     })
   }
 })

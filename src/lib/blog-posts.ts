@@ -31,6 +31,538 @@ export interface LocalizedBlogPost extends BlogPostTranslation {
 
 const blogPosts: BlogPost[] = [
   {
+    slug: 'multilingual-claim-verification-and-zero-leak-llm-proxies',
+    date: '2026-12-04',
+    lastModified: '2026-12-04',
+    translations: {
+      en: {
+        title: 'Multilingual Claim Verification and Zero-Leak LLM Proxies',
+        excerpt:
+          "How Spec 008 enforces multilingual figure integrity across five locales, SVGs, OG PNG locks, and llms.txt, paired with Spec 007's zero-leak Cloudflare Worker chat proxy, Durable Object budgets, and content-free telemetry.",
+        tags: ['LLM Systems', 'Verification', 'Cloudflare Workers', 'TypeScript', 'Static Export', 'i18n'],
+        readingTime: '10 min read',
+        faq: [
+          {
+            question: 'How does Spec 008 verify numbers across five languages on a single-locale static export?',
+            answer:
+              "Next.js static export emits English HTML, while German, French, Spanish, and Arabic strings live in TypeScript maps and client bundles. Spec 008 pairs a TypeScript AST source scanner over every locale map with an export scanner over built HTML, JS bundles, llms.txt, SVGs, and Genie's prompt.json.",
+          },
+          {
+            question: "Why does the Cloudflare Worker compose Genie's system prompt instead of accepting one from the browser?",
+            answer:
+              'An Origin header check alone can be spoofed outside browsers, turning a proxy with a system prompt field into an open model relay. In Spec 007, the client sends only a v2 selector payload (turns, lane, provider, context, and up to 4 entry IDs), while the Worker builds the prompt from published or bundled rules.',
+          },
+          {
+            question: 'How do Durable Object budgets and ESLint import boundaries fail closed?',
+            answer:
+              'Each provider uses a SQLite-backed GenieBudget Durable Object for atomic 5-hour and daily UTC counters, returning HTTP 503 if the cap is reached or the binding times out. At build time, ESLint no-restricted-imports and verify-export keep retired figures and Genie rule sentences out of client JS bundles.',
+          },
+        ],
+        content: `
+## Two Silent Failure Modes on Static AI Sites
+
+When a static portfolio publishes ML benchmarks alongside an interactive LLM assistant, two reliability gaps tend to appear quietly:
+
+1. **Metric drift across locales and assets:** A thesis result edited in one React component drifts out of sync with German or French translations, Arabic RTL blocks, README SVGs, OpenGraph PNGs, \`llms.txt\`, and chatbot knowledge entries—dropping spreads or qualifiers along the way.
+2. **Client-owned system prompts behind a thin CORS proxy:** If the browser assembles the \`system\` message and selects the model and \`max_tokens\`, any script setting an \`Origin\` header can hijack the Worker as an unauthenticated relay against your provider quota.
+
+Across **Spec 008** (\`claims-registry\`) and **Spec 007** (\`worker-hardening\`), this repository solves both problems with deterministic build gates and strict runtime boundaries.
+
+## Spec 008: Deterministic Multilingual Claim Verification
+
+The core invariant is simple: quantitative claims come from one data module (\`src/lib/ood-explorer-data.ts\`) and pass through automated checks in all five site languages (\`en\`, \`de\`, \`fr\`, \`es\`, \`ar\`) before deployment.
+
+### 1. Registry, Derived Metrics, and Locale Formatting
+
+\`src/lib/claims/registry.ts\` organizes backed numbers into two tiers:
+
+- **Named claims (\`CLAIMS\`):** Headline metrics carrying exact decimal precision, spreads, units, required qualifier IDs (\`QUALIFIERS\`), and provenance references. Derived values such as \`DERIVED.separationGainPp\` and \`DERIVED.externalAurocMean\` are computed directly from the data file instead of stored as separate literals.
+- **Data-backed values (\`collectDataNumbers\`):** Remaining non-plot constants and percentage conversions from explicit \`auroc\`, \`acc\`, \`fpr95\`, \`auprc\`, or \`f1\` mean/std fields, preventing non-metric arrays like noise schedules or raw p-values from accidentally masquerading as headline percentages.
+
+\`formatClaim(id, lang, variant)\` renders each named claim consistently across five locales: English and Spanish use decimal points, German and French use decimal commas with spaced percent signs via \`formatLocaleNumber\`, and Arabic wraps the numeric span in Unicode bidi isolates (\`LRI\` + \`NBSP\` around \`±\` + \`PDI\`) so right-to-left layout never flips signs. For example, the registry emits **99.03% ± 0.07% AUROC (3-seed mean)** on CIFAR-10 and **0.8673 ± 0.0230 AUROC (5-fold CV)** on FTI_Zer0P, keeping spread and experimental scope glued to the value.
+
+### 2. AST Source Scanner and Export-Scope Gate
+
+Because Next.js static export builds English HTML while non-English strings ship inside TypeScript translation maps and client JavaScript chunks, \`tools/claims/run-check.mjs\` enforces two complementary passes:
+
+\`\`\`text
+Source scan (no build needed)
+  ├─ TS/TSX AST (scan-sources.mjs) -> per-locale units (en/de/fr/es/ar)
+  ├─ Text manifests -> public/llms.txt, public/llms-full.txt, README.md
+  ├─ SVGs -> .github/readme/hero-dark.svg, hero-light.svg
+  └─ OG card definitions + SHA-256 lock (og-cards.lock.json)
+
+Export scan (post-build verify-export.mjs)
+  ├─ out/**/*.html -> block elements + meta tags + retired-only raw sweep
+  ├─ out/_next/static/**/*.js -> retired-only sweep (news headlines blanked)
+  └─ out/genie/prompt.json -> rules paragraphs + every knowledge entry
+\`\`\`
+
+\`src/lib/claims/read-figures.ts\` normalizes inline HTML/SVG tags (\`<span>\`, \`<tspan>\`, \`<bdi>\`), strips bidi marks and non-breaking spaces, normalizes \`+/-\` to \`±\`, and parses decimal commas or points according to locale thousands-grouping rules (\`9,000\` in English and Arabic vs \`9.000\` in German, French, and Spanish). Numbers adjacent to units (\`%\`, \`pp\`) or metric terms (\`AUROC\`, \`FPR\`, \`accuracy\`, and localized equivalents) are treated as result-looking unless explicitly excused with a reason in \`tools/claims/non-results.json\` (capped at 25 entries).
+
+### 3. Retired Claims, ESLint Boundaries, and OG PNG Locks
+
+Retired metrics live in \`src/lib/claims/retired.ts\` as joined string segments so repository-wide literal searches do not trip on the file itself. \`eslint.config.mjs\` uses \`no-restricted-imports\` to block \`src/components\` and \`src/app\` from importing \`claims/check\`, \`claims/retired\`, or \`claims/read-figures\`—otherwise a minifier could constant-fold retired segments into client bundles and trigger the export scanner.
+
+OpenGraph share cards present a different problem: once rendered into PNGs, pixel text cannot be parsed by regex. \`tools/claims/og-lock.mjs\` writes SHA-256 hashes of both the \`[eyebrow, title, sub, stat]\` tuple and the generated PNG bytes into \`tools/claims/og-cards.lock.json\`. Editing card copy in \`tools/generate-og-images.mjs\` without regenerating the PNGs immediately fails \`stale-og-image\`. Meanwhile, \`tools/claims/baseline.json\` remains empty (\`[]\`), enforced by \`tests/claims/sources.test.ts\`.
+
+## Spec 007: Zero-Leak Cloudflare Worker Chat Proxy
+
+Spec 007 applies the same boundary principle to Genie, the portfolio chatbot: keep prompt policy, model selection, and spend caps on the edge Worker, and verify at build time that prompt rules never leak back into client bundles.
+
+### 1. Selector-Only v2 Requests and Prompt Ownership
+
+\`src/lib/genie/providers.ts\` no longer constructs or transmits a system prompt. Every chat request sends a compact \`v2\` JSON payload: \`version\`, \`turns\` (up to 16 \`user\`/\`assistant\` turns, last turn \`user\`), \`lane\` (\`fast\` or \`deep\`), \`provider\` (\`zai\` or \`groq\`), \`lang\`, \`section\`, \`pathname\`, up to 4 retrieved \`entryIds\`, and \`stream\`.
+
+On the edge (\`worker/lib/handler.js\`), checks run in strict order before any provider API call:
+
+1. **Origin & method check:** Allows the production origin (and localhost only when enabled) and answers \`OPTIONS\` preflight with \`204\`.
+2. **Per-client rate limit:** \`clientKey\` hashes IPv4 addresses verbatim and collapses IPv6 addresses to their \`/64\` prefix (normalizing IPv4-mapped IPv6), enforcing 8 requests per minute per Cloudflare location and failing closed (\`503\`) if the rate-limit binding is missing.
+3. **Body & schema validation:** Caps payloads at 64000 bytes, \`user\` turns at 2000 characters, and \`assistant\` turns at 8000 characters. \`request.js\` rejects any \`v2\` body containing a \`system\` turn, while unknown \`lang\`, \`section\`, \`pathname\`, or \`entryIds\` fall back to listed defaults rather than echoing client strings.
+4. **Prompt composition:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or fails schema validation. \`composePrompt\` inserts retrieved facts using function replacement so \`{{slot}}\`-like strings inside entries are never double-expanded, then caps output at 7500 characters.
+
+### 2. ESLint + Export Bundle Leak Verification
+
+To ensure the client never ships Genie's prompt rules, \`eslint.config.mjs\` enforces a two-hop import boundary: only \`src/lib/genie/prompt-file.ts\` may import \`prompt-rules.ts\`, and only \`src/app/genie/prompt.json/route.ts\` may import \`prompt-file.ts\`. After \`npm run build\`, \`tools/verify-export.mjs\` extracts every rule sentence of at least 40 characters from \`out/genie/prompt.json\` and scans every \`out/_next/static/**/*.js\` bundle via \`tools/genie-rules-leak.mjs\` across raw, JSON-escaped, and \`\\uXXXX\` minifier encodings.
+
+### 3. Durable Object Budgets, Stream Filtering, and Content-Free Telemetry
+
+\`worker/lib/settings.js\` pins \`MODEL_ALLOWLIST\`, token budgets (900 for \`fast\`, 1600 for \`deep\`), temperature, and reasoning effort server-side, ignoring any model or token overrides in incoming requests. Before calling upstream providers, \`handler.js\` checks the \`GENIE_STOP\` secret kill-switch (surviving Wrangler deploys), verifies the provider secret, and calls \`checkBudget\` against a SQLite-backed \`GenieBudget\` Durable Object—one per provider—tracking fixed 5-hour and daily UTC windows (\`zai\`: 100 / 300; \`groq\`: 200 / 600). Because Durable Objects serialize execution, checking and incrementing both windows is atomic and fails closed (\`503\`) if the binding times out after 2000 ms.
+
+\`worker/lib/upstream.js\` sets \`firstByteMs\` (18000 ms) and \`totalMs\` (58000 ms) deadlines measured from request arrival—leaving margin inside the browser's 20 s and 60 s timers—and pipes SSE streams through \`errorEventTransform\`, which decodes only lines containing \`"error"\` or \`\\u\` escapes so provider error payloads are scrubbed into structured codes (\`upstream_error\`, \`upstream_timeout\`, \`budget_exhausted\`, \`rate_limited\`, \`unavailable\`) without leaking secrets or model names. Finally, \`telemetry.js\` writes one Workers Analytics Engine point per validated request (lane, provider, model, outcome, format, prompt source, TTFB, total duration, entry count) with zero visitor text, IP addresses, or user agents.
+
+## Trade-Offs and Honest Limitations
+
+- **Single-locale HTML export:** Because Next.js static export emits English HTML, non-English translations (\`de\`, \`fr\`, \`es\`, \`ar\`) are verified via the TypeScript AST scanner rather than five rendered HTML trees. JSX tiles that split numbers from localized labels rely on either the English HTML scan or \`formatClaim\` migration.
+- **Deterministic heuristics vs. prose flexibility:** \`read-figures.ts\` inspects decimal tokens near units or metric terms rather than running semantic NLI. Integer counts or unconventional phrasing outside \`QUALIFIERS\` are not caught automatically, and harmless decimals near metric words require explicit entries in \`non-results.json\`.
+- **PoP-local rate limiting vs. global DO latency:** Cloudflare's \`ratelimits\` binding is approximate per edge location, whereas true global spend protection requires one Durable Object round trip per request—adding latency and a fail-closed dependency.
+- **Prompt integrity, not secrecy:** Publishing \`/genie/prompt.json\` makes Genie's rules intentionally public and auditable. Keeping rule sentences out of \`_next/static\` JS eliminates client-bundle drift and closes the open-relay path, though multi-turn \`user\`/\`assistant\` history remains untrusted input bounded by length caps and prompt instructions.
+- **Manual Worker deployments:** CI checks \`worker/prompt-bundle.js\` parity (\`tests/genie/worker-prompt.test.ts\`) and runs \`worker/chat-proxy.selftest.mjs\` offline with stub providers, while Wrangler deploys remain manual; between Worker releases, production relies on the cached \`prompt.json\` fetch or the prior bundled snapshot.
+        `,
+      },
+      de: {
+        title: 'Mehrsprachige Claim-Verifikation und Zero-Leak-LLM-Proxys',
+        excerpt:
+          'Wie Spec 008 numerische Konsistenz über fünf Sprachen, SVGs, OG-PNG-Locks und llms.txt deterministisch prüft – kombiniert mit Spec 007 für einen Zero-Leak-Cloudflare-Worker-Proxy, Durable-Object-Budgets und inhaltsfreie Telemetrie.',
+        tags: ['LLM-Systeme', 'Verifikation', 'Cloudflare Workers', 'TypeScript', 'Static Export', 'i18n'],
+        readingTime: '10 Min. Lesezeit',
+        faq: [
+          {
+            question: 'Wie prüft Spec 008 Zahlen über fünf Sprachen hinweg bei einem einsprachigen Static Export?',
+            answer:
+              'Der statische Next.js-Export erzeugt englisches HTML, während deutsche, französische, spanische und arabische Texte in TypeScript-Maps und Client-Bundles liegen. Spec 008 kombiniert einen TypeScript-AST-Scanner für alle Sprachmaps mit einem Export-Scanner für HTML, JS-Bundles, llms.txt, SVGs und prompt.json.',
+          },
+          {
+            question: 'Warum baut der Cloudflare Worker den System-Prompt selbst zusammen, statt ihn vom Browser anzunehmen?',
+            answer:
+              'Ein Origin-Header lässt sich außerhalb des Browsers fälschen, sodass ein Proxy mit offenem System-Prompt-Feld zum freien Relay wird. In Spec 007 sendet der Client nur ein v2-Selektor-Payload (Turns, Lane, Provider, Kontext und bis zu 4 Entry-IDs); der Worker komponiert den Prompt serverseitig.',
+          },
+          {
+            question: 'Wie greifen Durable-Object-Budgets und ESLint-Importgrenzen im Fehlerfall?',
+            answer:
+              'Pro Provider zählt ein SQLite-basiertes GenieBudget Durable Object atomar 5-Stunden- und Tagesfenster in UTC und antwortet bei Limit oder Timeout mit HTTP 503 (Fail-Closed). Zur Build-Zeit halten ESLint no-restricted-imports und verify-export zurückgezogene Kennzahlen sowie Genie-Regelsätze aus den Client-JS-Bundles fern.',
+          },
+        ],
+        content: `
+## Zwei stille Fehlerquellen auf statischen KI-Websites
+
+Wenn ein statisches Portfolio ML-Benchmarks zusammen mit einem interaktiven LLM-Assistenten veröffentlicht, entstehen meist zwei unauffällige Zuverlässigkeitslücken:
+
+1. **Zahlen-Drift über Sprachen und Artefakte hinweg:** Eine geänderte Thesis-Kennzahl in einer React-Komponente gerät leicht aus dem Takt mit deutschen oder französischen Übersetzungen, arabischen RTL-Abschnitten, README-SVGs, OpenGraph-PNGs, \`llms.txt\` und Chatbot-Wissenseinträgen – etwa wenn Streuungen oder Qualifier verloren gehen.
+2. **Client-seitige System-Prompts hinter einem dünnen CORS-Proxy:** Wenn der Browser die \`system\`-Nachricht zusammenbaut sowie Modell und \`max_tokens\` wählt, kann jedes Skript mit gesetztem \`Origin\`-Header den Worker als offenes Relay auf eigene Provider-Kontingente missbrauchen.
+
+Mit **Spec 008** (\`claims-registry\`) und **Spec 007** (\`worker-hardening\`) löst dieses Repository beide Probleme durch deterministische Build-Gates und strikte Laufzeitgrenzen.
+
+## Spec 008: Deterministische mehrsprachige Claim-Verifikation
+
+Die zentrale Invariante lautet: Quantitative Ergebnisse stammen aus einer einzigen Datendatei (\`src/lib/ood-explorer-data.ts\`) und durchlaufen vor jedem Deployment automatisierte Prüfungen in allen fünf Sprachen (\`en\`, \`de\`, \`fr\`, \`es\`, \`ar\`).
+
+### 1. Registry, abgeleitete Werte und Sprachformatierung
+
+\`src/lib/claims/registry.ts\` trennt belegte Zahlen in zwei Stufen:
+
+- **Benannte Claims (\`CLAIMS\`):** Zentrale Kennzahlen mit exakten Nachkommastellen, Standardabweichungen, Einheiten, erforderlichen Qualifier-IDs (\`QUALIFIERS\`) und Belegverweisen. Abgeleitete Werte wie \`DERIVED.separationGainPp\` und \`DERIVED.externalAurocMean\` werden direkt aus den Quelldaten berechnet statt separat eingetippt.
+- **Datenbelegte Werte (\`collectDataNumbers\`):** Alle übrigen Tabellenwerte außerhalb der Plot-Arrays sowie Prozent-Umrechnungen ausschließlich für explizite \`auroc\`-, \`acc\`-, \`fpr95\`-, \`auprc\`- oder \`f1\`-Felder, damit Rauschzeitpläne oder rohe p-Werte niemals als Prozentwerte durchgehen.
+
+\`formatClaim(id, lang, variant)\` formatiert jeden benannten Claim sprachgerecht: Englisch und Spanisch nutzen Dezimalpunkte, Deutsch und Französisch Dezimalkommas mit geschütztem Leerzeichen vor dem Prozentzeichen über \`formatLocaleNumber\`, und Arabisch umschließt den Zahlenblock mit Unicode-Bidi-Isolaten (\`LRI\` + \`NBSP\` um \`±\` + \`PDI\`). So erscheinen etwa **99,03 % ± 0,07 % AUROC (3-Seed-Mittel)** auf CIFAR-10 und **0,8673 ± 0,0230 AUROC (5-fach-CV)** auf FTI_Zer0P überall samt Streuung und Kontext.
+
+### 2. TypeScript-AST-Scan und Export-Gate
+
+Da der statische Next.js-Export englisches HTML erzeugt, während die übrigen Sprachen in TypeScript-Objekten und Client-JS-Bundles liegen, prüft \`tools/claims/run-check.mjs\` zweistufig:
+
+\`\`\`text
+Quelltext-Scan (ohne Build)
+  ├─ TS/TSX-AST (scan-sources.mjs) -> Einheiten je Sprache (en/de/fr/es/ar)
+  ├─ Text-Manifeste -> public/llms.txt, public/llms-full.txt, README.md
+  ├─ SVGs -> .github/readme/hero-dark.svg, hero-light.svg
+  └─ OG-Karten-Definitionen + SHA-256-Lock (og-cards.lock.json)
+
+Export-Scan (verify-export.mjs nach dem Build)
+  ├─ out/**/*.html -> Block-Elemente, Meta-Tags & Raw-Check auf zurückgezogene Werte
+  ├─ out/_next/static/**/*.js -> Raw-Check (News-Schlagzeilen ausgeblendet)
+  └─ out/genie/prompt.json -> Regelabsätze + alle Wissenseinträge
+\`\`\`
+
+\`src/lib/claims/read-figures.ts\` bereinigt Inline-Tags (\`<span>\`, \`<tspan>\`, \`<bdi>\`), entfernt Bidi-Steuerzeichen sowie geschützte Leerzeichen, vereinheitlicht \`+/-\` zu \`±\` und unterscheidet anhand der jeweiligen Tausender-Konvention echte Dezimalzahlen von Anzahlen wie \`9.000\` im Deutschen oder \`9,000\` im Englischen. Zahlen nahe Einheiten (\`%\`, \`pp\`) oder Metriken (\`AUROC\`, \`FPR\`, \`Genauigkeit\` und Übersetzungen) gelten als ergebnisverdächtig, sofern kein begründeter Eintrag in \`tools/claims/non-results.json\` (maximal 25 Einträge) vorliegt.
+
+### 3. Zurückgezogene Werte, ESLint-Grenzen und OG-PNG-Locks
+
+Zurückgezogene Kennzahlen liegen in \`src/lib/claims/retired.ts\` als zusammengesetzte String-Segmente, sodass repo-weite Textsuche nicht an der Prüfdatei selbst anschlägt. \`eslint.config.mjs\` verbietet über \`no-restricted-imports\` allen Dateien unter \`src/components\` und \`src/app\` den Import von \`claims/check\`, \`claims/retired\` oder \`claims/read-figures\`, damit kein Minifier die Segmente in das Client-Bundle faltet.
+
+Bei OpenGraph-Bildern lässt sich gerenderter Pixeltext nicht direkt durchsuchen. Daher speichert \`tools/claims/og-lock.mjs\` SHA-256-Hashes sowohl des JSON-Tupels \`[eyebrow, title, sub, stat]\` als auch der gerenderten PNG-Bytes in \`tools/claims/og-cards.lock.json\`. Wird Text in \`tools/generate-og-images.mjs\` ohne PNG-Neugenerierung geändert, schlägt der Check mit \`stale-og-image\` fehl. Gleichzeitig bleibt \`tools/claims/baseline.json\` leer (\`[]\`), abgesichert durch \`tests/claims/sources.test.ts\`.
+
+## Spec 007: Zero-Leak-Cloudflare-Worker-Proxy
+
+Spec 007 überträgt dasselbe Grenzprinzip auf den Portfolio-Chatbot Genie: Prompt-Regeln, Modellwahl und Ausgabenlimits liegen vollständig im Edge Worker, während Build-Checks verhindern, dass Regelsätze ins Client-Bundle zurückwandern.
+
+### 1. Selektor-basiertes v2-Protokoll und serverseitige Prompt-Komposition
+
+\`src/lib/genie/providers.ts\` erstellt und überträgt keinen System-Prompt mehr. Stattdessen sendet der Client ein kompaktes \`v2\`-JSON mit \`version\`, \`turns\` (maximal 16 \`user\`/\`assistant\`-Nachrichten, letzte Nachricht \`user\`), \`lane\` (\`fast\` oder \`deep\`), \`provider\` (\`zai\` oder \`groq\`), \`lang\`, \`section\`, \`pathname\`, bis zu 4 \`entryIds\` und \`stream\`.
+
+Im Worker (\`worker/lib/handler.js\`) greift vor jedem Upstream-Aufruf eine feste Prüfkette:
+
+1. **Origin- und Methodenprüfung:** Erlaubt nur die Produktions-Origin (sowie optional Localhost) und beantwortet \`OPTIONS\` mit \`204\`.
+2. **Client-Rate-Limit:** \`clientKey\` übernimmt IPv4 direkt und fasst IPv6 auf das \`/64\`-Präfix zusammen (inklusive IPv4-mapped IPv6), begrenzt auf 8 Anfragen pro Minute und Standort und schaltet bei fehlendem Binding mit HTTP 503 ab.
+3. **Body- und Schema-Validierung:** Begrenzt Bodies auf 64000 Bytes, \`user\`-Turns auf 2000 Zeichen und \`assistant\`-Turns auf 8000 Zeichen. \`request.js\` weist jede \`v2\`-Anfrage mit \`system\`-Rolle zurück; unbekannte Werte für \`lang\`, \`section\`, \`pathname\` oder \`entryIds\` fallen sicher auf bekannte Defaults zurück.
+4. **Prompt-Aufbau:** \`prompt-source.js\` lädt \`/genie/prompt.json\` (statisch erzeugt durch \`src/app/genie/prompt.json/route.ts\`) mit einem 2000-ms-Timeout und 10-Minuten-Cache samt Hintergrund-Refresh über \`ctx.waitUntil\`. Bei Fehlern greift das generierte \`worker/prompt-bundle.js\`. \`composePrompt\` setzt Einträge per Ersetzungsfunktion ein (damit \`{{slot}}\`-Muster in Texten nie expandiert werden) und kappt bei 7500 Zeichen.
+
+### 2. ESLint- und Bundle-Leak-Prüfung
+
+Damit keine Prompt-Regelsätze im Frontend landen, erzwingt \`eslint.config.mjs\` eine zweistufige Importgrenze: Nur \`src/lib/genie/prompt-file.ts\` darf \`prompt-rules.ts\` importieren, und nur \`src/app/genie/prompt.json/route.ts\` darf \`prompt-file.ts\` importieren. Nach \`npm run build\` extrahiert \`tools/verify-export.mjs\` alle Regelsätze ab 40 Zeichen aus \`out/genie/prompt.json\` und prüft über \`tools/genie-rules-leak.mjs\` jedes \`out/_next/static/**/*.js\`-Bundle auf Klartext-, JSON- und \`\\uXXXX\`-Varianten.
+
+### 3. Durable-Object-Budgets, Stream-Filter und inhaltsfreie Telemetrie
+
+\`worker/lib/settings.js\` legt \`MODEL_ALLOWLIST\`, Token-Limits (900 für \`fast\`, 1600 für \`deep\`), Temperatur und Reasoning-Effort serverseitig fest und ignoriert entsprechende Client-Felder. Vor dem Upstream-Call prüft \`handler.js\` den \`GENIE_STOP\`-Secret-Schalter (der Deployments überlebt), den Provider-Key sowie \`checkBudget\` über ein SQLite-gestütztes \`GenieBudget\` Durable Object je Provider für feste 5-Stunden- und UTC-Tagesfenster (\`zai\`: 100 / 300; \`groq\`: 200 / 600). Da Durable Objects sequenziell ausführen, erfolgen Prüfung und Inkrement atomar und schließen bei Timeout nach 2000 ms sicher mit HTTP 503.
+
+\`worker/lib/upstream.js\` setzt Timeouts für das erste Byte (18000 ms) und die Gesamtdauer (58000 ms) ab Anfrageeingang – sauber innerhalb der 20-s- und 60-s-Fristen des Clients – und filtert SSE-Streams durch \`errorEventTransform\`. Nur Zeilen mit \`"error"\` oder \`\\u\` werden geparst, sodass Provider-Fehlerkörper nie unkontrolliert durchgereicht werden, sondern als feste Fehlercodes (\`upstream_error\`, \`upstream_timeout\`, \`budget_exhausted\`, \`rate_limited\`, \`unavailable\`) enden. \`telemetry.js\` schreibt pro validierter Anfrage genau einen Punkt in Workers Analytics Engine – ausschließlich Zähler, Status, Modell, Format und Latenzen, ohne Nachrichtentext, IP-Adresse oder User-Agent.
+
+## Abwägungen und ehrliche Grenzen
+
+- **Einsprachiges Export-HTML:** Da der Next.js-Export HTML nur auf Englisch ausgibt, stützt sich die Prüfung von \`de\`, \`fr\`, \`es\` und \`ar\` auf den TypeScript-AST-Scan statt auf fünf gerenderte HTML-Bäume. JSX-Kacheln mit getrennt gerenderten Labels verlassen sich auf den englischen HTML-Scan oder die Umstellung auf \`formatClaim\`.
+- **Regelbasierte Extraktion statt Semantik-Modell:** \`read-figures.ts\` prüft Dezimaltokens im Kontext von Einheiten und Metriken deterministisch, erkennt aber keine freien Umschreibungen außerhalb von \`QUALIFIERS\`; harmlose Dezimalzahlen neben Metrikwörtern erfordern bewusste Ausnahmen in \`non-results.json\`.
+- **PoP-lokale Limits vs. globale DO-Latenz:** Das Cloudflare-\`ratelimits\`-Binding zählt näherungsweise pro Edge-Standort; globale Kontingente erfordern einen Durable-Object-Roundtrip pro Anfrage inklusive Fail-Closed-Abhängigkeit.
+- **Integrität statt Geheimhaltung:** Da \`/genie/prompt.json\` öffentlich ausgeliefert wird, sind Genies Regeln bewusst einsehbar. Der Verzicht auf Regeln in \`_next/static\` verhindert Client-Drift und offene Relay-Nutzung, während mehrstufige \`user\`/\`assistant\`-Verläufe weiterhin unbeglaubigter Input bleiben, der durch Längenlimits und Prompt-Hierarchie begrenzt wird.
+- **Manuelles Worker-Deployment:** Die CI prüft die Parität von \`worker/prompt-bundle.js\` (\`tests/genie/worker-prompt.test.ts\`) sowie \`worker/chat-proxy.selftest.mjs\` offline mit Stubs, doch der Wrangler-Rollout bleibt manuell; dazwischen arbeitet der Worker mit dem 10-Minuten-Cache von \`prompt.json\` oder dem zuletzt gebündelten Stand.
+        `,
+      },
+      fr: {
+        title: 'Vérification multilingue des métriques et proxies LLM sans fuite',
+        excerpt:
+          "Comment Spec 008 garantit l'intégrité des chiffres sur cinq langues, SVG, verrous PNG OpenGraph et llms.txt, combiné à Spec 007 pour un proxy Cloudflare Worker sans fuite, des budgets Durable Object et une télémétrie sans contenu.",
+        tags: ['Systèmes LLM', 'Vérification', 'Cloudflare Workers', 'TypeScript', 'Export statique', 'i18n'],
+        readingTime: '10 min de lecture',
+        faq: [
+          {
+            question: 'Comment Spec 008 vérifie-t-il cinq langues sur un export statique généré en anglais ?',
+            answer:
+              "L'export statique Next.js produit du HTML en anglais, tandis que les versions allemande, française, espagnole et arabe résident dans des objets TypeScript et les bundles clients. Spec 008 associe un scanner AST TypeScript sur chaque langue à un scanner d'export sur HTML, JS, llms.txt, SVG et prompt.json.",
+          },
+          {
+            question: 'Pourquoi le Cloudflare Worker compose-t-il lui-même le prompt système au lieu de le recevoir du navigateur ?',
+            answer:
+              "Une vérification de l'en-tête Origin peut être forgée hors navigateur, transformant un proxy acceptant un prompt système en relais ouvert. Dans Spec 007, le client envoie uniquement un payload sélecteur v2 (tours, voie, fournisseur, contexte et jusqu'à 4 identifiants), et le Worker assemble le prompt.",
+          },
+          {
+            question: 'Comment les budgets Durable Object et les règles ESLint échouent-ils de manière sûre ?',
+            answer:
+              "Chaque fournisseur dispose d'un Durable Object GenieBudget sur SQLite qui compte de façon atomique les fenêtres UTC de 5 heures et quotidiennes, renvoyant HTTP 503 si le plafond est atteint ou expire. Au build, ESLint no-restricted-imports et verify-export excluent métriques retirées et règles Genie des bundles clients.",
+          },
+        ],
+        content: `
+## Deux failles silencieuses sur les sites IA statiques
+
+Lorsqu'un portfolio statique publie des résultats ML et un assistant LLM interactif, deux défauts apparaissent facilement sans garde-fou automatisé :
+
+1. **Dérive des métriques selon la langue et le support :** Une valeur modifiée dans un composant React diverge vite des traductions allemande ou française, des blocs RTL arabes, des SVG du README, des images OpenGraph, de \`llms.txt\` et de la base du chatbot — en perdant l'écart-type ou le qualificatif expérimental.
+2. **Prompts système côté client derrière un simple proxy CORS :** Si le navigateur construit le message \`system\`, choisit le modèle et fixe \`max_tokens\`, n'importe quel script envoyant un en-tête \`Origin\` détourne le Worker comme relais ouvert sur vos quotas.
+
+À travers **Spec 008** (\`claims-registry\`) et **Spec 007** (\`worker-hardening\`), ce dépôt traite les deux problèmes par des contrôles déterministes au build et des frontières strictes à l'exécution.
+
+## Spec 008 : vérification multilingue déterministe des métriques
+
+L'invariant central tient en une règle : chaque résultat provient d'un unique module (\`src/lib/ood-explorer-data.ts\`) et passe un contrôle automatisé dans les cinq langues (\`en\`, \`de\`, \`fr\`, \`es\`, \`ar\`) avant mise en ligne.
+
+### 1. Registre, valeurs dérivées et formatage localisé
+
+\`src/lib/claims/registry.ts\` sépare les nombres validés en deux niveaux :
+
+- **Métriques nommées (\`CLAIMS\`) :** Résultats phares avec précision exacte, écart-type, unité, qualificatifs requis (\`QUALIFIERS\`) et référence de preuve. Les valeurs dérivées comme \`DERIVED.separationGainPp\` et \`DERIVED.externalAurocMean\` sont calculées directement depuis le fichier de données.
+- **Valeurs adossées aux données (\`collectDataNumbers\`) :** Autres constantes hors tableaux de courbes et conversions en pourcentage réservées aux champs explicites \`auroc\`, \`acc\`, \`fpr95\`, \`auprc\` ou \`f1\`, afin d'éviter qu'un planning de bruit ou une p-value ne soit confondu avec un score.
+
+\`formatClaim(id, lang, variant)\` uniformise l'affichage : point décimal en anglais et espagnol, virgule décimale avec espace avant le signe pourcent en allemand et français via \`formatLocaleNumber\`, et isolats bidirectionnels Unicode en arabe (\`LRI\` + \`NBSP\` autour de \`±\` + \`PDI\`). Ainsi, le registre produit **99,03 % ± 0,07 % AUROC (moyenne 3 seeds)** sur CIFAR-10 et **0,8673 ± 0,0230 AUROC (VC 5 plis)** sur FTI_Zer0P avec leur contexte inséparable.
+
+### 2. Scanner AST des sources et contrôle de l'export statique
+
+Comme l'export statique Next.js ne génère le HTML qu'en anglais tandis que les autres langues vivent dans les dictionnaires TypeScript et les bundles JS, \`tools/claims/run-check.mjs\` exécute deux passes :
+
+\`\`\`text
+Analyse des sources (sans build)
+  ├─ AST TS/TSX (scan-sources.mjs) -> unités par langue (en/de/fr/es/ar)
+  ├─ Manifestes texte -> public/llms.txt, public/llms-full.txt, README.md
+  ├─ SVG -> .github/readme/hero-dark.svg, hero-light.svg
+  └─ Cartes OG + empreintes SHA-256 (og-cards.lock.json)
+
+Analyse de l'export (verify-export.mjs après build)
+  ├─ out/**/*.html -> blocs HTML, balises meta et balayage des valeurs retirées
+  ├─ out/_next/static/**/*.js -> valeurs retirées (titres de news masqués)
+  └─ out/genie/prompt.json -> paragraphes de règles + toutes les fiches
+\`\`\`
+
+\`src/lib/claims/read-figures.ts\` nettoie les balises en ligne (\`<span>\`, \`<tspan>\`, \`<bdi>\`), supprime les marques bidi et espaces insécables, convertit \`+/-\` en \`±\` et distingue les séparateurs de milliers (\`9.000\` en allemand, français ou espagnol vs \`9,000\` en anglais et arabe) des véritables décimales. Tout nombre décimal proche d'une unité (\`%\`, \`pp\`) ou d'un mot-clé métrique (\`AUROC\`, \`FPR\`, \`précision\`, etc.) doit être enregistré ou justifié dans \`tools/claims/non-results.json\` (plafonné à 25 entrées).
+
+### 3. Métriques retirées, garde-fous ESLint et verrouillage des PNG OG
+
+Les valeurs retirées sont stockées dans \`src/lib/claims/retired.ts\` sous forme de segments concaténés pour ne pas déclencher une recherche littérale sur le fichier lui-même. \`eslint.config.mjs\` interdit via \`no-restricted-imports\` aux dossiers \`src/components\` et \`src/app\` d'importer \`claims/check\`, \`claims/retired\` ou \`claims/read-figures\`, empêchant le minificateur de réassembler ces segments dans le JS client.
+
+Pour les cartes OpenGraph, le texte pixellisé d'un PNG ne peut pas être inspecté par expression régulière. \`tools/claims/og-lock.mjs\` enregistre dans \`tools/claims/og-cards.lock.json\` le hash SHA-256 du tuple \`[eyebrow, title, sub, stat]\` et celui des octets PNG. Toute retouche dans \`tools/generate-og-images.mjs\` sans régénération provoque l'erreur \`stale-og-image\`. Le fichier \`tools/claims/baseline.json\` reste vide (\`[]\`), vérifié par \`tests/claims/sources.test.ts\`.
+
+## Spec 007 : proxy Cloudflare Worker sans fuite
+
+Spec 007 applique la même frontière à Genie, l'assistant du portfolio : la politique du prompt, le choix du modèle et les plafonds d'usage résident côté Worker, avec une vérification post-build garantissant l'absence de règles dans le JS client.
+
+### 1. Protocole v2 par sélecteurs et composition côté Worker
+
+\`src/lib/genie/providers.ts\` n'envoie plus aucun prompt système. Chaque requête transmet une charge \`v2\` minimale : \`version\`, \`turns\` (16 tours \`user\`/\`assistant\` maximum, dernier tour \`user\`), \`lane\` (\`fast\` ou \`deep\`), \`provider\` (\`zai\` ou \`groq\`), \`lang\`, \`section\`, \`pathname\`, jusqu'à 4 \`entryIds\`, et \`stream\`.
+
+Dans \`worker/lib/handler.js\`, les contrôles s'enchaînent dans un ordre strict :
+
+1. **Origine et méthode :** N'accepte que l'origine de production (et localhost uniquement si activé), avec réponse \`204\` aux requêtes \`OPTIONS\`.
+2. **Limitation par client :** \`clientKey\` conserve les adresses IPv4 et regroupe IPv6 par préfixe \`/64\` (en normalisant IPv4-mapped IPv6), limitant à 8 requêtes par minute et par point de présence Cloudflare, et échouant fermé (\`503\`) si le binding manque.
+3. **Validation taille et schéma :** Plafonne le corps à 64000 octets, les tours \`user\` à 2000 caractères et \`assistant\` à 8000. \`request.js\` rejette tout tour \`system\` en \`v2\` et ramène \`lang\`, \`section\`, \`pathname\` ou \`entryIds\` inconnus vers les valeurs publiées par défaut.
+4. **Composition du prompt :** \`prompt-source.js\` récupère \`/genie/prompt.json\` (produit statiquement par \`src/app/genie/prompt.json/route.ts\`) avec un timeout de 2000 ms et un cache de 10 minutes rafraîchi en arrière-plan via \`ctx.waitUntil\`, en repliant sur le fichier généré \`worker/prompt-bundle.js\` en cas d'échec. \`composePrompt\` remplit chaque emplacement via fonction de rappel (sans jamais ré-interpréter un \`{{slot}}\` présent dans un texte) et tronque à 7500 caractères.
+
+### 2. ESLint et détection de fuites dans le bundle exporté
+
+Pour éviter toute réintroduction des règles côté navigateur, \`eslint.config.mjs\` impose un chemin d'import à sens unique : seul \`prompt-file.ts\` importe \`prompt-rules.ts\`, et seule la route \`prompt.json\` importe \`prompt-file.ts\`. Après \`npm run build\`, \`tools/verify-export.mjs\` extrait chaque phrase de règle d'au moins 40 caractères depuis \`out/genie/prompt.json\` et inspecte tous les fichiers \`out/_next/static/**/*.js\` via \`tools/genie-rules-leak.mjs\` (formes brutes, échappées JSON et \`\\uXXXX\`).
+
+### 3. Budgets Durable Object, filtrage SSE et télémétrie sans contenu
+
+\`worker/lib/settings.js\` impose côté serveur \`MODEL_ALLOWLIST\`, les budgets de tokens (900 en \`fast\`, 1600 en \`deep\`), la température et l'effort de raisonnement, en ignorant toute valeur envoyée par le client. Avant d'appeler un fournisseur, \`handler.js\` vérifie le secret \`GENIE_STOP\` (persistant entre déploiements), la clé API et \`checkBudget\` auprès d'un Durable Object \`GenieBudget\` adossé à SQLite par fournisseur pour les fenêtres UTC fixes de 5 heures et journalières (\`zai\` : 100 / 300 ; \`groq\` : 200 / 600). L'exécution sérialisée rend vérification et incrément atomiques, avec repli sûr en \`503\` si le Durable Object dépasse 2000 ms.
+
+\`worker/lib/upstream.js\` applique des délais de 18000 ms (premier octet) et 58000 ms (total) mesurés dès réception de la requête — en deçà des seuils de 20 s et 60 s du client — et passe le flux SSE dans \`errorEventTransform\`, qui ne parse que les lignes contenant \`"error"\` ou \`\\u\` afin de remplacer toute erreur brute par un code standard (\`upstream_error\`, \`upstream_timeout\`, \`budget_exhausted\`, \`rate_limited\`, \`unavailable\`). Enfin, \`telemetry.js\` enregistre un point Workers Analytics Engine par requête validée sans jamais stocker de texte, d'adresse IP ni de User-Agent.
+
+## Compromis et limites assumées
+
+- **Export HTML monolingue :** L'export statique Next.js n'émettant que le HTML anglais, les quatre autres langues reposent sur le scanner AST TypeScript plutôt que sur cinq arbres HTML complets ; les tuiles JSX séparant nombre et libellé dépendent du scan HTML anglais ou d'une migration vers \`formatClaim\`.
+- **Heuristiques déterministes plutôt que jugement sémantique :** \`read-figures.ts\` repère les décimales associées à des unités ou termes métriques : il ne détecte pas des reformulations libres hors \`QUALIFIERS\`, et toute décimale bénigne près d'un terme métrique exige une justification explicite dans \`non-results.json\`.
+- **Limitation locale vs latence globale du DO :** Le binding \`ratelimits\` opère de façon approximative par PoP Cloudflare, tandis que le plafond global impose un aller-retour Durable Object par requête avec dépendance fail-closed.
+- **Intégrité plutôt que secret :** Publier \`/genie/prompt.json\` rend les règles publiques par choix. Exclure ces phrases de \`_next/static\` supprime la dérive et ferme le relais arbitraire, mais l'historique \`user\`/\`assistant\` reste une entrée non fiable encadrée par les bornes de taille et la hiérarchie du prompt.
+- **Déploiement manuel du Worker :** La CI vérifie la parité de \`worker/prompt-bundle.js\` (\`tests/genie/worker-prompt.test.ts\`) et exécute \`worker/chat-proxy.selftest.mjs\` hors ligne avec des bouchons, mais la publication Wrangler reste manuelle ; entre deux mises à jour, le Worker s'appuie sur le cache de 10 minutes de \`prompt.json\` ou son dernier bundle embarqué.
+        `,
+      },
+      es: {
+        title: 'Verificación multilingüe de métricas y proxies LLM sin fugas',
+        excerpt:
+          'Cómo Spec 008 aplica verificación determinista de cifras en cinco idiomas, SVG, bloqueos PNG OpenGraph y llms.txt, junto con Spec 007: un proxy Cloudflare Worker sin fugas, presupuestos en Durable Objects y telemetría sin contenido.',
+        tags: ['Sistemas LLM', 'Verificación', 'Cloudflare Workers', 'TypeScript', 'Exportación estática', 'i18n'],
+        readingTime: '10 min de lectura',
+        faq: [
+          {
+            question: '¿Cómo verifica Spec 008 cinco idiomas en una exportación estática generada en inglés?',
+            answer:
+              'La exportación estática de Next.js emite HTML en inglés, mientras que alemán, francés, español y árabe viven en mapas TypeScript y bundles de cliente. Spec 008 combina un escáner AST de TypeScript sobre todos los mapas con un escáner de exportación sobre HTML, JS, llms.txt, SVG y prompt.json.',
+          },
+          {
+            question: '¿Por qué el Cloudflare Worker compone el prompt del sistema en lugar de aceptarlo desde el navegador?',
+            answer:
+              'Comprobar la cabecera Origin se puede falsificar fuera del navegador, convirtiendo un proxy con campo de prompt del sistema en un repetidor abierto. En Spec 007, el cliente envía solo un payload selector v2 (turnos, vía, proveedor, contexto y hasta 4 IDs) y el Worker compone el prompt.',
+          },
+          {
+            question: '¿Cómo fallan de forma segura los presupuestos en Durable Objects y las reglas de ESLint?',
+            answer:
+              'Cada proveedor usa un Durable Object GenieBudget sobre SQLite para contar atómicamente ventanas UTC de 5 horas y diarias, devolviendo HTTP 503 si se agota el límite o hay timeout. En compilación, ESLint no-restricted-imports y verify-export bloquean cifras retiradas y reglas de Genie en los bundles JS.',
+          },
+        ],
+        content: `
+## Dos fallos silenciosos en sitios estáticos de IA
+
+Cuando un portafolio estático publica métricas experimentales junto a un asistente LLM interactivo, suelen surgir dos grietas silenciosas:
+
+1. **Deriva numérica entre idiomas y artefactos:** Una cifra actualizada en un componente React pierde sincronía con traducciones al alemán o francés, bloques RTL árabes, SVG del README, imágenes OpenGraph, \`llms.txt\` y entradas del chatbot, omitiendo desviaciones o calificadores metodológicos.
+2. **Prompts del sistema en el cliente tras un proxy CORS ligero:** Si el navegador arma el mensaje \`system\`, elige el modelo y fija \`max_tokens\`, cualquier script que falsifique la cabecera \`Origin\` convierte el Worker en un repetidor abierto contra tu cuota.
+
+Con **Spec 008** (\`claims-registry\`) y **Spec 007** (\`worker-hardening\`), este repositorio resuelve ambos problemas mediante puertas deterministas de compilación y fronteras estrictas en ejecución.
+
+## Spec 008: verificación multilingüe determinista de cifras
+
+La invariante central es directa: toda métrica nace de un único módulo de datos (\`src/lib/ood-explorer-data.ts\`) y supera comprobaciones automáticas en los cinco idiomas (\`en\`, \`de\`, \`fr\`, \`es\`, \`ar\`) antes del despliegue.
+
+### 1. Registro, valores derivados y formato por idioma
+
+\`src/lib/claims/registry.ts\` divide los valores respaldados en dos niveles:
+
+- **Métricas nombradas (\`CLAIMS\`):** Resultados principales con precisión decimal exacta, dispersión, unidades, calificadores obligatorios (\`QUALIFIERS\`) y referencia de evidencia. Valores derivados como \`DERIVED.separationGainPp\` y \`DERIVED.externalAurocMean\` se calculan en código directamente desde los datos fuente.
+- **Valores respaldados por datos (\`collectDataNumbers\`):** El resto de constantes fuera de los arrays de gráficas y las conversiones porcentuales restringidas a campos explícitos \`auroc\`, \`acc\`, \`fpr95\`, \`auprc\` o \`f1\`, evitando que planificaciones de ruido o p-valores pasen por porcentajes de resultado.
+
+\`formatClaim(id, lang, variant)\` adapta cada métrica a su idioma: punto decimal en inglés y español, coma decimal con espacio antes del porcentaje en alemán y francés mediante \`formatLocaleNumber\`, y aislamientos bidireccionales Unicode en árabe (\`LRI\` + \`NBSP\` alrededor de \`±\` + \`PDI\`). Así se emiten **99.03% ± 0.07% AUROC (media de 3 seeds)** en CIFAR-10 y **0.8673 ± 0.0230 AUROC (CV de 5 pliegues)** en FTI_Zer0P conservando siempre su alcance y dispersión.
+
+### 2. Escáner AST de fuentes y puerta de exportación
+
+Como la exportación estática de Next.js genera HTML en inglés y los demás idiomas viajan en mapas TypeScript y bundles JS, \`tools/claims/run-check.mjs\` ejecuta dos pasadas complementarias:
+
+\`\`\`text
+Escaneo de fuentes (sin compilar)
+  ├─ AST TS/TSX (scan-sources.mjs) -> unidades por idioma (en/de/fr/es/ar)
+  ├─ Manifiestos de texto -> public/llms.txt, public/llms-full.txt, README.md
+  ├─ SVG -> .github/readme/hero-dark.svg, hero-light.svg
+  └─ Definiciones OG + bloqueo SHA-256 (og-cards.lock.json)
+
+Escaneo de exportación (verify-export.mjs tras compilar)
+  ├─ out/**/*.html -> bloques HTML, meta tags y barrido de cifras retiradas
+  ├─ out/_next/static/**/*.js -> barrido de cifras retiradas (noticias ocultadas)
+  └─ out/genie/prompt.json -> párrafos de reglas + cada entrada de conocimiento
+\`\`\`
+
+\`src/lib/claims/read-figures.ts\` limpia etiquetas en línea (\`<span>\`, \`<tspan>\`, \`<bdi>\`), elimina marcas bidi y espacios duros, normaliza \`+/-\` a \`±\` y distingue separadores de miles (\`9.000\` en español, alemán o francés frente a \`9,000\` en inglés y árabe) de decimales reales. Cualquier decimal cercano a unidades (\`%\`, \`pp\`) o términos métricos (\`AUROC\`, \`FPR\`, \`exactitud\`, etc.) debe estar registrado o justificado en \`tools/claims/non-results.json\` (máximo 25 entradas).
+
+### 3. Cifras retiradas, límites ESLint y bloqueos PNG OpenGraph
+
+Las cifras retiradas residen en \`src/lib/claims/retired.ts\` como segmentos concatenados para que las búsquedas globales no fallen sobre el propio archivo. \`eslint.config.mjs\` usa \`no-restricted-imports\` para impedir que \`src/components\` y \`src/app\` importen \`claims/check\`, \`claims/retired\` o \`claims/read-figures\`, evitando que el minificador reconstruya esos literales dentro del JS cliente.
+
+En las tarjetas OpenGraph, el texto ya renderizado en PNG no puede analizarse con expresiones regulares. \`tools/claims/og-lock.mjs\` guarda hashes SHA-256 tanto de la tupla \`[eyebrow, title, sub, stat]\` como de los bytes PNG generados en \`tools/claims/og-cards.lock.json\`. Editar una tarjeta en \`tools/generate-og-images.mjs\` sin regenerar sus PNG falla con \`stale-og-image\`. Al mismo tiempo, \`tools/claims/baseline.json\` permanece vacío (\`[]\`), asegurado por \`tests/claims/sources.test.ts\`.
+
+## Spec 007: proxy Cloudflare Worker sin fugas
+
+Spec 007 aplica la misma frontera al asistente Genie: el prompt, la selección de modelos y los topes de uso viven exclusivamente en el Worker, mientras la compilación verifica que ninguna regla regrese al bundle del navegador.
+
+### 1. Protocolo v2 basado en selectores y composición en el borde
+
+\`src/lib/genie/providers.ts\` ya no construye ni envía prompts del sistema. Cada petición envía una carga \`v2\` estricta: \`version\`, \`turns\` (hasta 16 turnos \`user\`/\`assistant\`, con último turno \`user\`), \`lane\` (\`fast\` o \`deep\`), \`provider\` (\`zai\` o \`groq\`), \`lang\`, \`section\`, \`pathname\`, hasta 4 \`entryIds\` y \`stream\`.
+
+En \`worker/lib/handler.js\`, la secuencia de validación precede a cualquier llamada externa:
+
+1. **Origen y método:** Solo admite el origen de producción (y localhost únicamente cuando se habilita), respondiendo \`204\` a \`OPTIONS\`.
+2. **Límite por cliente:** \`clientKey\` conserva direcciones IPv4 y agrupa IPv6 por prefijo \`/64\` (normalizando IPv4 mapeado), imponiendo 8 peticiones por minuto por ubicación de Cloudflare y fallando cerrado (\`503\`) si falta el binding.
+3. **Tamaño y esquema:** Limita el cuerpo a 64000 bytes, turnos \`user\` a 2000 caracteres y \`assistant\` a 8000. \`request.js\` rechaza cualquier turno \`system\` en \`v2\` y corrige valores desconocidos de \`lang\`, \`section\`, \`pathname\` o \`entryIds\` usando los valores publicados por defecto.
+4. **Composición del prompt:** \`prompt-source.js\` descarga \`/genie/prompt.json\` (generado estáticamente en \`src/app/genie/prompt.json/route.ts\`) con timeout de 2000 ms y caché en memoria de 10 minutos refrescada con \`ctx.waitUntil\`, recurriendo al archivo generado \`worker/prompt-bundle.js\` si falla. \`composePrompt\` inserta entradas mediante función de reemplazo para no expandir textos tipo \`{{slot}}\` y recorta a 7500 caracteres.
+
+### 2. ESLint y verificación de fugas en bundles
+
+Para impedir que las reglas viajen al cliente, \`eslint.config.mjs\` impone dos saltos obligatorios: solo \`prompt-file.ts\` importa \`prompt-rules.ts\` y solo la ruta \`prompt.json\` importa \`prompt-file.ts\`. Tras \`npm run build\`, \`tools/verify-export.mjs\` extrae cada oración de regla de al menos 40 caracteres desde \`out/genie/prompt.json\` y examina todos los archivos \`out/_next/static/**/*.js\` mediante \`tools/genie-rules-leak.mjs\` en sus variantes planas, escapadas JSON y \`\\uXXXX\`.
+
+### 3. Presupuestos en Durable Objects, filtrado SSE y telemetría sin contenido
+
+\`worker/lib/settings.js\` fija en el servidor \`MODEL_ALLOWLIST\`, límites de tokens (900 en \`fast\`, 1600 en \`deep\`), temperatura y esfuerzo de razonamiento, ignorando cualquier parámetro enviado por el cliente. Antes de contactar proveedores, \`handler.js\` comprueba el interruptor secreto \`GENIE_STOP\` (que sobrevive a despliegues), la clave del proveedor y \`checkBudget\` contra un Durable Object \`GenieBudget\` respaldado por SQLite por proveedor para ventanas UTC fijas de 5 horas y diarias (\`zai\`: 100 / 300; \`groq\`: 200 / 600). La ejecución serializada garantiza atomicidad y falla cerrado (\`503\`) tras un timeout de 2000 ms.
+
+\`worker/lib/upstream.js\` aplica plazos de 18000 ms al primer byte y 58000 ms totales desde la llegada de la petición —por debajo de los topes de 20 s y 60 s del cliente— y filtra los flujos SSE mediante \`errorEventTransform\`, decodificando solo líneas con \`"error"\` o \`\\u\` para devolver códigos estructurados (\`upstream_error\`, \`upstream_timeout\`, \`budget_exhausted\`, \`rate_limited\`, \`unavailable\`) sin exponer cuerpos del proveedor ni nombres de modelos. Por último, \`telemetry.js\` registra un punto en Workers Analytics Engine por petición validada sin guardar mensajes, IPs ni agentes de usuario.
+
+## Decisiones de compromiso y limitaciones reales
+
+- **Exportación HTML en un solo idioma:** Como Next.js exporta HTML en inglés, alemán, francés, español y árabe se verifican mediante el escáner AST de TypeScript y no con cinco árboles HTML; las tarjetas JSX que separan cifra y etiqueta dependen del escaneo HTML en inglés o de migrar a \`formatClaim\`.
+- **Heurísticas deterministas frente a comprensión semántica:** \`read-figures.ts\` evalúa decimales junto a unidades o términos métricos, por lo que no detecta paráfrasis fuera de \`QUALIFIERS\`, y los decimales inocentes cerca de métricas requieren entradas justificadas en \`non-results.json\`.
+- **Límite local por PoP frente a latencia global del DO:** El binding \`ratelimits\` es aproximado por ubicación de borde, mientras que el control global exige un viaje al Durable Object por petición con dependencia fail-closed.
+- **Integridad de reglas, no confidencialidad:** Publicar \`/genie/prompt.json\` hace explícitamente visibles las reglas de Genie; mantenerlas fuera de \`_next/static\` elimina la deriva del cliente y cierra el repetidor abierto, aunque los turnos previos \`user\`/\`assistant\` siguen siendo entrada no confiable acotada por límites de longitud e instrucciones.
+- **Despliegue manual del Worker:** CI valida la paridad de \`worker/prompt-bundle.js\` (\`tests/genie/worker-prompt.test.ts\`) y ejecuta \`worker/chat-proxy.selftest.mjs\` sin red usando dobles, pero desplegar con Wrangler sigue siendo manual; entre versiones, el Worker depende de la caché de 10 minutos de \`prompt.json\` o de su última copia empaquetada.
+        `,
+      },
+      ar: {
+        title: 'التحقق متعدد اللغات من الادعاءات الرقمية ووكلاء LLM بلا تسريب',
+        excerpt:
+          'كيف يفرض Spec 008 اتساق الأرقام عبر خمس لغات وملفات SVG وأقفال صور OpenGraph وllms.txt، مقترناً ببنية Spec 007 لبروكسي Cloudflare Worker بلا تسريب وميزانيات Durable Objects وقياس أداء خالٍ من المحتوى.',
+        tags: ['أنظمة LLM', 'التحقق', 'Cloudflare Workers', 'TypeScript', 'التصدير الساكن', 'i18n'],
+        readingTime: '10 دقائق قراءة',
+        faq: [
+          {
+            question: 'كيف يتحقق Spec 008 من الأرقام بخمس لغات في تصدير ساكن يُبنى بالإنجليزية؟',
+            answer:
+              'ينتج التصدير الساكن لـ Next.js صفحات HTML بالإنجليزية بينما تبقى نصوص الألمانية والفرنسية والإسبانية والعربية داخل خرائط TypeScript وحزم المتصفح. يجمع Spec 008 بين ماسح AST لـ TypeScript عبر كل اللغات وماسح التصدير لـ HTML وحزم JS وllms.txt وSVG وprompt.json.',
+          },
+          {
+            question: 'لماذا يؤلف Cloudflare Worker موجه النظام بنفسه بدلاً من استلامه من المتصفح؟',
+            answer:
+              'يمكن تزوير ترويسة Origin خارج المتصفح، ما يحوّل أي بروكسي يقبل موجه نظام إلى مرحّل مفتوح. في Spec 007 يرسل العميل حمولة v2 تحتوي فقط على المحادثة والمسار والمزود والسياق وحتى 4 معرفات، بينما يؤلف العامل الموجه خادمياً.',
+          },
+          {
+            question: 'كيف تفشل ميزانيات Durable Objects وقيود ESLint بشكل آمن عند الخطأ؟',
+            answer:
+              'يعتمد كل مزود على كائن GenieBudget Durable Object مدعوم بـ SQLite لحساب نوافذ 5 ساعات واليوم بتوقيت UTC ذرياً، ويعيد HTTP 503 عند نفاد الميزانية أو انتهاء المهلة. وعند البناء تمنع قواعد ESLint no-restricted-imports وأداة verify-export تسرب الأرقام المتقاعدة أو جمل قواعد Genie لحزم المتصفح.',
+          },
+        ],
+        content: `
+## ثغرتا موثوقية صامتتان في مواقع الذكاء الاصطناعي الساكنة
+
+عندما ينشر موقع تعريفي ساكن نتائج تجارب تعلم الآلة إلى جانب مساعد محادثة يعتمد على نماذج اللغة، تتسلل ثغرتان بهدوء مع تطور الموقع:
+
+1. **انجراف الأرقام عبر اللغات والملفات:** يتغيّر رقم نتيجة في مكون React واحد فيخرج عن التزامن مع الترجمات الألمانية والفرنسية والإسبانية ونصوص العربية من اليمين إلى اليسار، أو ملفات SVG وبطاقات OpenGraph و\`llms.txt\` وقاعدة معرفة المساعد — مع سقوط الانحراف المعياري أو قيد التجربة.
+2. **توليد موجه النظام في المتصفح خلف بروكسي CORS رقيق:** إذا كان المتصفح يبني رسالة \`system\` ويختار النموذج و\`max_tokens\`، فإن أي سكربت يمرر ترويسة \`Origin\` يحوّل العامل إلى مرحّل مفتوح يستهلك حصتك البرمجية.
+
+يعالج هذا المستودع المشكلتين عبر **Spec 008** (\`claims-registry\`) و**Spec 007** (\`worker-hardening\`) باستخدام بوابات بناء حتمية وحدود تنفيذ صارمة.
+
+## Spec 008: التحقق الحتمي متعدد اللغات من الادعاءات الرقمية
+
+القاعدة الأساسية بسيطة: تصدر الأرقام العلمية من وحدة بيانات واحدة (\`src/lib/ood-explorer-data.ts\`) وتخضع لفحوصات آلية في اللغات الخمس (\`en\` و\`de\` و\`fr\` و\`es\` و\`ar\`) قبل أي نشر.
+
+### 1. السجل والقيم المشتقة والتنسيق المحلي
+
+يقسّم \`src/lib/claims/registry.ts\` الأرقام الموثقة إلى طبقتين:
+
+- **الادعاءات المسماة (\`CLAIMS\`):** النتائج الرئيسية بدقتها العشرية الكاملة، والانحراف المعياري، والوحدة، والمحددات المطلوبة (\`QUALIFIERS\`)، ومرجع الإثبات. كما تُحسب القيم المشتقة مثل \`DERIVED.separationGainPp\` و\`DERIVED.externalAurocMean\` مباشرة من ملف البيانات بدل كتابتها كنصوص منفصلة.
+- **القيم المسندة بالبيانات (\`collectDataNumbers\`):** بقية الثوابت خارج مصفوفات الرسوم البيانية وتحويلات النسب المئوية المحصورة بحقول \`auroc\` و\`acc\` و\`fpr95\` و\`auprc\` و\`f1\` الصريحة، لمنع تحول جداول الضوضاء أو قيم p إلى نسب مئوية موهمة.
+
+يتولى \`formatClaim(id, lang, variant)\` تنسيق كل ادعاء حسب اللغة: النقطة العشرية في الإنجليزية والإسبانية، والفاصلة العشرية مع مسافة قبل علامة النسبة في الألمانية والفرنسية عبر \`formatLocaleNumber\`، وعزل الاتجاه في العربية عبر محارف Unicode (\`LRI\` ومسافة غير منقسمة حول \`±\` ثم \`PDI\`) حتى لا ينقلب ترتيب الإشارات في العرض العربي. وهكذا يخرج السجل قيماً مثل **\u206699.03%\u00a0±\u00a00.07% AUROC\u2069 (متوسط 3 بذور)** على CIFAR-10 و**\u20660.8673\u00a0±\u00a00.0230 AUROC\u2069 (تحقق متقاطع خماسي)** على FTI_Zer0P مع إبقاء التشتت والسياق ملازمين للرقم.
+
+### 2. ماسح شجرة TypeScript AST وبوابة التصدير
+
+لأن التصدير الساكن لـ Next.js يولد صفحات HTML بالإنجليزية بينما تسكن اللغات الأربع الأخرى في خرائط TypeScript وحزم المتصفح، ينفذ \`tools/claims/run-check.mjs\` مرحلتي فحص متكاملتين:
+
+\`\`\`text
+فحص المصدر (بدون بناء)
+  ├─ شجرة AST لـ TS/TSX (scan-sources.mjs) -> وحدات لكل لغة (en/de/fr/es/ar)
+  ├─ ملفات النصوص -> public/llms.txt وpublic/llms-full.txt وREADME.md
+  ├─ رسوم SVG -> .github/readme/hero-dark.svg وhero-light.svg
+  └─ تعريفات بطاقات OG + قفل SHA-256 (og-cards.lock.json)
+
+فحص التصدير (verify-export.mjs بعد البناء)
+  ├─ out/**/*.html -> عناصر الكتلة ووسوم meta وفحص الأرقام المتقاعدة
+  ├─ out/_next/static/**/*.js -> فحص الأرقام المتقاعدة (مع تحييد عناوين الأخبار)
+  └─ out/genie/prompt.json -> فقرات القواعد + كل مدخلات المعرفة
+\`\`\`
+
+يزيل \`src/lib/claims/read-figures.ts\` الوسوم المضمنة (\`<span>\` و\`<tspan>\` و\`<bdi>\`) ومحارف الاتجاه والمسافات الخاصة، ويوحّد \`+/-\` إلى \`±\`، ويميز فواصل الآلاف (\`9,000\` في الإنجليزية والعربية مقابل \`9.000\` في الألمانية والفرنسية والإسبانية) عن الفواصل العشرية. ويُعدّ أي رقم عشري مجاور لوحدة (\`%\` أو \`pp\`) أو كلمة مقياس (\`AUROC\` أو \`FPR\` أو \`دقة\` وما يقابلها) ادعاءً ما لم يُستثنَ بسبب موثق في \`tools/claims/non-results.json\` (بحد أقصى 25 بنداً).
+
+### 3. القيم المتقاعدة وحدود ESLint وأقفال صور OG
+
+تُخزّن القيم المتقاعدة في \`src/lib/claims/retired.ts\` كمقاطع نصية موصولة وقت التشغيل كي لا تتعثر عمليات البحث النصي على الملف نفسه. وتمنع قواعد \`no-restricted-imports\` في \`eslint.config.mjs\` مجلدي \`src/components\` و\`src/app\` من استيراد \`claims/check\` أو \`claims/retired\` أو \`claims/read-figures\` كي لا يعيد المقلّص تجميعها داخل حزمة المتصفح.
+
+أما صور OpenGraph المصدّرة بصيغة PNG فلا يمكن فحص نصوصها بالتعبيرات النمطية؛ لذا يحسب \`tools/claims/og-lock.mjs\` بصمة SHA-256 لكل من بيانات البطاقة \`[eyebrow, title, sub, stat]\` وبايتات ملف PNG الناتج داخل \`tools/claims/og-cards.lock.json\`. أي تعديل في \`tools/generate-og-images.mjs\` دون إعادة توليد الصور يفشل فوراً بقاعدة \`stale-og-image\`, بينما يبقى ملف \`tools/claims/baseline.json\` فارغاً (\`[]\`) بضمان \`tests/claims/sources.test.ts\`.
+
+## Spec 007: بروكسي Cloudflare Worker بلا تسريب
+
+ينقل Spec 007 مبدأ الفصل الحتمي نفسه إلى المساعد Genie: تبقى قواعد الموجه، واختيار النموذج، وسقوف الاستهلاك داخل العامل الطرفي، مع تحقق وقت البناء من خلو حزم المتصفح من جمل القواعد.
+
+### 1. بروتوكول v2 بالمعرفات وبناء الموجه خادمياً
+
+توقف \`src/lib/genie/providers.ts\` عن بناء أو إرسال موجه النظام. ترسل كل محادثة حمولة \`v2\` مقتضبة تضم \`version\` و\`turns\` (بحد أقصى 16 دوراً من \`user\` و\`assistant\`، وآخرها \`user\`) و\`lane\` (\`fast\` أو \`deep\`) و\`provider\` (\`zai\` أو \`groq\`) و\`lang\` و\`section\` و\`pathname\` وحتى 4 معرفات \`entryIds\` وخيار \`stream\`.
+
+داخل \`worker/lib/handler.js\` تسير الفحوص بالترتيب قبل أي اتصال بالمزود:
+
+1. **فحص الأصل والطريقة:** يسمح بنطاق الإنتاج فقط (وبـ localhost عند التفعيل) ويجيب على \`OPTIONS\` بالحالة \`204\`.
+2. **تحديد معدل العميل:** يحوّل \`clientKey\` عنوان IPv4 كما هو ويختزل IPv6 إلى بادئة \`/64\` (مع توحيد عناوين IPv4 المضمّنة)، ليفرض حد 8 طلبات في الدقيقة لكل نقطة حضور، ويفشل مغلقاً (\`503\`) عند غياب الربط.
+3. **التحقق من الحجم والبنية:** يحد الجسم بـ 64000 بايت، ودور \`user\` بـ 2000 محرف، ودور \`assistant\` بـ 8000 محرف. ويرفض \`request.js\` أي رسالة \`system\` في \`v2\` بينما يصحح القيم المجهولة في \`lang\` أو \`section\` أو \`pathname\` أو \`entryIds\` بالعودة للافتراضات المنشورة.
+4. **تأليف الموجه:** يجلب \`prompt-source.js\` ملف \`/genie/prompt.json\` (المولّد ساكنًا عبر \`src/app/genie/prompt.json/route.ts\`) بمهلة 2000 مللي ثانية وذاكرة مؤقتة لمدة 10 دقائق تتحدث في الخلفية عبر \`ctx.waitUntil\`، مع الرجوع إلى الملف المولّد \`worker/prompt-bundle.js\` عند أي عطل. ويملأ \`composePrompt\` القوالب بدالة استبدال تمنع توسعة أي نص يشبه \`{{slot}}\` ثم يقصّ الناتج عند 7500 محرف.
+
+### 2. حدود ESLint وفحص تسرب الحزم
+
+لمنع تسرب قواعد الموجه نحو الواجهة، يفرض \`eslint.config.mjs\` مسار استيراد من خطوتين: لا يستورد \`prompt-rules.ts\` إلا \`prompt-file.ts\`، ولا يستورد \`prompt-file.ts\` إلا مسار \`prompt.json\`. وبعد \`npm run build\` يستخرج \`tools/verify-export.mjs\` كل جملة قاعدة بطول لا يقل عن 40 محرفاً من \`out/genie/prompt.json\` ويمسح كل ملفات \`out/_next/static/**/*.js\` عبر \`tools/genie-rules-leak.mjs\` بصيغها النصية وهروب JSON وترميز \`\\uXXXX\`.
+
+### 3. ميزانيات Durable Objects وتصفية البث والقياس الخالي من المحتوى
+
+يثبّت \`worker/lib/settings.js\` قائمة \`MODEL_ALLOWLIST\` وحدود الرموز (900 لـ \`fast\` و1600 لـ \`deep\`) والحرارة وجهد الاستدلال في الخادم متجاهلاً أي حقول مرسلة من العميل. وقبل استدعاء المزود يتحقق \`handler.js\` من مفتاح الإيقاف السري \`GENIE_STOP\` (الباقي عبر النشرات) ومفتاح المزود، ثم يستدعي \`checkBudget\` على كائن \`GenieBudget\` Durable Object المدعوم بـ SQLite لكل مزود لتتبع نوافذ UTC الثابتة لـ 5 ساعات واليوم (\`zai\`: 100 / 300؛ \`groq\`: 200 / 600). وبفضل التنفيذ التسلسلي في Durable Objects يتم الفحص والعدّ ذرياً مع فشل مغلق (\`503\`) عند مهلة 2000 مللي ثانية.
+
+ويضبط \`worker/lib/upstream.js\` مهلتين من لحظة وصول الطلب (18000 مللي ثانية لأول بايت و58000 مللي ثانية للإجمالي، داخل حدود المتصفح البالغة 20 و60 ثانية)، ويمرر بث SSE عبر \`errorEventTransform\` الذي يفك فقط الأسطر الحاوية على \`"error"\` أو \`\\u\` لاستبدال أخطاء المزود بأكواد موحدة (\`upstream_error\` و\`upstream_timeout\` و\`budget_exhausted\` و\`rate_limited\` و\`unavailable\`) دون كشف أسرار أو أسماء نماذج. وأخيراً يكتب \`telemetry.js\` نقطة واحدة في Workers Analytics Engine لكل طلب مجاز بالأعداد والأزمنة فقط دون أي نصوص محادثة أو عناوين IP أو وكلاء مستخدم.
+
+## المقايضات والقيود الصريحة
+
+- **تصدير HTML أحادي اللغة:** لأن التصدير الساكن في Next.js ينتج HTML إنجليزياً فقط، يعتمد التحقق من الألمانية والفرنسية والإسبانية والعربية على ماسح AST في TypeScript بدل خمس نسخ HTML؛ وتعتمد بطاقات JSX التي تفصل الرقم عن التسمية على مسح HTML الإنجليزي أو التحويل إلى \`formatClaim\`.
+- **استخلاص حتمي لا دلالي:** يفحص \`read-figures.ts\` الكسور العشرية المجاورة للوحدات ومصطلحات القياس، لذا لا يلتقط الصياغات الحرة خارج \`QUALIFIERS\`، كما تتطلب الكسور البريئة قرب كلمات القياس استثناءً مبرراً في \`non-results.json\`.
+- **تحديد معدل محلي مقابل زمن DO العالمي:** يعمل ربط \`ratelimits\` تقريبياً لكل نقطة حضور في Cloudflare، بينما يتطلب ضبط الميزانية العالمية رحلة ذهاب وإياب إلى Durable Object في كل طلب مع اعتمادية تفشل مغلقة.
+- **سلامة القواعد لا سريتها:** نشر \`/genie/prompt.json\` يجعل قواعد Genie متاحة للمراجعة قصداً؛ إبعادها عن \`_next/static\` يمنع الانجراف ويغلق التمرير الاعتباطي للموجهات، بينما تبقى أدوار \`user\` و\`assistant\` السابقة مدخلات غير موثوقة مقيدة بالحدود والطول.
+- **نشر العامل يدوياً:** يتحقق التكامل المستمر من تطابق \`worker/prompt-bundle.js\` (\`tests/genie/worker-prompt.test.ts\`) ويشغّل \`worker/chat-proxy.selftest.mjs\` محلياً بمحاكيات، لكن النشر عبر Wrangler يظل يدوياً؛ وبين النشرات يعتمد العامل على تخزين \`prompt.json\` المؤقت لعشر دقائق أو نسخته المضمنة السابقة.
+        `,
+      },
+    },
+  },
+  {
     slug: 'deterministic-guardrails-for-llm-and-agent-systems',
     date: '2026-11-25',
     ogImage: '/og-deterministic-guardrails.png',

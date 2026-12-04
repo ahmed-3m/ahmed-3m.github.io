@@ -31,6 +31,10 @@ describe('resolveLinkProps', () => {
       href: '/blog/deterministic-guardrails-for-llm-and-agent-systems/',
       external: false,
     })
+    assert.deepEqual(resolveLinkProps('/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/'), {
+      href: '/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/',
+      external: false,
+    })
   })
 
   it('keeps the query and fragment of allowlisted deep links', () => {

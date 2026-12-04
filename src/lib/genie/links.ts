@@ -9,6 +9,7 @@ export const BACKGROUND_URL = `${PORTFOLIO}/about/`
 export const RESEARCH_URL = `${PORTFOLIO}/research/`
 export const METHOD_URL = `${RESEARCH_URL}#separation-loss`
 export const BLOG_URL = `${PORTFOLIO}/blog/`
+export const CLAIMS_PROXY_POST_URL = `${PORTFOLIO}/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/`
 export const GUARDRAILS_POST_URL = `${PORTFOLIO}/blog/deterministic-guardrails-for-llm-and-agent-systems/`
 export const THESIS_POST_URL = `${PORTFOLIO}/blog/ood-diffusion-thesis/`
 export const INDUSTRIAL_POST_URL = `${PORTFOLIO}/blog/diffusion-models-anomaly-detection/`
@@ -53,6 +54,7 @@ export const publicLinks = new Map<string, URL>(
     RESEARCH_URL,
     METHOD_URL,
     BLOG_URL,
+    CLAIMS_PROXY_POST_URL,
     GUARDRAILS_POST_URL,
     THESIS_POST_URL,
     INDUSTRIAL_POST_URL,

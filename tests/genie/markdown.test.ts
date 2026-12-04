@@ -87,6 +87,25 @@ describe('parseInlineTokens links', () => {
     const tokens = parseInlineTokens('[x](javascript:alert(1)) [y](//evil.example/)')
     assert.deepEqual(linksIn(tokens), [])
   })
+
+  it('links bare allowlisted root-relative paths and leaves slashes or unknown paths as plain text', () => {
+    const tokens = parseInlineTokens(
+      'AI/ML CV /cv.pdf. Post (/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/) and /about/ vs /not-a-page/',
+    )
+    assert.deepEqual(linksIn(tokens), [
+      { href: '/cv.pdf', external: true, label: '/cv.pdf' },
+      {
+        href: '/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/',
+        external: false,
+        label: '/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/',
+      },
+      { href: '/about/', external: false, label: '/about/' },
+    ])
+    assert.equal(
+      plainText(tokens),
+      'AI/ML CV /cv.pdf. Post (/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/) and /about/ vs /not-a-page/',
+    )
+  })
 })
 
 describe('markdownToPlainText', () => {
