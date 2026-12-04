@@ -1437,6 +1437,10 @@ body::before {
   --ring-angle: 44deg;
 }
 
+[data-theme="light"] .genie-sphere-ring-gold {
+  --ring-color: color-mix(in srgb, var(--cd-warn) 58%, var(--lamp-gold));
+}
+
 .genie-title {
   display: flex;
   align-items: center;
