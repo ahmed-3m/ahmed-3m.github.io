@@ -30,7 +30,7 @@ describe('portfolio-view navigation persistence', () => {
   })
 
   it('resolves full-only homepage fragments even in a fresh or concise session', () => {
-    for (const hash of ['#separation-loss', '#other-projects', '#mergeproof-playground']) {
+    for (const hash of ['#separation-loss', '#mergeproof-playground']) {
       assert.equal(resolvePortfolioView({ pathname: '/', search: '', hash }), 'full')
       assert.equal(resolvePortfolioView({ pathname: '/', search: '?view=concise', hash }), 'full')
       assert.equal(buildHomeHref('concise', hash), `/?view=full${hash}`)
@@ -38,6 +38,13 @@ describe('portfolio-view navigation persistence', () => {
 
     assert.equal(resolvePortfolioView({ pathname: '/', search: '', hash: '#projects' }), 'concise')
     assert.equal(resolvePortfolioView({ pathname: '/research/', search: '', hash: '#separation-loss' }), 'concise')
+  })
+
+  it('does not open the full homepage for the About page’s Other Projects fragment', () => {
+    const hash = '#other-projects'
+    assert.equal(resolvePortfolioView({ pathname: '/', search: '', hash }), 'concise')
+    assert.equal(resolvePortfolioView({ pathname: '/', search: '?view=concise', hash, storedView: 'full' }), 'concise')
+    assert.equal(buildHomeHref('concise', hash), '/#other-projects')
   })
 
   it('keeps full view when navigating from /?view=full to /news/ and back', () => {

@@ -2,7 +2,7 @@ export type PortfolioView = 'concise' | 'full'
 
 export const PORTFOLIO_VIEW_STORAGE_KEY = 'portfolio-view'
 
-const FULL_ONLY_HASHES = new Set(['#separation-loss', '#other-projects', '#mergeproof-playground'])
+const FULL_ONLY_HASHES = new Set(['#separation-loss', '#mergeproof-playground'])
 
 export function isHomePathname(pathname?: string | null): boolean {
   if (pathname == null) return false
