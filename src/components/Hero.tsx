@@ -52,7 +52,7 @@ const copy = {
   contact: { en: 'Get in touch', de: 'Kontakt', fr: 'Contact', es: 'Contacto', ar: 'تواصل' },
   or: { en: 'or', de: 'oder', fr: 'ou', es: 'o', ar: 'أو' },
   degree: { en: 'AI · JKU Linz', de: 'KI · JKU Linz', fr: 'IA · JKU Linz', es: 'IA · JKU Linz', ar: 'ذكاء اصطناعي · JKU Linz' },
-  auroc: { en: 'OOD Detection AUROC', de: 'OOD-Erkennung AUROC', fr: 'Détection OOD AUROC', es: 'Detección OOD AUROC', ar: 'مقياس AUROC لكشف الخارج عن التوزيع' },
+  auroc: { en: 'OOD Detection AUROC', de: 'AUROC für OOD-Erkennung', fr: 'Détection OOD AUROC', es: 'Detección OOD AUROC', ar: 'مقياس AUROC لكشف الخارج عن التوزيع' },
   benchmark: {
     en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD across three runs',
     de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen',
@@ -127,18 +127,21 @@ export default function Hero() {
             </div>
             <div className="cd-hero-stats">
               <div className="cd-stat cd-stat--wide">
-                <div className="cd-stat-num" dir="ltr">M.Sc.</div>
+                <div className="cd-stat-num" dir="ltr"><span className="cd-stat-value">M.Sc.</span></div>
                 <div className="cd-stat-label">{t(copy.degree)}</div>
               </div>
               <div className="cd-stat">
-                <div className="cd-stat-num" dir="ltr">{meanInt}<span className="a">{meanSep}</span>{meanFrac}<span className="u">{mean.unit} ± {mean.spread}{mean.unit}</span></div>
+                <div className="cd-stat-num" dir="ltr">
+                  <span className="cd-stat-value">{meanInt}<span className="a">{meanSep}</span>{meanFrac}<span className="u">{mean.unit}</span></span>
+                  {' '}<span className="cd-stat-value u">± {mean.spread}{mean.unit}</span>
+                </div>
                 <div className="cd-stat-label">
                   <span className="cd-stat-label-wide">{t(copy.auroc)}</span>
                   <span className="cd-stat-label-compact">{t(copy.benchmark)}</span>
                 </div>
               </div>
               <div className="cd-stat cd-stat--wide">
-                <div className="cd-stat-num" dir="ltr">{gain.number}<span className="g u">{gain.unit.trim()}</span></div>
+                <div className="cd-stat-num" dir="ltr"><span className="cd-stat-value">{gain.number}<span className="g u">{gain.unit.trim()}</span></span></div>
                 <div className="cd-stat-label">{t(copy.gain)}</div>
               </div>
             </div>

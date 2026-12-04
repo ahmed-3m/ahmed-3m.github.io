@@ -11,7 +11,7 @@ const copy = {
   sihemContext: { en: 'Independent project · tech2b incubator', de: 'Eigenes Projekt · tech2b-Inkubator', fr: 'Projet indépendant · incubateur tech2b', es: 'Proyecto independiente · incubadora tech2b', ar: 'مشروع مستقل · حاضنة tech2b' },
   caseStudy: { en: 'Case study', de: 'Fallstudie', fr: 'Étude de cas', es: 'Caso de estudio', ar: 'دراسة حالة' },
   caseStudyLink: { en: 'Case study', de: 'Fallstudie', fr: 'Étude de cas', es: 'Caso de estudio', ar: 'دراسة حالة' },
-  thesisPdf: { en: 'Thesis PDF', de: 'Thesis PDF', fr: 'PDF mémoire', es: 'PDF tesis', ar: 'PDF الرسالة' },
+  thesisPdf: { en: 'Thesis PDF', de: 'Masterarbeit (PDF)', fr: 'PDF mémoire', es: 'PDF tesis', ar: 'PDF الرسالة' },
   code: { en: 'Code', de: 'Code', fr: 'Code', es: 'Código', ar: 'الكود' },
   mergeproofExample: { en: 'See example', de: 'Beispiel ansehen', fr: 'Voir un exemple', es: 'Ver ejemplo', ar: 'عرض مثال' },
   mergeproofPlaygroundToggle: {
@@ -38,7 +38,7 @@ const copy = {
   diffusionTag: { en: 'Diffusion models', de: 'Diffusionsmodelle', fr: 'Modèles de diffusion', es: 'Modelos de difusión', ar: 'نماذج الانتشار' },
   thesis: { en: "Master's Thesis · JKU Linz · Graded 1", de: 'Masterarbeit · JKU Linz · Note 1', fr: 'Mémoire M.Sc. · JKU Linz · Note 1', es: 'Tesis M.Sc. · JKU Linz · Nota 1', ar: 'رسالة الماجستير · JKU لينتس · تقدير 1' },
   track2Eyebrow: { en: "Master's Thesis Track 2 · Industrial CV", de: 'Masterarbeit Track 2 · Industrial CV', fr: 'Mémoire Track 2 · Vision industrielle', es: 'Tesis Track 2 · Visión industrial', ar: 'المسار 2 للرسالة · رؤية صناعية' },
-  oodTitle: { en: 'DiffusionOOD — OOD Detection Framework', de: 'DiffusionOOD — OOD-Erkennungsframework', fr: 'DiffusionOOD — Détection OOD', es: 'DiffusionOOD — Detección OOD', ar: 'DiffusionOOD — إطار كشف الخارج عن التوزيع' },
+  oodTitle: { en: 'DiffusionOOD — OOD Detection Framework', de: 'DiffusionOOD — Framework zur OOD-Erkennung', fr: 'DiffusionOOD — Détection OOD', es: 'DiffusionOOD — Detección OOD', ar: 'DiffusionOOD — إطار كشف الخارج عن التوزيع' },
   oodDesc: {
     en: 'I added a class-conditional separation loss to a diffusion model to distinguish airplane images from the other CIFAR-10 classes. Across three runs, it raised the mean AUROC and reduced the variation between runs.',
     de: 'Ich ergänzte ein Diffusionsmodell um eine klassenbedingte Separationsverlustfunktion, um Flugzeugbilder von den übrigen CIFAR-10-Klassen zu unterscheiden. Über drei Läufe hinweg stieg die mittlere AUROC, und die Streuung zwischen den Läufen sank.',
@@ -234,7 +234,13 @@ export function FullProjects() {
               </div>
             </div>
             <div className="cd-proj-metric-big">
-              <div className="cd-pc-metric" style={{ marginTop: 0 }}><bdi dir="ltr">{ood.number}{ood.unit} <span>± {ood.spread}{ood.unit}</span></bdi><br /><span>{t(copy.oodMetric)}</span></div>
+              <div className="cd-pc-metric">
+                <bdi dir="ltr">
+                  <span className="cd-proj-metric-value">{ood.number}{ood.unit}</span>{' '}
+                  <span className="cd-proj-metric-spread">± {ood.spread}{ood.unit}</span>
+                </bdi>
+                <span className="cd-proj-metric-caption">{t(copy.oodMetric)}</span>
+              </div>
               <div className="cd-proj-actions" style={{ display: 'flex', gap: 12, marginTop: 12, flexWrap: 'wrap' }}>
                 <Link href="/case-studies/diffusion-ood/" className="cd-proj-link" style={{ fontSize: 12 }}>{t(copy.caseStudyLink)} <RtlArrow /></Link>
                 <a href="https://github.com/ahmed-3m/DiffusionOOD" target="_blank" rel="noopener noreferrer" className="cd-proj-link" style={{ fontSize: 12 }}>{t(copy.code)} <RtlArrow /></a>
