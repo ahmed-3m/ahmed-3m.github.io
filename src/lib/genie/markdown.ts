@@ -16,7 +16,7 @@ const NUMERIC_BIDI_PATTERN =
   /(?:[+-])?\d+(?:[.,]\d+)?(?:[ \u00A0]*%|pp(?![\p{L}\p{N}]))?[ \u00A0]*±[ \u00A0]*\d+(?:[.,]\d+)?(?:[ \u00A0]*%|pp(?![\p{L}\p{N}]))?|[+-]\d+(?:[.,]\d+)?(?:[ \u00A0]*%|pp(?![\p{L}\p{N}]))?|\d+(?:[.,]\d+)?(?:[ \u00A0]*%|pp(?![\p{L}\p{N}]))/gu
 
 const LINK_PATTERN =
-  /\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:|\/(?!\/))[^\s)]+)\)|((?:https?:\/\/|www\.)[^\s]+|(?:ahmed-3m\.github\.io|github\.com|linkedin\.com|huggingface\.co|wandb\.ai|epub\.jku\.at|orcid\.org|calendly\.com|sihem-pwa\.pages\.dev|t\.me)(?:\/[^\s]*)?|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi
+  /\[([^\]\n]+)\]\(((?:https?:\/\/|mailto:|\/(?!\/))[^\s)]+)\)|((?:https?:\/\/|www\.)[^\s]+|(?:ahmed-3m\.github\.io|github\.com|linkedin\.com|huggingface\.co|wandb\.ai|epub\.jku\.at|orcid\.org|calendly\.com|sihem-pwa\.pages\.dev|t\.me)(?:\/[^\s]*)?|\/(?!\/)[A-Za-z0-9?=#/_.-]+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi
 
 /**
  * Isolates LTR numeric ± intervals, signed deltas, and percentage/pp values
@@ -65,7 +65,11 @@ function tokenizeLinkedText(value: string): InlineToken[] {
     const [, label, namedUrl] = match
     const isEmail = !namedUrl && /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(raw)
 
-    if (!namedUrl && !isEmail && !/^(?:https?:\/\/|www\.)/i.test(raw)) {
+    if (!namedUrl && raw.startsWith('/')) {
+      if (start > 0 && !/[\s([«"“']/u.test(value[start - 1])) {
+        continue
+      }
+    } else if (!namedUrl && !isEmail && !/^(?:https?:\/\/|www\.)/i.test(raw)) {
       const prevChar = start > 0 ? value[start - 1] : ''
       if (/[a-z0-9._@-]/i.test(prevChar)) {
         continue
@@ -80,7 +84,7 @@ function tokenizeLinkedText(value: string): InlineToken[] {
     const trailing = namedUrl ? '' : raw.slice(display.length)
     const rawHref =
       namedUrl ??
-      (isEmail ? `mailto:${display}` : /^https?:\/\//i.test(display) ? display : `https://${display}`)
+      (isEmail ? `mailto:${display}` : /^https?:\/\//i.test(display) || display.startsWith('/') ? display : `https://${display}`)
     const link = resolveLinkProps(rawHref)
 
     if (!link) {
