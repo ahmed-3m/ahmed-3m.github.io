@@ -34,31 +34,11 @@ const panelStyle = {
   fontFamily: 'var(--font-body)',
 } satisfies CSSProperties
 
-function GenieOrb({ size = 44 }: { size?: number }) {
+function GenieMark() {
   return (
-    <span
-      aria-hidden="true"
-      className="genie-orb relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full"
-      style={{
-        width: size,
-        height: size,
-        background:
-          'radial-gradient(circle at 30% 28%, rgba(176, 245, 255, 0.98) 0%, rgba(95, 159, 255, 0.9) 20%, rgba(24, 38, 79, 0.98) 58%, rgba(10, 13, 24, 1) 100%)',
-        boxShadow:
-          '0 0 0 1px rgba(159, 228, 255, 0.18), inset 0 0 18px rgba(255, 255, 255, 0.18), 0 10px 24px rgba(26, 57, 163, 0.38)',
-      }}
-    >
-      <span
-        className="absolute inset-[8%] rounded-full"
-        style={{
-          background: 'radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 40%)',
-          mixBlendMode: 'screen',
-        }}
-      />
-      <span className="genie-orbit genie-orbit-a" />
-      <span className="genie-orbit genie-orbit-b" />
-      <span className="genie-orbit genie-orbit-c" />
-      <span className="genie-core" />
+    <span className="genie-mark" dir="ltr" aria-hidden="true">
+      <span className="genie-bubble" />
+      <span className="genie-spark" />
     </span>
   )
 }
@@ -229,22 +209,16 @@ export default function ChatBot() {
           if (!isOpen) trackEvent('genie-open')
           setIsOpen((value) => !value)
         }}
-        className={`group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-14 items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 ${
+        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-14 items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 ${
           isOpen
             ? 'gap-2 ps-1.5 pe-2'
             : 'gap-0 p-1.5 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
         }`}
-        style={{
-          background: 'linear-gradient(135deg, rgba(22, 26, 36, 0.96) 0%, rgba(49, 44, 40, 0.98) 100%)',
-          borderColor: 'rgba(205, 189, 145, 0.28)',
-          color: '#f3eee4',
-          boxShadow: '0 18px 40px rgba(7, 11, 20, 0.38)',
-        }}
         aria-expanded={isOpen}
         aria-controls="chatbot-dialog"
         aria-label={isOpen ? t(CHAT_COPY.close) : t(CHAT_COPY.open)}
       >
-        <GenieOrb />
+        <GenieMark />
         <span
           className={`whitespace-nowrap text-sm font-semibold tracking-[0.01em] transition-all duration-300 ${
             isOpen
@@ -255,7 +229,7 @@ export default function ChatBot() {
           {t(CHAT_COPY.open)}
         </span>
         {isOpen && (
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-[#f3eee4]">
+          <span className="genie-launcher-close inline-flex h-10 w-10 items-center justify-center rounded-full" aria-hidden="true">
             <X size={20} />
           </span>
         )}
