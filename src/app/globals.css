@@ -1381,18 +1381,47 @@ body::before {
   max-width: 72ch; margin-block-end: 18px;
 }
 .cd-rfc-evidence {
-  margin-block-end: 18px; padding: 12px 14px;
-  background: var(--cd-surf); border: 1px solid var(--cd-b0); border-radius: 8px;
+  margin-block-end: 18px;
+  background: var(--cd-surf); border: 1px solid var(--cd-b1); border-radius: 8px;
+  overflow: hidden;
 }
-.cd-rfc-result { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.cd-rfc-result dt { color: var(--cd-fg2); font-size: 12px; }
-.cd-rfc-result dt bdi { margin-inline-start: 6px; }
+.cd-rfc-evidence-caption {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 20px; padding: 10px 16px;
+  border-block-end: 1px solid var(--cd-b1);
+  color: var(--cd-fg2); font-size: 12px; line-height: 1.5;
+}
+.cd-rfc-evidence-caption strong { color: var(--cd-fg1); font-weight: 650; }
+.cd-rfc-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cd-rfc-result > div {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: 6px; min-width: 0; padding: 12px 16px 14px;
+}
+.cd-rfc-result > div + div {
+  border-inline-start: 1px solid var(--cd-b1);
+  background: color-mix(in srgb, var(--cd-accent-dim) 36%, var(--cd-surf));
+}
+.cd-rfc-result dt {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 2px 12px; color: var(--cd-fg1); font-size: 13px; font-weight: 650;
+}
+.cd-rfc-result dt bdi {
+  color: var(--cd-fg2);
+  font: 500 12px / 1.5 var(--font-mono, 'JetBrains Mono', monospace);
+}
 .cd-rfc-result dd {
-  font: 600 clamp(16px, 2vw, 21px) / 1.4 var(--font-mono, 'JetBrains Mono', monospace);
+  font: 650 clamp(20px, 2.4vw, 28px) / 1.2 var(--font-mono, 'JetBrains Mono', monospace);
   color: var(--cd-fg1);
 }
+.cd-rfc-result dd bdi > span { color: var(--cd-fg2); font-size: 0.6em; white-space: nowrap; }
 .cd-rfc-result > div:last-child dd { color: var(--cd-accent); }
-.cd-rfc-evidence > p { margin-block-start: 6px; color: var(--cd-fg2); font-size: 12px; }
+@media (max-width: 540px) {
+  .cd-rfc-result { grid-template-columns: minmax(0, 1fr); }
+  .cd-rfc-result > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--cd-b1);
+  }
+}
 .cd-rfc-flow {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
   list-style: none; margin-block-end: 16px; padding: 0;

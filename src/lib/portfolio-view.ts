@@ -71,6 +71,7 @@ function syncFromLocation() {
   const next = resolvePortfolioView({
     pathname,
     search,
+    hash: window.location.hash,
     historyView: historyState?.portfolioView,
     storedView,
     fallbackView: currentView,
@@ -83,7 +84,7 @@ function syncFromLocation() {
 
   if (onHome) {
     const url = new URL(window.location.href)
-    if (explicit === null && next === 'full') {
+    if (next === 'full' && explicit !== 'full') {
       url.searchParams.set('view', 'full')
     } else if (explicit === 'concise') {
       url.searchParams.delete('view')
@@ -102,8 +103,8 @@ function syncFromLocation() {
   }
 }
 
-/** `hash` (without `#`), when given, replaces the URL fragment in the same history step. */
-export function setPortfolioView(next: PortfolioView, updateUrl = true, hash?: string) {
+/** Switch at the top of the selected view unless a destination section is supplied. */
+export function setPortfolioView(next: PortfolioView, updateUrl = true, hash = '') {
   const previousView = currentView
   writeStoredView(next)
   if (currentView !== next) {
@@ -114,7 +115,7 @@ export function setPortfolioView(next: PortfolioView, updateUrl = true, hash?: s
     const url = new URL(window.location.href)
     const prevSearch = url.search
     const prevHash = url.hash
-    if (hash !== undefined) url.hash = hash
+    url.hash = hash
     if (next === 'full') {
       url.searchParams.set('view', 'full')
     } else {
@@ -143,12 +144,14 @@ export function setPortfolioView(next: PortfolioView, updateUrl = true, hash?: s
 function subscribe(listener: () => void) {
   if (listeners.size === 0 && typeof window !== 'undefined') {
     window.addEventListener('popstate', syncFromLocation)
+    window.addEventListener('hashchange', syncFromLocation)
   }
   listeners.add(listener)
   return () => {
     listeners.delete(listener)
     if (listeners.size === 0 && typeof window !== 'undefined') {
       window.removeEventListener('popstate', syncFromLocation)
+      window.removeEventListener('hashchange', syncFromLocation)
     }
   }
 }
