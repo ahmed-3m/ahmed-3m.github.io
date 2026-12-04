@@ -7,6 +7,7 @@ import { X } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { useI18n } from '@/lib/i18n'
 import { CHAT_COPY } from './chatbot-dictionaries'
+import GenieOpening from './GenieOpening'
 
 // The heavy chat internals (dictionaries ×5 locales, SYSTEM_PROMPT, streaming
 // client, provider fallbacks, full panel UI) live in ChatBotPanel and are loaded
@@ -34,31 +35,12 @@ const panelStyle = {
   fontFamily: 'var(--font-body)',
 } satisfies CSSProperties
 
-function GenieOrb({ size = 44 }: { size?: number }) {
+function GenieMark() {
   return (
-    <span
-      aria-hidden="true"
-      className="genie-orb relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full"
-      style={{
-        width: size,
-        height: size,
-        background:
-          'radial-gradient(circle at 30% 28%, rgba(176, 245, 255, 0.98) 0%, rgba(95, 159, 255, 0.9) 20%, rgba(24, 38, 79, 0.98) 58%, rgba(10, 13, 24, 1) 100%)',
-        boxShadow:
-          '0 0 0 1px rgba(159, 228, 255, 0.18), inset 0 0 18px rgba(255, 255, 255, 0.18), 0 10px 24px rgba(26, 57, 163, 0.38)',
-      }}
-    >
-      <span
-        className="absolute inset-[8%] rounded-full"
-        style={{
-          background: 'radial-gradient(circle at 24% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 40%)',
-          mixBlendMode: 'screen',
-        }}
-      />
-      <span className="genie-orbit genie-orbit-a" />
-      <span className="genie-orbit genie-orbit-b" />
-      <span className="genie-orbit genie-orbit-c" />
-      <span className="genie-core" />
+    <span className="genie-mark" dir="ltr" aria-hidden="true">
+      <span className="genie-orbit genie-orbit-cyan" />
+      <span className="genie-orbit genie-orbit-gold" />
+      <span className="genie-orb-core" />
     </span>
   )
 }
@@ -129,7 +111,7 @@ export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false)
   const [isPanelRequested, setIsPanelRequested] = useState(false)
   const launcherRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const wasOpenRef = useRef(false)
   const restoreFocusRef = useRef(true)
 
@@ -163,7 +145,7 @@ export default function ChatBot() {
       if (!(target instanceof Node)) return
       // The voice-demo consent dialog is portaled to <body>; clicks in it are not "outside".
       if (isModalDialogOpen()) return
-      if (panelRef.current?.contains(target) || launcherRef.current?.contains(target)) return
+      if (dialogRef.current?.contains(target) || launcherRef.current?.contains(target)) return
       restoreFocusRef.current = false
       setIsOpen(false)
     }
@@ -194,16 +176,16 @@ export default function ChatBot() {
   return (
     <>
       <div
+        ref={dialogRef}
         id="chatbot-dialog"
-        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-all duration-300 ease-out sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
-          isOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
+        className={`genie-dialog fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-300 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
+          isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!isOpen}
         tabIndex={-1}
         inert={!isOpen}
       >
         <div
-          ref={panelRef}
           id="ahmed-chatbot-panel"
           className="flex h-[min(560px,calc(100vh-7rem))] max-h-[calc(100dvh-6.5rem)] flex-col overflow-hidden rounded-[28px] border"
           style={panelStyle}
@@ -219,6 +201,8 @@ export default function ChatBot() {
         </div>
       </div>
 
+      {isOpen && <GenieOpening launcherRef={launcherRef} dialogRef={dialogRef} />}
+
       <button
         ref={launcherRef}
         type="button"
@@ -229,22 +213,16 @@ export default function ChatBot() {
           if (!isOpen) trackEvent('genie-open')
           setIsOpen((value) => !value)
         }}
-        className={`group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-14 items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 ${
+        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-14 items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 ${
           isOpen
             ? 'gap-2 ps-1.5 pe-2'
             : 'gap-0 p-1.5 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
         }`}
-        style={{
-          background: 'linear-gradient(135deg, rgba(22, 26, 36, 0.96) 0%, rgba(49, 44, 40, 0.98) 100%)',
-          borderColor: 'rgba(205, 189, 145, 0.28)',
-          color: '#f3eee4',
-          boxShadow: '0 18px 40px rgba(7, 11, 20, 0.38)',
-        }}
         aria-expanded={isOpen}
         aria-controls="chatbot-dialog"
         aria-label={isOpen ? t(CHAT_COPY.close) : t(CHAT_COPY.open)}
       >
-        <GenieOrb />
+        <GenieMark />
         <span
           className={`whitespace-nowrap text-sm font-semibold tracking-[0.01em] transition-all duration-300 ${
             isOpen
@@ -255,7 +233,7 @@ export default function ChatBot() {
           {t(CHAT_COPY.open)}
         </span>
         {isOpen && (
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-[#f3eee4]">
+          <span className="genie-launcher-close inline-flex h-10 w-10 items-center justify-center rounded-full" aria-hidden="true">
             <X size={20} />
           </span>
         )}
