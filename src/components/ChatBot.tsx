@@ -118,6 +118,7 @@ export default function ChatBot() {
   const dialogRef = useRef<HTMLDivElement>(null)
   const wasOpenRef = useRef(false)
   const restoreFocusRef = useRef(true)
+  const trackedOpen = useRef(false)
   const hoverArmed = useRef(false)
   const hoverTimer = useRef(0)
   const isVisible = mode !== 'closed'
@@ -125,6 +126,12 @@ export default function ChatBot() {
 
   const requestPanel = useCallback(() => {
     setIsPanelRequested(true)
+  }, [])
+
+  const trackOpen = useCallback(() => {
+    if (trackedOpen.current) return
+    trackedOpen.current = true
+    trackEvent('genie-open')
   }, [])
 
   const clearHoverTimer = useCallback(() => window.clearTimeout(hoverTimer.current), [])
@@ -204,6 +211,7 @@ export default function ChatBot() {
       wasOpenRef.current = true
       return
     }
+    trackedOpen.current = false
     if (!wasOpenRef.current) return
     wasOpenRef.current = false
     if (!restoreFocusRef.current) return
@@ -237,7 +245,7 @@ export default function ChatBot() {
           aria-label={t(CHAT_COPY.dialogLabel)}
         >
           {shouldRenderPanel ? (
-            <ChatBotPanel isOpen={isOpen} onClose={closePanel} />
+            <ChatBotPanel isOpen={isOpen} onClose={closePanel} onSend={trackOpen} />
           ) : (
             <PanelSkeleton onClose={closePanel} />
           )}
@@ -264,7 +272,7 @@ export default function ChatBot() {
             closePanel()
             return
           }
-          trackEvent('genie-open')
+          trackOpen()
           hoverArmed.current = false
           setMode('open')
         }}

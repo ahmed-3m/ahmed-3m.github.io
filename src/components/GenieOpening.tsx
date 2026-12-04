@@ -82,9 +82,9 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
     sprite.src = '/genie-flight.webp'
     const root = document.documentElement
     const side = root.dir === 'rtl' ? -1 : 1
-    const light = root.dataset.theme === 'light'
-    const smoke = light ? '#007c96' : '#00d4ff'
-    const spark = light ? '#ad680e' : '#ffd28a'
+    const theme = getComputedStyle(root)
+    const smoke = theme.getPropertyValue('--cd-accent').trim()
+    const spark = theme.getPropertyValue('--cd-warn').trim()
 
     let frame = 0
     let delay = 0

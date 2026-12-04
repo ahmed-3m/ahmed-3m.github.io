@@ -350,6 +350,8 @@ type ChatBotPanelProps = {
   isOpen: boolean
   /** Closes the panel in the shell (Escape, close button, overlay). */
   onClose: () => void
+  /** Records the first deliberate use of a hover-opened chat. */
+  onSend: () => void
 }
 
 /**
@@ -357,7 +359,7 @@ type ChatBotPanelProps = {
  * the full panel UI. Loaded lazily by ChatBot.tsx; stays mounted after the first
  * load so the conversation survives closing and reopening the panel.
  */
-export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
+export default function ChatBotPanel({ isOpen, onClose, onSend }: ChatBotPanelProps) {
   const { lang, t } = useI18n()
   const pathname = usePathname()
   const router = useRouter()
@@ -497,6 +499,7 @@ export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
   async function sendMessage(messageText: string, promptId?: PromptId, retry = false) {
     const content = messageText.trim()
     if (!content || isLoading) return
+    onSend()
 
     const nextMessages: ChatMessage[] = retry
       ? messages.slice(0, -1)

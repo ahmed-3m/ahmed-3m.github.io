@@ -1317,6 +1317,8 @@ body::before {
 
 .genie-mark {
   position: relative;
+  --lamp-gold-light: color-mix(in srgb, var(--cd-warn) 55%, var(--cd-fg1));
+  --lamp-gold-shadow: color-mix(in srgb, var(--cd-warn) 70%, var(--cd-surf));
   flex: none;
   inline-size: 3rem;
   block-size: 3rem;
@@ -1329,12 +1331,12 @@ body::before {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border: 1px solid #eaba6d9e;
+  border: 1px solid color-mix(in srgb, var(--cd-warn) 62%, transparent);
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 48% 24%, #73e5ed3b 0%, transparent 57%),
-    radial-gradient(circle at 55% 56%, #154966 0%, #172e4a 48%, #0d192e 86%);
-  box-shadow: inset 0 0 10px #75d6ff40;
+    radial-gradient(ellipse at 48% 24%, var(--cd-accent-dim) 0%, transparent 57%),
+    radial-gradient(circle at 55% 56%, color-mix(in srgb, var(--cd-accent-h) 38%, var(--cd-elev)) 0%, var(--cd-elev) 78%);
+  box-shadow: inset 0 0 10px var(--cd-accent-dim);
 }
 
 @media (min-width: 40rem) {
@@ -1351,8 +1353,8 @@ body::before {
   inline-size: 42%;
   block-size: 21%;
   border-radius: 18% 22% 55% 52%;
-  background: linear-gradient(#ffe8a6, #edb749 52%, #ad681e);
-  box-shadow: 0 2px 6px #efa14067;
+  background: linear-gradient(var(--lamp-gold-light), var(--cd-warn) 52%, var(--lamp-gold-shadow));
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--cd-warn) 40%, transparent);
 }
 
 .genie-lamp::before {
@@ -1362,7 +1364,7 @@ body::before {
   top: -25%;
   inline-size: 61%;
   block-size: 108%;
-  background: linear-gradient(#ffe8a6, #d49231);
+  background: linear-gradient(var(--lamp-gold-light), var(--cd-warn));
   clip-path: polygon(0 0, 100% 42%, 100% 100%, 53% 81%);
 }
 
@@ -1373,7 +1375,7 @@ body::before {
   top: -31%;
   inline-size: 42%;
   block-size: 83%;
-  border: 1.5px solid #f3c76e;
+  border: 1.5px solid var(--lamp-gold-light);
   border-radius: 50%;
 }
 
@@ -1384,11 +1386,11 @@ body::before {
   inline-size: 31%;
   block-size: 32%;
   border: 2px solid transparent;
-  border-block-start-color: #9cf2ec;
-  border-inline-end-color: #63d1e6;
+  border-block-start-color: var(--cd-accent);
+  border-inline-end-color: var(--cd-accent-h);
   border-radius: 50%;
   rotate: -29deg;
-  filter: drop-shadow(0 0 4px #75d6ffb0);
+  filter: drop-shadow(0 0 4px var(--cd-b-accent));
 }
 
 .genie-sphere-ring {
@@ -1401,13 +1403,13 @@ body::before {
 }
 
 .genie-sphere-ring-cyan {
-  --ring-color: #67e9f4;
+  --ring-color: var(--cd-accent);
   --ring-tilt: 62deg;
   --ring-angle: -34deg;
 }
 
 .genie-sphere-ring-gold {
-  --ring-color: #ffce75;
+  --ring-color: var(--lamp-gold-light);
   --ring-tilt: -60deg;
   --ring-angle: 44deg;
 }
@@ -1427,9 +1429,9 @@ body::before {
   flex: none;
   inline-size: 48px;
   block-size: 48px;
-  border: 1px solid #eaba6da8;
+  border: 1px solid color-mix(in srgb, var(--cd-warn) 66%, transparent);
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 25%, #2f7288, #142643 82%);
+  background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--cd-accent-h) 48%, var(--cd-elev)), var(--cd-elev) 82%);
   object-fit: contain;
   transform: scaleX(-1);
 }
@@ -1452,16 +1454,30 @@ body::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .genie-launcher:is(:hover, :focus-visible) .genie-lamp-coin {
-    animation: genie-lamp-flip 780ms cubic-bezier(0.35, 0, 0.26, 1);
+  .genie-launcher:focus-visible {
+    --lamp-coin-motion: genie-lamp-flip;
+    --lamp-ring-motion: genie-lamp-sphere;
+    --lamp-ring-opacity: 0.88;
   }
 
-  .genie-launcher:is(:hover, :focus-visible) .genie-sphere-ring {
-    opacity: 0.88;
-    animation: genie-lamp-sphere 1.6s linear infinite;
+  @media (hover: hover) {
+    .genie-launcher:hover {
+      --lamp-coin-motion: genie-lamp-flip;
+      --lamp-ring-motion: genie-lamp-sphere;
+      --lamp-ring-opacity: 0.88;
+    }
   }
 
-  .genie-launcher:is(:hover, :focus-visible) .genie-sphere-ring-gold {
+  .genie-lamp-coin {
+    animation: var(--lamp-coin-motion, none) 780ms cubic-bezier(0.35, 0, 0.26, 1);
+  }
+
+  .genie-sphere-ring {
+    opacity: var(--lamp-ring-opacity, 0);
+    animation: var(--lamp-ring-motion, none) 1.6s linear infinite;
+  }
+
+  .genie-sphere-ring-gold {
     animation-direction: reverse;
   }
 
@@ -1469,7 +1485,7 @@ body::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(transparent 25%, #ffe1a3b8 50%, transparent 75%);
+    background: linear-gradient(transparent 25%, color-mix(in srgb, var(--lamp-gold-light) 72%, transparent) 50%, transparent 75%);
     animation: genie-lamp-glint 150ms ease-out both;
   }
 }
