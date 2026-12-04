@@ -1,143 +1,221 @@
-'use client'
+import { useLayoutEffect, useRef, type RefObject } from 'react'
 
-import { useEffect, useRef, type RefObject } from 'react'
-
-const duration = 1080
-const particleCount = 34
+const glintDuration = 150
+const flightDuration = 880
+const takeoffEnd = 0.16
+const orbitEnd = 0.80
 
 type Props = {
   launcherRef: RefObject<HTMLButtonElement | null>
   dialogRef: RefObject<HTMLDivElement | null>
 }
 
+type Point = { x: number; y: number }
+type FlightPoint = Point & { depth: number; size: number }
+
+function center(rect: DOMRect): Point {
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+}
+
+function interpolate(a: number, b: number, t: number) {
+  return a + (b - a) * t
+}
+
+function curve(from: Point, control: Point, to: Point, t: number) {
+  return {
+    x: interpolate(interpolate(from.x, control.x, t), interpolate(control.x, to.x, t), t),
+    y: interpolate(interpolate(from.y, control.y, t), interpolate(control.y, to.y, t), t),
+  }
+}
+
+function makeFlight(bounds: DOMRect, from: Point, to: Point, side: number) {
+  const middle = center(bounds)
+  const radius = bounds.width / 2 + 20
+  const lift = Math.min(115, bounds.height * 0.25)
+  const tilt = Math.min(58, bounds.height * 0.13)
+
+  function orbit(turn: number): FlightPoint {
+    const theta = 0.75 + 2 * Math.PI * turn
+    const across = Math.cos(theta)
+    const depth = Math.sin(theta)
+    const perspective = 1 + depth * 0.11
+    return {
+      x: middle.x + across * radius * side * perspective,
+      y: middle.y + (depth * lift - across * tilt) * perspective,
+      depth,
+      size: 57 + depth * 16,
+    }
+  }
+
+  const gate = orbit(0)
+  const liftOff = { x: from.x + side * 24, y: from.y - 100 }
+  const towardHeader = { x: gate.x + side * 28, y: Math.max(26, bounds.top - 85) }
+  return (progress: number): FlightPoint => {
+    if (progress < takeoffEnd) {
+      const t = progress / takeoffEnd
+      return { ...curve(from, liftOff, gate, t), depth: gate.depth, size: interpolate(30, gate.size, t) }
+    }
+    if (progress < orbitEnd) return orbit((progress - takeoffEnd) / (orbitEnd - takeoffEnd))
+
+    const t = 1 - ((1 - progress) / (1 - orbitEnd)) ** 2
+    return { ...curve(gate, towardHeader, to, t), depth: gate.depth, size: interpolate(gate.size, 48, t) }
+  }
+}
+
 export default function GenieOpening({ launcherRef, dialogRef }: Props) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const frontRef = useRef<HTMLCanvasElement>(null)
+  const backRef = useRef<HTMLCanvasElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const canvas = canvasRef.current
-    const orb = launcherRef.current?.querySelector('.genie-mark')?.getBoundingClientRect()
-    // The wrapper stays in place while the inner panel scales and slides.
-    const panel = dialogRef.current?.getBoundingClientRect()
-    if (motion.matches || !canvas || !orb || !panel) return
+    const front = frontRef.current
+    const back = backRef.current
+    const dialog = dialogRef.current
+    const lamp = launcherRef.current?.querySelector('.genie-mark')
+    if (motion.matches || !front || !back || !dialog || !lamp) return
 
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    const frontContext = front.getContext('2d')
+    const backContext = back.getContext('2d')
+    if (!frontContext || !backContext) return
 
+    const sprite = new window.Image()
+    sprite.src = '/genie-flight.webp'
     const root = document.documentElement
-    const direction = root.dir === 'rtl' ? -1 : 1
-    const from = { x: orb.x + orb.width / 2, y: orb.y + orb.height / 2 }
-    const to = { x: direction === 1 ? panel.right - 28 : panel.left + 28, y: panel.bottom - 42 }
-    const left = Math.max(0, Math.min(from.x, to.x) - 112)
-    const top = Math.max(0, Math.min(from.y, to.y) - 114)
-    const width = Math.min(window.innerWidth, Math.max(from.x, to.x) + 112) - left
-    const height = Math.min(window.innerHeight, Math.max(from.y, to.y) + 76) - top
-    if (width <= 0 || height <= 0) return
-    const scale = Math.min(window.devicePixelRatio || 1, 2)
+    const side = root.dir === 'rtl' ? -1 : 1
     const theme = getComputedStyle(root)
-    const palette = ['--cd-accent', '--cd-accent-h', '--cd-warn'].map((token) => theme.getPropertyValue(token).trim())
-
-    Object.assign(canvas.style, {
-      left: `${left}px`,
-      top: `${top}px`,
-      width: `${width}px`,
-      height: `${height}px`,
-    })
-    canvas.width = Math.ceil(width * scale)
-    canvas.height = Math.ceil(height * scale)
-    ctx.scale(scale, scale)
-    from.x -= left
-    from.y -= top
-    to.x -= left
-    to.y -= top
-
-    const control = { x: from.x - direction * 92, y: from.y - 20 }
-    const point = (t: number) => ({
-      x: (1 - t) ** 2 * from.x + 2 * t * (1 - t) * control.x + t ** 2 * to.x,
-      y: (1 - t) ** 2 * from.y + 2 * t * (1 - t) * control.y + t ** 2 * to.y,
-    })
-    const particles = Array.from({ length: particleCount }, (_, index) => ({
-      phase: index * 2.399963,
-      delay: (index % 9) * 0.024,
-      radius: 11 + (index * 17 % 42),
-      size: index % 6 === 0 ? 2.1 : 0.75 + (index % 4) * 0.28,
-      color: palette[index % palette.length],
-    }))
+    const smoke = theme.getPropertyValue('--cd-accent').trim()
+    const spark = theme.getPropertyValue('--cd-warn').trim()
 
     let frame = 0
+    let delay = 0
     function stop() {
+      window.clearTimeout(delay)
       cancelAnimationFrame(frame)
-      ctx?.clearRect(0, 0, width, height)
+      dialog?.removeAttribute('data-genie-flight')
+      for (const canvas of [front, back]) {
+        if (!canvas) continue
+        canvas.width = 0
+        canvas.height = 0
+        canvas.removeAttribute('style')
+      }
     }
 
-    const start = performance.now()
-    function draw(now: number) {
-      if (!ctx) return
-      const progress = (now - start) / duration
-      if (progress >= 1) {
+    dialog.setAttribute('data-genie-flight', '')
+    delay = window.setTimeout(launch, glintDuration)
+    motion.addEventListener('change', stop)
+    window.addEventListener('resize', stop)
+    window.visualViewport?.addEventListener('resize', stop)
+
+    function launch() {
+      const portrait = dialog?.querySelector('.genie-portrait')
+      if (!portrait || !dialog || !lamp || !front || !back || !frontContext || !backContext || !sprite.complete || !sprite.naturalWidth) {
         stop()
         return
       }
 
-      ctx.clearRect(0, 0, width, height)
-      const burst = Math.min(progress * 2.8, 1)
-      ctx.globalAlpha = (1 - burst) * 0.52
-      ctx.strokeStyle = palette[0]
-      ctx.lineWidth = 1.4
-      ctx.beginPath()
-      ctx.arc(from.x, from.y, 19 + 39 * burst, 0, Math.PI * 2)
-      ctx.stroke()
+      const from = center(lamp.getBoundingClientRect())
+      const to = center(portrait.getBoundingClientRect())
+      const bounds = dialog.getBoundingClientRect()
+      const flight = makeFlight(bounds, from, to, side)
+      const padding = 82
+      const left = Math.max(0, Math.min(from.x, bounds.left) - padding)
+      const top = Math.max(0, Math.min(from.y, bounds.top) - padding)
+      const width = Math.min(window.innerWidth, Math.max(from.x, bounds.right) + padding) - left
+      const height = Math.min(window.innerHeight, Math.max(from.y, bounds.bottom) + padding) - top
+      if (width <= 0 || height <= 0) {
+        stop()
+        return
+      }
 
-      for (let strand = 0; strand < palette.length; strand++) {
-        const head = Math.min(progress * 1.72 - strand * 0.055, 1)
-        if (head <= 0) continue
-        const tail = Math.max(0, head - 0.46)
-        ctx.beginPath()
-        for (let step = 0; step <= 16; step++) {
-          const t = tail + (head - tail) * step / 16
-          const p = point(t)
-          const ripple = Math.sin(t * Math.PI) * Math.sin(t * 11 + strand * 1.9)
-          const x = p.x + ripple * 7
-          const y = p.y + ripple * 13
-          if (step === 0) ctx.moveTo(x, y)
-          else ctx.lineTo(x, y)
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5)
+      const layers = [{ canvas: back, context: backContext }, { canvas: front, context: frontContext }]
+      for (const { canvas, context } of layers) {
+        Object.assign(canvas.style, {
+          left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px`,
+        })
+        canvas.width = Math.ceil(width * scale)
+        canvas.height = Math.ceil(height * scale)
+        context.scale(scale, scale)
+        context.lineCap = 'round'
+      }
+
+      function point(t: number) {
+        const position = flight(t)
+        return { ...position, x: position.x - left, y: position.y - top }
+      }
+
+      const start = performance.now()
+      function draw(now: number) {
+        if (!frontContext || !backContext) return
+        const progress = Math.max(0, (now - start) / flightDuration)
+        if (progress >= 1) {
+          stop()
+          return
         }
-        ctx.strokeStyle = palette[strand]
-        ctx.globalAlpha = Math.sin(Math.PI * progress) * 0.24
-        ctx.lineWidth = 6 - strand
-        ctx.stroke()
-        ctx.globalAlpha = Math.sin(Math.PI * progress) * 0.8
-        ctx.lineWidth = 1.65 - strand * 0.2
-        ctx.stroke()
-      }
 
-      for (const particle of particles) {
-        const t = (progress - particle.delay) * 1.38
-        if (t <= 0 || t >= 1) continue
-        const p = point(t)
-        const radius = Math.sin(Math.PI * t) * particle.radius
-        const angle = particle.phase + t * 5
-        const x = p.x + Math.cos(angle) * radius
-        const y = p.y + Math.sin(angle) * radius * 0.78
-        ctx.fillStyle = particle.color
-        ctx.globalAlpha = Math.sin(Math.PI * t)
-        ctx.beginPath()
-        ctx.arc(x, y, particle.size, 0, Math.PI * 2)
-        ctx.fill()
-      }
+        for (const { context } of layers) context.clearRect(0, 0, width, height)
+        const tail = Math.max(0, progress - 0.23)
+        const fade = Math.sin(Math.PI * progress)
+        let previous = point(tail)
+        for (let step = 1; step <= 24; step++) {
+          const t = interpolate(tail, progress, step / 24)
+          const current = point(t)
+          // Rear segments are naturally occluded by the dialog's opaque surface.
+          const context = current.depth < 0 ? backContext : frontContext
+          const strength = fade * (current.depth < 0 ? 0.48 : 1) * step / 24
+          context.beginPath()
+          context.moveTo(previous.x, previous.y)
+          context.lineTo(current.x, current.y)
+          context.strokeStyle = smoke
+          context.globalAlpha = strength * 0.2
+          context.lineWidth = 3 + step * 0.55
+          context.stroke()
+          context.globalAlpha = strength * 0.7
+          context.lineWidth = 1 + step * 0.14
+          context.stroke()
+          previous = current
+        }
 
-      ctx.globalAlpha = 1
+        for (let i = 0; i < 10; i++) {
+          const t = progress - (i + 1) * 0.017
+          if (t <= 0) continue
+          const position = point(t)
+          const context = position.depth < 0 ? backContext : frontContext
+          const angle = i * 2.4 + progress * 5
+          const distance = 6 + (i % 5) * 3
+          context.fillStyle = spark
+          context.globalAlpha = fade * (1 - i * 0.065)
+          context.beginPath()
+          context.arc(position.x + Math.cos(angle) * distance, position.y + Math.sin(angle) * distance, i % 4 === 0 ? 2 : 1, 0, Math.PI * 2)
+          context.fill()
+        }
+
+        const position = point(progress)
+        const context = position.depth < 0 ? backContext : frontContext
+        const spriteWidth = position.size * sprite.naturalWidth / sprite.naturalHeight
+        context.save()
+        context.translate(position.x, position.y)
+        context.scale(-1, 1)
+        context.globalAlpha = Math.min(1, progress * 13) * (position.depth < 0 ? 0.78 : 1)
+        context.drawImage(sprite, -spriteWidth / 2, -position.size / 2, spriteWidth, position.size)
+        context.restore()
+        frame = requestAnimationFrame(draw)
+      }
       frame = requestAnimationFrame(draw)
     }
-    frame = requestAnimationFrame(draw)
-    motion.addEventListener('change', stop)
-    window.addEventListener('resize', stop)
+
     return () => {
       stop()
       motion.removeEventListener('change', stop)
       window.removeEventListener('resize', stop)
+      window.visualViewport?.removeEventListener('resize', stop)
     }
   }, [launcherRef, dialogRef])
 
-  return <canvas ref={canvasRef} className="genie-opening" aria-hidden="true" />
+  return (
+    <>
+      <canvas ref={backRef} className="genie-opening genie-opening-behind" aria-hidden="true" />
+      <canvas ref={frontRef} className="genie-opening" aria-hidden="true" />
+    </>
+  )
 }

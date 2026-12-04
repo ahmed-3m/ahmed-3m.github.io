@@ -36,6 +36,7 @@ import {
 } from '@/lib/genie/prompts'
 import { retrieveKnowledgeChunks } from '@/lib/genie/retriever'
 import { CHAT_COPY } from './chatbot-dictionaries'
+import GenieTitle from './GenieTitle'
 import FrontDeskButton from './FrontDeskButton'
 
 export type { ChatMessage, ChatRole, PromptId }
@@ -349,6 +350,8 @@ type ChatBotPanelProps = {
   isOpen: boolean
   /** Closes the panel in the shell (Escape, close button, overlay). */
   onClose: () => void
+  /** Records the first deliberate use of a hover-opened chat. */
+  onSend: () => void
 }
 
 /**
@@ -356,7 +359,7 @@ type ChatBotPanelProps = {
  * the full panel UI. Loaded lazily by ChatBot.tsx; stays mounted after the first
  * load so the conversation survives closing and reopening the panel.
  */
-export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
+export default function ChatBotPanel({ isOpen, onClose, onSend }: ChatBotPanelProps) {
   const { lang, t } = useI18n()
   const pathname = usePathname()
   const router = useRouter()
@@ -496,6 +499,7 @@ export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
   async function sendMessage(messageText: string, promptId?: PromptId, retry = false) {
     const content = messageText.trim()
     if (!content || isLoading) return
+    onSend()
 
     const nextMessages: ChatMessage[] = retry
       ? messages.slice(0, -1)
@@ -671,12 +675,10 @@ export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
   return (
     <div ref={panelRef} className="flex h-full flex-col">
       <header
-        className="flex items-center justify-between border-b px-4 py-4"
+        className="flex shrink-0 items-center justify-between border-b px-4 py-3"
         style={{ borderColor: 'var(--cd-b0)' }}
       >
-        <h2 className="text-sm font-semibold tracking-[0.02em]" style={{ color: 'var(--cd-fg1)' }}>
-          {t(CHAT_COPY.title)}
-        </h2>
+        <GenieTitle />
         <div className="flex items-center gap-2">
           {messages.length > 0 && !isLoading && (
             <button

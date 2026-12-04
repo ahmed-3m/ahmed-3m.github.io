@@ -9,7 +9,8 @@ import type { TranslationMap } from '@/lib/i18n-config'
  * page bundle.
  */
 
-export const GENIE_NAME = 'Genie\u{1F9DE}\u200D\u2642\uFE0F'
+export const GENIE_TITLE = 'Genie'
+export const GENIE_NAME = `${GENIE_TITLE}\u{1F9DE}\u200D\u2642\uFE0F`
 
 export const CHAT_COPY = {
   dialogLabel: {
@@ -18,13 +19,6 @@ export const CHAT_COPY = {
     fr: 'Demander à Genie',
     es: 'Preguntar a Genie',
     ar: 'اسأل جيني',
-  },
-  title: {
-    en: GENIE_NAME,
-    de: GENIE_NAME,
-    fr: GENIE_NAME,
-    es: GENIE_NAME,
-    ar: GENIE_NAME,
   },
   welcome: {
     en: 'Find out what Ahmed built, how he tested it, or where to get his CV.',
