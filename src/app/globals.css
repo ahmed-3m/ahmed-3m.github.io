@@ -1307,88 +1307,91 @@ body::before {
 }
 
 .genie-mark {
-  --genie-mark-fill: color-mix(in srgb, var(--cd-accent) 8%, var(--cd-surf));
   position: relative;
   flex: none;
   inline-size: 44px;
   block-size: 44px;
-  border: 1px solid var(--cd-b-accent);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cd-accent) 52%, transparent);
   border-radius: 50%;
-  background: radial-gradient(circle at 72% 14%, var(--cd-accent-dim), transparent 60%), var(--cd-elev);
-  color: var(--cd-accent);
+  background:
+    radial-gradient(ellipse at 29% 21%, #dcfaff 0%, #72bdff 12%, transparent 36%),
+    radial-gradient(circle at 54% 60%, #404da1 0%, #182967 43%, #0c1435 74%, #090e23 100%);
+  box-shadow: inset 0 0 10px #87bcff59, 0 0 14px var(--cd-accent-dim);
   pointer-events: none;
 }
 
-.genie-bubble {
+.genie-orbit {
   position: absolute;
-  inset-block-start: 12px;
-  inset-inline-start: 8px;
-  inline-size: 24px;
-  block-size: 17px;
-  border: 2px solid currentColor;
-  border-radius: 7px;
-  background: var(--genie-mark-fill);
+  border: 1.5px solid;
+  border-radius: 50%;
 }
 
-.genie-bubble::before {
-  content: "";
-  position: absolute;
-  inset-block-end: -4px;
-  inset-inline-start: 4px;
-  inline-size: 6px;
-  block-size: 6px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  background: inherit;
-  transform: rotate(45deg);
+.genie-orbit-cyan {
+  inset: 27% 10%;
+  rotate: -29deg;
+  border-color: #9cecff;
+  border-block-start-color: #9cecff55;
+  box-shadow: 0 0 7px #75d6ff9e;
 }
 
-.genie-bubble::after {
-  content: "";
-  position: absolute;
-  inset: 5px 4px auto;
-  block-size: 3px;
-  background:
-    radial-gradient(circle closest-side, currentColor 88%, transparent) left / 3px 3px no-repeat,
-    radial-gradient(circle closest-side, currentColor 88%, transparent) center / 3px 3px no-repeat,
-    radial-gradient(circle closest-side, currentColor 88%, transparent) right / 3px 3px no-repeat;
+.genie-orbit-gold {
+  inset: 14% 25%;
+  rotate: 37deg;
+  border-color: #ffd483;
+  border-inline-end-color: #ffd48377;
+  box-shadow: 0 0 6px #ffb34e73;
 }
 
-.genie-spark {
+.genie-orb-core {
   position: absolute;
-  inset-block-start: 5px;
-  inset-inline-end: 5px;
-  inline-size: 13px;
-  block-size: 13px;
-  background: var(--cd-warn);
-  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+  inset: 35%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff8df 10%, #b8eeff 33%, #6b91ffa0 63%, transparent 74%);
+  box-shadow: 0 0 11px #8ad2ffd1;
+}
+
+.genie-opening {
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: 0;
+  block-size: 0;
+  z-index: 10000;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .genie-spark {
-    animation: genie-spark-arrive 800ms var(--cd-ease);
+  .genie-orbit-cyan { animation: genie-orbit-drift 5.2s ease-in-out infinite alternate; }
+  .genie-orbit-gold { animation: genie-orbit-drift 6.4s ease-in-out infinite alternate-reverse; }
+
+  .genie-launcher[aria-expanded="true"] .genie-mark {
+    animation: genie-orb-flare 720ms var(--cd-ease);
   }
 
-  .genie-launcher:is(:focus-visible, [aria-expanded="true"]) .genie-spark {
-    animation-name: genie-spark-respond;
+  .genie-dialog[aria-hidden="false"] #ahmed-chatbot-panel {
+    transform-origin: bottom right;
+    animation: genie-dialog-reveal 570ms var(--cd-ease);
   }
+
+  [dir="rtl"] .genie-dialog[aria-hidden="false"] #ahmed-chatbot-panel { transform-origin: bottom left; }
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .genie-launcher:hover .genie-spark {
-    animation-name: genie-spark-respond;
-  }
+@keyframes genie-orbit-drift {
+  from { transform: rotate(-15deg) scaleX(0.9); }
+  to { transform: rotate(23deg) scaleX(1.05); }
 }
 
-@keyframes genie-spark-arrive {
-  0% { opacity: 0; transform: translate(-3px, 3px) scale(0.5) rotate(-25deg); }
-  65% { opacity: 1; transform: translateY(-2px) scale(1.13) rotate(10deg); }
-  100% { opacity: 1; transform: none; }
-}
-
-@keyframes genie-spark-respond {
+@keyframes genie-orb-flare {
   0%, 100% { transform: none; }
-  45% { transform: translate(1px, -2px) scale(1.18) rotate(16deg); }
+  28% {
+    transform: scale(1.12);
+    box-shadow: inset 0 0 10px #c5eeffb0, 0 0 17px var(--cd-accent);
+  }
+}
+
+@keyframes genie-dialog-reveal {
+  from { opacity: 0.3; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ── FORMULA BOX (Research) ── */

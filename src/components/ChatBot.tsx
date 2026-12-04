@@ -7,6 +7,7 @@ import { X } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { useI18n } from '@/lib/i18n'
 import { CHAT_COPY } from './chatbot-dictionaries'
+import GenieOpening from './GenieOpening'
 
 // The heavy chat internals (dictionaries ×5 locales, SYSTEM_PROMPT, streaming
 // client, provider fallbacks, full panel UI) live in ChatBotPanel and are loaded
@@ -37,8 +38,9 @@ const panelStyle = {
 function GenieMark() {
   return (
     <span className="genie-mark" dir="ltr" aria-hidden="true">
-      <span className="genie-bubble" />
-      <span className="genie-spark" />
+      <span className="genie-orbit genie-orbit-cyan" />
+      <span className="genie-orbit genie-orbit-gold" />
+      <span className="genie-orb-core" />
     </span>
   )
 }
@@ -175,7 +177,7 @@ export default function ChatBot() {
     <>
       <div
         id="chatbot-dialog"
-        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-all duration-300 ease-out sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
+        className={`genie-dialog fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-all duration-300 ease-out sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
           isOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
         }`}
         aria-hidden={!isOpen}
@@ -198,6 +200,8 @@ export default function ChatBot() {
           )}
         </div>
       </div>
+
+      {isOpen && <GenieOpening launcherRef={launcherRef} panelRef={panelRef} />}
 
       <button
         ref={launcherRef}
