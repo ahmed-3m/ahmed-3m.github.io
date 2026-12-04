@@ -2,14 +2,65 @@ import { useLayoutEffect, useRef, type RefObject } from 'react'
 
 const glintDuration = 150
 const flightDuration = 650
+const finalApproach = 0.2
+const orbitSpeed = 1 / (1 - finalApproach / 2)
 
 type Props = {
   launcherRef: RefObject<HTMLButtonElement | null>
   dialogRef: RefObject<HTMLDivElement | null>
 }
 
+type Point = { x: number; y: number }
+
 function center(rect: DOMRect) {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+}
+
+function distance(a: Point, b: Point) {
+  return Math.hypot(b.x - a.x, b.y - a.y)
+}
+
+function interpolate(a: Point, b: Point, t: number): Point {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }
+}
+
+function roundedRoute(waypoints: Point[]) {
+  const samples = [{ point: waypoints[0], length: 0 }]
+  let length = 0
+
+  function add(point: Point) {
+    length += distance(samples[samples.length - 1].point, point)
+    samples.push({ point, length })
+  }
+
+  // Sample the rounded corners, so progress follows distance even on long edges.
+  for (let i = 1; i < waypoints.length - 1; i++) {
+    const corner = waypoints[i]
+    const incoming = distance(corner, waypoints[i - 1])
+    const outgoing = distance(corner, waypoints[i + 1])
+    const radius = Math.min(52, incoming / 2, outgoing / 2)
+    if (radius === 0) continue
+
+    const entry = interpolate(corner, waypoints[i - 1], radius / incoming)
+    const exit = interpolate(corner, waypoints[i + 1], radius / outgoing)
+    add(entry)
+    for (let step = 1; step <= 8; step++) {
+      const t = step / 8
+      add(interpolate(interpolate(entry, corner, t), interpolate(corner, exit, t), t))
+    }
+  }
+  const end = waypoints[waypoints.length - 1]
+  add(end)
+
+  return (progress: number) => {
+    const target = progress * length
+    const index = samples.findIndex((sample, i) => i > 0 && sample.length > target)
+    if (index < 0) return end
+
+    const from = samples[index - 1]
+    const to = samples[index]
+    return interpolate(from.point, to.point, (target - from.length) / (to.length - from.length))
+  }
 }
 
 export default function GenieOpening({ launcherRef, dialogRef }: Props) {
@@ -55,22 +106,35 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
     function launch() {
       // The skeleton and loaded header position the same portrait in the fixed dialog.
       const portrait = dialog?.querySelector('.genie-portrait')
-      if (!portrait || !sprite.complete || !sprite.naturalWidth || !canvas || !ctx || !lamp) {
+      if (!portrait || !dialog || !sprite.complete || !sprite.naturalWidth || !canvas || !ctx || !lamp) {
         stop()
         return
       }
 
       const from = center(lamp.getBoundingClientRect())
       const to = center(portrait.getBoundingClientRect())
-      const control = {
-        x: from.x + direction * Math.min(150, window.innerWidth * 0.26),
-        y: from.y + (to.y - from.y) * 0.52,
-      }
+      const bounds = dialog.getBoundingClientRect()
+      const inset = Math.min(30, bounds.width / 4, bounds.height / 4)
+      const innerTop = bounds.top + inset
+      const innerBottom = bounds.bottom - inset
+      const near = direction === -1 ? bounds.right - inset : bounds.left + inset
+      const far = direction === -1 ? bounds.left + inset : bounds.right - inset
+      const orbit = roundedRoute([
+        from,
+        { x: near, y: innerBottom },
+        { x: far, y: innerBottom },
+        { x: far, y: innerTop },
+        { x: near, y: innerTop },
+        { x: near, y: innerBottom },
+        { x: near + (far - near) * 0.3, y: innerBottom },
+        { x: to.x - direction * 38, y: to.y + Math.min(110, bounds.height / 4) },
+        to,
+      ])
       const padding = 52
-      const left = Math.max(0, Math.min(from.x, control.x, to.x) - padding)
-      const top = Math.max(0, Math.min(from.y, to.y) - padding)
-      const width = Math.min(window.innerWidth, Math.max(from.x, control.x, to.x) + padding) - left
-      const height = Math.min(window.innerHeight, Math.max(from.y, to.y) + padding) - top
+      const left = Math.max(0, Math.min(from.x, bounds.left) - padding)
+      const top = Math.max(0, Math.min(from.y, bounds.top) - padding)
+      const width = Math.min(window.innerWidth, Math.max(from.x, bounds.right) + padding) - left
+      const height = Math.min(window.innerHeight, Math.max(from.y, bounds.bottom) + padding) - top
       if (width <= 0 || height <= 0) {
         stop()
         return
@@ -85,11 +149,8 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
       ctx.scale(scale, scale)
 
       function point(t: number) {
-        const remaining = 1 - t
-        return {
-          x: remaining ** 2 * from.x + 2 * remaining * t * control.x + t ** 2 * to.x - left,
-          y: remaining ** 2 * from.y + 2 * remaining * t * control.y + t ** 2 * to.y - top,
-        }
+        const position = orbit(t)
+        return { x: position.x - left, y: position.y - top }
       }
 
       const start = performance.now()
@@ -101,8 +162,10 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
           return
         }
 
-        const head = progress * progress * (3 - 2 * progress)
-        const trail = Math.max(0, head - 0.36)
+        const head = progress < 1 - finalApproach
+          ? progress * orbitSpeed
+          : 1 - orbitSpeed * (1 - progress) ** 2 / (2 * finalApproach)
+        const trail = Math.max(0, head - 0.21)
         const fade = Math.sin(Math.PI * progress)
         ctx.clearRect(0, 0, width, height)
         ctx.lineCap = 'round'
@@ -126,7 +189,7 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
 
         ctx.fillStyle = spark
         for (let i = 0; i < 12; i++) {
-          const t = head - (i + 1) * 0.027
+          const t = head - (i + 1) * 0.016
           if (t <= 0) continue
           const position = point(t)
           const angle = i * 2.4 + head * 5
@@ -142,7 +205,7 @@ export default function GenieOpening({ launcherRef, dialogRef }: Props) {
         const spriteWidth = size * sprite.naturalWidth / sprite.naturalHeight
         ctx.save()
         ctx.translate(position.x, position.y)
-        ctx.scale(direction, 1)
+        ctx.scale(-1, 1)
         ctx.globalAlpha = Math.min(1, progress * 12)
         ctx.drawImage(sprite, -spriteWidth / 2, -size / 2, spriteWidth, size)
         ctx.restore()

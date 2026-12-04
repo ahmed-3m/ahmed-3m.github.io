@@ -1403,6 +1403,7 @@ body::before {
   border-radius: 50%;
   background: radial-gradient(circle at 50% 25%, #2f7288, #142643 82%);
   object-fit: contain;
+  transform: scaleX(-1);
 }
 
 .genie-dialog[data-genie-flight] .genie-portrait {
