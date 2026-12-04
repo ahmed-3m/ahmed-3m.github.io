@@ -234,6 +234,18 @@ export default {
       ]
     },
     {
+      "id": "blog-claims-and-worker",
+      "title": "Blog: Multilingual Claim Verification & Zero-Leak LLM Proxies",
+      "facts": "Multilingual Claim Verification and Zero-Leak LLM Proxies (2026-12-04): How Spec 008 enforces multilingual figure integrity across five locales, SVGs, OG PNG locks, and llms.txt, paired with Spec 007's zero-leak Cloudflare Worker chat proxy, Durable Object budgets, and content-free telemetry.",
+      "links": [
+        "https://ahmed-3m.github.io/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/",
+        "https://ahmed-3m.github.io/blog/"
+      ],
+      "sections": [
+        "/blog"
+      ]
+    },
+    {
       "id": "news-feed",
       "title": "Automated Daily AI & Agentic Engineering News Feed",
       "facts": "The portfolio News page (/news/, with RSS at /news/feed.xml) publishes curated AI and agentic engineering news updated daily by an automated research-agent pipeline (rolling window, deduplicated across 5 locales, filterable by category, topic tag, source, or keyword, with each item paired with a short editorial take in Ahmed’s voice and primary source links).",
@@ -311,6 +323,7 @@ export default {
     "/news",
     "/privacy",
     "/research",
+    "/blog/multilingual-claim-verification-and-zero-leak-llm-proxies",
     "/blog/deterministic-guardrails-for-llm-and-agent-systems",
     "/blog/ood-diffusion-thesis",
     "/blog/diffusion-models-anomaly-detection",
