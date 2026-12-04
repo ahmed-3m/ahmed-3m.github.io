@@ -36,6 +36,7 @@ import {
 } from '@/lib/genie/prompts'
 import { retrieveKnowledgeChunks } from '@/lib/genie/retriever'
 import { CHAT_COPY } from './chatbot-dictionaries'
+import GenieTitle from './GenieTitle'
 import FrontDeskButton from './FrontDeskButton'
 
 export type { ChatMessage, ChatRole, PromptId }
@@ -671,12 +672,10 @@ export default function ChatBotPanel({ isOpen, onClose }: ChatBotPanelProps) {
   return (
     <div ref={panelRef} className="flex h-full flex-col">
       <header
-        className="flex items-center justify-between border-b px-4 py-4"
+        className="flex shrink-0 items-center justify-between border-b px-4 py-3"
         style={{ borderColor: 'var(--cd-b0)' }}
       >
-        <h2 className="text-sm font-semibold tracking-[0.02em]" style={{ color: 'var(--cd-fg1)' }}>
-          {t(CHAT_COPY.title)}
-        </h2>
+        <GenieTitle />
         <div className="flex items-center gap-2">
           {messages.length > 0 && !isLoading && (
             <button

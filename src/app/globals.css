@@ -1302,6 +1302,15 @@ body::before {
 }
 
 .genie-launcher-close {
+  position: absolute;
+  inset-inline-end: 6px;
+  inset-block-end: 6px;
+  display: grid;
+  inline-size: 20px;
+  block-size: 20px;
+  place-items: center;
+  border: 1px solid var(--cd-b1);
+  border-radius: 50%;
   background: var(--cd-elev);
   color: var(--cd-fg2);
 }
@@ -1312,12 +1321,12 @@ body::before {
   inline-size: 3rem;
   block-size: 3rem;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--cd-accent) 52%, transparent);
-  border-radius: 34%;
+  border: 1px solid #eaba6d9e;
+  border-radius: 50%;
   background:
-    radial-gradient(ellipse at 29% 21%, #dcfaff 0%, #72bdff 12%, transparent 36%),
-    radial-gradient(circle at 54% 60%, #404da1 0%, #182967 43%, #0c1435 74%, #090e23 100%);
-  box-shadow: inset 0 0 10px #87bcff59, 0 0 14px var(--cd-accent-dim);
+    radial-gradient(ellipse at 48% 24%, #73e5ed3b 0%, transparent 57%),
+    radial-gradient(circle at 55% 56%, #154966 0%, #172e4a 48%, #0d192e 86%);
+  box-shadow: inset 0 0 10px #75d6ff40;
   pointer-events: none;
 }
 
@@ -1328,50 +1337,76 @@ body::before {
   }
 }
 
-.genie-orbit {
+.genie-lamp {
   position: absolute;
-  border: 1.5px solid;
+  left: 32%;
+  bottom: 25%;
+  inline-size: 42%;
+  block-size: 21%;
+  border-radius: 18% 22% 55% 52%;
+  background: linear-gradient(#ffe8a6, #edb749 52%, #ad681e);
+  box-shadow: 0 2px 6px #efa14067;
+}
+
+.genie-lamp::before {
+  content: "";
+  position: absolute;
+  left: -44%;
+  top: -25%;
+  inline-size: 61%;
+  block-size: 108%;
+  background: linear-gradient(#ffe8a6, #d49231);
+  clip-path: polygon(0 0, 100% 42%, 100% 100%, 53% 81%);
+}
+
+.genie-lamp::after {
+  content: "";
+  position: absolute;
+  left: 79%;
+  top: -31%;
+  inline-size: 42%;
+  block-size: 83%;
+  border: 1.5px solid #f3c76e;
   border-radius: 50%;
 }
 
-.genie-orbit-cyan {
-  inset: 27% 10%;
+.genie-wisp {
+  position: absolute;
+  left: 22%;
+  top: 21%;
+  inline-size: 31%;
+  block-size: 32%;
+  border: 2px solid transparent;
+  border-block-start-color: #9cf2ec;
+  border-inline-end-color: #63d1e6;
+  border-radius: 50%;
   rotate: -29deg;
-  border-color: #9cecffb3;
-  border-block-start-color: #9cecff55;
-  box-shadow: 0 0 7px #75d6ff9e;
+  filter: drop-shadow(0 0 4px #75d6ffb0);
 }
 
-.genie-orbit-gold {
-  inset: 14% 25%;
-  rotate: 37deg;
-  border-color: #ffd483b3;
-  border-inline-end-color: #ffd48377;
-  box-shadow: 0 0 6px #ffb34e73;
+.genie-title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--cd-fg1);
+  font-size: 1rem;
+  font-weight: 650;
 }
 
-.genie-orb-core {
-  position: absolute;
-  inset: 34%;
+.genie-portrait {
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  border: 1px solid #eaba6da8;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 36%, #fff8df 12%, #ffd483 27%, #68defa 46%, #213c81 72%);
-  box-shadow: inset 0 0 0 1px #b8eeff80, 0 0 11px #8ad2ffd1;
+  background: radial-gradient(circle at 50% 25%, #2f7288, #142643 82%);
+  object-fit: contain;
 }
 
-.genie-focus-frame {
-  position: absolute;
-  inset: 19%;
-  color: #dcfaff;
-  background:
-    linear-gradient(currentColor, currentColor) top left / 7px 1.5px,
-    linear-gradient(currentColor, currentColor) top left / 1.5px 7px,
-    linear-gradient(currentColor, currentColor) top right / 7px 1.5px,
-    linear-gradient(currentColor, currentColor) top right / 1.5px 7px,
-    linear-gradient(currentColor, currentColor) bottom left / 7px 1.5px,
-    linear-gradient(currentColor, currentColor) bottom left / 1.5px 7px,
-    linear-gradient(currentColor, currentColor) bottom right / 7px 1.5px,
-    linear-gradient(currentColor, currentColor) bottom right / 1.5px 7px;
-  background-repeat: no-repeat;
+.genie-dialog[data-genie-flight] .genie-portrait {
+  visibility: hidden;
 }
 
 .genie-opening {
@@ -1384,37 +1419,18 @@ body::before {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .genie-orbit-cyan { animation: genie-orbit-drift 5.2s ease-in-out infinite alternate; }
-  .genie-orbit-gold { animation: genie-orbit-drift 6.4s ease-in-out infinite alternate-reverse; }
-
-  .genie-launcher[aria-expanded="true"] .genie-mark {
-    animation: genie-orb-flare 720ms var(--cd-ease);
-  }
-
-  .genie-dialog[aria-hidden="false"] #ahmed-chatbot-panel {
-    transform-origin: bottom right;
-    animation: genie-dialog-reveal 260ms var(--cd-ease);
-  }
-
-  [dir="rtl"] .genie-dialog[aria-hidden="false"] #ahmed-chatbot-panel { transform-origin: bottom left; }
-}
-
-@keyframes genie-orbit-drift {
-  from { transform: rotate(-15deg) scaleX(0.9); }
-  to { transform: rotate(23deg) scaleX(1.05); }
-}
-
-@keyframes genie-orb-flare {
-  0%, 100% { transform: none; }
-  28% {
-    transform: scale(1.12);
-    box-shadow: inset 0 0 10px #c5eeffb0, 0 0 17px var(--cd-accent);
+  .genie-launcher[aria-expanded="true"] .genie-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, #ffe1a3b8 50%, transparent 75%);
+    animation: genie-lamp-glint 150ms ease-out both;
   }
 }
 
-@keyframes genie-dialog-reveal {
-  from { transform: translateY(8px) scale(0.96); }
-  to { transform: none; }
+@keyframes genie-lamp-glint {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
 }
 
 /* ── FORMULA BOX (Research) ── */

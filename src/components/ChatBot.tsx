@@ -8,6 +8,7 @@ import { trackEvent } from '@/lib/analytics'
 import { useI18n } from '@/lib/i18n'
 import { CHAT_COPY } from './chatbot-dictionaries'
 import GenieOpening from './GenieOpening'
+import GenieTitle from './GenieTitle'
 
 // The heavy chat internals (dictionaries ×5 locales, SYSTEM_PROMPT, streaming
 // client, provider fallbacks, full panel UI) live in ChatBotPanel and are loaded
@@ -38,10 +39,8 @@ const panelStyle = {
 function GenieMark() {
   return (
     <span className="genie-mark" dir="ltr" aria-hidden="true">
-      <span className="genie-orbit genie-orbit-cyan" />
-      <span className="genie-orbit genie-orbit-gold" />
-      <span className="genie-orb-core" />
-      <span className="genie-focus-frame" />
+      <span className="genie-lamp" />
+      <span className="genie-wisp" />
     </span>
   )
 }
@@ -56,12 +55,10 @@ function PanelSkeleton({ onClose }: { onClose?: () => void }) {
   return (
     <div className="flex h-full flex-col" aria-busy="true">
       <header
-        className="flex items-center justify-between border-b px-4 py-4"
+        className="flex shrink-0 items-center justify-between border-b px-4 py-3"
         style={{ borderColor: 'var(--cd-b0)' }}
       >
-        <h2 className="text-sm font-semibold tracking-[0.02em]" style={{ color: 'var(--cd-fg1)' }}>
-          {t(CHAT_COPY.title)}
-        </h2>
+        <GenieTitle />
         {onClose ? (
           <button
             type="button"
@@ -176,10 +173,12 @@ export default function ChatBot() {
 
   return (
     <>
+      <link rel="preload" href="/genie-flight.webp" as="image" fetchPriority="low" media="(prefers-reduced-motion: no-preference)" />
+
       <div
         ref={dialogRef}
         id="chatbot-dialog"
-        className={`genie-dialog fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-200 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
+        className={`genie-dialog fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-180 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
           isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!isOpen}
@@ -214,10 +213,10 @@ export default function ChatBot() {
           if (!isOpen) trackEvent('genie-open')
           setIsOpen((value) => !value)
         }}
-        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-[3.875rem] items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
+        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-[3.875rem] items-center overflow-hidden rounded-full border p-1.5 transition-all duration-150 ease-out motion-reduce:transition-none sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
           isOpen
-            ? 'gap-2 ps-1.5 pe-2'
-            : 'gap-0 p-1.5 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
+            ? 'gap-0'
+            : 'gap-0 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
         }`}
         aria-expanded={isOpen}
         aria-controls="chatbot-dialog"
@@ -225,7 +224,7 @@ export default function ChatBot() {
       >
         <GenieMark />
         <span
-          className={`whitespace-nowrap text-sm font-semibold tracking-[0.01em] transition-all duration-300 ${
+          className={`whitespace-nowrap text-sm font-semibold tracking-[0.01em] transition-all duration-150 motion-reduce:transition-none ${
             isOpen
               ? 'max-w-0 opacity-0'
               : 'max-w-0 opacity-0 group-focus-visible:max-w-32 group-focus-visible:opacity-100 [@media(hover:hover)]:group-hover:max-w-32 [@media(hover:hover)]:group-hover:opacity-100'
@@ -234,8 +233,8 @@ export default function ChatBot() {
           {t(CHAT_COPY.open)}
         </span>
         {isOpen && (
-          <span className="genie-launcher-close inline-flex h-10 w-10 items-center justify-center rounded-full" aria-hidden="true">
-            <X size={20} />
+          <span className="genie-launcher-close" aria-hidden="true">
+            <X size={12} />
           </span>
         )}
       </button>
