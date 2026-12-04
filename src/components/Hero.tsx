@@ -81,15 +81,15 @@ export default function Hero() {
   return (
     <section id="hero" className="cd-hero" style={{ borderTop: 'none' }}>
       <div className="cd-container">
+        <div className="cd-hero-status">
+          <span className="cd-open-badge">
+            <span className="cd-open-dot" aria-hidden="true" />
+            {t(copy.open)}
+          </span>
+          <span className="cd-hero-eyebrow">{t(copy.based)}</span>
+        </div>
         <div className="cd-hero-grid">
           <div className="cd-hero-copy">
-            <div className="cd-hero-status">
-              <span className="cd-open-badge">
-                <span className="cd-open-dot" aria-hidden="true" />
-                {t(copy.open)}
-              </span>
-              <span className="cd-hero-eyebrow">{t(copy.based)}</span>
-            </div>
             <h1 className="cd-hero-name">
               <bdi>
                 Ahmed
