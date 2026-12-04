@@ -1320,6 +1320,14 @@ body::before {
   flex: none;
   inline-size: 3rem;
   block-size: 3rem;
+  border-radius: 50%;
+  perspective: 130px;
+  pointer-events: none;
+}
+
+.genie-lamp-coin {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   border: 1px solid #eaba6d9e;
   border-radius: 50%;
@@ -1327,7 +1335,6 @@ body::before {
     radial-gradient(ellipse at 48% 24%, #73e5ed3b 0%, transparent 57%),
     radial-gradient(circle at 55% 56%, #154966 0%, #172e4a 48%, #0d192e 86%);
   box-shadow: inset 0 0 10px #75d6ff40;
-  pointer-events: none;
 }
 
 @media (min-width: 40rem) {
@@ -1384,6 +1391,27 @@ body::before {
   filter: drop-shadow(0 0 4px #75d6ffb0);
 }
 
+.genie-sphere-ring {
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid var(--ring-color);
+  border-inline-start-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.genie-sphere-ring-cyan {
+  --ring-color: #67e9f4;
+  --ring-tilt: 62deg;
+  --ring-angle: -34deg;
+}
+
+.genie-sphere-ring-gold {
+  --ring-color: #ffce75;
+  --ring-tilt: -60deg;
+  --ring-angle: 44deg;
+}
+
 .genie-title {
   display: flex;
   align-items: center;
@@ -1419,14 +1447,41 @@ body::before {
   pointer-events: none;
 }
 
+.genie-opening-behind {
+  z-index: 9997;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .genie-launcher[aria-expanded="true"] .genie-mark::after {
+  .genie-launcher:is(:hover, :focus-visible) .genie-lamp-coin {
+    animation: genie-lamp-flip 780ms cubic-bezier(0.35, 0, 0.26, 1);
+  }
+
+  .genie-launcher:is(:hover, :focus-visible) .genie-sphere-ring {
+    opacity: 0.88;
+    animation: genie-lamp-sphere 1.6s linear infinite;
+  }
+
+  .genie-launcher:is(:hover, :focus-visible) .genie-sphere-ring-gold {
+    animation-direction: reverse;
+  }
+
+  .genie-launcher[aria-expanded="true"] .genie-lamp-coin::after {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(transparent 25%, #ffe1a3b8 50%, transparent 75%);
     animation: genie-lamp-glint 150ms ease-out both;
   }
+}
+
+@keyframes genie-lamp-flip {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes genie-lamp-sphere {
+  from { transform: rotateZ(var(--ring-angle)) rotateX(var(--ring-tilt)) rotateZ(0deg); }
+  to { transform: rotateZ(var(--ring-angle)) rotateX(var(--ring-tilt)) rotateZ(360deg); }
 }
 
 @keyframes genie-lamp-glint {

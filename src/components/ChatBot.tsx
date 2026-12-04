@@ -1,6 +1,6 @@
 'use client'
 
-import type { CSSProperties } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
@@ -36,11 +36,17 @@ const panelStyle = {
   fontFamily: 'var(--font-body)',
 } satisfies CSSProperties
 
+type ChatMode = 'closed' | 'hover' | 'open'
+
 function GenieMark() {
   return (
     <span className="genie-mark" dir="ltr" aria-hidden="true">
-      <span className="genie-lamp" />
-      <span className="genie-wisp" />
+      <span className="genie-lamp-coin">
+        <span className="genie-lamp" />
+        <span className="genie-wisp" />
+      </span>
+      <span className="genie-sphere-ring genie-sphere-ring-cyan" />
+      <span className="genie-sphere-ring genie-sphere-ring-gold" />
     </span>
   )
 }
@@ -106,37 +112,76 @@ function isModalDialogOpen() {
 
 export default function ChatBot() {
   const { t } = useI18n()
-  const [isOpen, setIsOpen] = useState(false)
+  const [mode, setMode] = useState<ChatMode>('closed')
   const [isPanelRequested, setIsPanelRequested] = useState(false)
   const launcherRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const wasOpenRef = useRef(false)
   const restoreFocusRef = useRef(true)
+  const hoverArmed = useRef(false)
+  const hoverTimer = useRef(0)
+  const isVisible = mode !== 'closed'
+  const isOpen = mode === 'open'
 
   const requestPanel = useCallback(() => {
     setIsPanelRequested(true)
   }, [])
 
+  const clearHoverTimer = useCallback(() => window.clearTimeout(hoverTimer.current), [])
+
+  useEffect(() => clearHoverTimer, [clearHoverTimer])
+
+  function scheduleHover(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (event.pointerType !== 'mouse' || !hoverArmed.current || mode !== 'closed') return
+    clearHoverTimer()
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    hoverTimer.current = window.setTimeout(() => {
+      hoverArmed.current = false
+      setMode((current) => current === 'closed' ? 'hover' : current)
+    }, 350)
+  }
+
+  function leaveHover(event: ReactPointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+    clearHoverTimer()
+    if (mode !== 'hover') return
+
+    // Let the pointer cross the gap from the lamp to the chat.
+    hoverTimer.current = window.setTimeout(() => {
+      const dialog = dialogRef.current
+      if (dialog?.matches(':hover') || launcherRef.current?.matches(':hover') || dialog?.contains(document.activeElement)) return
+      restoreFocusRef.current = false
+      setMode((current) => current === 'hover' ? 'closed' : current)
+    }, 260)
+  }
+
+  const closePanel = useCallback(() => {
+    hoverArmed.current = false
+    clearHoverTimer()
+    restoreFocusRef.current = isOpen || Boolean(dialogRef.current?.contains(document.activeElement))
+    setMode('closed')
+  }, [clearHoverTimer, isOpen])
+
   // Escape closes the dialog even while the lazy chunk is still loading, so the
   // panel only has to own the focus trap.
   useEffect(() => {
-    if (!isOpen) return
+    if (!isVisible) return
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return
       // A modal dialog opened from the chat (the voice-demo consent) closes first.
       if (isModalDialogOpen()) return
       event.preventDefault()
-      restoreFocusRef.current = true
-      setIsOpen(false)
+      closePanel()
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen])
+  }, [closePanel, isVisible])
 
   // Dismiss on outside pointerdown (capture phase) so inside drags/selections
   // and prompt chips that unmount on click stay open, and launcher clicks toggle once.
   useEffect(() => {
-    if (!isOpen) return
+    if (!isVisible) return
     function handlePointerDown(event: PointerEvent) {
       if (event.pointerType === 'mouse' && event.button !== 0) return
       const target = event.target
@@ -144,32 +189,28 @@ export default function ChatBot() {
       // The voice-demo consent dialog is portaled to <body>; clicks in it are not "outside".
       if (isModalDialogOpen()) return
       if (dialogRef.current?.contains(target) || launcherRef.current?.contains(target)) return
+      hoverArmed.current = false
+      clearHoverTimer()
       restoreFocusRef.current = false
-      setIsOpen(false)
+      setMode('closed')
     }
     document.addEventListener('pointerdown', handlePointerDown, true)
     return () => document.removeEventListener('pointerdown', handlePointerDown, true)
-  }, [isOpen])
+  }, [clearHoverTimer, isVisible])
 
   // Return focus to the launcher when closed via Escape or close button — not on outside clicks.
   useEffect(() => {
-    if (isOpen) {
+    if (isVisible) {
       wasOpenRef.current = true
-      restoreFocusRef.current = true
       return
     }
     if (!wasOpenRef.current) return
     wasOpenRef.current = false
     if (!restoreFocusRef.current) return
     launcherRef.current?.focus({ preventScroll: true })
-  }, [isOpen])
+  }, [isVisible])
 
-  const closePanel = useCallback(() => {
-    restoreFocusRef.current = true
-    setIsOpen(false)
-  }, [])
-
-  const shouldRenderPanel = isOpen || isPanelRequested
+  const shouldRenderPanel = isVisible || isPanelRequested
 
   return (
     <>
@@ -179,18 +220,20 @@ export default function ChatBot() {
         ref={dialogRef}
         id="chatbot-dialog"
         className={`genie-dialog fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-180 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
-          isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+          isVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
-        aria-hidden={!isOpen}
+        aria-hidden={!isVisible}
         tabIndex={-1}
-        inert={!isOpen}
+        inert={!isVisible}
+        onPointerEnter={clearHoverTimer}
+        onPointerLeave={leaveHover}
       >
         <div
           id="ahmed-chatbot-panel"
           className="flex h-[min(560px,calc(100vh-7rem))] max-h-[calc(100dvh-6.5rem)] flex-col overflow-hidden rounded-[28px] border"
           style={panelStyle}
           role="dialog"
-          aria-modal="true"
+          aria-modal={isOpen || undefined}
           aria-label={t(CHAT_COPY.dialogLabel)}
         >
           {shouldRenderPanel ? (
@@ -201,24 +244,36 @@ export default function ChatBot() {
         </div>
       </div>
 
-      {isOpen && <GenieOpening launcherRef={launcherRef} dialogRef={dialogRef} />}
+      {isVisible && <GenieOpening launcherRef={launcherRef} dialogRef={dialogRef} />}
 
       <button
         ref={launcherRef}
         type="button"
-        onPointerEnter={requestPanel}
+        onPointerEnter={(event) => {
+          requestPanel()
+          hoverArmed.current = true
+          scheduleHover(event)
+        }}
+        onPointerMove={scheduleHover}
+        onPointerLeave={leaveHover}
         onFocus={requestPanel}
         onClick={() => {
           requestPanel()
-          if (!isOpen) trackEvent('genie-open')
-          setIsOpen((value) => !value)
+          clearHoverTimer()
+          if (isOpen) {
+            closePanel()
+            return
+          }
+          trackEvent('genie-open')
+          hoverArmed.current = false
+          setMode('open')
         }}
         className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-[3.875rem] items-center overflow-hidden rounded-full border p-1.5 transition-all duration-150 ease-out motion-reduce:transition-none sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
           isOpen
             ? 'gap-0'
             : 'gap-0 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
         }`}
-        aria-expanded={isOpen}
+        aria-expanded={isVisible}
         aria-controls="chatbot-dialog"
         aria-label={isOpen ? t(CHAT_COPY.close) : t(CHAT_COPY.open)}
       >
