@@ -539,7 +539,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
   },
   {
     id: 'blog-claims-and-worker',
-    sections: ['/blog'],
+    sections: ['writing', '/blog'],
     keywords: [
       'claims registry',
       'claim verification',
