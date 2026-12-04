@@ -2,13 +2,13 @@
 
 import ResearchFigure from '@/components/ResearchFigure'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
-import { QUALIFIERS, formatLocaleNumber } from '@/lib/claims'
+import { QUALIFIERS, claimParts, formatLocaleNumber } from '@/lib/claims'
 import { CIFAR_LAMBDA_SWEEP } from '@/lib/ood-explorer-data'
 import { separationNoiseTraining } from '@/lib/research-figures'
 import { useTheme } from '@/lib/ThemeContext'
 
 const baseline = CIFAR_LAMBDA_SWEEP.find(({ lambda }) => lambda === '0.0')
-const withSeparation = CIFAR_LAMBDA_SWEEP.find(({ lambda }) => lambda === '0.02')
+const withSeparation = CIFAR_LAMBDA_SWEEP.find(({ isOptimal }) => isOptimal)
 
 const copy = {
   title: {
@@ -28,11 +28,18 @@ const copy = {
   baseline: { en: 'Baseline', de: 'Basiswert', fr: 'Référence', es: 'Referencia', ar: 'خط الأساس' },
   separation: { en: 'With separation loss', de: 'Mit Separation Loss', fr: 'Avec la perte de séparation', es: 'Con pérdida de separación', ar: 'مع خسارة الفصل' },
   benchmark: {
-    en: 'CIFAR-10 airplanes vs. the other nine classes · AUROC, mean ± standard deviation across three runs',
-    de: 'CIFAR-10: Flugzeuge gegen die übrigen neun Klassen · AUROC, Mittelwert ± Standardabweichung aus drei Läufen',
-    fr: 'CIFAR-10 : avions contre les neuf autres classes · AUROC, moyenne ± écart-type sur trois essais',
-    es: 'CIFAR-10: aviones frente a las otras nueve clases · AUROC, media ± desviación estándar de tres pruebas',
-    ar: 'CIFAR-10، الطائرات مقابل الفئات التسع الأخرى · AUROC، المتوسط ± الانحراف المعياري عبر ثلاث تجارب',
+    en: 'CIFAR-10 · Airplanes vs. the other nine classes',
+    de: 'CIFAR-10 · Flugzeuge gegen die übrigen neun Klassen',
+    fr: 'CIFAR-10 · Avions contre les neuf autres classes',
+    es: 'CIFAR-10 · Aviones frente a las otras nueve clases',
+    ar: 'CIFAR-10 · الطائرات مقابل الفئات التسع الأخرى',
+  },
+  benchmarkMetric: {
+    en: 'AUROC · Mean ± standard deviation across three seeds',
+    de: 'AUROC · Mittelwert ± Standardabweichung über drei Seeds',
+    fr: 'AUROC · Moyenne ± écart-type sur trois graines aléatoires',
+    es: 'AUROC · Media ± desviación estándar con tres semillas',
+    ar: 'AUROC · المتوسط ± الانحراف المعياري عبر ثلاث بذور',
   },
   predict: { en: 'Learn to predict noise', de: 'Rauschen vorhersagen lernen', fr: 'Apprendre à prédire le bruit', es: 'Aprender a predecir el ruido', ar: 'تعلّم التنبؤ بالضوضاء' },
   separate: { en: 'Separate the predictions', de: 'Vorhersagen trennen', fr: 'Séparer les prédictions', es: 'Separar las predicciones', ar: 'افصل بين التنبؤين' },
@@ -87,20 +94,33 @@ export default function SeparationLoss() {
       <p className="cd-rfc-summary">{t(copy.intro)}</p>
 
       {baseline?.withinCifarStd != null && withSeparation?.withinCifarStd != null && (
-        <div className="cd-rfc-evidence">
+        <figure className="cd-rfc-evidence">
+          <figcaption className="cd-rfc-evidence-caption">
+            <strong>{t(copy.benchmark)}</strong>
+            <span>{t(copy.benchmarkMetric)}</span>
+          </figcaption>
           <dl className="cd-rfc-result">
-            {[
-              { label: copy.baseline, entry: baseline },
-              { label: copy.separation, entry: withSeparation },
-            ].map(({ label, entry }) => (
-              <div key={entry.lambda}>
-                <dt>{t(label)} <bdi>λ = {Number(entry.lambda)}</bdi> · {t(QUALIFIERS.threeSeeds.text)}</dt>
-                <dd><bdi dir="ltr">{formatLocaleNumber(`${entry.withinCifarMean.toFixed(2)}% ± ${entry.withinCifarStd?.toFixed(2)}%`, lang)}</bdi></dd>
-              </div>
-            ))}
+            {([
+              { label: copy.baseline, lambda: baseline.lambda, claim: 'thesis.baseline' },
+              { label: copy.separation, lambda: withSeparation.lambda, claim: 'thesis.mean' },
+            ] as const).map(({ label, lambda, claim }) => {
+              const { number, unit, spread } = claimParts(claim, lang)
+
+              return (
+                <div key={claim}>
+                  <dt>
+                    <span>{t(label)}</span>
+                    <bdi dir="ltr">λ = {formatLocaleNumber(String(Number(lambda)), lang)}</bdi>
+                  </dt>
+                  <dd>
+                    <bdi dir="ltr">{`${number}${unit} `}<span>{`± ${spread}${unit}`}</span></bdi>
+                    <span className="sr-only"> AUROC · {t(QUALIFIERS.threeSeeds.text)}</span>
+                  </dd>
+                </div>
+              )
+            })}
           </dl>
-          <p>{t(copy.benchmark)}</p>
-        </div>
+        </figure>
       )}
 
       <ol className="cd-rfc-flow" role="list">
