@@ -7,18 +7,21 @@ const particleCount = 34
 
 type Props = {
   launcherRef: RefObject<HTMLButtonElement | null>
-  panelRef: RefObject<HTMLDivElement | null>
+  dialogRef: RefObject<HTMLDivElement | null>
 }
 
-export default function GenieOpening({ launcherRef, panelRef }: Props) {
+export default function GenieOpening({ launcherRef, dialogRef }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const canvas = canvasRef.current
+    if (motion.matches || !canvas) return
+
     const orb = launcherRef.current?.querySelector('.genie-mark')?.getBoundingClientRect()
-    const panel = panelRef.current?.getBoundingClientRect()
-    if (motion.matches || !canvas || !orb || !panel) return
+    // The fixed wrapper stays in place while the inner panel animates.
+    const dialog = dialogRef.current?.getBoundingClientRect()
+    if (!orb || !dialog) return
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
@@ -26,7 +29,7 @@ export default function GenieOpening({ launcherRef, panelRef }: Props) {
     const root = document.documentElement
     const direction = root.dir === 'rtl' ? -1 : 1
     const from = { x: orb.x + orb.width / 2, y: orb.y + orb.height / 2 }
-    const to = { x: direction === 1 ? panel.right - 28 : panel.left + 28, y: panel.bottom - 42 }
+    const to = { x: direction === 1 ? dialog.right - 28 : dialog.left + 28, y: dialog.bottom - 42 }
     const left = Math.max(0, Math.min(from.x, to.x) - 112)
     const top = Math.max(0, Math.min(from.y, to.y) - 114)
     const width = Math.min(window.innerWidth, Math.max(from.x, to.x) + 112) - left
@@ -135,7 +138,7 @@ export default function GenieOpening({ launcherRef, panelRef }: Props) {
       motion.removeEventListener('change', stop)
       window.removeEventListener('resize', stop)
     }
-  }, [launcherRef, panelRef])
+  }, [launcherRef, dialogRef])
 
   return <canvas ref={canvasRef} className="genie-opening" aria-hidden="true" />
 }

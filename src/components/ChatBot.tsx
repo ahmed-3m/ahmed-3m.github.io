@@ -41,6 +41,7 @@ function GenieMark() {
       <span className="genie-orbit genie-orbit-cyan" />
       <span className="genie-orbit genie-orbit-gold" />
       <span className="genie-orb-core" />
+      <span className="genie-focus-frame" />
     </span>
   )
 }
@@ -111,7 +112,7 @@ export default function ChatBot() {
   const [isOpen, setIsOpen] = useState(false)
   const [isPanelRequested, setIsPanelRequested] = useState(false)
   const launcherRef = useRef<HTMLButtonElement>(null)
-  const panelRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const wasOpenRef = useRef(false)
   const restoreFocusRef = useRef(true)
 
@@ -145,7 +146,7 @@ export default function ChatBot() {
       if (!(target instanceof Node)) return
       // The voice-demo consent dialog is portaled to <body>; clicks in it are not "outside".
       if (isModalDialogOpen()) return
-      if (panelRef.current?.contains(target) || launcherRef.current?.contains(target)) return
+      if (dialogRef.current?.contains(target) || launcherRef.current?.contains(target)) return
       restoreFocusRef.current = false
       setIsOpen(false)
     }
@@ -176,16 +177,16 @@ export default function ChatBot() {
   return (
     <>
       <div
+        ref={dialogRef}
         id="chatbot-dialog"
-        className={`genie-dialog fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-all duration-300 ease-out sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
-          isOpen ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
+        className={`genie-dialog fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-200 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
+          isOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!isOpen}
         tabIndex={-1}
         inert={!isOpen}
       >
         <div
-          ref={panelRef}
           id="ahmed-chatbot-panel"
           className="flex h-[min(560px,calc(100vh-7rem))] max-h-[calc(100dvh-6.5rem)] flex-col overflow-hidden rounded-[28px] border"
           style={panelStyle}
@@ -201,7 +202,7 @@ export default function ChatBot() {
         </div>
       </div>
 
-      {isOpen && <GenieOpening launcherRef={launcherRef} panelRef={panelRef} />}
+      {isOpen && <GenieOpening launcherRef={launcherRef} dialogRef={dialogRef} />}
 
       <button
         ref={launcherRef}
@@ -213,7 +214,7 @@ export default function ChatBot() {
           if (!isOpen) trackEvent('genie-open')
           setIsOpen((value) => !value)
         }}
-        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-14 items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 ${
+        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-[3.875rem] items-center overflow-hidden rounded-full border transition-all duration-300 ease-out sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
           isOpen
             ? 'gap-2 ps-1.5 pe-2'
             : 'gap-0 p-1.5 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'
