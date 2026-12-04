@@ -435,46 +435,6 @@ async function runDesktopFooterChecks(browser, origin, failures) {
         )
       }
     }
-    // 7) A shared section URL opens the view that actually contains the section.
-    {
-      const label = '[portfolio-deep-links] research section and homepage view history'
-      executed += 1
-      errors.reset()
-
-      try {
-        await page.goto(`${origin}/research/#separation-loss`, { waitUntil: 'load' })
-        await page.locator('#separation-loss').waitFor({ state: 'visible' })
-        if (page.url() !== `${origin}/research/#separation-loss`) {
-          throw new Error('The standalone research link changed its URL')
-        }
-
-        await page.goto(`${origin}/?view=concise&lang=en#separation-loss`, { waitUntil: 'load' })
-        const fullSection = page.locator('main.cd-full-portfolio #separation-loss')
-        await fullSection.waitFor({ state: 'visible' })
-        const sectionUrl = new URL(page.url())
-        if (sectionUrl.searchParams.get('view') !== 'full' ||
-            sectionUrl.searchParams.get('lang') !== 'en' || sectionUrl.hash !== '#separation-loss') {
-          throw new Error('The homepage deep link did not preserve the language and point to full view')
-        }
-
-        await page.locator('button.cd-nav-view-toggle').first().click()
-        await page.locator('main.portfolio-page').waitFor({ state: 'visible' })
-        if (page.url() !== `${origin}/?lang=en`) {
-          throw new Error('Switching to the concise homepage retained a stale section or removed the language')
-        }
-
-        await page.goBack({ waitUntil: 'load' })
-        await fullSection.waitFor({ state: 'visible' })
-        if (page.url() !== sectionUrl.href) {
-          throw new Error('Browser Back did not restore the full homepage deep link')
-        }
-        recordCollectedErrors(errors, label, failures)
-      } catch (err) {
-        failures.push(`${label}: ${err instanceof Error ? err.message : String(err)}`)
-        recordCollectedErrors(errors, label, failures)
-      }
-    }
-
   } finally {
     await context.close()
   }
@@ -1168,6 +1128,46 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
         await page.waitForURL(expectedUrl.href)
         if ((await page.evaluate(() => window.__smokeSpaSentinel)) !== 'alive') {
           throw new Error('Browser Forward reloaded the document after choosing a language')
+        }
+        recordCollectedErrors(errors, label, failures)
+      } catch (err) {
+        failures.push(`${label}: ${err instanceof Error ? err.message : String(err)}`)
+        recordCollectedErrors(errors, label, failures)
+      }
+    }
+
+    // 7) A shared section URL opens the view that actually contains the section.
+    {
+      const label = '[portfolio-deep-links] research section and homepage view history'
+      executed += 1
+      errors.reset()
+
+      try {
+        await page.goto(`${origin}/research/#separation-loss`, { waitUntil: 'load' })
+        await page.locator('#separation-loss').waitFor({ state: 'visible' })
+        if (page.url() !== `${origin}/research/#separation-loss`) {
+          throw new Error('The standalone research link changed its URL')
+        }
+
+        await page.goto(`${origin}/?view=concise&lang=en#separation-loss`, { waitUntil: 'load' })
+        const fullSection = page.locator('main.cd-full-portfolio #separation-loss')
+        await fullSection.waitFor({ state: 'visible' })
+        const sectionUrl = new URL(page.url())
+        if (sectionUrl.searchParams.get('view') !== 'full' ||
+            sectionUrl.searchParams.get('lang') !== 'en' || sectionUrl.hash !== '#separation-loss') {
+          throw new Error('The homepage deep link did not preserve the language and point to full view')
+        }
+
+        await page.locator('button.cd-nav-view-toggle').first().click()
+        await page.locator('main.portfolio-page').waitFor({ state: 'visible' })
+        if (page.url() !== `${origin}/?lang=en`) {
+          throw new Error('Switching to the concise homepage retained a stale section or removed the language')
+        }
+
+        await page.goBack({ waitUntil: 'load' })
+        await fullSection.waitFor({ state: 'visible' })
+        if (page.url() !== sectionUrl.href) {
+          throw new Error('Browser Back did not restore the full homepage deep link')
         }
         recordCollectedErrors(errors, label, failures)
       } catch (err) {
