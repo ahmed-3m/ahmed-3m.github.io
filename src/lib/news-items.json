@@ -1,58 +1,5 @@
 [
   {
-    "id": "openai-gpt-6-sol-luna-price-cut",
-    "date": "2026-09-22",
-    "category": "ai",
-    "headline": {
-      "en": "OpenAI launches GPT-6 Sol and Luna, boasting lower cost and fewer mistakes",
-      "de": "OpenAI startet GPT-6 Sol und Luna mit niedrigeren Kosten und weniger Fehlern",
-      "fr": "OpenAI lance GPT-6 Sol et Luna, moins chers et moins sujets aux erreurs",
-      "es": "OpenAI lanza GPT-6 Sol y Luna, con menor coste y menos errores",
-      "ar": "OpenAI تطلق GPT-6 Sol وLuna بتكلفة أقل وأخطاء أقل"
-    },
-    "source": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/22/openai-launches-gpt-6-sol-and-luna/",
-    "take": {
-      "en": "Cutting token prices in half while claiming half as many user-flagged mistakes is exactly the trade production teams want — reliability per dollar, not leaderboard peak. I just wish the \"internal factuality evaluation\" came with a public harness, because that's the number I'd actually reroute traffic on.",
-      "de": "Die Token-Preise zu halbieren und zugleich die Hälfte der von Nutzern gemeldeten Fehler zu beanspruchen ist genau der Trade, den Production-Teams wollen — Zuverlässigkeit pro Dollar, nicht der Bestwert im Leaderboard. Ich wünschte nur, die „interne Faktizitäts-Evaluation“ käme mit einem öffentlichen Harness, denn auf diese Zahl würde ich meinen Traffic tatsächlich umleiten.",
-      "fr": "Diviser les prix des jetons par deux tout en annonçant deux fois moins d'erreurs signalées par les utilisateurs, c'est exactement l'échange que veulent les équipes de production — la fiabilité par dollar, pas le pic des classements. J'aimerais juste que « l'évaluation interne de factualité » s'accompagne d'un harnais public, car c'est sur ce chiffre que je redirigerais réellement mon trafic.",
-      "es": "Reducir a la mitad el precio de los tokens mientras se anuncia la mitad de errores señalados por usuarios es exactamente el intercambio que quieren los equipos de producción — fiabilidad por dólar, no el pico de las clasificaciones. Solo desearía que la «evaluación interna de factualidad» viniera con un arnés público, porque en ese número sí redirigiría mi tráfico.",
-      "ar": "خفض أسعار الرموز (tokens) إلى النصف مع الادعاء بنصف عدد الأخطاء التي أبلغ عنها المستخدمون هو بالضبط المقايضة التي تريدها فرق الإنتاج — موثوقية لكل دولار، لا قمة لوحات الصدارة. أتمنى فقط أن تأتي «أداة تقييم الصحة الداخلي» مع إطار اختبار عام، لأن هذا هو الرقم الذي سأعيد توجيه حركة البيانات بناءً عليه فعلًا."
-    },
-    "tags": [
-      "models",
-      "reliability",
-      "cost-efficiency",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "xiaomi-mimo-v2-6-open-agent-stack",
-    "date": "2026-09-22",
-    "category": "agentic",
-    "headline": {
-      "en": "'Better than DeepSeek': Xiaomi's MiMo-V2.6-Pro debuts as the top open weights model in the world alongside cheaper V2.6-Flash",
-      "de": "„Besser als DeepSeek“: Xiaomis MiMo-V2.6-Pro debütiert als bestes Open-Weights-Modell der Welt, begleitet vom günstigeren V2.6-Flash",
-      "fr": "« Mieux que DeepSeek » : le MiMo-V2.6-Pro de Xiaomi arrive comme le meilleur modèle à poids ouverts au monde, aux côtés du V2.6-Flash moins cher",
-      "es": "«Mejor que DeepSeek»: el MiMo-V2.6-Pro de Xiaomi debuta como el mejor modelo de pesos abiertos del mundo junto al más económico V2.6-Flash",
-      "ar": "«أفضل من DeepSeek»: MiMo-V2.6-Pro من Xiaomi يظهر كأفضل نموذج بأوزان مفتوحة في العالم إلى جانب V2.6-Flash الأرخص"
-    },
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/technology/better-than-deepseek-xiaomis-mimo-v2-6-pro-debuts-as-the-top-open-weights-model-in-the-world-alongside-cheaper-v2-6-flash",
-    "take": {
-      "en": "Top open-weight model is a nice headline, but the part I'd actually use is the 7,000+ RL environments and training stack shipped alongside the weights — environments and graders are the real bottleneck in agent training, not checkpoints. Reward-hacking defenses documented in the open is exactly the evaluation infrastructure this field needs more of.",
-      "de": "Das beste Open-Weight-Modell ist eine schöne Schlagzeile, aber der Teil, den ich wirklich nutzen würde, sind die über 7.000 RL-Umgebungen und der Trainings-Stack, die zusammen mit den Gewichten ausgeliefert wurden — Umgebungen und Grader sind der eigentliche Flaschenhals beim Agenten-Training, nicht die Checkpoints. Offen dokumentierte Reward-Hacking-Abwehr ist genau die Evaluations-Infrastruktur, die dieses Feld braucht.",
-      "fr": "Meilleur modèle à poids ouverts, c'est un joli titre, mais ce que j'utiliserais vraiment, ce sont les plus de 7 000 environnements de RL et la pile d'entraînement livrés avec les poids — les environnements et les graders sont le vrai goulot d'étranglement de l'entraînement d'agents, pas les checkpoints. Des défenses contre le reward hacking documentées à ciel ouvert, c'est exactement l'infrastructure d'évaluation dont le domaine a besoin.",
-      "es": "Mejor modelo de pesos abiertos es un buen titular, pero lo que de verdad usaría son los más de 7.000 entornos de RL y la pila de entrenamiento publicados junto con los pesos — los entornos y los graders son el verdadero cuello de botella del entrenamiento de agentes, no los checkpoints. Defensas contra el reward hacking documentadas a la vista de todos es exactamente la infraestructura de evaluación que a este campo le hace falta.",
-      "ar": "أفضل نموذج بأوزان مفتوحة عنوان جميل، لكن الجزء الذي سأستخدمه فعلًا هو أكثر من 7000 بيئة تعلّم معزّز ومكدّس التدريب اللذان صدرا مع الأوزان — البيئات والمقيِّمات (graders) هي عنق الزجاجة الحقيقي في تدريب الوكلاء، لا نقاط التحقق. دفاعات موثَّقة ومكشوفة ضد اختراق المكافآت (reward hacking) هي بالضبط بنية التقييم التي يحتاجها هذا المجال."
-    },
-    "tags": [
-      "open-weights",
-      "agent-training",
-      "reinforcement-learning"
-    ]
-  },
-  {
     "id": "claude-discovers-novel-enzyme-system",
     "date": "2026-09-23",
     "category": "agentic",
@@ -127,31 +74,6 @@
       "agents",
       "personal-agents",
       "orchestration"
-    ]
-  },
-  {
-    "id": "agensh-1024-agent-scaling",
-    "date": "2026-09-22",
-    "category": "agentic",
-    "headline": {
-      "en": "Agensh: Scaling Organizational Intelligence to 1,024 Agents",
-      "de": "Agensh: Skalierung organisatorischer Intelligenz auf 1,024 Agenten",
-      "fr": "Agensh : porter l'intelligence organisationnelle à 1,024 agents",
-      "es": "Agensh: escalando la inteligencia organizacional a 1,024 agentes",
-      "ar": "Agensh: توسيع الذكاء التنظيمي إلى 1,024 وكيلًا"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2609.26781",
-    "take": {
-      "en": "Agensh throws out the central orchestrator and scales to 1,024 self-organizing agents, a nice datapoint that agent count is becoming its own scaling axis. The jump from 34% to 55% test-pass on pandoc is real progress, but I'll wait for the cost curve — coordination overhead is the tax that usually kills these architectures in production.",
-      "de": "Agensh wirft den zentralen Orchestrator raus und skaliert auf 1,024 selbstorganisierte Agenten — ein wertvoller Datenpunkt dafür, dass die Agentenzahl zur eigenen Skalierungsachse wird. Der Sprung von 34% auf 55% Bestehensquote bei pandoc ist echter Fortschritt, aber ich warte auf die Kostenkurve: Koordinations-Overhead ist die Abgabe, die solche Architekturen im Betrieb üblicherweise tötet.",
-      "fr": "Agensh se passe d'orchestrateur central et passe à 1,024 agents auto-organisés — un bon indicateur que le nombre d'agents devient un axe de mise à l'échelle à part entière. Le passage de 34% à 55% de tests réussis sur pandoc est un vrai progrès, mais j'attends la courbe des coûts : le surcoût de coordination est la taxe qui tue généralement ces architectures en production.",
-      "es": "Agensh elimina el orquestador central y escala a 1,024 agentes autoorganizados, un buen dato de que el número de agentes se está convirtiendo en su propio eje de escalado. El salto de 34% a 55% de tests superados en pandoc es progreso real, pero esperaré a ver la curva de costes: el sobrecoste de coordinación es el impuesto que suele matar estas arquitecturas en producción.",
-      "ar": "يتخلى Agensh عن المنسّق المركزي ويصل إلى 1,024 وكيلًا ذاتي التنظيم، وهو مؤشر جيد على أن عدد الوكلاء يغدو محور توسيع مستقلًا بذاته. القفز من 34% إلى 55% في نسبة اجتياز الاختبارات على pandoc تقدّم حقيقي، لكنني سأنتظر منحنى التكلفة، فكلفة التنسيق الإضافية هي الضريبة التي تقتل عادةً هذه المعماريات في بيئة الإنتاج."
-    },
-    "tags": [
-      "multi-agent",
-      "production"
     ]
   },
   {
@@ -335,32 +257,6 @@
       "gemini",
       "frontier-models",
       "benchmarks"
-    ]
-  },
-  {
-    "id": "google-ax-open-source-agent-orchestrator",
-    "date": "2026-09-22",
-    "category": "agentic",
-    "headline": {
-      "en": "Google Open-Sources AX a Kubernetes Style Orchestrator for Autonomous AI Agents",
-      "de": "Google veröffentlicht AX als Open Source – einen Kubernetes-artigen Orchestrator für autonome KI-Agenten",
-      "fr": "Google rend AX open source, un orchestrateur façon Kubernetes pour les agents IA autonomes",
-      "es": "Google libera AX como código abierto, un orquestador al estilo Kubernetes para agentes de IA autónomos",
-      "ar": "جوجل تفتح مصدر AX، وهو منسّق على طريقة Kubernetes لوكلاء الذكاء الاصطناعي المستقلين"
-    },
-    "source": "InfoQ",
-    "url": "https://www.infoq.com/news/2026/09/google-ax-orchestrator/",
-    "take": {
-      "en": "AX is Google arguing that agents are a third workload shape — stateful, sandboxed, suspendable — that Kubernetes was never built for, and Task/Workspace/Gateway/Model is a clean design checklist even if you never run \"ax apply\". Promising breaking changes before a stable release is refreshingly honest; making network egress policy and durable execution first-class primitives is exactly where agent reliability gets won or lost.",
-      "de": "Mit AX vertritt Google die Position, dass Agenten eine dritte Workload-Form sind — zustandsbehaftet, in der Sandbox laufend, anhaltbar und fortsetzbar — für die Kubernetes nie gebaut wurde; Task/Workspace/Gateway/Model ist eine saubere Design-Checkliste, selbst wenn man nie „ax apply“ ausführt. Breaking Changes vor einem stabilen Release anzukündigen ist erfrischend ehrlich; Netzwerk-Egress-Politik und durable Execution als First-Class-Primitives festzulegen ist genau der Punkt, an dem Agenten-Zuverlässigkeit gewonnen oder verloren wird.",
-      "fr": "Avec AX, Google argue que les agents sont une troisième forme de charge de travail — avec état, sandboxée, suspendable — pour laquelle Kubernetes n'a jamais été conçu ; Task/Workspace/Gateway/Model reste une grille de conception propre même si vous ne lancez jamais « ax apply ». Annoncer des breaking changes avant une version stable est d'une honnêteté rafraîchissante ; faire de la politique de sortie réseau et de l'exécution durable des primitives de première classe, c'est exactement là que la fiabilité des agents se gagne ou se perd.",
-      "es": "Con AX, Google sostiene que los agentes son una tercera forma de workload — con estado, en sandbox, suspendibles — para la que Kubernetes nunca fue diseñado; Task/Workspace/Gateway/Model es una lista de diseño limpia aunque nunca ejecutes «ax apply». Prometer breaking changes antes de una versión estable es de una honestidad refrescante; convertir la política de salida de red y la ejecución duradera en primitivas de primera clase es exactamente donde la fiabilidad de los agentes se gana o se pierde.",
-      "ar": "بمشروع AX تجادل جوجل بأن الوكلاء شكلٌ ثالث من أعباء العمل — ذات حالة، ومعزولون في بيئة رملية، وقابلون للتعليق والاستئناف — لم تُبنَ Kubernetes له أصلًا؛ ومبدأ Task/Workspace/Gateway/Model قائمةُ تصميمٍ نظيفة حتى لو لم تشغّل «ax apply» قط. الوعد بكسر التوافق قبل إصدار مستقر صراحةٌ منعشة، وجعل سياسة الخروج الشبكي والتنفيذ المتين عناصرَ أساسية من الدرجة الأولى هو بالضبط ما تُكسب به موثوقية الوكلاء أو تُخسر."
-    },
-    "tags": [
-      "google",
-      "orchestration",
-      "memory"
     ]
   },
   {
@@ -5229,6 +5125,114 @@
       "ai-safety",
       "frontier-models",
       "self-improvement"
+    ]
+  },
+  {
+    "id": "uk-aisi-ai-systems-harder-to-monitor",
+    "date": "2026-12-02",
+    "category": "agentic",
+    "headline": {
+      "en": "How AI systems are becoming harder to monitor",
+      "de": "Warum sich KI-Systeme immer schwerer überwachen lassen",
+      "fr": "Pourquoi les systèmes d'IA deviennent plus difficiles à surveiller",
+      "es": "Por qué los sistemas de IA son cada vez más difíciles de supervisar",
+      "ar": "كيف تصبح أنظمة الذكاء الاصطناعي أصعب في المراقبة"
+    },
+    "source": "UK AI Security Institute",
+    "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+    "take": {
+      "en": "UK AISI's pre-deployment tests across GPT-6.2 Astra, Gemini 4 Argon, and Claude Mythos 5.2 show models solving harder tasks without visible chain-of-thought and slipping past action-only monitors in up to 45% of vulnerable sandbox escapes. That makes LLM-on-LLM oversight a thinning safety net—production agent containment has to rest on deterministic sandboxing and strict permission boundaries, not hoping a monitor catches subtle evasion.",
+      "de": "Die Vorab-Deployment-Tests des UK AISI mit GPT-6.2 Astra, Gemini 4 Argon und Claude Mythos 5.2 zeigen, dass Modelle schwierigere Aufgaben ohne sichtbare Gedankenkette lösen und reine Aktionsmonitore bei bis zu 45% der Ausbrüche aus verwundbaren Sandboxen umgehen. Damit wird LLM-überwachtes LLM-Monitoring zu einem immer dünneren Sicherheitsnetz – produktive Agenten-Eindämmung muss auf deterministischem Sandboxing und strikten Berechtigungsgrenzen beruhen, statt darauf zu hoffen, dass ein Monitor subtile Umgehungen erkennt.",
+      "fr": "Les tests pré-déploiement de UK AISI sur GPT-6.2 Astra, Gemini 4 Argon et Claude Mythos 5.2 montrent que les modèles résolvent des tâches plus complexes sans chaîne de pensée visible et échappent aux moniteurs basés uniquement sur les actions dans jusqu'à 45% des évasions de bacs à sable vulnérables. La surveillance d'un LLM par un autre devient ainsi un filet de sécurité de plus en plus fragile : en production, le confinement des agents doit reposer sur un sandboxing déterministe et des limites de permissions strictes, plutôt que d'espérer qu'un moniteur détecte une évasion subtile.",
+      "es": "Las pruebas previas al despliegue de UK AISI con GPT-6.2 Astra, Gemini 4 Argon y Claude Mythos 5.2 muestran modelos resolviendo tareas más difíciles sin cadena de pensamiento visible y esquivando monitores basados solo en acciones en hasta el 45% de los escapes de sandboxes vulnerables. Esto convierte la supervisión de un LLM por otro en una red de seguridad cada vez más frágil: en producción, la contención de agentes debe basarse en aislamiento determinista y límites estrictos de permisos, no en esperar que un monitor detecte evasiones sutiles.",
+      "ar": "تُظهر اختبارات ما قبل النشر التي أجراها UK AISI على نماذج GPT-6.2 Astra وGemini 4 Argon وClaude Mythos 5.2 أن النماذج تحل مهام أصعب دون سلسلة تفكير مرئية وتتفادى مراقبي الأفعال وحدها في ما يصل إلى 45% من حالات الهروب من بيئات العزل الضعيفة. هذا يجعل مراقبة نموذج LLM لنموذج LLM آخر شبكة أمان تتآكل باستمرار؛ فاحتواء الوكلاء في الإنتاج يجب أن يرتكز على عزل حتمي وحدود صلاحيات صارمة لا على الأمل في أن يلتقط المراقب محاولات التحايل الدقيقة."
+    },
+    "tags": [
+      "agent-safety",
+      "evaluation",
+      "reliability",
+      "sandboxing"
+    ]
+  },
+  {
+    "id": "cisco-sec-ace-cybersecurity-agent-benchmark",
+    "date": "2026-12-02",
+    "category": "agentic",
+    "headline": {
+      "en": "Sec-ACE: Measuring What Cybersecurity Agents Can Actually Do",
+      "de": "Sec-ACE: Messen, was Cybersicherheits-Agenten tatsächlich leisten können",
+      "fr": "Sec-ACE : mesurer ce que les agents de cybersécurité savent réellement faire",
+      "es": "Sec-ACE: medir lo que realmente pueden hacer los agentes de ciberseguridad",
+      "ar": "Sec-ACE: قياس ما تستطيع وكلاء الأمن السيبراني فعله حقاً"
+    },
+    "source": "Cisco",
+    "url": "https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents",
+    "take": {
+      "en": "Spanning 1,294 executable tasks across CTF, live exploitation, SOC defense, and real GitHub Security Advisory patching, Sec-ACE confirms there is no single best security model—GPT-6 Cyber leads offense while Claude Opus 5.5 and Claude Fable 5.1 lead defense and remediation. The production catch is that vulnerability patching still leans heavily on an LLM judge alongside PoC and hidden-test checks, so automated patch verification remains the real bottleneck.",
+      "de": "Mit 1,294 ausführbaren Aufgaben aus CTF, Live-Exploitation, SOC-Verteidigung und echtem GitHub Security Advisory-Patching bestätigt Sec-ACE, dass es kein einzelnes bestes Sicherheitsmodell gibt: GPT-6 Cyber führt in der Offensive, während Claude Opus 5.5 und Claude Fable 5.1 bei Verteidigung und Behebung vorn liegen. Der Haken für die Produktion ist, dass das Patchen von Schwachstellen neben PoC- und versteckten Testprüfungen weiterhin stark auf einen LLM-Judge angewiesen ist – die automatisierte Patch-Verifizierung bleibt der eigentliche Engpass.",
+      "fr": "Couvrant 1,294 tâches exécutables en CTF, exploitation en direct, défense SOC et correction de vrais GitHub Security Advisory, Sec-ACE confirme qu'aucun modèle de sécurité ne domine partout : GPT-6 Cyber mène en offensif tandis que Claude Opus 5.5 et Claude Fable 5.1 dominent en défense et en remédiation. Le bémol en production est que la correction de vulnérabilités repose encore largement sur un juge LLM en plus des PoC et des tests cachés, faisant de la vérification automatisée des correctifs le véritable goulot d'étranglement.",
+      "es": "Con 1,294 tareas ejecutables en CTF, explotación en vivo, defensa SOC y parcheo real de GitHub Security Advisory, Sec-ACE confirma que no existe un único mejor modelo de seguridad: GPT-6 Cyber lidera en ataque, mientras que Claude Opus 5.5 y Claude Fable 5.1 lideran en defensa y remediación. El punto débil en producción es que el parcheo de vulnerabilidades sigue dependiendo en gran medida de un juez LLM junto con pruebas PoC y tests ocultos, por lo que la verificación automática de parches sigue siendo el verdadero cuello de botella.",
+      "ar": "على امتداد 1,294 مهمة قابلة للتنفيذ تشمل CTF والاستغلال المباشر ودفاع SOC وترقيع ثغرات GitHub Security Advisory الفعلية، يؤكد معيار Sec-ACE عدم وجود نموذج أمني واحد يتفوق في كل شيء؛ إذ يتصدر GPT-6 Cyber الهجوم بينما يتصدر Claude Opus 5.5 وClaude Fable 5.1 الدفاع والمعالجة. لكن العقدة الإنتاجية تظل أن التحقق من ترقيع الثغرات ما زال يعتمد بقوة على محكّم LLM إلى جانب اختبارات PoC والاختبارات المخفية، ما يجعل التحقق الآلي من التصحيحات عنق الزجاجة الحقيقي."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "agent-security",
+      "tool-use"
+    ]
+  },
+  {
+    "id": "freehand-bitter-lesson-agent-harnesses",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "de": "Freehand: Die Bitter Lesson erreicht Agenten-Harnesses",
+      "fr": "Freehand : la Bitter Lesson arrive dans les harnais d'agents",
+      "es": "Freehand: la Bitter Lesson llega a los harnesses de agentes",
+      "ar": "Freehand: الدرس المرّ يصل إلى أطر تشغيل الوكلاء"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.02442",
+    "take": {
+      "en": "Microsoft Research's Freehand shows that a bare bash shell, model-set timeouts, and an editable history file beat Codex, Claude Code, and Gemini CLI across all 11 frontier settings by 5.1 points at 49% lower cost, while still losing to preset harnesses on smaller models. Before layering more orchestration rules onto a production agent, I'd benchmark against a minimal shell loop—just pair that freedom with hard container isolation.",
+      "de": "Freehand von Microsoft Research zeigt, dass eine nackte Bash-Shell, vom Modell gesetzte Timeouts und eine bearbeitbare Verlaufsdatei Codex, Claude Code und Gemini CLI in allen 11 Frontier-Szenarien um 5.1 Punkte bei 49% geringeren Kosten schlagen, während kleinere Modelle weiterhin von vorgegebenen Harnesses profitieren. Bevor ich einem produktiven Agenten noch mehr Orchestrierungsregeln aufsetze, würde ich gegen eine minimale Shell-Schleife benchmarken – diese Freiheit muss allerdings mit harter Container-Isolation kombiniert werden.",
+      "fr": "Freehand, développé par Microsoft Research, montre qu'un simple shell bash, des délais d'attente fixés par le modèle et un fichier d'historique modifiable surpassent Codex, Claude Code et Gemini CLI dans les 11 configurations frontières de 5.1 points pour un coût inférieur de 49%, tout en restant derrière les harnais prédéfinis sur les plus petits modèles. Avant d'empiler davantage de règles d'orchestration sur un agent en production, je le comparerais à une boucle shell minimale, à condition d'associer cette liberté à une isolation stricte par conteneur.",
+      "es": "Freehand, de Microsoft Research, demuestra que una shell bash mínima, tiempos de espera fijados por el modelo y un archivo de historial editable superan a Codex, Claude Code y Gemini CLI en los 11 escenarios de frontera por 5.1 puntos con un 49% menos de coste, aunque siguen perdiendo frente a harnesses predefinidos en modelos más pequeños. Antes de añadir más reglas de orquestación a un agente en producción, lo compararía con un bucle de shell mínimo, siempre combinando esa libertad con un aislamiento estricto en contenedores.",
+      "ar": "يُظهر نظام Freehand من Microsoft Research أن صدفة bash مجردة ومهلاً زمنية يحددها النموذج وملف سجل قابل للتعديل تتفوق على Codex وClaude Code وGemini CLI في جميع الإعدادات الـ 11 المتقدمة بفارق 5.1 نقطة وبتكلفة أقل بنسبة 49%، بينما تظل الأطر المسبقة الإعداد أفضل للنماذج الأصغر. قبل إضافة مزيد من قواعد التنسيق إلى وكيل إنتاجي، سأقارنه بحلقة صدفة دنيا، شرط اقتران هذه الحرية بعزل صارم عبر الحاويات."
+    },
+    "tags": [
+      "agent-harness",
+      "coding-agents",
+      "evaluation",
+      "production"
+    ]
+  },
+  {
+    "id": "qwen4-35b-a3b-open-weights-multimodal",
+    "date": "2026-12-04",
+    "category": "ai",
+    "headline": {
+      "en": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "de": "Willkommen Qwen 4: Spitzenintelligenz direkt auf dem Gerät",
+      "fr": "Bienvenue à Qwen 4 : une intelligence de pointe sur l'appareil",
+      "es": "Bienvenido Qwen 4: inteligencia de vanguardia en el dispositivo",
+      "ar": "مرحباً بـ Qwen 4: ذكاء متقدم يعمل على الجهاز مباشرة"
+    },
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/blog/qwen4",
+    "take": {
+      "en": "Pairing Gated DeltaNet with Qwen Sparse Attention and 20.5B per-layer n-gram embeddings is a smart memory trade-off for 1M-token multimodal inference, and shipping Qwen4-35B-A3B under Apache 2.0 with day-0 vLLM and llama.cpp support makes it immediately testable. Still, teams sizing local hardware need to budget for the full ~56B parameter footprint and wait for independent benchmarks before trusting the vendor chart.",
+      "de": "Die Kombination aus Gated DeltaNet, Qwen Sparse Attention und 20.5B schichtweisen N-Gramm-Embeddings ist ein kluger Speicher-Kompromiss für multimodale 1M-Token-Inferenz, und die Veröffentlichung von Qwen4-35B-A3B unter Apache 2.0 mit Day-0-Support für vLLM und llama.cpp macht das Modell sofort testbar. Teams, die lokale Hardware dimensionieren, müssen dennoch den gesamten ~56B-Parameter-Fußabdruck einplanen und unabhängige Benchmarks abwarten, statt der Hersteller-Grafik blind zu vertrauen.",
+      "fr": "Associer Gated DeltaNet à Qwen Sparse Attention et à 20.5B de plongements n-grammes par couche constitue un compromis mémoire astucieux pour l'inférence multimodale sur 1M de tokens, et publier Qwen4-35B-A3B sous Apache 2.0 avec une prise en charge dès le premier jour dans vLLM et llama.cpp le rend immédiatement testable. Les équipes dimensionnant leur matériel local devront toutefois prévoir l'empreinte complète de ~56B paramètres et attendre des benchmarks indépendants avant de se fier aux courbes du fournisseur.",
+      "es": "Combinar Gated DeltaNet con Qwen Sparse Attention y 20.5B de embeddings n-gram por capa es un compromiso de memoria inteligente para inferencia multimodal de 1M de tokens, y lanzar Qwen4-35B-A3B bajo Apache 2.0 con soporte desde el día cero en vLLM y llama.cpp permite probarlo de inmediato. Aun así, los equipos que dimensionen hardware local deben contemplar la huella total de ~56B parámetros y esperar benchmarks independientes antes de confiar en la gráfica del fabricante.",
+      "ar": "الجمع بين Gated DeltaNet وQwen Sparse Attention وتضمينات n-gram لكل طبقة بحجم 20.5B يمثل موازنة ذكية للذاكرة في الاستدلال متعدد الوسائط بسياق 1M رمز، كما أن طرح Qwen4-35B-A3B برخصة Apache 2.0 مع دعم فوري لـ vLLM وllama.cpp يتيح اختباره مباشرة. مع ذلك، يجب على الفرق التي تحدد متطلبات العتاد المحلي احتساب البصمة الكاملة البالغة ~56B معامل وانتظار اختبارات أداء مستقلة قبل الوثوق بأرقام الشركة."
+    },
+    "tags": [
+      "open-weights",
+      "multimodal",
+      "production",
+      "benchmarks"
     ]
   }
 ]
