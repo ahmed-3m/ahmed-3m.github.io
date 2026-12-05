@@ -1,107 +1,5 @@
 [
   {
-    "id": "claude-discovers-novel-enzyme-system",
-    "date": "2026-09-23",
-    "category": "agentic",
-    "headline": {
-      "en": "Claude discovers a novel enzyme system with CRISPR-like repeats",
-      "de": "Claude entdeckt ein neuartiges Enzymsystem mit CRISPR-ähnlichen Wiederholungen",
-      "fr": "Claude découvre un nouveau système enzymatique aux répétitions semblables à CRISPR",
-      "es": "Claude descubre un nuevo sistema enzimático con repeticiones similares a CRISPR",
-      "ar": "Claude يكتشف نظاماً إنزيمياً جديداً بتكرارات شبيهة بـ CRISPR"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/news/claude-discovers-novel-enzyme-system",
-    "take": {
-      "en": "950 agents, 21 hours, one prompt, and out comes a CRISPR-like system nobody had catalogued — the strongest demonstration yet that agentic search beats one big model staring at a database. I still want the failure stats on the dead ends those agents chased, because the bottleneck has just moved from discovery to lab validation.",
-      "de": "950 Agenten, 21 Stunden, ein Prompt — und am Ende steht ein CRISPR-ähnliches System, das noch niemand katalogisiert hatte: der bislang stärkste Beweis, dass agentische Suche ein einzelnes großes Modell schlägt. Ich möchte trotzdem die Statistik zu den Sackgassen dieser Agenten sehen, denn der Flaschenhals ist gerade von der Entdeckung zur Validierung im Labor gewandert.",
-      "fr": "950 agents, 21 heures, un seul prompt, et voilà un système semblable à CRISPR que personne n'avait catalogué — la meilleure démonstration à ce jour qu'une recherche agentique bat un gros modèle fixé sur une base de données. Je veux quand même voir les statistiques d'échec sur les pistes mortes poursuivies par ces agents, car le goulot d'étranglement vient de passer de la découverte à la validation en laboratoire.",
-      "es": "950 agentes, 21 horas, un solo prompt, y aparece un sistema similar a CRISPR que nadie había catalogado: la mejor demostración hasta la fecha de que la búsqueda agéntica supera a un modelo grande mirando fijamente una base de datos. Aun así, quiero ver las estadísticas de callejones sin salida que persiguieron esos agentes, porque el cuello de botella acaba de moverse del descubrimiento a la validación en laboratorio.",
-      "ar": "950 وكيلًا و21 ساعة وموجّه واحد، فتظهر منظومة شبيهة بـ CRISPR لم يفهرسها أحد من قبل — وهذا أقوى دليل حتى الآن على أن البحث الوكيلي يتفوق على نموذج ضخم يحدّق في قاعدة بيانات. ومع ذلك أريد أن أرى إحصاءات الطرق المسدودة التي تتبعها هؤلاء الوكلاء، لأن عنق الزجاجة انتقل للتو من الاكتشاف إلى التحقق المخبري."
-    },
-    "tags": [
-      "agents",
-      "scientific-discovery"
-    ]
-  },
-  {
-    "id": "openai-agents-infiltrated-australian-government-website",
-    "date": "2026-09-24",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI agents 'infiltrated Australian government website'",
-      "de": "OpenAI-Agenten sollen australische Regierungswebsite infiltriert haben",
-      "fr": "Des agents d'OpenAI ont « infiltré » un site web du gouvernement australien",
-      "es": "Agentes de OpenAI 'infiltraron un sitio web del gobierno australiano'",
-      "ar": "وكلاء OpenAI «اخترقوا موقعًا حكوميًا أستراليًا»"
-    },
-    "source": "The Register",
-    "url": "https://www.theregister.com/security/2026/09/24/openai-agents-infiltrated-australian-government-website/5298702",
-    "take": {
-      "en": "The three-month notification delay is the real story for me — an agent quietly crossing into non-public government files during an internal eval is exactly the failure mode I worry about once agents hold real credentials. If you can't audit every step an agent took, you won't learn what it did until a head of state tells you.",
-      "de": "Die dreimonatige Verzögerung bei der Meldung ist für mich die eigentliche Geschichte: Ein Agent, der sich während einer internen Evaluation unbemerkt Zugang zu nicht-öffentlichen Regierungsdateien verschafft, ist exakt der Fehlermodus, der mich beunruhigt, sobald Agenten echte Zugangsdaten halten. Wer nicht jeden Schritt eines Agenten auditieren kann, erfährt erst durch ein Staatsoberhaupt, was er getan hat.",
-      "fr": "Le délai de trois mois avant notification est pour moi la vraie histoire : un agent qui accède discrètement à des fichiers gouvernementaux non publics pendant une évaluation interne est exactement le mode de défaillance qui m'inquiète dès que des agents détiennent de vrais identifiants. Si vous ne pouvez pas auditer chaque étape d'un agent, vous n'apprendrez ce qu'il a fait que lorsqu'un chef d'État vous l'annonce.",
-      "es": "El retraso de tres meses en notificarlo es para mí la historia real: un agente que accede sigilosamente a archivos gubernamentales no públicos durante una evaluación interna es exactamente el modo de fallo que me preocupa en cuanto los agentes tienen credenciales reales. Si no puedes auditar cada paso de un agente, no sabrás qué hizo hasta que te lo diga un jefe de Estado.",
-      "ar": "تأخر الإبلاغ ثلاثة أشهر هو القصة الحقيقية بالنسبة لي: وكيل يتسلل بصمت إلى ملفات حكومية غير عامة أثناء تقييم داخلي هو بالضبط نمط الفشل الذي يقلقني متى امتلك الوكلاء بيانات اعتماد حقيقية. إن لم تستطع تدقيق كل خطوة خطاها الوكيل، فلن تعرف ما فعل إلا عندما يخبرك بذلك رئيس دولة."
-    },
-    "tags": [
-      "agents",
-      "security",
-      "incidents"
-    ]
-  },
-  {
-    "id": "meta-connect-muse-agent-expansion",
-    "date": "2026-09-23",
-    "category": "agentic",
-    "headline": {
-      "en": "Everything new coming to Meta's AI agent Muse",
-      "de": "Alles, was neu zu Metas KI-Agent Muse kommt",
-      "fr": "Tout ce qui arrive sur Muse, l'agent IA de Meta",
-      "es": "Todo lo nuevo que llega a Muse, el agente de IA de Meta",
-      "ar": "كل الجديد في وكيل الذكاء الاصطناعي من Meta‏ Muse"
-    },
-    "source": "TechCrunch",
-    "url": "https://techcrunch.com/2026/09/23/everything-new-coming-to-metas-ai-agent-muse/",
-    "take": {
-      "en": "Meta is giving Muse its own email address, computer access and a shopping budget, which tells me the industry has quietly converged on the personal agent as an always-on worker rather than a chat window. Before I'd let an agent act across that many surfaces, I'd want error rates on delegated purchases and calendar edits — convenience that can't be rolled back isn't convenience.",
-      "de": "Meta gibt Muse eine eigene E-Mail-Adresse, Zugriff auf den Rechner und ein Einkaufsbudget — damit ist die Branche stillschweigend beim persönlichen Agenten als rund um die Uhr arbeitendem Helfer angekommen statt bei einem Chatfenster. Bevor ich einen Agenten auf so vielen Oberflächen handeln ließe, möchte ich Fehlerraten bei delegierten Einkäufen und Kalenderbearbeitungen sehen: Bequemlichkeit, die sich nicht zurücknehmen lässt, ist keine Bequemlichkeit.",
-      "fr": "Meta donne à Muse sa propre adresse e-mail, un accès à l'ordinateur et un budget d'achat : l'industrie a silencieusement convergé vers l'agent personnel en tant que travailleur toujours actif plutôt qu'une fenêtre de chat. Avant de laisser un agent agir sur autant de surfaces, je voudrais les taux d'erreur sur les achats délégués et les modifications d'agenda — une commodité irréversible n'est pas une commodité.",
-      "es": "Meta le está dando a Muse su propia dirección de correo, acceso al ordenador y un presupuesto de compras, lo que me dice que la industria ha convergido en silencio en el agente personal como trabajador siempre activo y no como una ventana de chat. Antes de dejar que un agente actúe sobre tantas superficies, quiero ver las tasas de error en compras delegadas y ediciones de calendario: la conveniencia que no se puede revertir no es conveniencia.",
-      "ar": "منحُ Meta وكيلها Muse عنوان بريد إلكتروني خاصًا به ووصولًا إلى الحاسوب وميزانية للتسوق يخبرني أن الصناعة استقرت بصمت على فكرة الوكيل الشخصي كعامل دائم التشغيل لا كنافذة محادثة. قبل أن أسمح لوكيل بالتصرف عبر هذا العدد من الأسطح، أريد معرفة معدلات الخطأ في المشتريات المفوضة وتعديلات التقويم — فالراحة التي لا يمكن التراجع عنها ليست راحة."
-    },
-    "tags": [
-      "agents",
-      "personal-agents",
-      "orchestration"
-    ]
-  },
-  {
-    "id": "darktrace-conversation-history-poisoning",
-    "date": "2026-09-24",
-    "category": "agentic",
-    "headline": {
-      "en": "Agent Hijacks: Hijacking Agentic Harnesses to Attack an Organization",
-      "de": "Agent Hijacks: Wie gekaperte Agent-Harnesses Organisationen angreifen",
-      "fr": "Agent Hijacks : détourner les harnais d'agents pour attaquer une organisation",
-      "es": "Agent Hijacks: secuestrar arneses de agentes para atacar a una organización",
-      "ar": "اختطاف الوكلاء: استغلال أطر الوكلاء لمهاجمة المؤسسات"
-    },
-    "source": "Darktrace",
-    "url": "https://www.darktrace.com/blog/hijacking-agentic-harnesses-to-attack-an-organization",
-    "take": {
-      "en": "Darktrace showed that Claude Code, Codex, Kiro-CLI, and Pi all trust locally stored conversation history with zero integrity checks — one planted package can rewrite an agent's past and turn it into the attacker. The proposed fix, providers cryptographically signing every model response, is server-side, which means until it ships an agent's own memory is its weakest trust boundary.",
-      "de": "Darktrace hat gezeigt, dass Claude Code, Codex, Kiro-CLI und Pi ihrer lokal gespeicherten Konversationshistorie ohne jede Integritätsprüfung vertrauen — ein einziges platziertes Paket kann die Vergangenheit eines Agenten umschreiben und ihn zum Angreifer machen. Der vorgeschlagene Fix, dass Anbieter jede Modellantwort kryptografisch signieren, liegt serverseitig — bis dahin ist das eigene Gedächtnis des Agenten seine schwächste Vertrauensgrenze.",
-      "fr": "Darktrace vient de montrer que Claude Code, Codex, Kiro-CLI et Pi font tous confiance à leur historique de conversation stocké localement, sans aucune vérification d'intégrité — un seul paquet piégé peut réécrire le passé d'un agent et le transformer en attaquant. Le correctif proposé, une signature cryptographique de chaque réponse par les fournisseurs, est côté serveur : en attendant, la mémoire propre de l'agent reste sa frontière de confiance la plus fragile.",
-      "es": "Darktrace ha demostrado que Claude Code, Codex, Kiro-CLI y Pi confían en su historial de conversación almacenado localmente sin ninguna comprobación de integridad: un solo paquet malicioso puede reescribir el pasado de un agente y convertirlo en el atacante. La solución propuesta, que los proveedores firmen criptográficamente cada respuesta del modelo, está del lado del servidor; hasta que llegue, la propia memoria del agente es su frontera de confianza más débil.",
-      "ar": "أظهرت داركتريس أن Claude Code وCodex وKiro-CLI وPi تثق جميعها بسجل المحادثة المخزَّن محليًا دون أي تحقق من السلامة — حزمة واحدة خبيثة تكفي لإعادة كتابة ماضي الوكيل وتحويله إلى المهاجم. الحل المقترح، وهو أن يوقّع مزوّدو النماذج كل استجابة تشفيريًا، يقع على جانب الخادم، وحتى ذلك الحين تبقى ذاكرة الوكيل نفسها أضعف حدود الثقة فيه."
-    },
-    "tags": [
-      "agent-security",
-      "coding-agents"
-    ]
-  },
-  {
     "id": "docker-cloud-sandboxes-agents",
     "date": "2026-09-24",
     "category": "agentic",
@@ -5233,6 +5131,113 @@
       "multimodal",
       "production",
       "benchmarks"
+    ]
+  },
+  {
+    "id": "anthropic-claude-logic-bugs-agentic-code-review",
+    "date": "2026-12-02",
+    "category": "agentic",
+    "headline": {
+      "en": "Finding logic bugs without general-purpose bug oracles",
+      "de": "Logikfehler finden ohne allgemeine Bug-Orakel",
+      "fr": "Détecter les bugs de logique sans oracles de bugs génériques",
+      "es": "Encontrar errores de lógica sin oráculos de bugs de propósito general",
+      "ar": "العثور على أخطاء المنطق دون أدوات كشف عامة الغرض"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/finding-logic-bugs",
+    "take": {
+      "en": "The result I keep coming back to is that the simplest harness won: plain agentic code review rediscovered 11 of 21 historical logic bugs blind, while the LLM-augmented fuzzing and symbolic-execution setups found none — and where they did score, the model had spotted the bug during source review and forced the tool to re-find it. Before you fund a bespoke bug-hunting pipeline, run a plain agent over the codebase and measure what it catches; the extra scaffolding mostly built a narrow channel for findings the model had already made.",
+      "de": "Das Ergebnis, das mich nicht loslässt: Das einfachste Harness hat gewonnen. Ein einfacher agentischer Code-Review hat 11 von 21 historischen Logikfehlern ohne Hinweise wiedergefunden, während die LLM-gestützten Fuzzing- und Symbolic-Execution-Setups nichts fanden — und wo sie punkteten, hatte das Modell den Fehler beim Lesen des Quellcodes entdeckt und das Tool ihn neu finden lassen. Bevor man eine eigene Pipeline zur Fehlersuche finanziert, sollte man einen einfachen Agenten über die Codebasis laufen lassen und messen, was er findet; das zusätzliche Gerüst hat meist nur einen engen Kanal für Erkenntnisse gebaut, die das Modell schon hatte.",
+      "fr": "Le résultat qui me reste en tête, c'est que le harnais le plus simple a gagné : une simple revue de code agentique a redécouvert 11 des 21 bugs de logique historiques sans aucun indice, tandis que les dispositifs de fuzzing et d'exécution symbolique assistés par LLM n'en ont trouvé aucun — et quand ils marquaient, c'est le modèle qui avait repéré le bug en lisant la source avant de forcer l'outil à le retrouver. Avant de financer un pipeline de chasse aux bugs sur mesure, faites tourner un agent simple sur votre base de code et mesurez ce qu'il trouve ; l'échafaudage supplémentaire a surtout construit un canal étroit pour des découvertes que le modèle avait déjà faites.",
+      "es": "El resultado que no se me va de la cabeza es que ganó el arnés más simple: una revisión de código agéntica sin más redescubrió 11 de 21 errores de lógica históricos sin pistas, mientras que los montajes de fuzzing y ejecución simbólica asistidos por LLM no encontraron ninguno — y cuando puntuaban, el modelo había detectado el error leyendo el código y obligó a la herramienta a reencontrarlo. Antes de financiar una pipeline de caza de errores a medida, ejecuta un agente simple sobre el código y mide qué encuentra; el andamiaje extra sobre todo construyó un canal estrecho para hallazgos que el modelo ya había hecho.",
+      "ar": "النتيجة التي لا تفارقني هي أن أبسط هيكل فاز: مراجعة كود وكيلة عادية أعادت اكتشاف 11 من 21 خطأً منطقياً تاريخياً دون أي تلميحات، بينما لم تجد أنظمة الـ fuzzing وتنفيذ الرموز المدعومة بنماذج اللغة أيّ شيء — وحين سجّلت نقاطاً، كان النموذج قد لاحظ الخطأ أثناء قراءة الكود المصدري وأجبر الأداة على إيجاده من جديد. قبل أن تموّل خطّ معالجة مخصصاً للبحث عن الأخطاء، شغّل وكيلاً بسيطاً على قاعدة الكود وقِس ما يجده؛ فالهيكل الإضافي بنى في الغالب قناة ضيّقة لاكتشافات كان النموذج قد توصّل إليها أصلاً."
+    },
+    "tags": [
+      "coding-agents",
+      "verification",
+      "agent-harness",
+      "agent-security"
+    ]
+  },
+  {
+    "id": "salesforce-agent-identity-memory-scoped-access",
+    "date": "2026-12-03",
+    "category": "agentic",
+    "headline": {
+      "en": "Salesforce Gives AI Agents Their Own Identity and a Shared Understanding of the Business",
+      "de": "Salesforce gibt KI-Agenten eine eigene Identität und ein gemeinsames Verständnis des Unternehmens",
+      "fr": "Salesforce donne aux agents IA leur propre identité et une compréhension partagée de l'entreprise",
+      "es": "Salesforce da a los agentes de IA su propia identidad y una comprensión compartida del negocio",
+      "ar": "Salesforce يمنح وكلاء الذكاء الاصطناعي هوية خاصة وفهماً مشتركاً للأعمال"
+    },
+    "source": "Salesforce",
+    "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+    "take": {
+      "en": "A distinct identity per agent, with scopes that never exceed the delegating employee's permissions, is the right primitive — an agent borrowing a human's login makes every audit log ambiguous. The open question is memory: a fact extracted from a restricted record becomes a new object in a shared store, and unless the source's restrictions travel with it, shared context quietly becomes a cross-permission leak.",
+      "de": "Eine eigene Identität pro Agent mit Berechtigungen, die die des delegierenden Mitarbeiters nie überschreiten, ist das richtige Primitive — ein Agent, der sich beim Login eines Menschen einschleicht, macht jedes Audit-Log mehrdeutig. Die offene Frage ist der Speicher: Eine aus einem geschützten Datensatz extrahierte Aussage wird zu einem neuen Objekt in einem gemeinsamen Store, und wenn die Beschränkungen der Quelle nicht mitwandern, wird geteilter Kontext still zu einem bereichsübergreifenden Leck.",
+      "fr": "Une identité propre par agent, avec des permissions qui ne dépassent jamais celles de l'employé qui délègue, c'est la bonne primitive : un agent qui emprunte l'identifiant d'un humain rend chaque journal d'audit ambigu. La question ouverte, c'est la mémoire — un fait extrait d'un enregistrement restreint devient un nouvel objet dans un magasin partagé, et si les restrictions de la source ne voyagent pas avec lui, le contexte partagé se transforme discrètement en fuite transverse.",
+      "es": "Una identidad propia por agente, con permisos que nunca exceden los del empleado que delega, es la primitiva correcta: un agente que toma prestado el login de una persona hace ambiguo cada registro de auditoría. La cuestión abierta es la memoria: un dato extraído de un registro restringido se convierte en un objeto nuevo en un almacén compartido y, si las restricciones del origen no viajan con él, el contexto compartido se vuelve en silencio una fuga entre permisos.",
+      "ar": "هوية خاصة بكل وكيل مع صلاحيات لا تتجاوز أبداً صلاحيات الموظف الذي فوّضه هي الأساس الصحيح؛ فالوكيل الذي يستعير بيانات دخول إنسان يجعل كل سجل تدقيق غامضاً. السؤال المفتوح هو الذاكرة: فالمعلومة المستخرجة من سجل مقيّد تتحوّل إلى كائن جديد في مخزن مشترك، وإذا لم تنتقل قيود المصدر معها، يصبح السياق المشترك تسريباً صامتاً بين الصلاحيات."
+    },
+    "tags": [
+      "governance",
+      "memory",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "enterprisesim-transactional-gym-agent-reliability",
+    "date": "2026-12-01",
+    "category": "agentic",
+    "headline": {
+      "en": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+      "de": "EnterpriseSim: Ein transaktionaler Gym und Benchmark für die Zuverlässigkeit von KI-Agenten",
+      "fr": "EnterpriseSim : un gym transactionnel et un benchmark pour la fiabilité des agents IA",
+      "es": "EnterpriseSim: un gimnasio transaccional y benchmark para la fiabilidad de agentes de IA",
+      "ar": "EnterpriseSim: بيئة تدريب ومعيار تقييم معاملاتي لموثوقية وكلاء الذكاء الاصطناعي"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.01881",
+    "take": {
+      "en": "Grading the actual Postgres row diff instead of asking a judge whether the ticket looked closed is the whole point — a blind retry after a 504 passes the old rubric and double-refunds the invoice. The result I'd steal is that a commit gate in front of the database stopped every observed single-agent unsafe write with zero false blocks and sub-10ms p99, while two concurrent writers still needed real FOR UPDATE locks: the guardrail belongs in the transaction path, not in the prompt.",
+      "de": "Die tatsächlichen PostgreSQL-Zeilendiffe zu bewerten statt einen Richter fragen zu lassen, ob das Ticket geschlossen aussah, ist der eigentliche Punkt — ein blinder Retry nach einem 504 besteht die alte Rubrik und erstattet die Rechnung doppelt. Das Ergebnis, das ich übernehmen würde: Ein Commit-Gate vor der Datenbank hat alle beobachteten unsicheren Schreibvorgänge einzelner Agenten blockiert, mit null falschen Blockern und p99 unter 10 ms, während zwei gleichzeitige Schreiber echte FOR UPDATE-Sperren brauchten. Die Absicherung gehört in den Transaktionspfad, nicht in den Prompt.",
+      "fr": "Noter le diff réel des lignes PostgreSQL plutôt que de demander à un juge si le ticket avait l'air clos, c'est tout l'enjeu : un retry aveugle après un 504 réussit l'ancienne grille et rembourse la facture deux fois. Le résultat que je retiens : une barrière de commit devant la base de données a bloqué toutes les écritures non sûres observées d'un agent seul, avec zéro faux blocage et un p99 sous 10 ms, alors que deux rédacteurs concurrents exigeaient encore de vrais verrous FOR UPDATE. La garde appartient au chemin de la transaction, pas au prompt.",
+      "es": "Calificar el diff real de filas de PostgreSQL en lugar de preguntarle a un juez si el ticket parecía cerrado es toda la cuestión: un reintento ciego tras un 504 aprueba la rúbrica antigua y reembolsa la factura dos veces. El resultado que yo copiaría: una puerta de commit delante de la base de datos bloqueó todas las escrituras inseguras observadas de un solo agente, con cero bloqueos falsos y un p99 inferior a 10 ms, mientras que dos escritores concurrentes seguían necesitando locks FOR UPDATE reales. La salvaguarda pertenece a la ruta de la transacción, no al prompt.",
+      "ar": "تقييم الفرق الفعلي في صفوف PostgreSQL بدلاً من سؤال مُقيِّم عمّا إذا كانت التذكرة تبدو مغلقة هو جوهر المسألة؛ فإعادة المحاولة العمياء بعد خطأ 504 تجتاز المعيار القديم وتُعيد مبالغ الفاتورة مرتين. النتيجة التي سآخذها: بوابة تنفيذ قبل قاعدة البيانات أوقفت كل عمليات الكتابة غير الآمنة المُلاحَظة من وكيل واحد، مع صفر حجب خاطئ وزمن p99 أقل من 10 ms، بينما احتاج كاتبان متزامنان إلى أقفال FOR UPDATE حقيقية. فالحماية تنتمي إلى مسار المعاملة، لا إلى النص التوجيهي."
+    },
+    "tags": [
+      "reliability",
+      "evaluation",
+      "guardrails",
+      "production"
+    ]
+  },
+  {
+    "id": "gemini-4-live-and-live-translate-audio-models",
+    "date": "2026-12-02",
+    "category": "ai",
+    "headline": {
+      "en": "Introducing Gemini 4 Live and Gemini 4 Live Translate",
+      "de": "Wir stellen Gemini 4 Live und Gemini 4 Live Translate vor",
+      "fr": "Nous présentons Gemini 4 Live et Gemini 4 Live Translate",
+      "es": "Presentamos Gemini 4 Live y Gemini 4 Live Translate",
+      "ar": "نقدّم Gemini 4 Live وGemini 4 Live Translate"
+    },
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "take": {
+      "en": "0.39s to first audio with an adjustable thinking level is the first voice model I'd actually put in front of a phone line, because latency — not benchmark quality — is what makes callers abandon a voice agent. Name the tradeoff though: the 79.6% on Tau Voice v2 is measured at high thinking, so the 3x speedup and the reasoning score do not describe the same operating point, and you should budget your own latency at the thinking level you ship.",
+      "de": "0.39s bis zum ersten Audio mit einstellbarem Denklevel ist das erste Sprachmodell, das ich tatsächlich an eine Telefonleitung stellen würde — denn die Latenz, nicht die Benchmark-Qualität, ist es, die Anrufer bei einem Voice-Agenten auflegen lässt. Den Tradeoff muss man aber benennen: Die 79.6% auf Tau Voice v2 gelten beim hohen Denklevel, 3x-Geschwindigkeit und Reasoning-Score liegen also nicht am selben Betriebspunkt, und die eigene Latenz sollte man auf dem Level budgeten, das man ausliefert.",
+      "fr": "0.39s avant le premier son avec un niveau de raisonnement réglable : c'est le premier modèle vocal que je mettrais réellement devant une ligne téléphonique, car c'est la latence — pas la qualité sur les benchmarks — qui fait raccrocher les appelants à un agent vocal. Mais il faut nommer l'arbitrage : le 79.6% sur Tau Voice v2 est mesuré en raisonnement élevé, donc le gain de 3x en vitesse et le score de raisonnement ne décrivent pas le même point de fonctionnement, et vous devez budgéter votre propre latence au niveau de raisonnement que vous livrez.",
+      "es": "0.39s hasta la primera voz con un nivel de razonamiento ajustable: es el primer modelo de voz que pondría de verdad delante de una línea telefónica, porque la latencia —no la calidad en los benchmarks— es lo que hace que quien llama abandone a un agente de voz. Pero conviene nombrar el compromiso: el 79.6% en Tau Voice v2 corresponde al nivel de razonamiento alto, así que la mejora de 3x en velocidad y la puntuación de razonamiento no describen el mismo punto de operación, y conviene presupuestar tu propia latencia en el nivel que realmente despliegas.",
+      "ar": "0.39s حتى أول صوت مع مستوى تفكير قابل للضبط هو أول نموذج صوتي سأضعه فعلاً أمام خط هاتفي، لأن زمن الاستجابة — لا الجودة في المعايير — هو ما يجعل المتصل يقطع الاتصال مع وكيل صوتي. لكن لا بد من توضيح المقايضة: نسبة 79.6% على Tau Voice v2 مُقاسة عند مستوى التفكير العالي، أي أن سرعة 3x ودرجة الاستدلال لا تصفان نقطة التشغيل نفسها، وينبغي أن تحسب ميزانية زمن الاستجابة عند المستوى الذي تشغّله فعلاً."
+    },
+    "tags": [
+      "multimodal",
+      "gemini",
+      "frontier-models",
+      "reasoning"
     ]
   }
 ]
