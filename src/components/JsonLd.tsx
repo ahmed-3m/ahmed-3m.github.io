@@ -368,11 +368,10 @@ export function ProfilePageSchema({
     url: 'https://ahmed-3m.github.io/about/',
     name: 'About Ahmed Mohammed',
     isPartOf: { '@id': 'https://ahmed-3m.github.io/#website' },
-    // Google's ProfilePage validator requires full ISO-8601 datetimes with
-    // timezone, not bare YYYY-MM-DD dates. Passed in as a deterministic prop
+    // Google's ProfilePage validator requires a full ISO-8601 datetime with
+    // timezone, not a bare YYYY-MM-DD date. Passed in as a deterministic prop
     // from the Server Component so hydration never drifts and content-dates
     // stays out of the client bundle.
-    dateCreated: '2024-01-01T00:00:00Z',
     dateModified,
     mainEntity: {
       '@type': 'Person',
