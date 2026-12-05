@@ -3,9 +3,10 @@ import About from '@/components/About'
 import Experience from '@/components/Experience'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
-import { BreadcrumbSchema } from '@/components/JsonLd'
+import { BreadcrumbSchema, ProfilePageSchema } from '@/components/JsonLd'
 import PortfolioPageTitle from '@/components/PortfolioPageTitle'
 import AdditionalProjects from '@/components/Projects'
+import { PAGE_LAST_MODIFIED } from '@/lib/content-dates'
 import { ogImage } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <ProfilePageSchema dateModified={`${PAGE_LAST_MODIFIED.about}T00:00:00Z`} />
       <BreadcrumbSchema
         items={[
           { name: 'Home', url: 'https://ahmed-3m.github.io/' },

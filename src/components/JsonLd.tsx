@@ -9,6 +9,22 @@ import { serializeJsonLd } from '@/lib/serialize-json-ld'
 // payload so every page emits each JSON-LD block exactly once. The components
 // are still server-side rendered into the static HTML; crawlers see one copy.
 
+const PERSON_SAME_AS = [
+  'https://github.com/ahmed-3m',
+  'https://www.linkedin.com/in/ahmed-3m/',
+  'https://huggingface.co/ahmed-3m',
+  'https://wandb.ai/ahmed-mu-0593',
+  // Official institutional record of the thesis (JKU university library).
+  'https://epub.jku.at/obvulihs/content/titleinfo/14374221',
+  // Own ORCID (JKU affiliation, verified 2026-09-11). The previously linked
+  // Scholar profile (s5Aqlw4AAAAJ) is a different Ahmed Mohammed (SINTEF
+  // Digital, Norway) — removed after live verification.
+  'https://orcid.org/0009-0004-8934-1270',
+  // TODO(owner): link own Google Scholar profile here once created.
+  // TODO(owner): re-enable with new X account
+  // 'https://x.com/Ahmed_mo_93',
+] as const
+
 export function PersonSchema() {
   const personSchema = {
     '@context': 'https://schema.org',
@@ -29,21 +45,7 @@ export function PersonSchema() {
       addressRegion: 'Upper Austria',
       addressCountry: 'AT',
     },
-    sameAs: [
-      'https://github.com/ahmed-3m',
-      'https://www.linkedin.com/in/ahmed-3m/',
-      'https://huggingface.co/ahmed-3m',
-      'https://wandb.ai/ahmed-mu-0593',
-      // Official institutional record of the thesis (JKU university library).
-      'https://epub.jku.at/obvulihs/content/titleinfo/14374221',
-      // Own ORCID (JKU affiliation, verified 2026-09-11). The previously linked
-      // Scholar profile (s5Aqlw4AAAAJ) is a different Ahmed Mohammed (SINTEF
-      // Digital, Norway) — removed after live verification.
-      'https://orcid.org/0009-0004-8934-1270',
-      // TODO(owner): link own Google Scholar profile here once created.
-      // TODO(owner): re-enable with new X account
-      // 'https://x.com/Ahmed_mo_93',
-    ],
+    sameAs: [...PERSON_SAME_AS],
     knowsAbout: [
       'Artificial Intelligence',
       'Machine Learning',
@@ -351,6 +353,48 @@ export function WebPageSchema() {
       dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
     />
   );
+}
+
+export function ProfilePageSchema({
+  dateModified,
+}: {
+  /** Full ISO-8601 datetime with timezone (e.g. '2026-11-25T00:00:00Z'). */
+  dateModified: string
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': 'https://ahmed-3m.github.io/about/#profilepage',
+    url: 'https://ahmed-3m.github.io/about/',
+    name: 'About Ahmed Mohammed',
+    isPartOf: { '@id': 'https://ahmed-3m.github.io/#website' },
+    // Google's ProfilePage validator requires full ISO-8601 datetimes with
+    // timezone, not bare YYYY-MM-DD dates. Passed in as a deterministic prop
+    // from the Server Component so hydration never drifts and content-dates
+    // stays out of the client bundle.
+    dateCreated: '2024-01-01T00:00:00Z',
+    dateModified,
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://ahmed-3m.github.io/#person',
+      name: 'Ahmed Mohammed',
+      alternateName: 'Ahmed 3M',
+      identifier: 'ahmed-3m',
+      url: 'https://ahmed-3m.github.io',
+      image: 'https://ahmed-3m.github.io/headshot.jpg',
+      jobTitle: 'AI/ML Engineer',
+      description:
+        'AI/ML Engineer in Linz, Austria — computer vision, industrial ML, diffusion models, out-of-distribution detection, LLM products (Sihem), and deterministic agent tooling (mergeproof).',
+      sameAs: [...PERSON_SAME_AS],
+    },
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  )
 }
 
 export function BreadcrumbSchema({
