@@ -234,14 +234,14 @@ deployed (FR-017 step 3).
 **Purpose**: US3 scenario 4, FR-017 step 4. Start no earlier than 7 days after PR 4 is live and PR 3's Worker (T042) is deployed.
 
 - [ ] T052 [US3] **Owner**: confirm that PR 4 has been live, and PR 3's Worker deployed (T042), for at least 7 days, and check with the README query that `format = 'v1'` points have dropped to near zero.
-- [ ] T053 [US3] In `worker/lib/request.js`, remove the v1 adapter: a body with `messages` and no `version` gets `400 invalid_request`. In `worker/chat-proxy.selftest.mjs`, replace the v1 cases with one that expects the rejection, and keep the system-text cases for v2. Update `worker/README.md` and `specs/007-worker-hardening/contracts/worker-api.md` to drop v1. Run the self-test and `npm test`. Open PR 5.
+- [x] T053 [US3] In `worker/lib/request.js`, remove the v1 adapter: a body with `messages` and no `version` gets `400 invalid_request`. In `worker/chat-proxy.selftest.mjs`, replace the v1 cases with one that expects the rejection, and keep the system-text cases for v2. Update `worker/README.md` and `specs/007-worker-hardening/contracts/worker-api.md` to drop v1. Run the self-test and `npm test`. Open PR 5.
 - [ ] T054 [US3] **Owner**, after PR 5 merges: deploy the Worker and run the site-health workflow by hand (SC-008).
 
 ---
 
 ## Phase 7: Polish and cross-cutting concerns
 
-- [ ] T055 [P] After each PR, check that `quickstart.md`, `data-model.md` and `contracts/*.md` match what was built (file names, commands, settings, messages), and update them in that PR where the implementation refined a name.
+- [x] T055 [P] After each PR, check that `quickstart.md`, `data-model.md` and `contracts/*.md` match what was built (file names, commands, settings, messages), and update them in that PR where the implementation refined a name.
 - [x] T056 [P] (PR 1 part done in #316, PR 2 part in #318.) In PR 1 and PR 2, add the new files to the file map in `AGENTS.md`: the prompt route, `prompt-rules.ts`, `prompt-file.ts`, `worker/lib/`, `worker/prompt-bundle.js` and the emit script, with the rule that the bundle is regenerated after any knowledge change.
 - [x] T057 Before PR 4 is opened, walk SC-001 to SC-008 and name the test or check that proves each one in the PR description.
 

@@ -29,10 +29,10 @@ Revert `src/lib/news-homepage.json` after a build if it changed.
 3. Expect a finding for `out/genie/prompt.json`, in the same run as the source finding for `knowledge.ts`.
 4. Revert the change.
 
-**Prompt text unchanged.** `npm test` includes a test that pins `buildSystemPrompt` output to its value from before
-PR 1.
+**Prompt text unchanged.** `npm test` includes `tests/genie/prompt-baseline.test.ts`, which pins `composePrompt` output
+against `tests/genie/fixtures/system-prompt-baseline.json` (recorded from before PR 1).
 
-## 2. The Worker (PR 2 and PR 3)
+## 2. The Worker (PR 2, PR 3 and PR 5)
 
 Run the self-test. It runs the handler in Node with stub providers, a fake rate limiter, a fake budget store and a
 fake telemetry binding:
@@ -42,8 +42,9 @@ node worker/chat-proxy.selftest.mjs
 ```
 
 It covers:
-- client system text never reaching a provider, in v1, in v2, and through the section or path (SC-001);
-- today's request shape getting a streamed reply (SC-002);
+- client system text never reaching a provider: v2 `system` turns are rejected, injected context falls back to defaults,
+  and legacy v1 `{ model, messages }` bodies get `400 invalid_request` (SC-001);
+- v2 requests across both providers (`zai`, `groq`) and both lanes (`fast`, `deep`) getting streamed or JSON replies (SC-002);
 - the caps, the rejected v2 shapes and the error structure (SC-004);
 - the per-client limit and the /64 key;
 - with a cap of N, request N+1 refused and the other provider still answering, then answering again after the
@@ -60,7 +61,7 @@ npm test
 If the up-to-date test fails after a knowledge change, regenerate the copy and commit it:
 
 ```powershell
-node --import ./tools/test-hooks.mjs tools/genie/emit-worker-prompt.mjs
+npm run genie:worker-prompt
 ```
 
 To see exactly what Wrangler will upload, without deploying:
@@ -85,16 +86,16 @@ npm run build
 npm run verify:export
 ```
 
-`verify:export` now fails if any rule sentence from `out/genie/prompt.json` is in `out/_next/static/**/*.js`
-(SC-006). The browser test mocks the Worker and checks that the request body has `version: 2` and `entryIds`, and
-that the streamed reply is shown. Error handling for each code is covered in `tests/genie/providers.test.ts` and
-`reply.test.ts`.
+`verify:export` fails if any rule sentence from `out/genie/prompt.json` is in `out/_next/static/**/*.js`
+(SC-006). The browser test (`tools/playwright-smoke.mjs`) mocks the Worker and checks that the request body has
+`version: 2` and `entryIds`, and that the streamed reply is shown. Error handling for each code is covered in
+`tests/genie/providers.test.ts`, `tests/genie/reply.test.ts`, and `tests/genie/worker-compat.test.ts`.
 
 ## 4. Owner deploy steps
 
 The owner does these steps. An agent never handles keys or deploys the Worker.
 
-**Before the first deploy (PR 2's Worker).** PR 3 (#319) merged before this deploy, so deploy from commit `712d35e`, the last `main` commit without PR 3's Worker, not from `main`:
+**Secrets (initial setup or key rotation):**
 1. Create separate Z.ai and Groq keys, with spend limits where the provider offers them.
 2. Check the Z.ai Coding Plan terms for serving a public website, and whether Groq billing is on.
 3. From `worker/`, set the keys with `npx wrangler secret put ZAI_API_KEY` and
@@ -104,13 +105,6 @@ The owner does these steps. An agent never handles keys or deploys the Worker.
 1. Deploy from `main`: `npx wrangler deploy` in `worker/`.
 2. Run the site-health workflow by hand. The preflight and the prompt file must pass (SC-008).
 3. Ask Genie one question on the live site and check that the answer is focused on the question.
-
-**PR 3 deploy**, only once PR 4 is live, so that a budget or stop-switch `503` meets the site's unavailable
-handling rather than the generic error:
-1. Confirm the cap values in `worker/wrangler.toml`.
-2. The deploy runs the Durable Object migration (`new_sqlite_classes = ["GenieBudget"]`).
-3. Enable Analytics Engine if the dashboard asks. Create an API token with Analytics read rights for queries.
-4. Run one query from `worker/README.md` to check that points arrive.
 
 **Stopping all model calls:**
 
@@ -124,4 +118,6 @@ Enter `on` when asked. The site falls back to prepared answers. To resume:
 npx wrangler secret delete GENIE_STOP
 ```
 
-**PR 5**, once PR 4 has been live and PR 3's Worker deployed for at least 7 days: merge the removal of the v1 format, then deploy the Worker.
+**PR 5 (v1 removal):** once the owner confirms via the `worker/README.md` query that `format = 'v1'` traffic in
+`genie_events` has dropped to near zero (T052, at least 7 days after PR 4 and T042 went live), merge PR 5, deploy the
+Worker (`npx wrangler deploy` in `worker/`), and run the site-health workflow by hand (T054, SC-008).

@@ -132,7 +132,7 @@ export function createHandler({
         return fail('invalid_request', 'proxy')
       }
 
-      // 4. Validation, against the sections, paths, titles and languages the file lists.
+      // 4. Validation, against the sections, paths and languages the file lists.
       const { file, source: promptOrigin } = await promptSource.get({ url: settings.promptUrl, ctx })
       const parsed = parseRequest(body, file)
       if (!parsed.ok) return fail(parsed.code, 'proxy')

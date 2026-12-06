@@ -6,13 +6,13 @@
 `src/lib/genie/prompt-file.ts`.
 
 **Bundled copy:** `worker/prompt-bundle.js` (`export default <same object>`). It is regenerated with
-`node --import ./tools/test-hooks.mjs tools/genie/emit-worker-prompt.mjs`.
+`npm run genie:worker-prompt` (`node --import ./tools/test-hooks.mjs tools/genie/emit-worker-prompt.mjs`).
 
 **Readers:**
 - the Worker, which composes the prompt from it;
 - the site-health canary;
 - the figure check;
-- from PR 4, the export check for rule sentences in the JavaScript bundle.
+- the export check (`tools/verify-export.mjs`), which fails if any rule sentence appears in the client JS bundles.
 
 ## Shape (version 1)
 
@@ -40,7 +40,8 @@
 ```
 
 The values above are illustrative. The real `rules`, `links` and `languages` text comes from
-`src/lib/genie/prompt-rules.ts` and `@/lib/i18n-config`, so it matches today's prompt word for word.
+`src/lib/genie/prompt-rules.ts` and `@/lib/i18n-config`, and `worker/lib/compose-prompt.js` fills the slots (pinned by
+`tests/genie/prompt-baseline.test.ts`).
 
 ## Rules a valid file meets
 
