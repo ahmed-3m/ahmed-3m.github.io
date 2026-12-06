@@ -86,8 +86,8 @@ npm run build
 npm run verify:export
 ```
 
-`verify:export` fails if any rule sentence from `out/genie/prompt.json` is in `out/_next/static/**/*.js`
-(SC-006). The browser test (`tools/playwright-smoke.mjs`) mocks the Worker and checks that the request body has
+`verify:export` fails if any rule sentence of at least 40 characters from `out/genie/prompt.json` is in
+`out/_next/static/**/*.js` (SC-006). The browser test (`tools/playwright-smoke.mjs`) mocks the Worker and checks that the request body has
 `version: 2` and `entryIds`, and that the streamed reply is shown. Error handling for each code is covered in
 `tests/genie/providers.test.ts`, `tests/genie/reply.test.ts`, and `tests/genie/worker-compat.test.ts`.
 
@@ -100,6 +100,8 @@ The owner does these steps. An agent never handles keys or deploys the Worker.
 2. Check the Z.ai Coding Plan terms for serving a public website, and whether Groq billing is on.
 3. From `worker/`, set the keys with `npx wrangler secret put ZAI_API_KEY` and
    `npx wrangler secret put GROQ_API_KEY`.
+4. When rotating keys, verify the live chat works with the new keys, then revoke the old keys in the Z.ai and Groq
+   dashboards.
 
 **Each deploy:**
 1. Deploy from `main`: `npx wrangler deploy` in `worker/`.

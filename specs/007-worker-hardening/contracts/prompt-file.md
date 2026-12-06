@@ -12,7 +12,7 @@
 - the Worker, which composes the prompt from it;
 - the site-health canary;
 - the figure check;
-- the export check (`tools/verify-export.mjs`), which fails if any rule sentence appears in the client JS bundles.
+- the export check (`tools/verify-export.mjs` via `tools/genie-rules-leak.mjs`), which fails if any rule sentence of at least 40 characters appears in the client JS bundles.
 
 ## Shape (version 1)
 

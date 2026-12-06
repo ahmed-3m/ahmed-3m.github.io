@@ -122,13 +122,14 @@ JSON body keep the provider's own `model` field.
 
 - `rate_limited` (`429`, scope `proxy`): `isProxyRateLimitPayload` is true. The site shows the rate-limit message with
   `retryAfter` (`rateLimitedRetry`) and does not try Groq.
-- `budget_exhausted` or `unavailable` with a provider scope (`zai` or `groq`): the site asks Z.ai first and Groq
-  second, so on a Z.ai error it tries Groq; when Groq also fails (or is the failing provider), the site falls back to a
-  prepared answer with `fallbackNotice`, or shows `limitedAnswers` when none matches.
+- `budget_exhausted`, `unavailable` with a provider scope (`zai` or `groq`), `upstream_error`, or `upstream_timeout`:
+  the site asks Z.ai first and Groq second, so on a Z.ai error it tries Groq; when Groq also fails (or is the failing
+  provider), the site falls back to a prepared answer with `fallbackNotice`, or shows `limitedAnswers` when none
+  matches.
 - `unavailable` with scope `worker` (stop switch, budget store failure, missing rate limiter): skips Groq and goes
   straight to prepared answers with `fallbackNotice` (or `limitedAnswers` when none matches).
-- Other errors (`upstream_error`, `upstream_timeout`, `invalid_request`): Z.ai falls back to Groq, then to a prepared
-  answer when one matches, and otherwise `genericError`.
+- Other errors (`invalid_request`, `origin_not_allowed`, or uncoded/network errors): Z.ai falls back to Groq, then to a
+  prepared answer when one matches, and otherwise `genericError`.
 - An error event after a stream has already sent text: the site keeps the text it has, marks the reply incomplete, and
   does not try Groq or a prepared answer.
 - `error.code`, `error.message`, `scope` and `retryAfter` are read by `throwProviderError` and `readChatResponse` in

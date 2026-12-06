@@ -290,6 +290,9 @@ An agent never handles keys or deploys the Worker. The owner does these steps.
    npx wrangler secret put GROQ_API_KEY
    ```
 
+4. When rotating keys, ask Genie one question on the live site to confirm the new keys work,
+   then revoke the old keys in the Z.ai and Groq dashboards.
+
 **Each deploy:**
 
 1. Deploy from `main`, in `worker/`:
