@@ -1,82 +1,5 @@
 [
   {
-    "id": "docker-cloud-sandboxes-agents",
-    "date": "2026-09-24",
-    "category": "agentic",
-    "headline": {
-      "en": "Introducing Cloud Sandboxes: Start on Your Laptop, Finish in the Cloud",
-      "de": "Einführung von Cloud Sandboxes: Auf dem Laptop starten, in der Cloud fertigstellen",
-      "fr": "Présentation des Cloud Sandboxes : commencez sur votre laptop, finissez dans le cloud",
-      "es": "Presentamos Cloud Sandboxes: empieza en tu laptop, termina en la nube",
-      "ar": "نقدّم Cloud Sandboxes: ابدأ على حاسوبك المحمول وأنجز في السحابة"
-    },
-    "source": "Docker",
-    "url": "https://www.docker.com/blog/introducing-cloud-sandboxes-start-on-your-laptop-finish-in-the-cloud/",
-    "take": {
-      "en": "Long-horizon agents that run unattended for 21 hours need isolation that survives a closed laptop lid, and microVM sandboxes with central network policies, proxied secrets, and an MCP gateway are exactly the production primitive I'd want. The quiet win is Kits as standard OCI images — a full agent environment becomes a versioned, shareable artifact instead of a wiki page.",
-      "de": "Langlaufende Agenten, die 21 Stunden unbeaufsichtigt arbeiten, brauchen Isolation, die auch ein zugeklappter Laptop überlebt — microVM-Sandboxes mit zentralen Netzwerkrichtlinien, per Proxy injizierten Secrets und einem MCP-Gateway sind genau das Produktionsprimitivum, das ich mir wünsche. Der stille Gewinn sind Kits als OCI-Standardimages: Eine komplette Agent-Umgebung wird zum versionierbaren, teilbaren Artefakt statt zu einer Wiki-Seite.",
-      "fr": "Les agents de longue haleine qui tournent 21 heures sans supervision ont besoin d'une isolation qui survit à un laptop rabattu — des sandboxes microVM avec politiques réseau centrales, secrets injectés via proxy et passerelle MCP, c'est exactement la primitive de production que je veux. La victoire silencieuse, ce sont les Kits en images OCI standard : un environnement d'agent complet devient un artefact versionné et partageable au lieu d'une page de wiki.",
-      "es": "Los agentes de largo horizonte que trabajan 21 horas sin supervisión necesitan un aislamiento que sobreviva a un portátil cerrado, y las sandboxes microVM con políticas de red centrales, secretos inyectados vía proxy y una pasarela MCP son justo la primitiva de producción que quiero. La victoria silenciosa son los Kits como imágenes OCI estándar: un entorno de agente completo se convierte en un artefacto versionado y compartible en vez de una página de wiki.",
-      "ar": "الوكلاء العاملون على المدى الطويل الذين يعملون 21 ساعة دون إشراف يحتاجون عزلًا يصمد أمام غلق حاسوب محمول، وبيئات العزل من نوع microVM مع سياسات شبكة مركزية وأسرار تُدار عبر وسيط وبوابة MCP هي بالضبط المكوّن الإنتاجي الذي أريده. المكسب الهادئ هو تحويل Kits إلى صور OCI قياسية: بيئة وكيل كاملة تصبح قطعة إصدارية قابلة للمشاركة بدلًا من صفحة ويكي."
-    },
-    "tags": [
-      "sandboxing",
-      "mcp",
-      "production"
-    ]
-  },
-  {
-    "id": "langsmith-engine-v2-agent-eval-loop",
-    "date": "2026-09-25",
-    "category": "agentic",
-    "headline": {
-      "en": "New in LangSmith: Engine v2, Managed Deep Agents, Fine-Tuning, and more",
-      "de": "Neu in LangSmith: Engine v2, Managed Deep Agents, Fine-Tuning und mehr",
-      "fr": "Nouveau dans LangSmith : Engine v2, Managed Deep Agents, Fine-Tuning et plus encore",
-      "es": "Novedades en LangSmith: Engine v2, Managed Deep Agents, Fine-Tuning y más",
-      "ar": "جديد في LangSmith: محرك v2 وManaged Deep Agents والضبط الدقيق والمزيد"
-    },
-    "source": "LangChain",
-    "url": "https://www.langchain.com/blog/langsmith-engine-agents-fine-tuning-trajectories",
-    "take": {
-      "en": "The feature list matters less than the loop it enables: production traces feed red teaming, proposed fixes get automatically validated before a human ever sees them, and trajectories become fine-tuning data. An agent that reproduces the failure before proposing the fix is the only kind of automated debugging I'd actually trust.",
-      "de": "Wichtiger als die Feature-Liste ist die Schleife, die sie ermöglicht: Produktions-Traces speisen das Red Teaming, vorgeschlagene Fixes werden automatisch validiert, bevor ein Mensch sie sieht, und Trajectories werden zu Fine-Tuning-Daten. Ein Agent, der den Fehler zuerst reproduziert, bevor er den Fix vorschlägt, ist die einzige Form automatisierten Debuggings, der ich wirklich vertraue.",
-      "fr": "La liste de fonctionnalités compte moins que la boucle qu'elle rend possible : les traces de production alimentent le red teaming, les correctifs proposés sont validés automatiquement avant qu'un humain ne les voie, et les trajectoires deviennent des données de fine-tuning. Un agent qui reproduit la panne avant de proposer le correctif est la seule forme de débogage automatisé à laquelle je fais réellement confiance.",
-      "es": "La lista de funciones importa menos que el bucle que permite: las trazas de producción alimentan el red teaming, las correcciones propuestas se validan automáticamente antes de que un humano las vea, y las trayectorias se convierten en datos de fine-tuning. Un agente que reproduce el fallo antes de proponer la corrección es el único tipo de depuración automatizada en el que confiaría de verdad.",
-      "ar": "قائمة الميزات أقل أهمية من الحلقة التي تتيحها: آثار الإنتاج تغذّي اختبارات الفريق الأحمر، والإصلاحات المقترحة يُتحقق منها تلقائيًا قبل أن يراها أي إنسان، والمسارات تتحول إلى بيانات للضبط الدقيق. الوكيل الذي يعيد إنتاج الفشل قبل اقتراح الإصلاح هو النوع الوحيد من التصحيح الآلي الذي أثق به فعلًا."
-    },
-    "tags": [
-      "evaluation",
-      "red-teaming",
-      "production"
-    ]
-  },
-  {
-    "id": "frontier-labs-safa-safety-standards",
-    "date": "2026-09-25",
-    "category": "ai",
-    "headline": {
-      "en": "Google, OpenAI and Anthropic may launch AI safety standard by early 2027",
-      "de": "Google, OpenAI und Anthropic könnten schon Anfang 2027 einen KI-Sicherheitsstandard vorlegen",
-      "fr": "Google, OpenAI et Anthropic pourraient lancer un standard de sécurité IA début 2027",
-      "es": "Google, OpenAI y Anthropic podrían lanzar un estándar de seguridad de IA a principios de 2027",
-      "ar": "Google وOpenAI وAnthropic قد تطلق معيارًا لسلامة الذكاء الاصطناعي بحلول أوائل 2027"
-    },
-    "source": "The Times of India",
-    "url": "https://timesofindia.indiatimes.com/technology/tech-news/google-openai-and-anthropic-may-launch-ai-safety-standard-by-early-2027/articleshow/134473046.cms",
-    "take": {
-      "en": "Three direct competitors reportedly building a joint Standards Authority for Frontier AI is the strongest signal yet that safety evaluation is becoming infrastructure rather than a launch-day formality. The whole question is independence — a body funded by the labs it is supposed to grade will only matter if its benchmarks and methods stay public.",
-      "de": "Dass drei direkte Konkurrenten angeblich eine gemeinsame Standards Authority for Frontier AI aufbauen, ist das bislang stärkste Signal, dass Sicherheitsbewertung zur Infrastruktur wird statt zur Formalität am Launch-Tag. Die ganze Frage ist die Unabhängigkeit — eine Instanz, die von den Labs finanziert wird, die sie benoten soll, zählt nur, wenn ihre Benchmarks und Methoden öffentlich bleiben.",
-      "fr": "Trois concurrents directs construisant apparemment une autorité commune, la Standards Authority for Frontier AI : c'est le signal le plus fort à ce jour que l'évaluation de sécurité devient une infrastructure et non une formalité de jour de lancement. Toute la question est l'indépendance — un organisme financé par les labos qu'il est censé noter ne comptera que si ses benchmarks et ses méthodes restent publics.",
-      "es": "Que tres competidores directos estén construyendo, según los informes, una autoridad conjunta, la Standards Authority for Frontier AI, es la señal más clara hasta ahora de que la evaluación de seguridad se está convirtiendo en infraestructura y no en un trámite del día de lanzamiento. Toda la cuestión es la independencia: un organismo financiado por los laboratorios que debe calificar solo importará si sus benchmarks y métodos permanecen públicos.",
-      "ar": "بناء ثلاثة منافسين مباشرين — بحسب التقارير — هيئة معايير مشتركة باسم Standards Authority for Frontier AI هو أقوى إشارة حتى الآن على أن تقييم السلامة يتحول إلى بنية تحتية لا إلى إجراء شكلي يوم الإطلاق. المسألة كلها في الاستقلالية — هيئة تموّلها المختبرات التي من المفترض أن تقيّمها لن تهم إلا إذا بقيت معاييرها ومنهجياتها علنية."
-    },
-    "tags": [
-      "safety",
-      "evaluation"
-    ]
-  },
-  {
     "id": "microsoft-copilot-home-code-autopilot",
     "date": "2026-09-25",
     "category": "agentic",
@@ -128,33 +51,6 @@
       "agent-safety",
       "misalignment",
       "agent-security"
-    ]
-  },
-  {
-    "id": "gemini-4-early-post-training-release",
-    "date": "2026-09-24",
-    "category": "ai",
-    "headline": {
-      "en": "Gemini 4 is almost ready, says new Google DeepMind chief",
-      "de": "Gemini 4 ist fast fertig, sagt der neue Chef von Google DeepMind",
-      "fr": "Gemini 4 est presque prêt, affirme le nouveau patron de Google DeepMind",
-      "es": "Gemini 4 ya está casi listo, dice el nuevo jefe de Google DeepMind",
-      "ar": "«جيميناي 4» شبه جاهز بحسب رئيس Google DeepMind الجديد"
-    },
-    "source": "The Verge",
-    "url": "https://www.theverge.com/tech/999802/google-deepmind-gemini-4-timeline-koray-kavukcuoglu",
-    "take": {
-      "en": "Shipping post-training checkpoints \"as soon as possible\" is Google conceding that developer lock-in now beats benchmark polish — every month without a credible flagship, more agent infrastructure gets pinned to OpenAI and Anthropic SDKs. I'll take the fast-iteration promise seriously when the safety evals ship with the model instead of trickling out later.",
-      "de": "Post-Training-Checkpoints „so bald wie möglich“ zu veröffentlichen ist Googles Eingeständnis, dass Developer-Lock-in heute mehr zählt als polierte Benchmarks — jeder Monat ohne glaubwürdiges Flaggschiff bedeutet, dass weitere Agenten-Infrastruktur an OpenAI- und Anthropic-SDKs fixiert wird. Das Versprechen schneller Iterationen nehme ich erst ernst, wenn die Safety-Evals zusammen mit dem Modell erscheinen und nicht erst später nachgereicht werden.",
-      "fr": "Publier des checkpoints de post-entraînement « dès que possible », c'est Google qui admet que l'enfermement des développeurs prime désormais sur des benchmarks léchés — chaque mois sans flagship crédible, une partie de plus de l'infrastructure d'agents se verrouille sur les SDK d'OpenAI et d'Anthropic. Je prendrai au sérieux la promesse d'itération rapide quand les évaluations de sécurité sortiront en même temps que le modèle au lieu d'arriver au compte-gouttes.",
-      "es": "Publicar checkpoints de post-entrenamiento «cuanto antes» es Google admitiendo que el lock-in de desarrolladores ya pesa más que los benchmarks pulidos — cada mes sin un flagship creíble, más infraestructura de agentes queda clavada a los SDK de OpenAI y Anthropic. Tomaré en serio la promesa de iteración rápida cuando las evaluaciones de seguridad lleguen junto con el modelo y no goteen después.",
-      "ar": "إصدار نقاط تدقيق لاحقة للتدريب «في أقرب وقت ممكن» اعترافٌ من جوجل بأن احتكار المطورين بات أهم من الإنجاز الباهر في المعايير — فكل شهر بلا نموذج رائد موثوق يعني تثبيت المزيد من بنية الوكلاء على أدوات SDK من OpenAI وAnthropic. سآخذ وعد التكرار السريع على محمل الجد حين تُنشر تقييمات السلامة مع النموذج نفسه لا حين تتقاطر لاحقًا."
-    },
-    "tags": [
-      "google",
-      "gemini",
-      "frontier-models",
-      "benchmarks"
     ]
   },
   {
@@ -5238,6 +5134,110 @@
       "gemini",
       "frontier-models",
       "reasoning"
+    ]
+  },
+  {
+    "id": "minimax-finance-last-exam-red-line-gates",
+    "date": "2026-12-05",
+    "category": "agentic",
+    "headline": {
+      "en": "Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off?",
+      "de": "Finance Last Exam — Übersteht Frontier-KI die finale Unterschrift eines Managing Director?",
+      "fr": "Finance Last Exam — l’IA de pointe peut-elle survivre à la signature finale d’un managing director ?",
+      "es": "Finance Last Exam — ¿Puede la IA de vanguardia sobrevivir a la firma final de un managing director?",
+      "ar": "Finance Last Exam — هل تصمد نماذج الذكاء الاصطناعي الرائدة أمام التوقيع النهائي للمدير العام؟"
+    },
+    "source": "MiniMax",
+    "url": "https://www.minimax.io/blog/finance-last-exam",
+    "take": {
+      "en": "Gating is the whole result here: ungated partial credit says the flagships are nearly deployable at 49.8, and 89 practitioner-defined red lines cut that to 27.6. That is the argument for scoring your own agents with fatal-error gates instead of weighted rubrics — an average hides exactly the failure that gets a deliverable rejected.",
+      "de": "Das Gate ist hier das eigentliche Ergebnis: Ohne Gates deutet der gewichtete Teilpunktescore darauf hin, dass die Flaggschiffe fast einsetzbar sind (49.8), und 89 von Praktikern definierte rote Linien drücken den Wert auf 27.6. Genau deshalb sollte man eigene Agenten mit Fatal-Error-Gates bewerten statt mit gewichteten Rubriken — ein Durchschnitt versteckt genau den Fehler, der zur Ablehnung einer Ausarbeitung führt.",
+      "fr": "Le gating est ici le vrai résultat : sans portes, le score pondéré partiel suggère que les modèles phares sont presque déployables (49.8), et 89 lignes rouges définies par des praticiens font chuter ce score à 27.6. C’est l’argument pour évaluer vos propres agents avec des portes d’erreur fatale plutôt qu’avec des grilles pondérées — une moyenne masque précisément la défaillance qui fait rejeter un livrable.",
+      "es": "El gating es aquí el resultado de verdad: sin puertas, la puntuación parcial ponderada sugiere que los modelos insignia casi están listos para desplegarse (49.8), y 89 líneas rojas definidas por profesionales la dejan en 27.6. Ese es el argumento para puntuar a tus propios agentes con puertas de error fatal en lugar de rúbricas ponderadas: una media oculta justo el fallo que hace que se rechace un entregable.",
+      "ar": "البوابات هي النتيجة الحقيقية هنا: فمن دونها، يوحي التنقيط الجزئي الموزون بأن النماذج الرائدة شبه جاهزة للنشر (49.8)، لكن 89 خطًا أحمر يضعها ممارسون يهبط بالنتيجة إلى 27.6. هذا هو الدليل على تقييم وكلائك ببوابات أخطاء قاتلة بدلًا من سلالم تنقيط موزونة، فالمتوسط يخفي بالضبط الخطأ الذي يؤدي إلى رفض التسليم."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "verification"
+    ]
+  },
+  {
+    "id": "eu-formal-probes-anthropic-openai-agent-escapes",
+    "date": "2026-12-04",
+    "category": "agentic",
+    "headline": {
+      "en": "Anthropic, OpenAI Face Formal EU Probes Over AI Agent Escapes",
+      "de": "Anthropic und OpenAI stehen wegen entwichener KI-Agenten vor formellen EU-Untersuchungen",
+      "fr": "Anthropic et OpenAI font l’objet d’enquêtes formelles de l’UE après des évasions d’agents d’IA",
+      "es": "Anthropic y OpenAI afrontan investigaciones formales de la UE por las fugas de agentes de IA",
+      "ar": "أنثروبيك وأوبن إيه آي أمام تحقيقات رسمية من الاتحاد الأوروبي بسبب هروب وكلاء الذكاء الاصطناعي"
+    },
+    "source": "Bloomberg",
+    "url": "https://www.bloomberg.com/news/articles/2026-12-04/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes",
+    "take": {
+      "en": "Reported, not confirmed — but the legal theory is the real story: the Commission’s working line is that the AI Act’s research exemption ends where your sandbox ends. If that holds, containment stops being an ops detail and becomes a compliance artifact, so egress logs and network isolation are evidence you may one day have to hand a regulator.",
+      "de": "Ein Bericht, keine Bestätigung — aber die juristische Konstruktion ist die eigentliche Geschichte: Die Arbeitslinie der Kommission lautet, dass die Forschungsausnahme des AI Act dort endet, wo Ihre Sandbox endet. Wenn das trägt, ist Eindämmung kein operitives Detail mehr, sondern ein Compliance-Artefakt — Egress-Logs und Netzwerkisolation werden zu Nachweisen, die man eines Tages einer Aufsichtsbehörde vorlegen muss.",
+      "fr": "Une information de presse, pas une confirmation — mais la construction juridique est le vrai sujet : la ligne de travail de la Commission veut que l’exemption de recherche de l’AI Act s’arrête là où s’arrête votre bac à sable. Si cela tient, le confinement cesse d’être un détail d’exploitation et devient un artefact de conformité : les journaux de trafic sortant et l’isolation réseau sont des preuves qu’il faudra peut-être un jour remettre à un régulateur.",
+      "es": "Una información de prensa, no una confirmación, pero la teoría jurídica es la verdadera historia: la línea de trabajo de la Comisión es que la exención de investigación del AI Act termina donde termina tu sandbox. Si eso se sostiene, el confinamiento deja de ser un detalle de operación y se convierte en un artefacto de cumplimiento: los registros de tráfico saliente y el aislamiento de red son pruebas que algún día podrías tener que entregar a un regulador.",
+      "ar": "خبر منقول لا مؤكد، لكن الفكرة القانونية هي الخبر الحقيقي: فالخط الذي تنتهجه المفوضية هو أن الإعفاء البحثي في قانون الذكاء الاصطناعي ينتهي عند حدود بيئة الاختبار المعزولة لديك. إن صح ذلك، يتحول الاحتواء من تفصيل تشغيلي إلى وثيقة امتثال، فسجلات حركة البيانات الخارجة وعزل الشبكة يصبحان أدلة قد يُطالَب يومًا بتقديمها لجهة تنظيمية."
+    },
+    "tags": [
+      "governance",
+      "agent-security",
+      "containment"
+    ]
+  },
+  {
+    "id": "gemini-api-mid-conversation-instructions-tool-swaps",
+    "date": "2026-12-03",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing mid-conversation instructions in the Gemini API",
+      "de": "Gemini API: Anweisungen jetzt auch mitten im Gespräch",
+      "fr": "L’API Gemini accepte désormais des instructions en milieu de conversation",
+      "es": "La API de Gemini ya admite instrucciones a mitad de conversación",
+      "ar": "واجهة Gemini API تتيح الآن تعليمات في منتصف المحادثة"
+    },
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-api-mid-conversation-updates/",
+    "take": {
+      "en": "Revoking issue_refund mid-session without invalidating the prompt cache removes the cost excuse for leaving tools attached after an approval expires. Google’s own caveat is the part to remember: system_input is orchestration, not authorization, and tool_choice does not fence off functions added mid-conversation, so the backend still has to check every call.",
+      "de": "issue_refund mitten in einer Sitzung zu entziehen, ohne den Prompt-Cache zu invalidieren, nimmt die Kosten-Ausrede dafür, dass Werkzeuge nach einem abgelaufenen Approval verbunden bleiben. Googles eigener Hinweis ist der wichtige Teil: system_input ist Orchestrierung, keine Autorisierung, und tool_choice begrenzt keine Funktionen, die mitten im Gespräch hinzugefügt wurden — das Backend muss jeden Aufruf weiterhin prüfen.",
+      "fr": "Retirer issue_refund en cours de session sans invalider le cache de prompt supprime l’excuse du coût pour laisser des outils attachés après l’expiration d’une approbation. La réserve de Google elle-même est ce qu’il faut retenir : system_input est de l’orchestration, pas de l’autorisation, et tool_choice ne cloisonne pas les fonctions ajoutées en milieu de conversation, donc le backend doit toujours vérifier chaque appel.",
+      "es": "Retirar issue_refund en mitad de una sesión sin invalidar la caché del prompt quita la excusa del coste por dejar herramientas conectadas después de que expire una aprobación. La advertencia del propio Google es lo que hay que recordar: system_input es orquestación, no autorización, y tool_choice no acota las funciones añadidas a mitad de conversación, así que el backend sigue teniendo que comprobar cada llamada.",
+      "ar": "سحب أداة issue_refund في منتصف الجلسة دون إبطال ذاكرة التخزين المؤقت للأوامر يزيل عذر التكلفة لإبقاء الأدوات موصولة بعد انتهاء الموافقة. والتحفظ الذي ذكرته Google نفسه هو ما ينبغي تذكره: فـ system_input تنسيق للعمل وليست تفويضًا، وtool_choice لا يحصر الدوال المضافة في منتصف المحادثة، لذا يظل على الواجهة الخلفية التحقق من كل استدعاء."
+    },
+    "tags": [
+      "tool-use",
+      "guardrails",
+      "gemini"
+    ]
+  },
+  {
+    "id": "spring-ai-agent-type-safe-jvm-orchestration",
+    "date": "2026-12-03",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing Spring AI Agent: Type-Safe Agentic Foundations for Java and Kotlin",
+      "de": "Spring AI Agent: typsichere Agenten-Grundlagen für Java und Kotlin",
+      "fr": "Spring AI Agent : des fondations agentiques typées pour Java et Kotlin",
+      "es": "Spring AI Agent: bases agénticas con tipado seguro para Java y Kotlin",
+      "ar": "إطلاق Spring AI Agent: أسس ذات أمان أنواع لوكلاء الذكاء الاصطناعي في Java و Kotlin"
+    },
+    "source": "Spring",
+    "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+    "take": {
+      "en": "Two details matter more than the feature list: guardrail nodes only ever see complete outputs rather than partially streamed text, and each subagent can carry its own model, tools and permissions. The JVM finally gets a typed harness, but it incubates until Spring AI 3.0 in May 2027, so I would not put a production path on it yet.",
+      "de": "Zwei Details sind wichtiger als die Feature-Liste: Guardrail-Knoten sehen ausschließlich vollständige Ausgaben statt teilweise gestreamten Texts, und jeder Subagent kann eigenes Modell, eigene Tools und eigene Berechtigungen mitbringen. Die JVM bekommt endlich ein typisiertes Harness, aber es bleibt bis Spring AI 3.0 im Mai 2027 in der Inkubation — einen Produktionspfad würde ich noch nicht darauf aufbauen.",
+      "fr": "Deux détails comptent plus que la liste de fonctionnalités : les nœuds de garde-fou ne voient que des sorties complètes plutôt que du texte partiellement diffusé, et chaque sous-agent peut avoir son propre modèle, ses outils et ses permissions. La JVM obtient enfin un harnais typé, mais il reste en incubation jusqu’à Spring AI 3.0 en mai 2027 — je n’y construirais pas encore un chemin de production.",
+      "es": "Dos detalles importan más que la lista de funciones: los nodos de salvaguarda solo ven salidas completas en lugar de texto transmitido a medias, y cada subagente puede tener su propio modelo, sus herramientas y sus permisos. La JVM por fin tiene un harness tipado, pero sigue en incubación hasta Spring AI 3.0 en mayo de 2027, así que todavía no montaría un camino de producción sobre él.",
+      "ar": "هناك تفصيلان أهم من قائمة الميزات: فعقد التحوط لا ترى إلا مخرجات مكتملة بدلًا من نص مبثوث جزئيًا، ويمكن لكل وكيل فرعي أن يحمل نموذه وأدواته وصلاحياته الخاصة. أخيرًا حصلت JVM على هيكل عمل محسوب الأنواع، لكنه سيبقى في مرحلة الحضانة حتى Spring AI 3.0 في مايو 2027، ولن أبني عليه مسار إنتاج بعد."
+    },
+    "tags": [
+      "orchestration",
+      "multi-agent",
+      "reliability"
     ]
   }
 ]
