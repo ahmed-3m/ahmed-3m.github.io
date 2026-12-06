@@ -27,7 +27,7 @@ The full contract is in `specs/007-worker-hardening/contracts/worker-api.md`.
 |---|---|
 | `chat-proxy.js` | The entry point: `createHandler({ bundledPrompt })`, and the `GenieBudget` class. |
 | `lib/handler.js` | The request handler. Runs the checks in the contract's order. |
-| `lib/request.js` | Reads and checks a v2 body, and adapts a v1 body to v2. |
+| `lib/request.js` | Reads and checks a v2 body. |
 | `lib/compose-prompt.js` | Builds the system prompt from the prompt file. `tests/genie/prompt-baseline.test.ts` pins its output. |
 | `lib/prompt-source.js` | Fetches and checks the published prompt file, with the bundled copy as fallback. |
 | `lib/upstream.js` | Calls the provider with its deadlines and replaces provider errors, including error events in a stream. |
@@ -51,9 +51,7 @@ npm run genie:worker-prompt
 
 `tests/genie/worker-prompt.test.ts` fails when the bundle is out of date.
 
-## Request formats
-
-### v2 (the site's new format)
+## Request format (v2)
 
 ```json
 {
@@ -78,22 +76,8 @@ npm run genie:worker-prompt
   section's default entries are used.
 - `stream`: optional, `true` by default.
 - Any other field (`model`, `max_tokens`, `temperature`, `reasoning_effort`, …) is ignored.
-
-### v1 (today's site, kept until PR 5)
-
-A body without `version` and with `messages` is read as v1 and adapted:
-
-- The provider comes from `model` (an allowlisted Z.ai or Groq model). Another model is
-  `400`.
-- The lane is `deep` when `max_tokens` is 1,200 or more, otherwise `fast`.
-- Every `system` message is dropped. The page context, the language and up to 4 knowledge
-  entries are read from the site's prompt text by exact patterns, and the Worker composes
-  its own prompt from them.
-- An earlier turn over its cap is cut to the cap. A last turn over 2,000 characters is
-  `400`.
-- It streams only when `stream` is `true`.
-
-The v1 format is removed in PR 5, at least 7 days after the site sends v2 (PR 4).
+- Any body without `"version": 2` (including legacy `{ "messages": [...] }` payloads) gets
+  `400 invalid_request`.
 
 ## Checks, in order
 
@@ -104,7 +88,7 @@ The v1 format is removed in PR 5, at least 7 days after the site sends v2 (PR 4)
    each Cloudflare location. Without the `CHAT_RATE_LIMITER` binding, the Worker answers
    `503` and calls no model.
 3. **Body.** At most 64,000 bytes (`413`), valid JSON (`400`).
-4. **Validation** of the v2 or v1 body (`400`).
+4. **Validation** of the v2 body (`400`).
 5. **Stop switch.** With `GENIE_STOP` set to `on`, every `POST` gets `503` with scope
    `worker`, and no budget or model is used. `OPTIONS` still works.
 6. **Key.** A missing provider key gives `503` for that provider.
@@ -187,8 +171,9 @@ current window stay.
 The budget call's added time, measured with `wrangler dev` on 2026-11-28 (local runtime, not
 production): 31 ms for the first counted call while the object started, 5 ms for the second
 counted call, and for 32 refused calls (which read the counts but write nothing) a median of
-1 ms and at most 9 ms. `BUDGET_TIMEOUT_MS` stays at 2000 until the owner measures the counted
-path in production (see the owner steps).
+1 ms and at most 9 ms. In production (2026-11-29), live requests completed well under the
+2,000 ms bound (the faster reached first byte in 1.16 s end to end, model included), so
+`BUDGET_TIMEOUT_MS` stays at `2000`.
 
 ### Stop switch
 
@@ -227,7 +212,7 @@ when the answer is complete (for a stream: when it ends or the visitor cancels i
 | `blob2` | provider (`zai`, `groq`) |
 | `blob3` | model |
 | `blob4` | outcome: `ok`, `client_abort`, `unavailable`, `budget_exhausted`, `upstream_error`, `upstream_timeout` |
-| `blob5` | request format (`v1`, `v2`) |
+| `blob5` | request format (`v2`; historical rows before PR 5 may hold `v1`) |
 | `blob6` | prompt source (`fetched`, `cached`, `bundled`) |
 | `double1` | milliseconds to the provider's response headers (0 when no provider was called) |
 | `double2` | total milliseconds |
@@ -265,7 +250,7 @@ GROUP BY hour, provider
 ORDER BY hour
 ```
 
-Requests per day by format, for the v1 removal gate (T052; v1 should be near zero for 7 days):
+Requests per day by format (for checking historical `v1` traffic against `v2`):
 
 ```sql
 SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, blob5 AS format,
@@ -290,7 +275,7 @@ GROUP BY provider, lane
 
 An agent never handles keys or deploys the Worker. The owner does these steps.
 
-**Before the first deploy of this version:**
+**Secrets (initial setup or key rotation):**
 
 1. Create separate Z.ai and Groq keys, with spend limits where the provider offers them.
 2. Check the Z.ai Coding Plan terms for serving a public website, and whether Groq billing
@@ -305,6 +290,9 @@ An agent never handles keys or deploys the Worker. The owner does these steps.
    npx wrangler secret put GROQ_API_KEY
    ```
 
+4. When rotating keys, ask Genie one question on the live site to confirm the new keys work,
+   then revoke the old keys in the Z.ai and Groq dashboards.
+
 **Each deploy:**
 
 1. Deploy from `main`, in `worker/`:
@@ -315,18 +303,6 @@ An agent never handles keys or deploys the Worker. The owner does these steps.
 
 2. Run the site-health workflow by hand. The preflight and the prompt file must pass.
 3. Ask Genie one question on the live site and check that the answer is about the question.
-
-**The first deploy with budgets (PR 3):** wait until the site deploy with the new privacy
-notice is live, confirm the caps in `wrangler.toml`, then deploy. The `v1` migration that
-creates `GenieBudget` runs with the deploy. Enable Analytics Engine if the dashboard asks,
-run one telemetry query to check that points arrive (after a few streamed answers, `ok`
-rows should appear, and closing the chat panel during an answer should add a `client_abort`
-row), and measure the budget call's time in
-production once. If it is close to `BUDGET_TIMEOUT_MS`, raise the timeout and record both
-numbers here.
-
-**Rollout order:** deploy this Worker (it accepts both v1 and v2) before the site starts
-sending v2 (PR 4). Remove v1 (PR 5) only after PR 4 has been live for 7 days.
 
 ## Local development
 
@@ -351,8 +327,7 @@ node worker/chat-proxy.selftest.mjs
 npm test
 ```
 
-The self-test covers the checks, the v1 adapter, the errors, the stream error events, the
+The self-test covers the checks, v2 validation (and v1 rejection), the errors, the stream error events, the
 prompt source, the budgets (on in-memory storage), the stop switch, the deadlines and the
 telemetry. `tests/genie/budget.test.ts` covers the budget counter and its windows. `tests/genie/worker-compat.test.ts` runs the site's own request code against
-the Worker, and `tests/genie/worker-prompt.test.ts` checks the bundle and that the Worker's
-prompt matches the site's.
+the Worker, and `tests/genie/worker-prompt.test.ts` checks the bundle and `composePrompt` against the recorded prompt baseline.

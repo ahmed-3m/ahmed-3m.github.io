@@ -1,9 +1,7 @@
 # Contract: Chat Worker API
 
-The Worker serves one URL (the site's `NEXT_PUBLIC_CHAT_PROXY_URL`). Today's behaviour is in `worker/README.md`.
-This contract replaces it from PR 2. The budget, the stop switch and the deadlines arrive in PR 3, and with
-them the `budget_exhausted` error, the `unavailable` cases for the stop switch and the budget store, and
-`upstream_timeout`. A PR 2 Worker never sends those.
+The Worker serves one URL (the site's `NEXT_PUBLIC_CHAT_PROXY_URL`). Operational notes, settings and deploy steps live
+in `worker/README.md`.
 
 ## Methods
 
@@ -20,7 +18,7 @@ These are unchanged.
 
 1. Origin.
 2. Per-client limit: 8 a minute per IPv4 address or IPv6 /64.
-3. Body: at most 64,000 bytes; JSON. A v1 body is converted to v2 here.
+3. Body: at most 64,000 bytes; valid JSON.
 4. v2 validation.
 5. Stop switch.
 6. Provider key present.
@@ -59,12 +57,9 @@ The first failing step answers. Steps 1 to 6 never reach a provider or the budge
 | `entryIds` | no | Up to 4 strings. Unknown IDs are dropped. If none remain, the section's defaults are used. |
 | `stream` | no | Boolean, default `true`. |
 
-The Worker ignores all other fields, including `model`, `max_tokens`, `temperature` and `reasoning_effort`.
-
-## Request (v1, accepted until PR 5)
-
-Today's body: `{ model, messages, max_tokens, temperature, stream, reasoning_effort? }`. It is converted as in
-data-model.md, "Chat request (v1)". Every system message is dropped, and the Worker's own prompt is used.
+The Worker ignores all other fields, including `model`, `max_tokens`, `temperature` and `reasoning_effort`. Any body
+without `"version": 2` (including legacy v1 `{ model, messages }` payloads retired in PR 5) gets `400 invalid_request`
+with scope `proxy`.
 
 ## What the Worker sends upstream
 
@@ -108,7 +103,7 @@ The same object, after `data: `, is the standard error event inside a stream.
 
 | Code | Status | Scope | When | Message | `retryAfter` / `Retry-After` |
 |---|---|---|---|---|---|
-| `invalid_request` | 400, 405 or 413 | `proxy` | Bad JSON, bad shape, over a cap, wrong method, unknown v1 model | `Invalid request.` | — |
+| `invalid_request` | 400, 405 or 413 | `proxy` | Bad JSON, bad shape, over a cap, wrong method, missing/unsupported `version` | `Invalid request.` | — |
 | `origin_not_allowed` | 403 | `proxy` | Origin not allowed | `Origin not allowed.` | — |
 | `rate_limited` | 429 | `proxy` | Per-client limit | `Rate limit exceeded. Please try again later.` | 60 |
 | `budget_exhausted` | 503 | `zai` or `groq` | That provider's 5-hour or daily cap is reached | `This model is unavailable right now.` | Seconds until the full window ends |
@@ -123,22 +118,19 @@ The `503` status for the budget and the stop switch was approved by the owner on
 header the Worker writes names a model. A successful reply passes through as the provider sent it, so its events or
 JSON body keep the provider's own `model` field.
 
-## How today's site reads these (until PR 4)
+## How the site reads these
 
-- `rate_limited`, `429` with scope `proxy`: `isProxyRateLimitPayload` is true. The site shows the rate-limit
-  message and skips Groq. This is unchanged.
-- Any other error: the site tries Groq after Z.ai. When both fail, it shows a prepared answer (`fallback`) when one
-  matches, and otherwise the generic error message.
-- An error event after a stream has already sent text is different: the site keeps the text it has, marks the reply
-  incomplete, and does not try Groq or a prepared answer. PR 4 keeps this.
-- `error.message` and `error.code` are read by `throwProviderError`.
-
-PR 4 adds code-based handling (US3 scenario 3):
-- `rate_limited`: the rate-limit message with `retryAfter`;
-- `budget_exhausted` or `unavailable` with a provider scope: try the other provider;
-- `unavailable` with scope `worker`, or both providers failed: prepared answers with a "models unavailable" note.
-
-As built (#325): the site asks Z.ai first and Groq second, so "the other provider" is always Groq. Since the
-site's chain only runs Z.ai → Groq, a Groq error goes straight to prepared answers. `requestModelReply` in
-`src/lib/genie/reply.ts` routes by code. A prepared answer carries the `fallbackNotice` line. When no prepared
-answer fits, `chatErrorMessage` shows `rateLimitedRetry` (with the seconds), `limitedAnswers` or `genericError`.
+- `rate_limited` (`429`, scope `proxy`): `isProxyRateLimitPayload` is true. The site shows the rate-limit message with
+  `retryAfter` (`rateLimitedRetry`) and does not try Groq.
+- `budget_exhausted`, `unavailable` with a provider scope (`zai` or `groq`), `upstream_error`, or `upstream_timeout`:
+  the site asks Z.ai first and Groq second, so on a Z.ai error it tries Groq; when Groq also fails (or is the failing
+  provider), the site falls back to a prepared answer with `fallbackNotice`, or shows `limitedAnswers` when none
+  matches.
+- `unavailable` with scope `worker` (stop switch, budget store failure, missing rate limiter): skips Groq and goes
+  straight to prepared answers with `fallbackNotice` (or `limitedAnswers` when none matches).
+- Other errors (`invalid_request`, `origin_not_allowed`, or uncoded/network errors): Z.ai falls back to Groq, then to a
+  prepared answer when one matches, and otherwise `genericError`.
+- An error event after a stream has already sent text: the site keeps the text it has, marks the reply incomplete, and
+  does not try Groq or a prepared answer.
+- `error.code`, `error.message`, `scope` and `retryAfter` are read by `throwProviderError` and `readChatResponse` in
+  `src/lib/genie/providers.ts`; `requestModelReply` and `chatErrorMessage` in `src/lib/genie/reply.ts` route by code.
