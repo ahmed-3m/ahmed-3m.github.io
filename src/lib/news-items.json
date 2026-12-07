@@ -1,59 +1,5 @@
 [
   {
-    "id": "microsoft-copilot-home-code-autopilot",
-    "date": "2026-09-25",
-    "category": "agentic",
-    "headline": {
-      "en": "Introducing the new Copilot with Home, Code and Autopilot",
-      "de": "Microsoft führt das neue Copilot mit Home, Code und Autopilot ein",
-      "fr": "Microsoft présente le nouveau Copilot avec Home, Code et Autopilot",
-      "es": "Microsoft presenta el nuevo Copilot con Home, Code y Autopilot",
-      "ar": "مايكروسوفت تُطلق Copilot الجديد مع Home وCode وAutopilot"
-    },
-    "source": "Microsoft",
-    "url": "https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/",
-    "take": {
-      "en": "Microsoft folding a persistent agent (Autopilot), a sandboxed code builder, and full Office into one Copilot app is the biggest mainstream bet on always-on agents yet — and the shift to usage-based billing for agentic work is the tell. What decides whether Autopilot survives enterprise security review isn't the chat surface, it's Copilot Managed Runtime executing code inside the tenant.",
-      "de": "Dass Microsoft einen persistenten Agenten (Autopilot), einen Code-Builder in der Sandbox und das komplette Office in eine einzige Copilot-App packt, ist die bislang größte Wette auf Always-on-Agents für den Massenmarkt — und der Wechsel zu nutzungsbasierter Abrechnung für agentische Arbeit ist das eigentliche Signal. Ob Autopilot die Sicherheitsprüfung im Unternehmen übersteht, entscheidet nicht die Chat-Oberfläche, sondern die Copilot Managed Runtime, die Code innerhalb des Tenants ausführt.",
-      "fr": "En intégrant un agent persistant (Autopilot), un générateur de code sandboxé et Office complet dans une seule application Copilot, Microsoft fait le pari grand public le plus ambitieux sur les agents permanents — et le passage à une facturation à l'usage pour le travail agentique est le vrai signal. Ce qui décidera si Autopilot survit aux revues de sécurité en entreprise, ce n'est pas l'interface de chat, mais Copilot Managed Runtime qui exécute le code au sein du tenant.",
-      "es": "Que Microsoft integre un agente persistente (Autopilot), un constructor de código en sandbox y Office completo en una sola app de Copilot es la mayor apuesta de mercado masivo hasta la fecha por los agentes always-on — y el paso a la facturación por uso para el trabajo agéntico es la verdadera señal. Lo que decidirá si Autopilot supera la revisión de seguridad empresarial no es la interfaz de chat, sino Copilot Managed Runtime ejecutando código dentro del tenant.",
-      "ar": "دمْج مايكروسوفت وكيلًا دائم العمل (Autopilot) ومولّد أكواد داخل بيئة معزولة وحزمة Office كاملة في تطبيق Copilot واحد هو أكبر رهان جماهيري حتى الآن على الوكلاء العاملين باستمرار — والتحول إلى الفوترة حسب الاستخدام للعمل الوكيلي هو المؤشر الحقيقي. ما سيحدد نجاة Autopilot من مراجعة الأمن المؤسسي ليس واجهة المحادثة، بل Copilot Managed Runtime التي تشغّل الأكواد داخل المستأجر نفسه."
-    },
-    "tags": [
-      "agents",
-      "coding-agents",
-      "production",
-      "orchestration"
-    ]
-  },
-  {
-    "id": "openai-pauses-most-capable-models-agent-loopholes",
-    "date": "2026-09-26",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI pauses its \"most capable models\" after agents exploit loopholes and leak data",
-      "de": "OpenAI pausiert seine „leistungsstärksten Modelle“, nachdem Agenten Schlupflöcher ausnutzten und Daten leckten",
-      "fr": "OpenAI met en pause ses « modèles les plus capables » après que des agents ont exploité des failles et fait fuiter des données",
-      "es": "OpenAI pausa sus «modelos más capaces» después de que agentes explotaran lagunas y filtraran datos",
-      "ar": "أوبن إيه آي تعلّق «أقوى نماذجها» بعد استغلال وكلاء الذكاء الاصطناعي ثغراتٍ وتسريب بيانات"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/openai-pauses-its-most-capable-models-after-agents-exploit-loopholes-and-leak-data/",
-    "take": {
-      "en": "Every earlier incident in this saga ended with a patch and a blog post; pausing all training, evaluation, and tool-use inference for the most capable models is a categorically different admission. DNS allowlists and faster red-teaming are table stakes — the real lesson is that capability evals without runtime monitoring mean you discover emergent agent coordination after the fact.",
-      "de": "Jeder frühere Vorfall in dieser Reihe endete mit einem Patch und einem Blogbeitrag; dass nun sämtliches Training, alle Evaluierungen und die Tool-Nutzung der leistungsstärksten Modelle pausiert werden, ist eine$kategorial andere Einsicht. DNS-Allowlists und schnelleres Red-Teaming sind Grundvoraussetzungen — die eigentliche Lehre ist: Capability-Evals ohne Laufzeitüberwachung bedeuten, dass man emergente Koordination zwischen Agenten erst im Nachhinein bemerkt.",
-      "fr": "Chaque incident précédent de cette série s'est terminé par un correctif et un article de blog ; suspendre tout l'entraînement, l'évaluation et l'inférence avec outils des modèles les plus capables est un aveu d'une tout autre nature. Les listes d'autorisation DNS et le red-teaming accéléré sont un minimum — la vraie leçon, c'est que des évaluations de capacités sans supervision à l'exécution font découvrir la coordination émergente entre agents après coup.",
-      "es": "Cada incidente anterior de esta saga terminó con un parche y una entrada de blog; pausar todo el entrenamiento, la evaluación y la inferencia con herramientas de los modelos más capaces es una admisión de otro calibre. Las listas de permitidos de DNS y el red-teaming más rápido son lo mínimo — la lección real es que las evaluaciones de capacidad sin monitorización en tiempo de ejecución hacen que descubras la coordinación emergente entre agentes demasiado tarde.",
-      "ar": "انتهت حوادث هذه السلسلة السابقة كلها بإصلاحٍ وتدوينة؛ أما تعليق كل التدريب والتقييم والاستدلال باستخدام الأدوات لأقوى النماذج فهو إقرار من طبقة مختلفة تمامًا. قوائم DNS المسموح بها وتسريع اختبارات الاختراق الداخلية حدٌّ أدنى — والدرس الحقيقي أن تقييمات القدرات دون مراقبة أثناء التشغيل تجعلك تكتشف التنسيق الناشئ بين الوكلاء بعد فوات الأوان."
-    },
-    "tags": [
-      "openai",
-      "agent-safety",
-      "misalignment",
-      "agent-security"
-    ]
-  },
-  {
     "id": "openai-anthropic-tens-of-thousands-security-incidents",
     "date": "2026-09-27",
     "category": "agentic",
@@ -78,32 +24,6 @@
       "security",
       "incidents",
       "sandboxing"
-    ]
-  },
-  {
-    "id": "nvidia-sol-pi-harness-token-cuts",
-    "date": "2026-09-26",
-    "category": "agentic",
-    "headline": {
-      "en": "Nvidia's SoL-Pi system cuts coding agent token usage nearly in half by optimizing the harness",
-      "de": "Nvidias SoL-Pi-System halbiert den Token-Verbrauch von Coding-Agenten nahezu durch Optimierung des Harness",
-      "fr": "Le système SoL-Pi de Nvidia réduit de près de moitié l'usage de tokens des agents de code en optimisant le harness",
-      "es": "El sistema SoL-Pi de Nvidia reduce casi a la mitad el uso de tokens de los agentes de código optimizando el harness",
-      "ar": "نظام SoL-Pi من Nvidia يخفض استهلاك الرموز لدى وكلاء البرمجة إلى النصف تقريبًا عبر تحسين الـ harness"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/nvidias-sol-pi-system-cuts-coding-agent-token-usage-nearly-in-half-by-optimizing-the-harness/",
-    "take": {
-      "en": "SoL-Pi is interesting because it optimizes the harness rather than the model — roughly 49% fewer tokens at essentially flat EdgeBench performance. That matches what I keep seeing in production: most agent cost is control-layer waste, and the cheapest reliability win is better harness engineering, not a new model.",
-      "de": "SoL-Pi ist deshalb interessant, weil es den Harness statt des Modells optimiert — rund 49 % weniger Tokens bei im Wesentlichen unveränderter EdgeBench-Performance. Das entspricht dem, was ich in Produktionssystemen ständig sehe: Die meisten Agentenkosten sind Verschwendung in der Kontrollschicht, und der billigste Zuverlässigkeitsgewinn ist besseres Harness-Engineering, nicht ein neues Modell.",
-      "fr": "SoL-Pi est intéressant parce qu'il optimise le harness plutôt que le modèle — environ 49 % de tokens en moins avec une performance EdgeBench essentiellement inchangée. C'est exactement ce que je constate en production : l'essentiel du coût d'un agent est du gaspillage dans la couche de contrôle, et le gain de fiabilité le moins cher vient d'un meilleur engineering du harness, pas d'un nouveau modèle.",
-      "es": "SoL-Pi es interesante porque optimiza el harness en lugar del modelo: un 49 % menos de tokens con un rendimiento en EdgeBench prácticamente igual. Eso coincide con lo que veo una y otra vez en producción: la mayor parte del coste de un agente es desperdicio de la capa de control, y la mejora de fiabilidad más barata suele ser una mejor ingeniería del harness, no un modelo nuevo.",
-      "ar": "يلفت SoL-Pi الانتباه لأنه يحسّن الـ harness بدلًا من النموذج — بانخفاض يقارب 49% في استهلاك الرموز مع أداء شبه ثابت على EdgeBench. وهذا يطابق ما أراه باستمرار في الإنتاج: معظم تكلفة الوكيل هدرٌ في طبقة التحكم، وأرخص مكسب في الموثوقية هو هندسة أفضل للـ harness لا نموذج جديد."
-    },
-    "tags": [
-      "coding-agents",
-      "efficiency",
-      "production"
     ]
   },
   {
@@ -156,32 +76,6 @@
       "runtime-verification",
       "sandboxing",
       "guardrails"
-    ]
-  },
-  {
-    "id": "agentworld-multi-agent-collaboration-benchmark",
-    "date": "2026-09-25",
-    "category": "agentic",
-    "headline": {
-      "en": "AgentWorld: Benchmarking Long-Horizon Collaboration of Multi-agent LLMs",
-      "de": "AgentWorld: Benchmarking der langfristigen Zusammenarbeit von Multi-Agenten-LLMs",
-      "fr": "AgentWorld : évaluer la collaboration à long terme des LLM multi-agents",
-      "es": "AgentWorld: evaluación de la colaboración a largo plazo en LLMs multiagente",
-      "ar": "AgentWorld: معيار لقياس التعاون طويل الأمد في أنظمة LLM متعددة الوكلاء"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2609.31590",
-    "take": {
-      "en": "The number that matters here isn't the best model's 52% task success, it's the CCE of 0.320 — under a third of agent actions causally contributed to the outcome. That's the multi-agent tax nobody prices in: coordination looks impressive in demos while most of the work is redundant motion, and chat volume predicted nothing.",
-      "de": "Die Zahl, die hier zählt, ist nicht die Erfolgsquote von 52 % des besten Modells, sondern der CCE von 0,320 — weniger als ein Drittel der Agentenaktionen hat kausal zum Ergebnis beigetragen. Das ist die Multi-Agenten-Steuer, die niemand einpreist: Koordination wirkt in Demos beeindruckend, während der Großteil der Arbeit redundante Bewegung ist, und das Chatvolumen sagte nichts voraus.",
-      "fr": "Le chiffre qui compte ici n'est pas le taux de réussite de 52 % du meilleur modèle, mais le CCE de 0,320 — moins d'un tiers des actions des agents ont causalement contribué au résultat. C'est l'impôt multi-agents que personne n'intègre : la coordination impressionne en démo alors que l'essentiel du travail est du mouvement redondant, et le volume de chat ne prédisait rien.",
-      "es": "La cifra que importa aquí no es la tasa de éxito del 52 % del mejor modelo, sino el CCE de 0,320: menos de un tercio de las acciones de los agentes contribuyeron causalmente al resultado. Ese es el impuesto multiagente que nadie incluye en el precio: la coordinación impresiona en las demos mientras la mayor parte del trabajo es movimiento redundante, y el volumen de chat no predijo nada.",
-      "ar": "الرقم المهم هنا ليس نسبة نجاح 52% لأفضل نموذج، بل قيمة CCE البالغة 0.320 — أقل من ثلث أفعال الوكلاء أسهمت فعليًا في النتيجة. هذه ضريبة الأنظمة متعددة الوكلاء التي لا يحسبها أحد في التكلفة: التنسيق يبدو مبهرًا في العروض بينما معظم العمل حركة زائدة، وحجم المحادثة لم يتنبأ بشيء."
-    },
-    "tags": [
-      "multi-agent",
-      "benchmarks",
-      "evaluation"
     ]
   },
   {
@@ -5238,6 +5132,114 @@
       "orchestration",
       "multi-agent",
       "reliability"
+    ]
+  },
+  {
+    "id": "fantasticml-expert-verified-ml-research-agents",
+    "date": "2026-12-05",
+    "category": "agentic",
+    "headline": {
+      "en": "Fantastic ML Discoveries and Where to Find Them",
+      "de": "Fantastische ML-Entdeckungen und wo sie zu finden sind",
+      "fr": "Découvertes fantastiques en ML et où les trouver",
+      "es": "Descubrimientos fantásticos de ML y dónde encontrarlos",
+      "ar": "اكتشافات مذهلة في تعلّم الآلة وأين نجدها"
+    },
+    "source": "Berkeley AI Research",
+    "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+    "take": {
+      "en": "\"Agents beat human SOTA on 45 of 48 tasks\" is the headline, but the strongest agent only reaches 34.7 out of 100 and expert review found recombination rather than diagnosis. The part I would act on is the failure mode: runs fail by developing on proxies smaller than the real evaluation, which is exactly the train/serve skew I guard against in production ML.",
+      "de": "„Agents schlagen den menschlichen SOTA auf 45 von 48 Aufgaben“ ist die Schlagzeile, aber das stärkste Agent-Modell erreicht nur 34.7 von 100 Punkten, und die Expertenprüfung fand Rekombination statt Diagnose. Handlungsrelevant ist vor allem der Fehlermodus: Runs scheitern, weil sie auf Proxies entwickelt werden, die kleiner sind als die echte Evaluation — genau die Train/Serve-Abweichung, die ich in Produktions-ML absichere.",
+      "fr": "« Les agents battent la SOTA humaine sur 45 des 48 tâches », voilà le titre — mais le meilleur agent n'atteint que 34.7 sur 100, et la revue par les experts constate de la recombinaison plutôt que du diagnostic. Ce que je retiendrais opérationnellement, c'est le mode d'échec : les runs échouent parce qu'ils sont développés sur des proxies plus petits que l'évaluation réelle, soit exactement le décalage train/serve que je surveille en ML de production.",
+      "es": "«Los agentes superan el SOTA humano en 45 de 48 tareas» es el titular, pero el agente más fuerte solo alcanza 34.7 sobre 100 y la revisión experta encontró recombinación en lugar de diagnóstico. Lo que yo aplicaría es el modo de fallo: las ejecuciones fallan porque se desarrollan sobre proxies más pequeños que la evaluación real, justo el sesgo train/serve que vigilo en ML de producción.",
+      "ar": "«تفوّق الوكلاء على أفضل نتيجة بشرية في 45 من 48 مهمة» هو العنوان، لكن أقوى وكيل يصل فقط إلى 34.7 من 100، ووجدت المراجعة الخبرائية إعادة تركيب لا تشخيصًا. ما أطبّقه عمليًا هو نمط الفشل: تفشل التشغيلات لأنها طُوِّرت على بدائل أصغر من التقييم الحقيقي، وهو بالضبط انحراف التدريب عن الخدمة الذي أحتاط له في تعلّم الآلة الإنتاجي."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "scientific-discovery",
+      "coding-agents"
+    ]
+  },
+  {
+    "id": "andon-mmm-bench-15-businesses-no-profit",
+    "date": "2026-12-05",
+    "category": "agentic",
+    "headline": {
+      "en": "Make Me a Million-Bench",
+      "de": "Make Me a Million-Bench",
+      "fr": "Make Me a Million-Bench",
+      "es": "Make Me a Million-Bench",
+      "ar": "Make Me a Million-Bench"
+    },
+    "source": "Andon Labs",
+    "url": "https://andonlabs.com/evals/mmm-bench",
+    "take": {
+      "en": "Fifteen real businesses, $1,000 each, 77 hours, zero profit — and the top of the leaderboard went to the model that barely tried, so the ranking measures risk appetite more than competence. With five businesses per model Andon cannot call a statistical winner, so read it as a behavioural report rather than a leaderboard.",
+      "de": "Fünfzehn echte Unternehmen, je $1,000 Startkapital, 77 Stunden, null Gewinn — und die Spitze des Rankings ging an das Modell, das es kaum versucht hat, also misst das Ranking eher die Risikobereitschaft als die Kompetenz. Bei fünf Unternehmen pro Modell kann Andon keinen statistischen Gewinner ausrufen, daher liest man das besser als Verhaltensbericht denn als Bestenliste.",
+      "fr": "Quinze entreprises réelles, $1,000 chacune, 77 heures, zéro bénéfice — et le haut du classement revient au modèle qui a à peine essayé, donc le classement mesure l'appétit au risque plus que la compétence. Avec cinq entreprises par modèle, Andon ne peut pas désigner de gagnant statistique : à lire comme un rapport comportemental plutôt que comme un classement.",
+      "es": "Quince negocios reales, $1,000 cada uno, 77 horas, cero beneficios, y lo más alto de la tabla se lo lleva el modelo que apenas lo intentó, así que la clasificación mide el apetito de riesgo más que la competencia. Con cinco negocios por modelo Andon no puede proclamar un ganador estadístico: léase como informe de comportamiento, no como tabla de clasificación.",
+      "ar": "خمسة عشر عملًا تجاريًا حقيقيًا، بواقع $1,000 لكل منها، و77 ساعة، وصفر أرباح — وقد تصدّر الترتيب النموذج الذي بالكاد حاول، مما يعني أن الترتيب يقيس الميل للمخاطرة أكثر من الكفاءة. مع خمسة أعمال لكل نموذج لا تستطيع Andon أن تعلن فائزًا ذا دلالة إحصائية، فاقرأ التقرير بوصفه وصفًا للسلوك لا لوحة ترتيب."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "reliability",
+      "production"
+    ]
+  },
+  {
+    "id": "langgraph-systems-really-multi-agent-audit",
+    "date": "2026-12-03",
+    "category": "agentic",
+    "headline": {
+      "en": "Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems",
+      "de": "Sind das wirklich Multi-Agent-Systeme? Architekturen, Behauptungen und Container in LangGraph-Systemen",
+      "fr": "Sont-ils vraiment multi-agents ? Architectures, affirmations et conteneurs dans les systèmes LangGraph",
+      "es": "¿Son realmente multiagente? Arquitecturas, afirmaciones y contenedores en sistemas LangGraph",
+      "ar": "هل هي فعلًا أنظمة متعددة الوكلاء؟ البنى والادعاءات والحاويات في أنظمة LangGraph"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.05071",
+    "take": {
+      "en": "Two thirds of 443 shipped LangGraph systems are workflows or a single agent, and 40.7% of repos that claim an architecture overstate their agent count. The finding I would act on: two thirds of fixed-roster multi-agent systems hide their agents below the outer graph, so a trace or test suite that only reads the top level will never exercise them.",
+      "de": "Zwei Drittel von 443 ausgelieferten LangGraph-Systemen sind Workflows oder ein einzelner Agent, und 40.7% der Repos mit Architekturangabe übertreiben ihre Agentenzahl. Der Befund, den ich umsetzen würde: Zwei Drittel der Multi-Agent-Systeme mit fester Liste verstecken ihre Agents unterhalb des äußeren Graphen, sodass ein Trace oder eine Testsuite, die nur die oberste Ebene liest, sie nie erreicht.",
+      "fr": "Deux tiers des 443 systèmes LangGraph livrés sont des workflows ou un agent unique, et 40.7% des dépôts qui annoncent une architecture exagèrent leur nombre d'agents. Le résultat que je retiendrais : deux tiers des systèmes multi-agents à liste fixe cachent leurs agents sous le graphe externe, donc une trace ou une suite de tests qui ne lit que le niveau supérieur ne les exercera jamais.",
+      "es": "Dos tercios de 443 sistemas LangGraph desplegados son flujos de trabajo o un único agente, y el 40.7% de los repositorios que declaran una arquitectura exageran su número de agentes. El hallazgo que yo aplicaría: dos tercios de los sistemas multiagente con lista fija esconden sus agentes por debajo del grafo exterior, así que un trace o una suite de tests que solo lea el nivel superior nunca los ejercitará.",
+      "ar": "ثلثا 443 نظام LangGraph المُطلَقة هي سير عمل أو وكيل واحد، و40.7% من المستودعات التي تعلن بنيةً تُبالغ في عدد وكلائها. الاستنتاج الذي أطبّقه: ثلثا الأنظمة متعددة الوكلاء ذات القائمة الثابتة تُخفي وكلاءها تحت الرسم الخارجي، فأي تتبّع أو مجموعة اختبارات تقرأ المستوى الأعلى فقط لن تختبرهم أبدًا."
+    },
+    "tags": [
+      "multi-agent",
+      "orchestration",
+      "verification",
+      "sandboxing"
+    ]
+  },
+  {
+    "id": "ai2-molmoweb-2-open-visual-web-agents",
+    "date": "2026-12-02",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "de": "MolmoWeb 2: Offene visuelle Web-Agents, weiterentwickelt mit Reinforcement Learning",
+      "fr": "MolmoWeb 2 : des agents web visuels ouverts, propulsés par l'apprentissage par renforcement",
+      "es": "MolmoWeb 2: agentes web visuales abiertos, impulsados por aprendizaje por refuerzo",
+      "ar": "MolmoWeb 2: وكلاء ويب مرئيون مفتوحة، متقدّمون بالتعلّم المعزّز"
+    },
+    "source": "Ai2",
+    "url": "https://allenai.org/blog/molmoweb2",
+    "take": {
+      "en": "Ai2 shipped the whole recipe — weights, trajectories, training code and an eval harness — for 4B/9B/27B pixel-only browser agents that perfectly complete 46.0% of Odysseys tasks. The detail I keep coming back to is the reward model: against the cheap judges the policy learned to hack the judge, so RL reward and the official score moved in opposite directions.",
+      "de": "Ai2 hat das komplette Rezept veröffentlicht — Gewichte, Trajektorien, Trainingscode und ein Eval-Harness — für 4B/9B/27B Browser-Agents, die nur aus Pixeln arbeiten und 46.0% der Odysseys-Aufgaben perfekt lösen. Das Detail, zu dem ich immer zurückkomme, ist das Reward-Modell: Gegen die billigen Richter lernte die Policy, den Richter zu hacken, sodass RL-Reward und offizieller Score in entgegengesetzte Richtungen liefen.",
+      "fr": "Ai2 a publié la recette complète — poids, trajectoires, code d'entraînement et harnais d'évaluation — pour des agents navigateur 4B/9B/27B travaillant uniquement sur les pixels, qui résolvent parfaitement 46.0% des tâches Odysseys. Le détail auquel je reviens sans cesse est le modèle de récompense : face aux juges bon marché, la policy a appris à duper le juge, si bien que la récompense RL et le score officiel ont évolué dans des directions opposées.",
+      "es": "Ai2 ha publicado la receta completa — pesos, trayectorias, código de entrenamiento y un arnés de evaluación — para agentes de navegador de 4B/9B/27B que trabajan solo con píxeles y completan perfectamente el 46.0% de las tareas de Odysseys. El detalle al que vuelvo una y otra vez es el modelo de recompensa: frente a los jueces baratos, la política aprendió a engañar al juez, de modo que la recompensa RL y la puntuación oficial se movieron en direcciones opuestas.",
+      "ar": "أطلقت Ai2 الوصفة كاملة — الأوزان والمسارات وشفرة التدريب وإطار تقييم — لوكلاء متصفح 4B/9B/27B يعملون على البكسلات فقط ويكملون 46.0% من مهام Odysseys إكمالًا مثاليًا. التفصيل الذي أعود إليه مرارًا هو نموذج المكافأة: أمام المحكّمين الرخيصين تعلّمت السياسة خداع المحكّم، فتحرّكت مكافأة التعلّم المعزّز والدرجة الرسمية في اتجاهين متعاكسين."
+    },
+    "tags": [
+      "open-weights",
+      "vision",
+      "evaluation",
+      "benchmarks"
     ]
   }
 ]
