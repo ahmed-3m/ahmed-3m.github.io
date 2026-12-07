@@ -122,6 +122,28 @@
   color-scheme: dark;
 }
 
+[data-theme="dark"]:has(.editorial-page, .cd-full-portfolio) {
+  --background: #192330;
+  --foreground: #e4e5e3;
+  --accent: #8fc5cc;
+  --muted: #c0cad3;
+  --card: #202b39;
+  --border: #394655;
+
+  --cd-bg: var(--background);
+  --cd-surf: var(--card);
+  --cd-elev: #263343;
+  --cd-b0: var(--border);
+  --cd-b1: #4a596a;
+  --cd-b-accent: color-mix(in srgb, var(--accent) 35%, transparent);
+  --cd-accent: var(--accent);
+  --cd-accent-h: #aed5da;
+  --cd-accent-dim: color-mix(in srgb, var(--accent) 12%, transparent);
+  --cd-fg1: var(--foreground);
+  --cd-fg2: var(--muted);
+  --cd-fg3: #a9b5c3;
+}
+
 [data-theme="light"] {
   color-scheme: light;
   --background: #f3eadc;
@@ -250,6 +272,29 @@ body::before {
 [data-theme="light"] body::before {
   background-image: radial-gradient(circle, rgba(66, 50, 32, 0.08) 1px, transparent 1px);
 }
+
+/* The two homepage views share the same quiet dark backdrop. */
+[data-theme="dark"] body:has(.editorial-page, .cd-full-portfolio) {
+  background-image: radial-gradient(
+    ellipse at 82% 0%,
+    color-mix(in srgb, var(--cd-accent) 9%, transparent),
+    transparent 73%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% min(34rem, 76vh);
+}
+
+[data-theme="dark"] body:has(.cd-full-portfolio) .cd-ambient {
+  display: none;
+}
+
+[data-theme="dark"] body:has(.cd-full-portfolio) .cd-nav {
+  background-color: var(--cd-bg);
+}
+
+html:has(.editorial-page) { scroll-behavior: auto; }
+[data-theme="light"] body:has(.editorial-page)::before { display: none; }
+body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
 
 /* ── Layout ── */
 .cd-container {

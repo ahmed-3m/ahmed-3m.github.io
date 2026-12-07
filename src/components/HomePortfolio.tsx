@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import { FullProjects } from '@/components/Projects'
 import About from '@/components/About'
@@ -11,10 +12,11 @@ import Writing from '@/components/Writing'
 import News from '@/components/News'
 import PortfolioAbstract from '@/components/PortfolioAbstract'
 import Contact from '@/components/Contact'
+import Footer from '@/components/Footer'
 import { usePortfolioView } from '@/lib/portfolio-view'
 
 export default function HomePortfolio() {
-  const { view } = usePortfolioView()
+  const { view, setView } = usePortfolioView()
 
   useEffect(() => {
     if (view !== 'full') return
@@ -28,6 +30,7 @@ export default function HomePortfolio() {
   if (view === 'full') {
     return (
       <>
+        <Header />
         <div className="cd-ambient" aria-hidden="true" />
         <main id="main" tabIndex={-1} className="cd-full-portfolio">
           <Hero />
@@ -38,19 +41,15 @@ export default function HomePortfolio() {
           <Evidence />
           <Writing />
           <News />
-          <Contact full />
+          <Contact />
         </main>
+        <Footer />
       </>
     )
   }
 
-  return (
-    <>
-      <div className="cd-ambient" aria-hidden="true" />
-      <main id="main" tabIndex={-1} className="portfolio-page">
-        <PortfolioAbstract />
-        <Contact />
-      </main>
-    </>
-  )
+  return <PortfolioAbstract showFull={() => {
+    setView('full')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }} />
 }

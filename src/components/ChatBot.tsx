@@ -1,5 +1,8 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+import { isHomePathname, usePortfolioView } from '@/lib/portfolio-view'
+
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -111,6 +114,14 @@ function isModalDialogOpen() {
 }
 
 export default function ChatBot() {
+  const pathname = usePathname()
+  const { view } = usePortfolioView()
+  if (isHomePathname(pathname) && view === 'concise') return null
+
+  return <GenieChat />
+}
+
+function GenieChat() {
   const { t } = useI18n()
   const [mode, setMode] = useState<ChatMode>('closed')
   const [isPanelRequested, setIsPanelRequested] = useState(false)
