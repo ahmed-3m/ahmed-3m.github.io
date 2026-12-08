@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { Layers, Moon, Sun } from 'lucide-react'
 import FrontDeskButton from '@/components/FrontDeskButton'
 import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import { contactCopy, contactEmail, contactSocials, elbostanRepository } from '@/lib/contact'
@@ -55,6 +56,20 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
     <div className={styles.shell}>
       <main id="main" tabIndex={-1} className="editorial-page">
         <header id="hero" className={styles.hero} aria-labelledby="portfolio-name">
+          <div className={styles.heroControls}>
+            <Link className={styles.control} href="/?view=full" onNavigate={(event) => {
+              event.preventDefault()
+              showFull()
+            }}>
+              <Layers size={16} aria-hidden="true" />
+              {t(copy.fullPortfolio)}
+            </Link>
+            <button type="button" className={styles.control} onClick={toggleTheme}
+              aria-label={`${t(editorial.theme)}: ${t(theme === 'dark' ? editorial.light : editorial.dark)}`}>
+              {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+              {t(theme === 'dark' ? editorial.light : editorial.dark)}
+            </button>
+          </div>
           <h1 id="portfolio-name"><bdi>Ahmed Mohammed</bdi></h1>
           <p className={styles.role}>{t(copy.role)}</p>
           <p className={styles.lede} data-speakable>{t(editorial.lede)}</p>
@@ -110,12 +125,6 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
           </ul>
 
           <div className={styles.moreLinks}>
-            <Link href="/?view=full" onNavigate={(event) => {
-              event.preventDefault()
-              showFull()
-            }}>
-              {t(copy.fullPortfolio)}
-            </Link>
             <Link id="experience" href="/about/#experience">{t(copy.experience)}</Link>
           </div>
 
@@ -151,13 +160,6 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
                   {languageOptions.map(({ code, label }) => (
                     <option key={code} value={code} lang={code}>{label}</option>
                   ))}
-                </select>
-              </label>
-              <label>
-                {t(editorial.theme)}
-                <select value={theme} onChange={() => toggleTheme()}>
-                  <option value="light">{t(editorial.light)}</option>
-                  <option value="dark">{t(editorial.dark)}</option>
                 </select>
               </label>
             </div>

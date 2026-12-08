@@ -48,8 +48,13 @@ export default function HomePortfolio() {
     )
   }
 
-  return <PortfolioAbstract showFull={() => {
-    setView('full')
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }} />
+  return (
+    <>
+      <div className="cd-ambient hidden dark:block" aria-hidden="true" />
+      <PortfolioAbstract showFull={() => {
+        setView('full')
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }} />
+    </>
+  )
 }
