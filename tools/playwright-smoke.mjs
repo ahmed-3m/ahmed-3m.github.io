@@ -740,7 +740,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
       errors.reset()
 
       try {
-        const response = await page.goto(`${origin}/`, {
+        const response = await page.goto(`${origin}/?view=concise&lang=en&ref=smoke`, {
           waitUntil: 'load',
           timeout: 20_000,
         })
@@ -748,7 +748,8 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
           failures.push(`${label}: expected HTTP 200, received ${response?.status() ?? 'no response'}`)
         } else {
           await waitForSettledLayout(page)
-          await page.locator('a[href="/?view=full#mergeproof-playground"]').click()
+          await page.locator('main.editorial-page #projects button').click()
+          await page.waitForURL(url => url.searchParams.get('lang') === 'en' && url.searchParams.get('ref') === 'smoke' && url.searchParams.get('view') === 'full' && url.hash === '#mergeproof-playground')
 
           const demo = page.locator('#mergeproof-playground .mp-demo')
           await demo.waitFor({ state: 'visible', timeout: 5_000 })

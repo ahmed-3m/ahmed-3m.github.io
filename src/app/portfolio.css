@@ -30,6 +30,10 @@ body {
   text-wrap: balance;
 }
 
+:dir(rtl) .portfolio-page-title {
+  letter-spacing: normal;
+}
+
 /* ── Shared Link & Subpage Primitives ── */
 .portfolio-feed-card {
   position: relative;
@@ -1299,6 +1303,7 @@ body {
 }
 
 .mp-inline-body {
+  scroll-margin-block-start: 76px;
   margin-block-start: 0.85rem;
   min-width: 0;
 }

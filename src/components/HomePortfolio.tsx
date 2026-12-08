@@ -13,10 +13,10 @@ import News from '@/components/News'
 import PortfolioAbstract from '@/components/PortfolioAbstract'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import { usePortfolioView } from '@/lib/portfolio-view'
+import { setPortfolioView, usePortfolioView } from '@/lib/portfolio-view'
 
 export default function HomePortfolio() {
-  const { view, setView } = usePortfolioView()
+  const { view } = usePortfolioView()
 
   useEffect(() => {
     if (view !== 'full') return
@@ -49,12 +49,9 @@ export default function HomePortfolio() {
   }
 
   return (
-    <>
-      <div className="cd-ambient hidden dark:block" aria-hidden="true" />
-      <PortfolioAbstract showFull={() => {
-        setView('full')
-        window.scrollTo({ top: 0, behavior: 'instant' })
-      }} />
-    </>
+    <PortfolioAbstract showFull={(hash = '') => {
+      setPortfolioView('full', true, hash)
+      if (!hash) window.scrollTo({ top: 0, behavior: 'instant' })
+    }} />
   )
 }

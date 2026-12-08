@@ -252,7 +252,7 @@ body::before {
 }
 
 html:has(.editorial-page) { scroll-behavior: auto; }
-[data-theme="light"] body:has(.editorial-page)::before { display: none; }
+body:has(.editorial-page)::before { display: none; }
 body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
 
 /* ── Layout ── */

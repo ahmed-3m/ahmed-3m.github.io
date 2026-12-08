@@ -25,9 +25,7 @@ export const editorialCopy = {
     ar: 'روابط إضافية',
   },
   language: { en: 'Language', de: 'Sprache', fr: 'Langue', es: 'Idioma', ar: 'اللغة' },
-  theme: { en: 'Theme', de: 'Farbschema', fr: 'Thème', es: 'Tema', ar: 'المظهر' },
-  light: { en: 'Light', de: 'Hell', fr: 'Clair', es: 'Claro', ar: 'فاتح' },
-  dark: { en: 'Dark', de: 'Dunkel', fr: 'Sombre', es: 'Oscuro', ar: 'داكن' },
+  dark: { en: 'Dark mode', de: 'Dunkelmodus', fr: 'Mode sombre', es: 'Modo oscuro', ar: 'الوضع الداكن' },
   playground: {
     en: 'Try interactive gate',
     de: 'Interaktives Gate testen',

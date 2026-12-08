@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Layers, Moon, Sun } from 'lucide-react'
+import { Layers, Moon } from 'lucide-react'
 import FrontDeskButton from '@/components/FrontDeskButton'
 import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import { contactCopy, contactEmail, contactSocials, elbostanRepository } from '@/lib/contact'
@@ -21,7 +21,7 @@ const outcomes = {
 } satisfies Record<(typeof selectedWork)[number]['slug'], TranslationMap>
 
 const mergeproofRepository = 'https://github.com/ahmed-3m/mergeproof'
-const playgroundHref = '/?view=full#mergeproof-playground'
+const playgroundHash = '#mergeproof-playground'
 
 const secondaryLinks = [
   { id: 'research', href: '/research/', label: copy.research },
@@ -33,7 +33,7 @@ const secondaryLinks = [
   { href: '/privacy/', label: editorial.privacy },
 ]
 
-export default function PortfolioAbstract({ showFull }: { showFull: () => void }) {
+export default function PortfolioAbstract({ showFull }: { showFull: (hash?: string) => void }) {
   const { lang, setLanguage, t } = useI18n()
   const { theme, toggleTheme } = useTheme()
   const more = useRef<HTMLDetailsElement>(null)
@@ -66,12 +66,11 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
               {t(copy.fullPortfolio)}
             </Link>
             <div className={styles.appearanceControls}>
-              <button type="button" className={styles.control} onClick={toggleTheme}
-                aria-label={`${t(editorial.theme)}: ${t(theme === 'dark' ? editorial.light : editorial.dark)}`}>
-                {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-                {t(theme === 'dark' ? editorial.light : editorial.dark)}
+              <button type="button" className={styles.control} onClick={toggleTheme} aria-pressed={theme === 'dark'}>
+                <Moon size={16} aria-hidden="true" />
+                {t(editorial.dark)}
               </button>
-              <select className={styles.control} aria-label={t(editorial.language)}
+              <select className={styles.languageControl} aria-label={t(editorial.language)}
                 value={lang} onChange={(event) => {
                   const value = event.currentTarget.value
                   if (isLanguage(value)) setLanguage(value)
@@ -89,6 +88,7 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
           <div className={styles.heroLinks}>
             <a href={`mailto:${contactEmail}`}>{t(editorial.email)}</a>
             <a href={contactSocials[0].href}>GitHub</a>
+            <a href={contactSocials[1].href}><bdi>LinkedIn</bdi></a>
             <a href="/cv.pdf">{t(copy.cv)}</a>
           </div>
         </header>
@@ -110,12 +110,12 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
                 </div>
               </li>
             ))}
-            <li id="mergeproof-playground">
+            <li>
               <h3><a href={mergeproofRepository}><bdi>mergeproof</bdi></a></h3>
               <p>{t(editorial.mergeproof)}</p>
               <div className={styles.workMeta}>
                 <Tags tags={['JavaScript', 'npm']} />
-                <a href={playgroundHref}>{t(editorial.playground)}</a>
+                <button type="button" className={styles.linkButton} onClick={() => showFull(playgroundHash)}>{t(editorial.playground)}</button>
               </div>
             </li>
             <li>
@@ -145,7 +145,7 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
             <p>{t(contactCopy.sub)}</p>
             <p>{t(contactCopy.workPermit)}</p>
             <ul className={styles.moreLinks} role="list">
-              {contactSocials.slice(1).map(({ label, href }) => (
+              {contactSocials.slice(2).map(({ label, href }) => (
                 <li key={href}><a href={href}><bdi>{label}</bdi></a></li>
               ))}
               <li><ScheduleMeetingButton variant="link" compact className={styles.linkButton} /></li>

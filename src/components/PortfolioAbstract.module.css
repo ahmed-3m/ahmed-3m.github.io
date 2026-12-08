@@ -46,10 +46,7 @@
   gap: 0.5rem;
 }
 
-.heroControls .control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.heroControls :is(.control, .languageControl) {
   min-block-size: 2.75rem;
   padding-inline: 0.75rem;
   border: 1px solid var(--cd-b1);
@@ -60,11 +57,19 @@
   text-decoration: none;
 }
 
-.heroControls select.control {
-  background: var(--cd-bg);
+.heroControls .control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.heroControls .control:hover {
+.heroControls .languageControl {
+  background: var(--cd-bg);
+  font-size: 1rem;
+  text-align: start;
+}
+
+.heroControls :is(.control, .languageControl):hover {
   border-color: var(--cd-accent);
   color: var(--cd-accent);
 }
@@ -116,7 +121,7 @@
 .heroLinks a,
 .moreLinks a,
 .moreLinks button,
-.workMeta a,
+.workMeta :is(a, button),
 .footer a {
   display: inline-flex;
   min-block-size: 1.5rem;
@@ -171,7 +176,7 @@
   color: var(--cd-fg2);
 }
 
-.workMeta a {
+.workMeta :is(a, button) {
   font-size: 0.8125rem;
 }
 
