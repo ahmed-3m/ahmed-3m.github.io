@@ -41,6 +41,11 @@
   margin-block-end: 1.25rem;
 }
 
+.appearanceControls {
+  display: flex;
+  gap: 0.5rem;
+}
+
 .heroControls .control {
   display: inline-flex;
   align-items: center;
@@ -53,6 +58,10 @@
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
+}
+
+.heroControls select.control {
+  background: var(--cd-bg);
 }
 
 .heroControls .control:hover {
@@ -92,7 +101,6 @@
 .heroLinks,
 .moreLinks,
 .workMeta,
-.preferences,
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -192,8 +200,7 @@
 }
 
 .more p + p,
-.more ul,
-.preferences {
+.more ul {
   margin-block-start: 0.65rem;
 }
 
@@ -204,22 +211,6 @@
 .posts a {
   display: inline-block;
   min-block-size: 1.5rem;
-}
-
-.preferences label {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.5rem;
-}
-
-.preferences select {
-  max-inline-size: 100%;
-  min-block-size: 1.75rem;
-  padding-inline: 0.3rem;
-  border: 1px solid var(--cd-b0);
-  background: var(--cd-bg);
-  color: var(--cd-fg1);
 }
 
 .footer {
