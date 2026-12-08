@@ -28,6 +28,14 @@
   text-decoration-thickness: 2px;
 }
 
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
 .hero {
   padding-block-end: clamp(1.75rem, 4vw, 3rem);
   text-align: center;
