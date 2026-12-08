@@ -64,11 +64,22 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
               <Layers size={16} aria-hidden="true" />
               {t(copy.fullPortfolio)}
             </Link>
-            <button type="button" className={styles.control} onClick={toggleTheme}
-              aria-label={`${t(editorial.theme)}: ${t(theme === 'dark' ? editorial.light : editorial.dark)}`}>
-              {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-              {t(theme === 'dark' ? editorial.light : editorial.dark)}
-            </button>
+            <div className={styles.appearanceControls}>
+              <button type="button" className={styles.control} onClick={toggleTheme}
+                aria-label={`${t(editorial.theme)}: ${t(theme === 'dark' ? editorial.light : editorial.dark)}`}>
+                {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+                {t(theme === 'dark' ? editorial.light : editorial.dark)}
+              </button>
+              <select className={styles.control} aria-label={t(editorial.language)}
+                value={lang} onChange={(event) => {
+                  const value = event.currentTarget.value
+                  if (isLanguage(value)) setLanguage(value)
+                }}>
+                {languageOptions.map(({ code, label }) => (
+                  <option key={code} value={code} lang={code}>{label}</option>
+                ))}
+              </select>
+            </div>
           </div>
           <h1 id="portfolio-name"><bdi>Ahmed Mohammed</bdi></h1>
           <p className={styles.role}>{t(copy.role)}</p>
@@ -150,19 +161,6 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
                 <li key={post.slug}><Link href={`/blog/${post.slug}/`}>{post.title}</Link></li>
               ))}
             </ul>
-            <div className={styles.preferences}>
-              <label>
-                {t(editorial.language)}
-                <select value={lang} onChange={(event) => {
-                  const value = event.currentTarget.value
-                  if (isLanguage(value)) setLanguage(value)
-                }}>
-                  {languageOptions.map(({ code, label }) => (
-                    <option key={code} value={code} lang={code}>{label}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
           </details>
         </section>
       </main>
