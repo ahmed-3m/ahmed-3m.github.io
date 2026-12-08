@@ -354,7 +354,7 @@ async function runDesktopFooterChecks(browser, origin, failures) {
     for (const locale of FOOTER_LOCALES) {
       executed += 1
       errors.reset()
-      const label = `[desktop-footer-1440-${locale}] /`
+      const label = `[desktop-footer-1440-${locale}] /?view=full`
 
       if (page.url().startsWith(origin)) {
         await page.evaluate((loc) => {
@@ -363,7 +363,7 @@ async function runDesktopFooterChecks(browser, origin, failures) {
         }, locale)
       }
 
-      const response = await page.goto(`${origin}/`, {
+      const response = await page.goto(`${origin}/?view=full`, {
         waitUntil: 'load',
         timeout: 20_000,
       })
@@ -534,7 +534,8 @@ async function runAnalyticsCountingCheck(browser, origin, failures) {
       }
       if (await expectCounts(['/'], 'first load')) {
         await waitForSettledLayout(page)
-        await page.locator('.cd-footer a[href="/about/"]').first().click()
+        await page.locator('main.editorial-page details > summary').click()
+        await page.locator('main.editorial-page details a[href="/about/"]').first().click()
         await page.waitForURL(`${origin}/about/`, { timeout: 10_000 })
         await expectCounts(['/', '/about/'], 'client-side navigation to /about/')
       }
@@ -618,7 +619,7 @@ async function runGenieProxyCheck(browser, origin, failures) {
 
   try {
     errors.reset()
-    const response = await page.goto(`${origin}/`, { waitUntil: 'load', timeout: 20_000 })
+    const response = await page.goto(`${origin}/?view=full`, { waitUntil: 'load', timeout: 20_000 })
     if (!response || response.status() !== 200) {
       failures.push(`${label}: expected HTTP 200, received ${response?.status() ?? 'no response'}`)
     } else {
@@ -677,7 +678,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
 
     try {
       errors.reset()
-      const response = await page.goto(`${origin}/`, {
+      const response = await page.goto(`${origin}/?view=full`, {
         waitUntil: 'load',
         timeout: 20_000,
       })
@@ -739,7 +740,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
       errors.reset()
 
       try {
-        const response = await page.goto(`${origin}/`, {
+        const response = await page.goto(`${origin}/?view=concise&lang=en&ref=smoke`, {
           waitUntil: 'load',
           timeout: 20_000,
         })
@@ -747,12 +748,10 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
           failures.push(`${label}: expected HTTP 200, received ${response?.status() ?? 'no response'}`)
         } else {
           await waitForSettledLayout(page)
-          await page.locator('.stage-oss-try-btn').click()
+          await page.locator('main.editorial-page #projects button').click()
+          await page.waitForURL(url => url.searchParams.get('lang') === 'en' && url.searchParams.get('ref') === 'smoke' && url.searchParams.get('view') === 'full' && url.hash === '#mergeproof-playground')
 
-          const dialog = page.locator('dialog.mp-dialog[open], [role="dialog"]:has(.mp-demo)').first()
-          await dialog.waitFor({ state: 'visible', timeout: 5_000 })
-
-          const demo = dialog.locator('.mp-demo').first()
+          const demo = page.locator('#mergeproof-playground .mp-demo')
           await demo.waitFor({ state: 'visible', timeout: 5_000 })
 
           const scenarioBtns = demo.locator('[role="tablist"] [role="tab"], .mp-scenario-btn')
@@ -766,8 +765,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
 
             await page.waitForFunction(
               (prev) => {
-                const dlg = document.querySelector('dialog.mp-dialog[open], [role="dialog"] .mp-demo')
-                const activePanel = dlg?.querySelector('[role="tabpanel"], .mp-panel')
+                const activePanel = document.querySelector('#mergeproof-playground')?.querySelector('[role="tabpanel"], .mp-panel')
                 if (!activePanel) return false
                 return activePanel.innerText.trim() !== prev.trim()
               },
@@ -775,8 +773,6 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
               { timeout: 5_000 },
             )
           }
-
-          await page.keyboard.press('Escape')
         }
         recordCollectedErrors(errors, label, failures)
       } catch (err) {
@@ -976,7 +972,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
       errors.reset()
 
       try {
-        const response = await page.goto(`${origin}/`, {
+        const response = await page.goto(`${origin}/?view=concise`, {
           waitUntil: 'load',
           timeout: 20_000,
         })
@@ -987,7 +983,15 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
           await page.evaluate(() => {
             window.__smokeSpaSentinel = 'alive'
           })
-          await page.locator('button.cd-nav-view-toggle').first().click()
+          const conciseHero = page.locator('main.editorial-page header#hero')
+          const themeToggle = conciseHero.getByRole('button')
+          const initialTheme = await page.locator('html').getAttribute('data-theme')
+          const otherTheme = initialTheme === 'dark' ? 'light' : 'dark'
+          await themeToggle.click()
+          await page.locator(`html[data-theme="${otherTheme}"]`).waitFor()
+          await themeToggle.click()
+          await page.locator(`html[data-theme="${initialTheme}"]`).waitFor()
+          await conciseHero.locator('a[href="/?view=full"]').click()
           await page.locator('main.cd-full-portfolio #news').waitFor({ state: 'visible', timeout: 5_000 })
 
           // Browser Back right after switching to Full must restore the initial Concise homepage
@@ -1159,7 +1163,7 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
         }
 
         await page.locator('button.cd-nav-view-toggle').first().click()
-        await page.locator('main.portfolio-page').waitFor({ state: 'visible' })
+        await page.locator('main.editorial-page').waitFor({ state: 'visible' })
         if (page.url() !== `${origin}/?lang=en`) {
           throw new Error('Switching to the concise homepage retained a stale section or removed the language')
         }

@@ -1,5 +1,8 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
+import { isHomePathname, usePortfolioView } from '@/lib/portfolio-view'
+
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -111,6 +114,12 @@ function isModalDialogOpen() {
 }
 
 export default function ChatBot() {
+  const pathname = usePathname()
+  const { view } = usePortfolioView()
+  return <GenieChat hidden={isHomePathname(pathname) && view === 'concise'} />
+}
+
+function GenieChat({ hidden }: { hidden: boolean }) {
   const { t } = useI18n()
   const [mode, setMode] = useState<ChatMode>('closed')
   const [isPanelRequested, setIsPanelRequested] = useState(false)
@@ -121,8 +130,9 @@ export default function ChatBot() {
   const trackedOpen = useRef(false)
   const hoverArmed = useRef(false)
   const hoverTimer = useRef(0)
-  const isVisible = mode !== 'closed'
-  const isOpen = mode === 'open'
+  if (hidden && mode !== 'closed') setMode('closed')
+  const isVisible = !hidden && mode !== 'closed'
+  const isOpen = !hidden && mode === 'open'
 
   const requestPanel = useCallback(() => {
     setIsPanelRequested(true)
@@ -136,7 +146,7 @@ export default function ChatBot() {
 
   const clearHoverTimer = useCallback(() => window.clearTimeout(hoverTimer.current), [])
 
-  useEffect(() => clearHoverTimer, [clearHoverTimer])
+  useEffect(() => clearHoverTimer, [clearHoverTimer, hidden])
 
   function scheduleHover(event: ReactPointerEvent<HTMLButtonElement>) {
     if (event.pointerType !== 'mouse' || !hoverArmed.current || mode !== 'closed') return
@@ -222,11 +232,12 @@ export default function ChatBot() {
 
   return (
     <>
-      <link rel="preload" href="/genie-flight.webp" as="image" fetchPriority="low" media="(prefers-reduced-motion: no-preference)" />
+      {!hidden && <link rel="preload" href="/genie-flight.webp" as="image" fetchPriority="low" media="(prefers-reduced-motion: no-preference)" />}
 
       <div
         ref={dialogRef}
         id="chatbot-dialog"
+        hidden={hidden}
         className={`genie-dialog fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] inset-x-4 z-[9998] transition-opacity duration-180 ease-out motion-reduce:transition-none sm:inset-x-auto sm:bottom-24 sm:end-6 sm:w-[400px] ${
           isVisible ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
@@ -256,6 +267,7 @@ export default function ChatBot() {
 
       <button
         ref={launcherRef}
+        hidden={hidden}
         type="button"
         onPointerEnter={(event) => {
           requestPanel()
@@ -276,7 +288,7 @@ export default function ChatBot() {
           hoverArmed.current = false
           setMode('open')
         }}
-        className={`genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] inline-flex h-[3.875rem] items-center overflow-hidden rounded-full border p-1.5 transition-all duration-150 ease-out motion-reduce:transition-none sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
+        className={`${hidden ? 'hidden' : 'inline-flex'} genie-launcher group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] end-4 z-[9999] h-[3.875rem] items-center overflow-hidden rounded-full border p-1.5 transition-all duration-150 ease-out motion-reduce:transition-none sm:bottom-6 sm:end-6 sm:h-[4.25rem] ${
           isOpen
             ? 'gap-0'
             : 'gap-0 focus-visible:gap-2 focus-visible:pe-5 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:gap-2 [@media(hover:hover)]:hover:pe-5'

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
 import HomePortfolio from "@/components/HomePortfolio";
-import Footer from "@/components/Footer";
 import {
   ProjectsSchema,
   ResearchSchema,
@@ -27,9 +25,7 @@ export default function Home() {
       <ProjectsSchema />
       <ResearchSchema />
       <WebPageSchema />
-      <Header />
       <HomePortfolio />
-      <Footer />
     </>
   );
 }
