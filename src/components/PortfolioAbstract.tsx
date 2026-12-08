@@ -6,6 +6,7 @@ import FrontDeskButton from '@/components/FrontDeskButton'
 import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import { contactCopy, contactEmail, contactSocials, elbostanRepository } from '@/lib/contact'
 import { editorialCopy as editorial } from '@/lib/editorial-copy'
+import { educationDegrees } from '@/lib/education-copy'
 import { getAllBlogPostsMeta } from '@/lib/blog-posts-meta'
 import { isLanguage, languageOptions, useI18n, type TranslationMap } from '@/lib/i18n'
 import { diffusionExplorerHref, portfolioCopy as copy, selectedWork } from '@/lib/portfolio-copy'
@@ -106,7 +107,7 @@ export default function PortfolioAbstract({ showFull }: { showFull: () => void }
           <ul role="list">
             <li>{t(editorial.vision)}</li>
             <li>{t(copy.degreeBadge)}</li>
-            <li>{t(editorial.mechatronics)}</li>
+            <li>{t(educationDegrees.bachelors)}</li>
           </ul>
 
           <div className={styles.moreLinks}>

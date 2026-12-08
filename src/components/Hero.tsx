@@ -5,6 +5,7 @@ import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import FrontDeskButton from '@/components/FrontDeskButton'
 import HeroSignal from '@/components/HeroSignal'
 import { claimParts, formatClaim } from '@/lib/claims'
+import { educationDegrees } from '@/lib/education-copy'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { portfolioCopy } from '@/lib/portfolio-copy'
 import { usePortfolioView } from '@/lib/portfolio-view'
@@ -51,7 +52,6 @@ const copy = {
   research: { en: 'Research', de: 'Forschung', fr: 'Recherche', es: 'Investigación', ar: 'الأبحاث' },
   contact: { en: 'Get in touch', de: 'Kontakt', fr: 'Contact', es: 'Contacto', ar: 'تواصل' },
   or: { en: 'or', de: 'oder', fr: 'ou', es: 'o', ar: 'أو' },
-  degree: { en: 'AI · JKU Linz', de: 'KI · JKU Linz', fr: 'IA · JKU Linz', es: 'IA · JKU Linz', ar: 'ذكاء اصطناعي · JKU Linz' },
   auroc: { en: 'OOD Detection AUROC', de: 'AUROC für OOD-Erkennung', fr: 'Détection OOD AUROC', es: 'Detección OOD AUROC', ar: 'مقياس AUROC لكشف الخارج عن التوزيع' },
   benchmark: {
     en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD across three runs',
@@ -102,6 +102,10 @@ export default function Hero() {
               <span>{t(copy.title2)}</span>
               <span>{t(copy.title3)}</span>
             </div>
+            <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--cd-fg2)]" role="list">
+              <li>{t(educationDegrees.masters)} · <bdi>JKU Linz</bdi></li>
+              <li>{t(educationDegrees.bachelors)}</li>
+            </ul>
             <p className="cd-hero-body" data-speakable>{t(portfolioCopy.lede)}</p>
             <div className="cd-hero-ctas">
               <a href="#projects" className="cd-btn-primary cd-hero-work">{t(copy.viewWork)} <span className="inline-block rtl:rotate-180" aria-hidden="true">&rarr;</span></a>
@@ -126,10 +130,6 @@ export default function Hero() {
               <a href="#contact" className="cd-hero-textlink">{t(copy.contact)}</a>
             </div>
             <div className="cd-hero-stats">
-              <div className="cd-stat cd-stat--wide">
-                <div className="cd-stat-num" dir="ltr"><span className="cd-stat-value">M.Sc.</span></div>
-                <div className="cd-stat-label">{t(copy.degree)}</div>
-              </div>
               <div className="cd-stat">
                 <div className="cd-stat-num" dir="ltr">
                   <span className="cd-stat-value">{meanInt}<span className="a">{meanSep}</span>{meanFrac}<span className="u">{mean.unit}</span></span>

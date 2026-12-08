@@ -17,13 +17,6 @@ export const editorialCopy = {
     es: 'Visión industrial · PROFACTOR',
     ar: 'الرؤية الحاسوبية الصناعية · \u2066PROFACTOR\u2069',
   },
-  mechatronics: {
-    en: 'Mechatronics · Building and troubleshooting physical systems',
-    de: 'Mechatronik · Technische Systeme bauen und Fehler beheben',
-    fr: 'Mécatronique · Construction et dépannage de systèmes physiques',
-    es: 'Mecatrónica · Construcción y diagnóstico de sistemas físicos',
-    ar: 'الميكاترونيات · بناء الأنظمة المادية وتشخيص أعطالها',
-  },
   more: {
     en: 'More links & settings',
     de: 'Weitere Links und Einstellungen',
