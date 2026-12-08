@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import { educationDegrees } from '@/lib/education-copy'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 
 const copy = {
@@ -57,9 +58,7 @@ const copy = {
   openTo: { en: 'Open to', de: 'Offen für', fr: 'Ouvert à', es: 'Abierto a', ar: 'متاح لـ' },
   roles: { en: 'AI/ML Roles - Research Collaborations', de: 'AI/ML-Rollen - Forschungskooperationen', fr: 'Rôles IA/ML - collaborations recherche', es: 'Roles IA/ML - colaboraciones de investigación', ar: 'أدوار الذكاء الاصطناعي - تعاونات بحثية' },
   currentWork: { en: 'Sihem — LLM side project (tech2b incubator)', de: 'Sihem — LLM-Nebenprojekt (tech2b-Inkubator)', fr: 'Sihem — projet LLM personnel (incubateur tech2b)', es: 'Sihem — proyecto LLM personal (incubadora tech2b)', ar: 'Sihem — مشروع LLM جانبي (حاضنة tech2b)' },
-  degree1: { en: 'M.Sc. in Artificial Intelligence', de: 'M.Sc. Artificial Intelligence', fr: 'M.Sc. en intelligence artificielle', es: 'M.Sc. en Inteligencia Artificial', ar: 'ماجستير في الذكاء الاصطناعي' },
   school1: { en: 'Johannes Kepler University Linz', de: 'Johannes Kepler Universität Linz', fr: 'Université Johannes Kepler de Linz', es: 'Universidad Johannes Kepler de Linz', ar: 'جامعة يوهانس كيبلر لينتس' },
-  degree2: { en: 'B.Sc. in Mechatronics Engineering', de: 'B.Sc. Mechatronik', fr: 'B.Sc. en génie mécatronique', es: 'B.Sc. en Ingeniería Mecatrónica', ar: 'بكالوريوس في هندسة الميكاترونكس' },
   school2: {
     en: 'Eastern Mediterranean University, Famagusta, Cyprus',
     de: 'Eastern Mediterranean University, Famagusta, Zypern',
@@ -137,8 +136,8 @@ export default function About() {
   const { t } = useI18n()
 
   const education = [
-    { degree: t(copy.degree1), school: t(copy.school1), date: t(copy.mastersDates), desc: t(copy.desc1) },
-    { degree: t(copy.degree2), school: t(copy.school2), date: t(copy.bachelorsDates), desc: t(copy.desc2) },
+    { degree: t(educationDegrees.masters), school: t(copy.school1), date: t(copy.mastersDates), desc: t(copy.desc1) },
+    { degree: t(educationDegrees.bachelors), school: t(copy.school2), date: t(copy.bachelorsDates), desc: t(copy.desc2) },
   ]
 
   const infoRows = [
