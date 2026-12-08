@@ -982,7 +982,15 @@ async function runInteractiveSmokeChecks(browser, origin, failures) {
           await page.evaluate(() => {
             window.__smokeSpaSentinel = 'alive'
           })
-          await page.locator('main.editorial-page a[href="/?view=full"]').click()
+          const conciseHero = page.locator('main.editorial-page header#hero')
+          const themeToggle = conciseHero.getByRole('button')
+          const initialTheme = await page.locator('html').getAttribute('data-theme')
+          const otherTheme = initialTheme === 'dark' ? 'light' : 'dark'
+          await themeToggle.click()
+          await page.locator(`html[data-theme="${otherTheme}"]`).waitFor()
+          await themeToggle.click()
+          await page.locator(`html[data-theme="${initialTheme}"]`).waitFor()
+          await conciseHero.locator('a[href="/?view=full"]').click()
           await page.locator('main.cd-full-portfolio #news').waitFor({ state: 'visible', timeout: 5_000 })
 
           // Browser Back right after switching to Full must restore the initial Concise homepage
