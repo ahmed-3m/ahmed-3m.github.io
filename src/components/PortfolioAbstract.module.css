@@ -51,6 +51,8 @@
 
 .appearanceControls {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -72,9 +74,10 @@
 }
 
 .heroControls .languageControl {
-  block-size: 2.75rem;
+  padding-block: 0.6875rem;
   background: var(--cd-bg);
   font-size: 1rem;
+  line-height: 1.25;
   text-align: start;
 }
 
