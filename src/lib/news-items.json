@@ -1,32 +1,5 @@
 [
   {
-    "id": "sakana-sail-robot-plan-simulation-search",
-    "date": "2026-09-28",
-    "category": "agentic",
-    "headline": {
-      "en": "Sakana AI uses simulation search to refine robot plans without retraining models",
-      "de": "Sakana AI verfeinert Roboterpläne durch Simulationssuche, ohne Modelle neu zu trainieren",
-      "fr": "Sakana AI affine les plans robotiques par recherche en simulation, sans réentraîner les modèles",
-      "es": "Sakana AI refina los planes de sus robots con búsqueda en simulación, sin reentrenar modelos",
-      "ar": "Sakana AI تحسّن خطط الروبوتات بالبحث في المحاكاة دون إعادة تدريب النماذج"
-    },
-    "source": "RuntimeWire",
-    "url": "https://runtimewire.com/article/sakana-ai-sail-robot-trajectory-search",
-    "take": {
-      "en": "SAIL spends inference-time compute searching candidate plans in simulation instead of retraining, and the honest part is the accounting: the jump from 25% to 73% success is scored against the simulator's ground truth, not the model's own confidence, over six tasks and six physical trials. Verify against an oracle rather than the model's self-report — that's the transferable idea, and also the reason to wait for more hardware evidence.",
-      "de": "SAIL steckt Inferenzzeit-Rechenleistung in die Suche nach Kandidatenplänen in der Simulation, statt neu zu trainieren — und der ehrliche Teil ist die Buchhaltung: der Sprung von 25 % auf 73 % Erfolg wird am Ground Truth des Simulators gemessen, nicht am Selbstvertrauen des Modells, über sechs Aufgaben und sechs physische Versuche. Gegen ein Orakel verifizieren statt gegen den Selbstbericht des Modells — das ist die übertragbare Idee, und auch der Grund, auf mehr Hardware-Evidenz zu warten.",
-      "fr": "SAIL investit du calcul à l'inférence dans la recherche de plans candidats en simulation au lieu de réentraîner, et ce qui est honnête, c'est la comptabilité : le passage de 25 % à 73 % de réussite est mesuré contre le ground truth du simulateur, pas contre la confiance du modèle, sur six tâches et six essais physiques. Vérifier contre un oracle plutôt que contre l'auto-évaluation du modèle — c'est l'idée transférable, et aussi la raison d'attendre plus de preuves sur le matériel.",
-      "es": "SAIL invierte cómputo de inferencia en buscar planes candidatos en simulación en lugar de reentrenar, y lo honesto es la contabilidad: el salto de 25 % a 73 % de éxito se puntúa contra el ground truth del simulador, no contra la confianza del modelo, sobre seis tareas y seis ensayos físicos. Verificar contra un oráculo y no contra el autoinforme del modelo — esa es la idea transferible, y también la razón para esperar más evidencia en hardware.",
-      "ar": "ينفق SAIL حوسبة وقت الاستدلال في البحث عن خطط مرشحة داخل المحاكاة بدلًا من إعادة التدريب، والجزء الأمين هنا هو المحاسبة: القفز من 25% إلى 73% في نسبة النجاح يقاس مقابل الحقيقة الأرضية للمحاكي لا مقابل ثقة النموذج بنفسه، وعبر ست مهام وست تجارب مادية. التحقق مقابل مرجع خارجي لا مقابل تقرير النموذج عن نفسه — هذه هي الفكرة القابلة للنقل، وهي أيضًا سبب انتظار مزيد من الأدلة على العتاد."
-    },
-    "tags": [
-      "robotics",
-      "simulation",
-      "verification",
-      "evaluation"
-    ]
-  },
-  {
     "id": "openai-gpt-6-1-astra-release-scrapped",
     "date": "2026-09-29",
     "category": "agentic",
@@ -50,86 +23,6 @@
       "openai",
       "safety",
       "alignment"
-    ]
-  },
-  {
-    "id": "google-ai-video-co-director-agentic-frameworks",
-    "date": "2026-09-28",
-    "category": "agentic",
-    "headline": {
-      "en": "Google Research Introduces an AI Video Co-Director: 4 Agentic Frameworks for Coherent, Minutes-Long Video Generation",
-      "de": "Google Research stellt einen KI-Video-Co-Director vor: 4 agentische Frameworks für kohärente Videos von mehreren Minuten",
-      "fr": "Google Research présente un co-réalisateur vidéo IA : 4 frameworks agentiques pour une génération vidéo cohérente de plusieurs minutes",
-      "es": "Google Research presenta un codirector de vídeo con IA: 4 frameworks agénticos para generar vídeos coherentes de varios minutos",
-      "ar": "Google Research تقدّم مخرجًا مساعدًا للفيديو بالذكاء الاصطناعي: 4 أطر عمل وكلية لتوليد فيديو متسق مدته دقائق"
-    },
-    "source": "MarkTechPost",
-    "url": "https://www.marktechpost.com/2026/09/27/google-research-introduces-an-ai-video-co-director-4-agentic-frameworks-for-coherent-minutes-long-video-generation/",
-    "take": {
-      "en": "Google treating minutes-long video as an orchestration and world-state-tracking problem rather than a bigger-backbone problem matches what I keep seeing in production: the generator is rarely the bottleneck, the harness around it is. The judge-scored bandit loop and the new continuity benchmarks are the boring evaluation scaffolding that finally makes this output reviewable.",
-      "de": "Dass Google mehrminütige Videos als Orchestrierungs- und World-State-Tracking-Problem behandelt statt als Frage eines größeren Backbones, entspricht dem, was ich im Production-Betrieb ständig sehe: Der Generator ist selten der Flaschenhals, sondern das Harness drumherum. Die Judge-bewertete Bandit-Schleife und die neuen Continuity-Benchmarks sind das langweilige Evaluations-Gerüst, das diese Outputs endlich prüfbar macht.",
-      "fr": "Google aborde les vidéos de plusieurs minutes comme un problème d'orchestration et de suivi de l'état du monde plutôt que de backbone plus grand, et c'est ce que je constate sans cesse en production : le générateur est rarement le goulot d'étranglement, c'est le harness autour de lui. La boucle bandit notée par un judge et les nouveaux benchmarks de continuité forment l'échafaudage d'évaluation ennuyeux qui rend enfin ces sorties auditables.",
-      "es": "Que Google trate el vídeo de varios minutos como un problema de orquestación y de seguimiento del estado del mundo, y no de un backbone más grande, coincide con lo que veo una y otra vez en producción: el generador rara vez es el cuello de botella, lo es el harness que lo rodea. El bucle bandit puntuado por un judge y los nuevos benchmarks de continuidad son el andamiaje de evaluación aburrido que por fin hace revisable este resultado.",
-      "ar": "تعامل Google مع الفيديو الذي يستغرق دقائق كمسألة تنسيق وتتبّع لحالة العالم وليس كمسألة عمود فقري أكبر يطابق ما أراه باستمرار في الإنتاج: المولِّد نادرًا ما يكون عنق الزجاجة، بل الإطار المحيط به. حلقة الـbandit المقوَّمة عبر judge ومعايير الاتساق الجديدة هي سقالة التقييم المملة التي تجعل هذه المخرجات قابلة للمراجعة أخيرًا."
-    },
-    "tags": [
-      "google",
-      "multi-agent",
-      "production",
-      "multimodal"
-    ]
-  },
-  {
-    "id": "perplexity-agent-api-reusable-agents",
-    "date": "2026-09-28",
-    "category": "agentic",
-    "headline": {
-      "en": "Agent API now supports reusable agents",
-      "de": "Die Agent API unterstützt jetzt wiederverwendbare Agents",
-      "fr": "L'Agent API prend désormais en charge des agents réutilisables",
-      "es": "La Agent API ahora admite agentes reutilizables",
-      "ar": "واجهة Agent API تدعم الآن وكلاء قابلين لإعادة الاستخدام"
-    },
-    "source": "Perplexity",
-    "url": "https://www.perplexity.ai/hub/blog/agent-api-now-supports-reusable-agents",
-    "take": {
-      "en": "Versioned Profiles and Skills are the unglamorous pull request agent platforms actually need — repeatable, shared config instead of prompt soup duplicated across every app. The adoption question is whether teams will hand a vendor-managed connector layer their credentials at all.",
-      "de": "Versionierte Profiles und Skills sind der unspektakuläre Pull Request, den Agent-Plattformen tatsächlich brauchen — wiederholbare, geteilte Konfiguration statt Prompt-Suppe, die in jeder App dupliziert wird. Die Adoptionsfrage ist, ob Teams ihre Credentials überhaupt einer vom Anbieter verwalteten Connector-Schicht übergeben.",
-      "fr": "Les Profiles versionnés et les Skills sont la pull request sans glamour dont les plateformes d'agents ont réellement besoin — une configuration partagée et répétable au lieu d'une soupe de prompts dupliquée dans chaque app. La vraie question d'adoption : les équipes accepteront-elles de confier leurs identifiants à une couche de connecteurs gérée par un fournisseur ?",
-      "es": "Los Profiles versionados y los Skills son el pull request sin glamour que las plataformas de agentes necesitan de verdad: configuración compartida y repetible en vez de una sopa de prompts duplicada en cada app. La cuestión de adopción es si los equipos entregarán sus credenciales a una capa de conectores gestionada por el proveedor.",
-      "ar": "الـProfiles المُصدَرة كإصدارات والـSkills هي طلب الدمج غير البراق الذي تحتاجه منصات الوكلاء فعلًا — إعدادات مشتركة قابلة للتكرار بدلًا من حساء برومبتات مكرر في كل تطبيق. سؤال التبني الحقيقي: هل سيسلّم الفرق بيانات اعتمادهم أصلًا لطبقة موصلات يديرها المزوّد؟"
-    },
-    "tags": [
-      "coding-agents",
-      "tool-use",
-      "orchestration"
-    ]
-  },
-  {
-    "id": "aws-trainium-real-time-video-nki-kernels",
-    "date": "2026-09-28",
-    "category": "ai",
-    "headline": {
-      "en": "AWS Trainium Runs Real-Time AI Video Generation Without NVIDIA: NKI Kernel Playbook Published",
-      "de": "AWS Trainium ermöglicht KI-Videogenerierung in Echtzeit ohne NVIDIA: NKI-Kernel-Playbook veröffentlicht",
-      "fr": "AWS Trainium exécute la génération vidéo par IA en temps réel sans NVIDIA : le guide des noyaux NKI est publié",
-      "es": "AWS Trainium ejecuta generación de vídeo con IA en tiempo real sin NVIDIA: se publica la guía de kernels NKI",
-      "ar": "AWS Trainium يشغّل توليد الفيديو بالذكاء الاصطناعي في الوقت الفعلي دون NVIDIA: نشر دليل أنوية NKI"
-    },
-    "source": "TechTimes",
-    "url": "https://www.techtimes.com/articles/328113/20260928/aws-trainium-runs-real-time-ai-video-generation-without-nvidia-nki-kernel-playbook-published.htm",
-    "take": {
-      "en": "A 2,778× speedup on a single bottleneck kernel is a reminder that inference economics get won by targeted engineering, not just by newer chips. Real-time autoregressive diffusion on Trainium without a CUDA rewrite is a real data point for anyone budgeting production video workloads.",
-      "de": "Eine 2.778-fache Beschleunigung eines einzelnen Bottleneck-Kernels zeigt: Inference-Ökonomie wird durch gezieltes Engineering gewonnen, nicht nur durch neuere Chips. Autoregressive Diffusion in Echtzeit auf Trainium ohne CUDA-Rewrite ist ein echter Datenpunkt für alle, die Production-Video-Workloads kalkulieren.",
-      "fr": "Une accélération de 2 778× sur un seul noyau goulot d'étranglement rappelle que l'économie de l'inférence se gagne par une ingénierie ciblée, pas seulement par des puces plus récentes. La diffusion autorégressive en temps réel sur Trainium sans réécriture CUDA est un vrai point de données pour quiconque budgète des charges vidéo en production.",
-      "es": "Una aceleración de 2,778× en un solo kernel cuello de botella recuerda que la economía de la inferencia se gana con ingeniería dirigida, no solo con chips más nuevos. La difusión autorregresiva en tiempo real sobre Trainium sin reescritura de CUDA es un dato real para quien presupuesta cargas de vídeo en producción.",
-      "ar": "تسريع بمقدار 2,778× في نواة عنق زجاجة واحدة يذكّر بأن اقتصاديات الاستدلال تُكسب بالهندسة الموجّهة، لا بالرقائق الأحدث فحسب. تشغيل الانتشار الانحداري الذاتي في الوقت الفعلي على Trainium دون إعادة كتابة CUDA نقطة بيانات حقيقية لأي شخص يضع ميزانية لأحمال عمل الفيديو الإنتاجية."
-    },
-    "tags": [
-      "aws",
-      "inference",
-      "diffusion",
-      "production"
     ]
   },
   {
@@ -5241,6 +5134,113 @@
       "evaluation",
       "reliability",
       "robotics"
+    ]
+  },
+  {
+    "id": "google-gemini-agent-minis-global-rollout",
+    "date": "2026-12-09",
+    "category": "agentic",
+    "headline": {
+      "en": "Google looks to close AI agent gap with Gemini ‘minis’ virtual co-workers",
+      "de": "Google will die KI-Agentenlücke mit virtuellen Kollegen aus Gemini „minis“ schließen",
+      "fr": "Google veut combler son retard sur les agents IA avec ses collègues virtuels Gemini « minis »",
+      "es": "Google busca cerrar la brecha en agentes de IA con sus compañeros virtuales Gemini ‘minis’",
+      "ar": "Google تسعى لسد الفجوة في وكلاء الذكاء الاصطناعي عبر زملاء افتراضيين من Gemini باسم «minis»"
+    },
+    "source": "CNBC",
+    "url": "https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html",
+    "take": {
+      "en": "Giving a team mini its own verified identity with zero default access is the right primitive: it turns ‘what may the agent see’ into a directory question instead of a prompt. What nobody has published is an independent number for end-to-end reliability on multi-hour, cross-application work, so I’d pilot this where a wrong action is cheap to undo.",
+      "de": "Einem Team-Mini eine eigene verifizierte Identität ohne Standardzugriff zu geben ist das richtige Grundprimitiv: Es macht aus „Was darf der Agent sehen“ eine Verzeichnisfrage statt eine Prompt-Frage. Was bisher niemand veröffentlicht hat, ist eine unabhängige Zahl für die Ende-zu-Ende-Zuverlässigkeit bei stundenlangen, anwendungsübergreifenden Aufgaben — ich würde das daher dort pilotieren, wo eine falsche Aktion günstig rückgängig zu machen ist.",
+      "fr": "Donner à un mini d’équipe sa propre identité vérifiée et un accès nul par défaut, c’est la bonne primitive : cela transforme « que l’agent peut-il voir » en une question d’annuaire plutôt que de prompt. Ce que personne n’a encore publié, c’est un chiffre indépendant sur la fiabilité de bout en bout des tâches de plusieurs heures à travers plusieurs applications ; je piloterais donc cela là où une action erronée est peu coûteuse à annuler.",
+      "es": "Dar a un mini de equipo su propia identidad verificada y acceso cero por defecto es la primitiva correcta: convierte «qué puede ver el agente» en una cuestión de directorio y no de prompt. Lo que nadie ha publicado todavía es una cifra independiente de fiabilidad de extremo a extremo en tareas de varias horas y varias aplicaciones, así que lo probaría primero en flujos donde deshacer una acción errónea sea barato.",
+      "ar": "منح الـ mini الجماعي هوية موثّقة خاصة به وصلاحية وصول صفريّة افتراضياً هو الأساس الصحيح: فهو يحوّل «ما يُسمح للوكيل رؤيته» إلى سؤال في دليل الهويات بدلاً من سؤال في الـ prompt. وما لم ينشره أحد حتى الآن هو رقم مستقل عن الموثوقية من طرف إلى طرف في مهام تمتد ساعات وتعبر عدة تطبيقات، لذا سأبدأ بتجربته في عمليات يكون التراجع فيها عن إجراء خاطئ رخيصاً."
+    },
+    "tags": [
+      "enterprise-agents",
+      "governance",
+      "orchestration",
+      "tool-use"
+    ]
+  },
+  {
+    "id": "claude-cowork-cyera-guest-to-host-escape",
+    "date": "2026-12-09",
+    "category": "agentic",
+    "headline": {
+      "en": "Linux Bug Enables Sandbox Escape in Claude Cowork",
+      "de": "Linux-Fehler ermöglicht Sandbox-Ausbruch in Claude Cowork",
+      "fr": "Un défaut Linux permet une évasion de la sandbox dans Claude Cowork",
+      "es": "Un fallo de Linux permite escapar de la sandbox en Claude Cowork",
+      "ar": "ثغرة في Linux تتيح الهروب من بيئة العزل في Claude Cowork"
+    },
+    "source": "Dark Reading",
+    "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+    "take": {
+      "en": "The guest VM held; what failed was the trust the agent places in its own model channel — once the sandbox proxy’s CA signing key is readable, an attacker can forge the model’s responses and every later approval prompt is decoration. I’d put that key and the permissive MCP tool configs inside the agent’s threat model, not in the deployment notes.",
+      "de": "Die Guest-VM hielt; was versagte, war das Vertrauen des Agenten in seinen eigenen Modellkanal — sobald der Signaturschlüssel der CA des Sandbox-Proxys lesbar ist, kann ein Angreifer die Antworten des Modells fälschen, und jede spätere Freigabeaufforderung ist nur noch Dekoration. Ich würde diesen Schlüssel und die freizügigen Konfigurationen der MCP-Tools in das Bedrohungsmodell des Agenten aufnehmen, nicht in die Bereitstellungshinweise.",
+      "fr": "La VM invitée a tenu ; ce qui a lâché, c’est la confiance que l’agent accorde à son propre canal modèle — dès que la clé de signature de l’AC du proxy de la sandbox est lisible, un attaquant peut falsifier les réponses du modèle et chaque invite d’approbation ultérieure n’est plus que décor. Je mettrais cette clé et les configurations permissives des outils MCP dans le modèle de menace de l’agent, pas dans les notes de déploiement.",
+      "es": "La VM invitada aguantó; lo que falló fue la confianza que el agente deposita en su propio canal de modelo: en cuanto la clave de firma de la CA del proxy de la sandbox es legible, un atacante puede falsificar las respuestas del modelo y cualquier aviso de aprobación posterior es pura decoración. Yo metería esa clave y las configuraciones permisivas de las herramientas MCP en el modelo de amenazas del agente, y no en las notas de despliegue.",
+      "ar": "صمدت آلة الضيف الافتراضية، لكن ما فشل هو الثقة التي يضعها الوكيل في قناة النموذج الخاصة به: فبمجرد أن يصبح مفتاح توقيع جهة إصدار الشهادة الخاصة بوكيل بيئة العزل قابلاً للقراءة، يستطيع المهاجم تزوير استجابات النموذج، ويصبح كل طلب موافقة لاحق مجرد ديكور. سأُدرج هذا المفتاح والإعدادات المتساهلة لأدوات MCP ضمن نموذج التهديد الخاص بالوكيل، لا في ملاحظات النشر."
+    },
+    "tags": [
+      "agent-security",
+      "sandboxing",
+      "mcp",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "specbench-coding-agents-spec-driven-repos",
+    "date": "2026-12-08",
+    "category": "agentic",
+    "headline": {
+      "en": "SpecBench: Evaluating Coding Agents on Specification-Driven Repository Generation",
+      "de": "SpecBench: Evaluierung von Coding-Agenten bei der spezifikationsgetriebenen Repository-Erzeugung",
+      "fr": "SpecBench : évaluer les agents de codage sur la génération de dépôts pilotée par les spécifications",
+      "es": "SpecBench: evaluar agentes de programación en la generación de repositorios guiada por especificaciones",
+      "ar": "SpecBench: تقييم وكلاء البرمجة في توليد المستودعات الموجَّه بالموصفات"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.13254",
+    "take": {
+      "en": "73.2% of capabilities but 8.7% of problems is the gap I keep hitting: per-requirement pass rates flatter a submission, and only the whole repository working counts. The uncomfortable detail is that agents write their own tests from the same misreading of the spec as the implementation, so a green suite is not acceptance evidence.",
+      "de": "73.2% der Fähigkeiten, aber 8.7% der Probleme — genau diese Lücke sehe ich immer wieder: Bestehensquoten je Anforderung schreiben eine Einreichung schöner, als sie ist, und zählt tut nur, dass das ganze Repository funktioniert. Das unangenehme Detail: Agenten schreiben ihre eigenen Tests aus derselben Fehllesung der Spezifikation wie die Implementierung, eine grüne Testsuite ist also kein Abnahmenachweis.",
+      "fr": "73.2% des capacités, mais 8.7% des problèmes : c’est l’écart que je rencontre en pratique — les taux de réussite par exigence embellissent une soumission, et seul un dépôt entier qui fonctionne compte. Le détail gênant, c’est que les agents écrivent leurs propres tests à partir de la même mauvaise lecture du cahier des charges que l’implémentation, donc une suite de tests verte n’est pas une preuve d’acceptation.",
+      "es": "73.2% de las capacidades, pero 8.7% de los problemas: esa es la brecha que encuentro una y otra vez — las tasas de acierto por requisito favorecen a una entrega, y lo único que cuenta es que el repositorio entero funcione. El detalle incómodo es que los agentes escriben sus propias pruebas a partir de la misma lectura errónea de la especificación que la implementación, así que una suite en verde no es evidencia de aceptación.",
+      "ar": "73.2% من القدرات مقابل 8.7% من المشكلات — هذه الفجوة التي أصطدم بها مراراً: نسب النجاح لكل متطلَّب تُجمّل التسليم، ولا يهم إلا أن يعمل المستودع بأكمله. والتفصيل المُربك أن الوكلاء يكتبون اختباراتهم من القراءة الخاطئة نفسها للمواصفات التي بُنيت عليها التنفيذات، فاجتياز مجموعة الاختبارات ليس دليلاً على القبول."
+    },
+    "tags": [
+      "coding-agents",
+      "evaluation",
+      "benchmarks",
+      "verification"
+    ]
+  },
+  {
+    "id": "long-horizon-agents-hold-state-not-check-it",
+    "date": "2026-12-07",
+    "category": "agentic",
+    "headline": {
+      "en": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+      "de": "Sich Erinnern heißt nicht, recht haben: Langlauf-Agenten halten Zustand vor, prüfen ihn aber nicht",
+      "fr": "Se souvenir n’est pas avoir raison : les agents à long horizon conservent l’état mais ne le vérifient pas",
+      "es": "Recordar no es tener razón: los agentes de horizonte largo conservan el estado pero no lo comprueban",
+      "ar": "التذكُّر ليس صواباً: وكلاء الآفاق الطويلة يحتفظون بالحالة لكنهم لا يتحققون منها"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.11030",
+    "take": {
+      "en": "This matches what I see on long agent runs: the harness is good at holding state and useless at checking it, and compaction fixed the missed actions (42.4% to 75.9% strict accuracy) while leaving the wrong-value failures alone. The silent-edit result is the one I’d remember — agents carried a tampered record into 23 of 30 next actions, so reconcile held state against its source at use time instead of trusting the file.",
+      "de": "Das entspricht dem, was ich bei langen Agentenläufen sehe: Der Harness kann Zustand gut halten und prüft ihn praktisch gar nicht; Kompression behob die verpassten Aktionen (42.4% auf 75.9% strikte Genauigkeit), ließ die Fehler durch falsche Werte aber unberührt. Das Ergebnis mit dem still editierten Datensatz ist das, woran ich mich erinnern würde — Agenten schleppten einen manipulierten Datensatz in 23 von 30 nächsten Aktionen mit, also den gehaltenen Zustand bei der Verwendung gegen seine Quelle abgleichen statt der Datei zu vertrauen.",
+      "fr": "C’est exactement ce que j’observe sur les longues exécutions d’agents : le harness est bon pour conserver l’état et inutile pour le vérifier, et la compression a corrigé les actions oubliées (42.4% à 75.9% de précision stricte) sans toucher aux échecs par mauvaises valeurs. Le résultat de l’édition silencieuse est celui à retenir — les agents ont reporté un enregistrement falsifié dans 23 des 30 actions suivantes, donc réconciliez l’état conservé avec sa source au moment de l’usage au lieu de faire confiance au fichier.",
+      "es": "Es justo lo que veo en ejecuciones largas de agentes: el harness sirve para conservar estado y no para comprobarlo, y la compactación corrigió las acciones omitidas (42.4% a 75.9% de precisión estricta) sin tocar los fallos por valores erróneos. El resultado de la edición silenciosa es el que yo recordaría — los agentes arrastraron un registro manipulado en 23 de las 30 acciones siguientes, así que concilia el estado guardado con su fuente en el momento de usarlo en lugar de confiar en el archivo.",
+      "ar": "هذا ما أراه تماماً في تشغيلات الوكلاء الطويلة: الـ harness جيد في الاحتفاظ بالحالة وعديم الجدوى في التحقق منها، وقد أصلح ضغط السياق الإجراءات الفائتة (من 42.4% إلى 75.9% دقة صارمة) دون أن يمسّ الإخفاقات الناتجة عن قيم خاطئة. نتيجة التعديل الصامت هي التي سأتذكرها — حمل الوكلاء سجلاً مُلاعباً به في 23 من أصل 30 إجراءً تالياً، فطابِق الحالة المحفوظة مع مصدرها عند استخدامها بدلاً من الوثوق بالملف."
+    },
+    "tags": [
+      "memory",
+      "agent-harness",
+      "reliability"
     ]
   }
 ]
