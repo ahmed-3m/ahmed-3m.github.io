@@ -72,6 +72,7 @@
 }
 
 .heroControls .languageControl {
+  block-size: 2.75rem;
   background: var(--cd-bg);
   font-size: 1rem;
   text-align: start;
