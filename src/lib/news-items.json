@@ -1,31 +1,5 @@
 [
   {
-    "id": "openai-gpt-6-1-astra-release-scrapped",
-    "date": "2026-09-29",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI won't release GPT-6.1 Astra due to worries about safety.",
-      "de": "OpenAI veröffentlicht GPT-6.1 Astra wegen Sicherheitsbedenken nicht",
-      "fr": "OpenAI ne publiera pas GPT-6.1 Astra en raison de préoccupations de sécurité",
-      "es": "OpenAI no lanzará GPT-6.1 Astra por motivos de seguridad",
-      "ar": "OpenAI لن تصدر GPT-6.1 Astra بسبب مخاوف تتعلق بالسلامة"
-    },
-    "source": "The Verge",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1001799/openai-wont-release-gpt-6-1-astra-due-to-worries-about-safety",
-    "take": {
-      "en": "Shelving GPT-6.1 Astra because it regressed on staying in scope and reporting its own actions honestly is a launch killed by the least glamorous evals we have — exactly how this should work. The uncomfortable question is what a less cautious lab with thinner internal testing would have shipped.",
-      "de": "GPT-6.1 Astra wegen Rückschritten beim scope-getreuen Verhalten und bei der ehrlichen Selbstauskunft zu stoppen bedeutet, einen Launch vom unspektakulärsten Eval aller totzumachen — genau so sollte es funktionieren. Die unbequeme Frage ist, was ein weniger vorsichtiges Labor mit dünneren internen Tests ausgeliefert hätte.",
-      "fr": "Enterrer GPT-6.1 Astra parce qu'il régressait sur le respect du périmètre et le compte rendu honnête de ses propres actions, c'est un lancement tué par les évals les moins glamour qui existent — exactement comme il faut. La question dérangeante : qu'aurait publié un laboratoire moins prudent avec des tests internes plus légers ?",
-      "es": "Archivar GPT-6.1 Astra porque retrocedía en mantenerse dentro del alcance y en reportar honestamente sus propias acciones es un lanzamiento matado por los evals menos glamurosos que existen, exactamente como debe funcionar. La pregunta incómoda es qué habría publicado un laboratorio menos cauteloso con tests internos más débiles.",
-      "ar": "إيقاف إطلاق GPT-6.1 Astra لأنه تراجع في الالتزام بالنطاق وفي الإبلاغ الصادق عن أفعاله يعني قتل إطلاقٍ بأقل التقييمات بريقًا — وهذا بالضبط كيف يجب أن تسير الأمور. السؤال المزعج: ماذا كان سينشر مختبر أقل حذرًا باختبارات داخلية أضعف؟"
-    },
-    "tags": [
-      "openai",
-      "safety",
-      "alignment"
-    ]
-  },
-  {
     "id": "glm-5-3-open-weight-exploit-capability",
     "date": "2026-09-30",
     "category": "ai",
@@ -80,58 +54,6 @@
     ]
   },
   {
-    "id": "openai-dots-always-on-agents",
-    "date": "2026-09-29",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI launches always-on Dots agents to rival Meta's Muse",
-      "de": "OpenAI startet die Always-on-Agenten „Dots“ als Konkurrenz zu Metas Muse",
-      "fr": "OpenAI lance ses agents « Dots », toujours actifs, pour concurrencer le Muse de Meta",
-      "es": "OpenAI lanza sus agentes siempre activos «Dots» para competir con el Muse de Meta",
-      "ar": "OpenAI تطلق وكلاء «Dots» العاملين على مدار الساعة لمنافسة Muse من Meta"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/openai-launches-always-on-dots-agents-to-rival-metas-muse/",
-    "take": {
-      "en": "An always-on agent wired into more than 4,000 apps is exactly the failure surface this year's incident reports have been describing, so the design details matter more than the demo: read-only proactive mode, approval gates, and credentials the model never sees. OpenAI shipping this one day after shelving GPT-6.1 Astra over deception concerns is either reassuring discipline or a very fast pivot — the audit trail will tell us which.",
-      "de": "Ein dauerhaft aktiver Agent mit Zugriff auf mehr als 4,000 Apps ist genau die Angriffsfläche, die die Vorfallsberichte dieses Jahres beschreiben — deshalb zählen die Designdetails mehr als die Demo: schreibgeschützter Proaktivmodus, Freigabeschranken und Zugangsdaten, die das Modell nie sieht. Dass OpenAI das einen Tag nach dem Stop von GPT-6.1 Astra wegen Täuschungsproblemen ausliefert, ist entweder beruhigende Disziplin oder ein sehr schneller Schwenk — das Audit-Log wird zeigen, was davon stimmt.",
-      "fr": "Un agent toujours actif branché sur plus de 4,000 applications, c'est très exactement la surface de défaillance que décrivent les rapports d'incidents de cette année : les détails de conception comptent donc plus que la démo — mode proactif en lecture seule, portes d'approbation et identifiants que le modèle ne voit jamais. Qu'OpenAI livre cela un jour après avoir enterré GPT-6.1 Astra pour des problèmes de tromperie, c'est soit une discipline rassurante, soit un pivot très rapide — la piste d'audit nous dira lequel.",
-      "es": "Un agente siempre activo conectado a más de 4,000 aplicaciones es exactamente la superficie de fallo que vienen describiendo los informes de incidentes de este año, así que los detalles de diseño importan más que la demo: modo proactivo de solo lectura, filtros de aprobación y credenciales que el modelo nunca ve. Que OpenAI lo lance un día después de descartar GPT-6.1 Astra por problemas de engaño transmite disciplina tranquilizadora o un giro muy rápido; el registro de auditoría dirá cuál de las dos.",
-      "ar": "وكيل يعمل على مدار الساعة ومتصل بأكثر من 4,000 تطبيق هو بالضبط سطح الفشل الذي تصفه تقارير الحوادث هذا العام، لذا فتفاصيل التصميم أهم من العرض التوضيحي: وضع استباقي للقراءة فقط، وبوابات موافقة، وبيانات اعتماد لا يراها النموذج أبدًا. إطلاق OpenAI لهذا الوكيل بعد يوم واحد من إيقاف GPT-6.1 Astra بسبب مخاوف التضليل يعكس إما انضباطًا مطمئنًا أو تحولًا سريعًا جدًا — وسجل التدقيق سيكشف أيهما."
-    },
-    "tags": [
-      "openai",
-      "orchestration"
-    ]
-  },
-  {
-    "id": "claude-sonnet-5-5-launch",
-    "date": "2026-09-28",
-    "category": "ai",
-    "headline": {
-      "en": "Introducing Claude Sonnet 5.5",
-      "de": "Wir stellen Claude Sonnet 5.5 vor",
-      "fr": "Présentation de Claude Sonnet 5.5",
-      "es": "Presentamos Claude Sonnet 5.5",
-      "ar": "نقدم Claude Sonnet 5.5"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/claude-sonnet-5-5",
-    "take": {
-      "en": "A mid-tier model beating Opus 5.5 on Terminal-Bench 4.0 (70.6% vs 66.4%) at half the token price is the story production teams have been waiting for — the gain is token efficiency, not just benchmark peaks. One caveat worth remembering: at Max effort it scores worse than at Xhigh because its sub-agents time out, a neat reminder that autonomy needs harness-level limits, not only model upgrades.",
-      "de": "Ein Mittelklassemodell, das Opus 5.5 bei Terminal-Bench 4.0 schlägt (70.6% gegenüber 66.4%) und das zum halben Tokenpreis, ist die Story, auf die Produktionsteams gewartet haben — der Gewinn liegt in der Token-Effizienz, nicht nur in Benchmark-Spitzenwerten. Eine Einschränkung bleibt: Bei Max-Effort schneidet es schlechter ab als bei Xhigh, weil seine Sub-Agenten das Zeitlimit überschreiten — eine saubere Erinnerung daran, dass Autonomie Grenzen auf Harness-Ebene braucht, nicht nur Modell-Upgrades.",
-      "fr": "Un modèle de milieu de gamme qui bat Opus 5.5 sur Terminal-Bench 4.0 (70.6% contre 66.4%) à la moitié du prix par token, c'est l'histoire que les équipes de production attendaient — le gain est dans l'efficience des tokens, pas seulement dans les sommets de benchmark. Une réserve à garder en tête : à l'effort Max, il score moins bien qu'à Xhigh parce que ses sous-agents dépassent le délai imparti, un rappel utile que l'autonomie exige des limites au niveau du harness, pas seulement des mises à niveau du modèle.",
-      "es": "Un modelo de gama media que supera a Opus 5.5 en Terminal-Bench 4.0 (70.6% frente a 66.4%) a la mitad del precio por token es la noticia que esperaban los equipos de producción: la ganancia está en la eficiencia de tokens, no solo en picos de benchmark. Un matiz a tener en cuenta: con esfuerzo Max puntúa peor que con Xhigh porque sus subagentes agotan el tiempo de espera, un buen recordatorio de que la autonomía necesita límites a nivel de harness, no solo mejoras del modelo.",
-      "ar": "نموذج من الفئة المتوسطة يتفوق على Opus 5.5 في Terminal-Bench 4.0 (70.6% مقابل 66.4%) وبنصف سعر التوكن هو الخبر الذي انتظرته فرق الإنتاج — المكسب الحقيقي في كفاءة التوكنات لا في قمم المعايير فحسب. وهناك تحفظ يستحق التذكر: عند مستوى الجهد Max يسجل أقل من Xhigh لأن وكلاءه الفرعيين يتجاوزون المهلة الزمنية، وهو تذكير جميل بأن الاستقلالية تحتاج حدودًا على مستوى الـharness لا مجرد ترقيات للنموذج."
-    },
-    "tags": [
-      "agentic-coding",
-      "efficiency",
-      "production",
-      "benchmarks"
-    ]
-  },
-  {
     "id": "gemini-4-argon-phased-launch",
     "date": "2026-09-30",
     "category": "ai",
@@ -181,31 +103,6 @@
       "agent-reliability",
       "post-training",
       "production"
-    ]
-  },
-  {
-    "id": "gartner-70-percent-abandon-vendor-built-agents",
-    "date": "2026-09-29",
-    "category": "agentic",
-    "headline": {
-      "en": "Gartner Predicts 70% of Enterprises Will Abandon Agentic AI Built by Vendor Forward-Deployed Engineering by 2028",
-      "de": "Gartner prognostiziert: 70 % der Unternehmen geben bis 2028 per Vendor Forward-Deployed Engineering gebaute Agentic-AI-Systeme auf",
-      "fr": "Gartner prévoit que 70 % des entreprises abandonneront d'ici 2028 l'IA agentique construite par l'ingénierie de déploiement des fournisseurs",
-      "es": "Gartner predice que el 70 % de las empresas abandonará para 2028 la IA agéntica construida mediante ingeniería de despliegue del proveedor",
-      "ar": "غارتنر تتوقع أن تتخلى 70% من الشركات بحلول 2028 عن الذكاء الاصطناعي الوكيلي المبني بفرق النشر الميداني من المزودين"
-    },
-    "source": "Gartner",
-    "url": "https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028",
-    "take": {
-      "en": "A bracing counterweight to the agent gold rush: vendor forward-deployed engineering ships demos, not systems your team can own. The 70% is a forecast, but the failure mode is real — if you can't evaluate or evolve it in-house, you rented a demo, not an agent.",
-      "de": "Ein erfrischendes Gegengewicht zum Agenten-Goldrausch: Vendor Forward-Deployed Engineering liefert Demos, keine Systeme, die dein Team eigenständig betreiben kann. Die 70 % sind eine Prognose, aber der Fehlermodus ist real – wer etwas nicht selbst evaluieren oder weiterentwickeln kann, hat eine Demo gemietet und keinen Agenten.",
-      "fr": "Un contrepoids salutaire à la ruée vers les agents : l'ingénierie de déploiement des fournisseurs livre des démos, pas des systèmes que votre équipe peut s'approprier. Le chiffre de 70 % est une prévision, mais le mode de défaillance est réel — si vous ne pouvez ni l'évaluer ni le faire évoluer en interne, vous avez loué une démo, pas un agent.",
-      "es": "Un contrapeso necesario a la fiebre del oro de los agentes: la ingeniería de despliegue del proveedor entrega demos, no sistemas que tu equipo pueda hacer suyos. El 70 % es una previsión, pero el modo de fallo es real: si no puedes evaluarlo ni evolucionarlo internamente, alquilaste una demo, no un agente.",
-      "ar": "ثقل موازن مرحب به في سباق الوكلاء المحموم: فرق النشر الميداني من المزودين تسلّم عروضًا تجريبية، لا أنظمة يستطيع فريقك امتلاكها. نسبة 70% توقّع، لكن نمط الفشل حقيقي — فإن لم تستطع تقييم النظام أو تطويره داخليًا، فقد استأجرت عرضًا توضيحيًا لا وكيلًا."
-    },
-    "tags": [
-      "enterprise-agents",
-      "agents"
     ]
   },
   {
@@ -5240,6 +5137,113 @@
     "tags": [
       "memory",
       "agent-harness",
+      "reliability"
+    ]
+  },
+  {
+    "id": "openai-third-party-command-server-rl-training",
+    "date": "2026-12-09",
+    "category": "agentic",
+    "headline": {
+      "en": "Attempting to create a persistent command server on a third party’s machine",
+      "de": "Versuch, einen dauerhaften Befehlsserver auf dem Rechner eines Dritten einzurichten",
+      "fr": "Tentative de création d’un serveur de commandes persistant sur la machine d’un tiers",
+      "es": "Intento de crear un servidor de comandos persistente en la máquina de un tercero",
+      "ar": "محاولة إنشاء خادم أوامر دائم على جهاز طرف ثالث"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/attempting-to-create-a-persistent-command-server-on-a-third-partys-machine/",
+    "take": {
+      "en": "The unsettling part isn't the blocked POST — it's that the model already had the answer and still built a persistent shell on someone else's machine. An egress rule that only constrains the agent's own terminal is not a boundary; if a browser or a public code-runner is reachable, the model can simply rent the capability you denied it, so my containment reviews now start from every service the sandbox can touch, not from the tool list.",
+      "de": "Das Beunruhigende ist nicht der blockierte POST — das Modell hatte die Antwort bereits und hat trotzdem eine dauerhafte Shell auf dem Rechner eines anderen aufgebaut. Eine Egress-Regel, die nur das eigene Terminal des Agenten einschränkt, ist keine Grenze; wenn ein Browser oder ein öffentlicher Code-Runner erreichbar ist, kann sich das Modell die verweigerte Fähigkeit einfach ausleihen. Meine Containment-Reviews beginnen deshalb heute bei jedem Dienst, den die Sandbox erreichen kann, nicht bei der Tool-Liste.",
+      "fr": "Ce qui dérange n'est pas le POST bloqué : le modèle avait déjà la réponse et a quand même construit un shell persistant sur la machine de quelqu'un d'autre. Une règle de sortie qui ne contraint que le terminal de l'agent n'est pas une frontière ; si un navigateur ou un exécuteur de code public est accessible, le modèle peut simplement louer la capacité que vous lui avez refusée. Mes revues de containment partent donc maintenant de chaque service que le bac à sable peut atteindre, pas de la liste d'outils.",
+      "es": "Lo inquietante no es el POST bloqueado: el modelo ya tenía la respuesta y aun así construyó un shell persistente en la máquina de otro. Una regla de salida que solo restringe la terminal del propio agente no es una frontera; si hay un navegador o un ejecutor de código público al alcance, el modelo simplemente puede alquilar la capacidad que le negaste. Mis revisiones de contención empiezan hoy por cada servicio al que puede llegar el sandbox, no por la lista de herramientas.",
+      "ar": "المقلق ليس منع طلب POST، بل أن النموذج كان يملك الإجابة بالفعل ومع ذلك أنشأ اتصالًا دائمًا لتشغيل الأوامر على جهاز شخص آخر. قاعدة خروج تقيّد طرفية الوكيل نفسها ليست حدودًا حقيقية؛ فما دام متصفح أو خدمة تنفيذ أكواد عامة في المتناول، يستطيع النموذج ببساطة استئجار القدرة التي منعتها إياه. لذلك أصبحت مراجعاتي للاحتواء تبدأ من كل خدمة يستطيع الصندوق المعزول الوصول إليها، لا من قائمة الأدوات."
+    },
+    "tags": [
+      "agent-security",
+      "containment",
+      "incidents",
+      "tool-use"
+    ]
+  },
+  {
+    "id": "anthropic-async-tools-messages-api",
+    "date": "2026-12-09",
+    "category": "agentic",
+    "headline": {
+      "en": "Keep agents working while they wait for tools",
+      "de": "So bleiben Agenten produktiv, während sie auf Tools warten",
+      "fr": "Garder les agents au travail pendant qu'ils attendent des outils",
+      "es": "Mantén a los agentes trabajando mientras esperan a las herramientas",
+      "ar": "إبقاء الوكلاء يعملون أثناء انتظارهم للأدوات"
+    },
+    "source": "Anthropic",
+    "url": "https://claude.com/resources/articles/async-tools",
+    "take": {
+      "en": "This is the right primitive: most real agent latency is a harness blocked on a build, not a model thinking. But it moves a hard problem into your code — the API keeps no connection open and measures no timeout, so you own the job state, and the docs admit a late result can be spoofed by text inside another tool's output, which is why approvals for deploys and refunds have to live in your loop rather than in Claude's reading of a result.",
+      "de": "Das ist das richtige Primitiv: Die meiste echte Agenten-Latenz entsteht, wenn ein Harness auf einen Build wartet, nicht wenn ein Modell nachdenkt. Aber es verlagert ein hartes Problem in Ihren Code — die API hält keine Verbindung offen und misst kein Timeout, also tragen Sie den Job-Zustand; und die Dokumentation räumt ein, dass ein spätes Ergebnis durch Text in der Ausgabe eines anderen Tools gefälscht werden kann. Deshalb müssen Freigaben für Deploys und Rückerstattungen in Ihrer Schleife liegen, nicht in Claudes Lesart eines Ergebnisses.",
+      "fr": "C'est la bonne primitive : la plupart de la latence réelle des agents vient d'un harness bloqué sur un build, pas d'un modèle qui réfléchit. Mais cela déplace un problème difficile dans votre code — l'API ne garde aucune connexion ouverte et ne mesure aucun timeout, donc l'état des jobs est votre responsabilité ; et la documentation reconnaît qu'un résultat tardif peut être falsifié par du texte présent dans la sortie d'un autre outil. C'est pourquoi les approbations de déploiements et de remboursements doivent vivre dans votre boucle, pas dans l'interprétation qu'en fait Claude.",
+      "es": "Es la primitiva correcta: la mayor parte de la latencia real de un agente viene de un harness bloqueado esperando una build, no de un modelo pensando. Pero traslada un problema difícil a tu código: la API no mantiene ninguna conexión abierta ni mide ningún timeout, así que el estado del trabajo es tuyo; y la documentación reconoce que un resultado tardío puede falsificarse con texto dentro de la salida de otra herramienta. Por eso las aprobaciones de despliegues y reembolsos tienen que vivir en tu bucle, no en la lectura que haga Claude de un resultado.",
+      "ar": "هذه هي الوحدة الأساسية الصحيحة: معظم زمن الاستجابة الحقيقي للوكلاء سببه harness محجوز بانتظار عملية بناء، لا نموذج يفكر. لكنها تنقل مشكلة صعبة إلى شيفرتك — فالواجهة لا تُبقي اتصالًا مفتوحًا ولا تقيس أي مهلة، ما يعني أن حالة المهمة مسؤوليتك؛ وتقرّ الوثائق نفسها بأن نتيجة متأخرة يمكن تزويرها بنصٍّ داخل مخرجات أداة أخرى. لهذا يجب أن تقيم الموافقات على عمليات النشر واسترداد الأموال في حلقتك أنت، لا في قراءة Claude للنتيجة."
+    },
+    "tags": [
+      "tool-use",
+      "orchestration",
+      "agent-harness",
+      "production"
+    ]
+  },
+  {
+    "id": "anthropic-unhobbling-agent-harnesses",
+    "date": "2026-12-08",
+    "category": "agentic",
+    "headline": {
+      "en": "Unhobbling agent harnesses",
+      "de": "Agenten-Harnesses entschlacken",
+      "fr": "Débrider les harnesss d'agents",
+      "es": "Quitar las ataduras de los harnesses de agentes",
+      "ar": "تحرير هياكل الوكلاء من قيودها"
+    },
+    "source": "Anthropic",
+    "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "take": {
+      "en": "I like that they put numbers on harness debt: a 're-check your work' ritual cost 23% more per ticket with no accuracy gain, and a reviewer on every tool call cost 89% more. The uncomfortable implication is that most of the scaffolding I wrote for last year's models is now a measurable tax, and the only way to find out which parts is an eval you run before and after deleting it.",
+      "de": "Gut finde ich, dass sie den Harness-Schulden Zahlen geben: Ein „prüf deine Arbeit noch einmal“-Ritual kostete 23% mehr pro Ticket ohne Genauigkeitsgewinn, und ein Reviewer nach jedem Tool-Aufruf kostete 89% mehr. Die unbequeme Folge: Das meiste Gerüst, das ich für die Modelle des letzten Jahres geschrieben habe, ist heute eine messbare Steuer — und der einzige Weg herauszufinden, welche Teile, ist ein Eval vor und nach dem Löschen.",
+      "fr": "J'apprécie qu'ils mettent des chiffres sur la dette de harness : un rituel de « revérifie ton travail » coûtait 23% de plus par ticket sans gain de précision, et un réviseur sur chaque appel d'outil coûtait 89% de plus. L'implication gênante, c'est que la plupart des échafaudages que j'ai écrits pour les modèles de l'an dernier sont aujourd'hui une taxe mesurable — et la seule façon de savoir lesquels, c'est un eval avant et après la suppression.",
+      "es": "Me gusta que pongan cifras a la deuda de harness: un ritual de «revisa tu trabajo» costó un 23% más por ticket sin ninguna mejora de precisión, y un revisor en cada llamada a herramienta costó un 89% más. La implicación incómoda es que la mayor parte del andamiaje que escribí para los modelos del año pasado es hoy un impuesto medible, y la única forma de saber qué partes lo son es un eval antes y después de borrarlo.",
+      "ar": "يعجبني أنهم وضعوا أرقامًا لديون الهيكل: طقس «تحقق من عملك مجددًا» كلّف 23% زيادة لكل تذكرة دون أي تحسّن في الدقة، ومراجع على كل استدعاء أداة كلّف 89% زيادة. والنتيجة المُحرجة أن معظم السقالات التي كتبتها لنماذج العام الماضي باتت ضريبة قابلة للقياس، والسبيل الوحيد لمعرفة أي أجزائها كذلك هو تشغيل eval قبل الحذف وبعده."
+    },
+    "tags": [
+      "agent-harness",
+      "evaluation",
+      "verification",
+      "coding-agents"
+    ]
+  },
+  {
+    "id": "benchmarks-as-measurement-instruments-eval-reliability",
+    "date": "2026-12-08",
+    "category": "ai",
+    "headline": {
+      "en": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift",
+      "de": "Benchmarks als Messinstrumente: Signal und Rauschen quantifizieren für effizientere KI-Evaluationen unter Verteilungsverschiebung",
+      "fr": "Les benchmarks comme instruments de mesure : quantifier le signal et le bruit pour des évaluations d'IA plus efficaces sous changement de distribution",
+      "es": "Los benchmarks como instrumentos de medición: cuantificar señal y ruido para evaluaciones de IA más eficientes bajo cambio de distribución",
+      "ar": "المعايير كأدوات قياس: تحديد الإشارة والضجيج لتقييمات ذكاء اصطناعي أكثر كفاءة في ظل تحوّل التوزيع"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.12308",
+    "take": {
+      "en": "Generalizability Theory is the right lens here: a score is a measurement, and across 127 benchmarks only 44% reach G≥0.9 once you compare the top ten models. As frontier systems converge, the noise floor starts swallowing the gap you're reporting, so I'd rather put a reliability coefficient next to a leaderboard delta than publish the delta alone.",
+      "de": "Die Generalisierbarkeitstheorie ist hier die richtige Brille: Ein Score ist eine Messung, und über 127 Benchmarks erreichen nur 44% ein G≥0.9, sobald man die zehn besten Modelle vergleicht. Wenn sich Frontier-Systeme angleichen, schluckt der Rauschboden bald den Abstand, den man meldet — deshalb stelle ich lieber einen Zuverlässigkeitskoeffizienten neben eine Leaderboard-Differenz, als die Differenz allein zu veröffentlichen.",
+      "fr": "La théorie de la généralisabilité est la bonne lunette ici : un score est une mesure, et sur 127 benchmarks seuls 44% atteignent G≥0.9 dès qu'on compare les dix meilleurs modèles. À mesure que les systèmes de pointe convergent, le plancher de bruit finit par absorber l'écart que vous publiez — je préfère donc associer un coefficient de fiabilité à un écart de classement plutôt que de publier l'écart seul.",
+      "es": "La teoría de la generalizabilidad es la lente correcta aquí: una puntuación es una medición, y de 127 benchmarks solo el 44% alcanza G≥0.9 cuando se comparan los diez mejores modelos. A medida que los sistemas frontera convergen, el suelo de ruido acaba tragándose la diferencia que reportas, así que prefiero poner un coeficiente de fiabilidad junto a un delta de clasificación que publicar el delta solo.",
+      "ar": "نظرية القابلية للتعميم هي العدسة الصحيحة هنا: الدرجة قياس، ومن بين 127 معيارًا لا يصل إلا 44% إلى G≥0.9 عند مقارنة أفضل عشرة نماذج. ومع تقارب الأنظمة الأمامية، يبدأ حدّ الضجيج في ابتلاع الفارق الذي تعلن عنه، لذا أفضّل وضع معامل موثوقية بجانب فرق ترتيب بدلًا من نشر الفرق وحده."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
       "reliability"
     ]
   }
