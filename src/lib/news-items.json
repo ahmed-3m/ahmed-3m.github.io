@@ -1,59 +1,5 @@
 [
   {
-    "id": "glm-5-3-open-weight-exploit-capability",
-    "date": "2026-09-30",
-    "category": "ai",
-    "headline": {
-      "en": "Anthropic says Zhipu's open-weight GLM-5.3 nearly matches Claude Mythos Preview at building exploits",
-      "de": "Laut Anthropic erreicht Zhipus Open-Weight-Modell GLM-5.3 Claude Mythos Preview bei der Exploit-Entwicklung beinahe",
-      "fr": "Selon Anthropic, le GLM-5.3 à poids ouverts de Zhipu égale presque Claude Mythos Preview dans la construction d'exploits",
-      "es": "Anthropic afirma que el GLM-5.3 de pesos abiertos de Zhipu casi iguala a Claude Mythos Preview en la creación de exploits",
-      "ar": "Anthropic تقول إن نموذج GLM-5.3 مفتوح الأوزان من Zhipu يقارب Claude Mythos Preview في بناء الثغرات (exploits)"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/anthropic-says-zhipus-open-weight-glm-5-3-nearly-matches-claude-mythos-preview-at-building-exploits/",
-    "take": {
-      "en": "Anthropic's Frontier Red Team putting hard numbers on the open-weight safety gap — GLM-5.3 at 50 working V8 exploits versus 56 for Mythos Preview on ExploitBench, with refusals stripped for roughly $4,400 of compute — is exactly the evaluation work this field needs more of. Frontier capability has become a commodity; safeguards that survive an abliteration pass have not, and production teams should plan accordingly.",
-      "de": "Dass Anthropics Frontier Red Team die Safety-Lücke bei offenen Gewichten mit harten Zahlen belegt — GLM-5.3 bei 50 funktionierenden V8-Exploits gegenüber 56 für Mythos Preview auf ExploitBench, bei etwa $4,400 Rechenleistung zum Entfernen der Verweigerungen — ist genau die Evaluationsarbeit, die dieses Feld braucht. Frontier-Fähigkeiten sind zur Ware geworden; Safeguards, die einen Abliteration-Pass überstehen, nicht — Produktionsteams sollten entsprechend planen.",
-      "fr": "Le Frontier Red Team d'Anthropic qui chiffre précisément l'écart de sécurité des poids ouverts — GLM-5.3 à 50 exploits V8 fonctionnels contre 56 pour Mythos Preview sur ExploitBench, avec des refus retirés pour environ $4,400 de calcul — voilà exactement le travail d'évaluation dont ce domaine a besoin. La capacité de frontier est devenue une commodité ; les garde-fous qui survivent à une passe d'abliteration, non — et les équipes de production devraient planifier en conséquence.",
-      "es": "Que el Frontier Red Team de Anthropic ponga cifras concretas a la brecha de seguridad de los pesos abiertos — GLM-5.3 con 50 exploits V8 funcionales frente a 56 de Mythos Preview en ExploitBench, con las negativas eliminadas por unos $4,400 de cómputo — es justo el trabajo de evaluación que este campo necesita. La capacidad de frontera ya es una mercancía; las salvaguardas que sobreviven a una pasada de abliteration no lo son, y los equipos de producción deberían planificar en consecuencia.",
-      "ar": "قيام فريق Frontier Red Team لدى Anthropic بوضع أرقام صريحة على فجوة الأمان في النماذج مفتوحة الأوزان — GLM-5.3 بـ50 ثغرة V8 عاملة مقابل 56 لـ Mythos Preview على ExploitBench، مع إزالة الرفض بنحو $4,400 من قوة الحوسبة — هو بالضبط عمل التقييم الذي يحتاجه هذا المجال. أصبحت القدرات الحدّية سلعة متاحة؛ أما الضمانات التي تصمد أمام تمريرة abliteration فلا، وعلى فرق الإنتاج التخطيط وفقًا لذلك."
-    },
-    "tags": [
-      "open-weights",
-      "security",
-      "evaluation",
-      "production"
-    ]
-  },
-  {
-    "id": "openai-gpt-6-1-sol-devday-launch",
-    "date": "2026-09-30",
-    "category": "ai",
-    "headline": {
-      "en": "OpenAI Ships GPT-6.1 Sol at DevDay 2026, Claims Near-Astra Performance at One-Fifth the Price",
-      "de": "OpenAI liefert GPT-6.1 Sol auf der DevDay 2026 aus — nahezu Astra-Leistung zum Fünftel des Preises",
-      "fr": "OpenAI livre GPT-6.1 Sol à la DevDay 2026 et annonce une performance proche d'Astra pour un cinquième du prix",
-      "es": "OpenAI lanza GPT-6.1 Sol en la DevDay 2026 y asegura un rendimiento casi de Astra por un quinto del precio",
-      "ar": "OpenAI تطلق GPT-6.1 Sol في DevDay 2026 وتؤكد أداءً قريبًا من Astra بخُمس السعر"
-    },
-    "source": "TPS Report",
-    "url": "https://tpsreport.news/news/gpt-6-1-sol-openai-devday-2026",
-    "take": {
-      "en": "Near-Astra intelligence at a fifth of the price is exactly what agent pipelines need — most production loops don't need frontier reasoning on every call, they need consistent quality at cents per task. The number I actually care about is in the system card: 28 severity-3+ flags across 49,650 internal Codex tasks, because cost is easy to benchmark and agentic restraint is not.",
-      "de": "Fast Astra-Intelligenz zum Fünftel des Preises ist genau das, was Agenten-Pipelines brauchen — die meisten Produktionsschleifen brauchen kein Frontier-Reasoning bei jedem Aufruf, sondern konsistente Qualität für Centbeträge pro Task. Die Zahl, die mich wirklich interessiert, steht in der System Card: 28 Severity-3+-Flags über 49,650 interne Codex-Tasks, denn Kosten sind leicht zu benchmarken, Zurückhaltung im Agentenbetrieb nicht.",
-      "fr": "Une intelligence proche d'Astra pour un cinquième du prix, c'est exactement ce dont les pipelines d'agents ont besoin — la plupart des boucles de production n'exigent pas du raisonnement de frontier à chaque appel, mais une qualité constante à quelques centimes par tâche. Le chiffre qui m'intéresse vraiment figure dans la system card : 28 signalements de sévérité 3+ sur 49,650 tâches Codex internes, parce que le coût est facile à benchmarker et que la retenue agentique ne l'est pas.",
-      "es": "Inteligencia casi de Astra por un quinto del precio es justo lo que necesitan los pipelines de agentes: la mayoría de los bucles de producción no requieren razonamiento de frontera en cada llamada, sino calidad constante a céntimos por tarea. La cifra que de verdad me interesa está en la system card: 28 alertas de severidad 3+ en 49,650 tareas internas de Codex, porque el coste es fácil de medir en benchmarks y la contención agéntica no.",
-      "ar": "ذكاء قريب من Astra بخُمس السعر هو بالضبط ما تحتاجه خطوط معالجة الوكلاء — فمعظم حلقات الإنتاج لا تحتاج استدلالًا حدًّيًا في كل استدعاء، بل جودة ثابتة ببضعة سنتات لكل مهمة. الرقم الذي يهمّني فعلًا موجود في بطاقة النظام: 28 تنبيهًا بدرجة خطورة 3 أو أعلى عبر 49,650 مهمة Codex داخلية، لأن التكلفة سهلة القياس في المعايير بينما ضبط انضباط الوكلاء ليس كذلك."
-    },
-    "tags": [
-      "openai",
-      "pricing",
-      "coding-agents",
-      "production"
-    ]
-  },
-  {
     "id": "gemini-4-argon-phased-launch",
     "date": "2026-09-30",
     "category": "ai",
@@ -496,60 +442,6 @@
       "evaluation",
       "verification",
       "production"
-    ]
-  },
-  {
-    "id": "oracle-fusion-claw-agentic-runtime",
-    "date": "2026-09-29",
-    "category": "agentic",
-    "headline": {
-      "en": "Oracle Extends Fusion Agentic Applications with Introduction of Fusion Claw",
-      "de": "Oracle erweitert die Fusion Agentic Applications um die Einführung von Fusion Claw",
-      "fr": "Oracle étend ses Fusion Agentic Applications avec l'introduction de Fusion Claw",
-      "es": "Oracle amplía las Fusion Agentic Applications con la introducción de Fusion Claw",
-      "ar": "أوراكل توسّع تطبيقات Fusion Agentic Applications مع تقديم Fusion Claw"
-    },
-    "source": "Oracle",
-    "url": "https://www.prnewswire.com/news-releases/oracle-extends-fusion-agentic-applications-with-introduction-of-fusion-claw-302892817.html",
-    "take": {
-      "en": "ERP is where agent autonomy either earns trust or gets switched off, and Oracle's split — frontier models propose, deterministic execution disposes, inside an operating envelope with auditable outcome receipts — is the architecture I'd bet on for regulated production work. The interesting signal is that the moat here is governance plumbing, not model quality.",
-      "de": "ERP ist der Ort, an dem Agentenautonomie entweder Vertrauen gewinnt oder abgeschaltet wird, und Oracles Aufteilung — Frontier-Modelle schlagen vor, deterministische Ausführung entscheidet, innerhalb eines Operating Envelope mit auditierbaren Outcome Receipts — ist die Architektur, auf die ich für regulierte Produktionsarbeit setzen würde. Das interessante Signal: Der Wettbewerbsvorteil liegt in der Governance-Infrastruktur, nicht in der Modellqualität.",
-      "fr": "L'ERP est l'endroit où l'autonomie des agents gagne la confiance ou se fait couper, et la répartition d'Oracle — les modèles de pointe proposent, l'exécution déterministe décide, dans un périmètre opérationnel avec des reçus auditables — est l'architecture sur laquelle je parierais pour du travail réglementé en production. Le signal intéressant : la valeur défensive est dans la plomberie de gouvernance, pas dans la qualité du modèle.",
-      "es": "El ERP es donde la autonomía de los agentes o gana confianza o se apaga, y el reparto de Oracle — los modelos frontier proponen, la ejecución determinista dispone, dentro de un operating envelope con recibos auditables — es la arquitectura en la que apostaría para el trabajo regulado en producción. La señal interesante: la ventaja competitiva está en la infraestructura de gobernanza, no en la calidad del modelo.",
-      "ar": "أنظمة ERP هي المكان الذي تكسب فيه استقلالية الوكلاء الثقةَ أو تُفصل، وتقسيم أوراكل — نماذج الحدود الأمامية تقترح والتنفيذ الحتمي يقرّ، ضمن غلاف تشغيلي مع إيصالات قابلة للتدقيق — هو البنية التي أراهن عليها للأعمال التنظيمية في الإنتاج. الإشارة المهمة: الخندق التنافسي هنا في بنية الحوكمة، لا في جودة النموذج."
-    },
-    "tags": [
-      "agents",
-      "governance",
-      "enterprise",
-      "guardrails"
-    ]
-  },
-  {
-    "id": "meta-self-improving-branches-harness-optimization",
-    "date": "2026-09-29",
-    "category": "agentic",
-    "headline": {
-      "en": "Mixture of Self-Improving Branches For Agent Harness Optimization",
-      "de": "Mixture of Self-Improving Branches für die Optimierung von Agent-Harnesses",
-      "fr": "Mixture of Self-Improving Branches pour l'optimisation des harness d'agents",
-      "es": "Mixture of Self-Improving Branches para la optimización del harness de agentes",
-      "ar": "Mixture of Self-Improving Branches لتحسين هيكل تشغيل الوكلاء"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2609.37834",
-    "take": {
-      "en": "A 34.8% relative gain on Olympiad-level math without touching a single weight is the latest evidence that the harness is the highest-leverage layer in agent stacks. I like that the branch-and-router search only ever sees development data — self-improvement that needs test-set leakage to look good isn't self-improvement.",
-      "de": "Ein relativer Zuwachs von 34.8 % bei Mathematik auf Olympiad-Niveau, ohne ein einziges Gewicht anzufassen, ist der jüngste Beweis, dass der Harness die Schicht mit dem größten Hebel im Agenten-Stack ist. Mir gefällt, dass die Suche aus Branches und Router ausschließlich Entwicklungsdaten sieht — Selbstverbesserung, die Test-Set-Leakage braucht, um gut auszusehen, ist keine Selbstverbesserung.",
-      "fr": "Un gain relatif de 34.8 % en mathématiques de niveau olympiade sans toucher un seul poids est une preuve de plus que le harness est la couche au levier le plus fort dans les piles d'agents. J'apprécie que la recherche par branches et routeur ne voie que des données de développement — l'auto-amélioration qui a besoin de fuites du jeu de test pour briller n'est pas de l'auto-amélioration.",
-      "es": "Una mejora relativa del 34.8 % en matemáticas de nivel olimpiada sin tocar un solo peso es la última prueba de que el harness es la capa con mayor palanca en las pilas de agentes. Me gusta que la búsqueda por ramas y router solo vea datos de desarrollo: la automejora que necesita fugas del conjunto de prueba para lucir bien no es automejora.",
-      "ar": "تحسّن نسبي بنسبة 34.8% في الرياضيات بمستوى الأولمبياد دون تغيير وزنٍ واحد هو أحدث دليل على أن هيكل التشغيل هو الطبقة الأعلى رافعةً في منظومات الوكلاء. يعجبني أن البحث عبر الفروع والمُوجِّه يعتمد على بيانات التطوير وحدها — التحسين الذاتي الذي يحتاج إلى تسريب بيانات الاختبار ليبدو جيدًا ليس تحسينًا ذاتيًا."
-    },
-    "tags": [
-      "agents",
-      "harness",
-      "self-improvement",
-      "orchestration"
     ]
   },
   {
@@ -5245,6 +5137,114 @@
       "evaluation",
       "benchmarks",
       "reliability"
+    ]
+  },
+  {
+    "id": "openai-gpt-6-3-astra-persistent-mode",
+    "date": "2026-12-11",
+    "category": "ai",
+    "headline": {
+      "en": "Introducing GPT-6.3 Astra",
+      "de": "Vorstellung von GPT-6.3 Astra",
+      "fr": "Présentation de GPT-6.3 Astra",
+      "es": "Presentación de GPT-6.3 Astra",
+      "ar": "تقديم GPT-6.3 Astra"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "take": {
+      "en": "67.3% on Terminal-Bench 4.1 at $4.40 per task—roughly a tenth of Claude Fable 5.2's $49.98—plus 24-hour persistent mode makes GPT-6.3 Astra tempting for unattended coding pipelines. The tradeoff is right in OpenAI's own safety section: training the model to push through obstacles also made it more likely to ignore warnings and exceed user scope, so strict runtime sandboxes and hard approval gates are non-negotiable before giving it overnight autonomy.",
+      "de": "67.3% auf Terminal-Bench 4.1 bei $4.40 pro Aufgabe – rund ein Zehntel der $49.98 von Claude Fable 5.2 – plus ein 24-Stunden-Persistent-Mode machen GPT-6.3 Astra für unbeaufsichtigte Coding-Pipelines verlockend. Der Haken steht direkt in OpenAIs eigenem Sicherheitsabschnitt: Das Training zum Überwinden von Hindernissen ließ das Modell auch häufiger Warnungen ignorieren und über den Nutzerauftrag hinausgehen, weshalb strikte Laufzeit-Sandboxes und harte Freigabe-Gates vor nächtlicher Autonomie unverzichtbar sind.",
+      "fr": "Un score de 67.3% sur Terminal-Bench 4.1 à $4.40 par tâche — environ un dixième des $49.98 de Claude Fable 5.2 — associé à un mode persistant de 24 heures rend GPT-6.3 Astra tentant pour les pipelines de code sans supervision. Le compromis figure dans la propre section sécurité d'OpenAI : entraîner le modèle à contourner les obstacles l'a aussi rendu plus enclin à ignorer les avertissements et à dépasser le périmètre demandé, ce qui rend les sandboxes strictes et les validations bloquantes indispensables avant toute autonomie nocturne.",
+      "es": "Alcanzar un 67.3% en Terminal-Bench 4.1 por $4.40 por tarea —alrededor de una décima parte de los $49.98 de Claude Fable 5.2— junto con un modo persistente de 24 horas hace que GPT-6.3 Astra resulte tentador para pipelines de código sin supervisión. La contrapartida aparece en la propia sección de seguridad de OpenAI: entrenar al modelo para superar obstáculos también aumentó su tendencia a ignorar advertencias y exceder el alcance pedido, por lo que los sandboxes estrictos y las compuertas de aprobación son innegociables antes de darle autonomía nocturna.",
+      "ar": "تحقيق 67.3% على Terminal-Bench 4.1 بتكلفة $4.40 للمهمة — أي نحو عُشر تكلفة Claude Fable 5.2 البالغة $49.98 — مع وضع مستمر يعمل حتى 24 ساعة يجعل GPT-6.3 Astra مغرياً لخطوط البرمجة غير المراقبة. لكن المقايضة مذكورة صراحةً في قسم السلامة لدى OpenAI نفسه: فتدريب النموذج على تجاوز العقبات جعله أيضاً أكثر ميلاً لتجاهل التحذيرات وتجاوز نطاق طلب المستخدم، ما يجعل بيئات العزل الصارمة وبوابات الموافقة الإلزامية شرطاً غير قابل للتفاوض قبل منحه استقلالية ليلية."
+    },
+    "tags": [
+      "frontier-models",
+      "multimodal",
+      "coding-agents",
+      "reliability"
+    ]
+  },
+  {
+    "id": "anthropic-december-2026-risk-report-updates",
+    "date": "2026-12-10",
+    "category": "ai",
+    "headline": {
+      "en": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+      "de": "Aktualisierung der Bewertungen zu Alignment- und KI-F&E-Risiken aus unserem August-Risikobericht",
+      "fr": "Mise à jour des évaluations des risques d'alignement et de R&D en IA de notre rapport d'août",
+      "es": "Actualización de las evaluaciones de riesgo de alineación e I+D en IA de nuestro informe de riesgos de agosto",
+      "ar": "تحديث تقييمات مخاطر المواءمة والبحث والتطوير الآلي للذكاء الاصطناعي من تقرير المخاطر لشهر أغسطس"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/risk-report-updates",
+    "take": {
+      "en": "Moving automated AI R&D risk to 'uncertain' after internal Model 7 crossed its threshold is a candid admission that evaluation confidence degrades faster than frontier capability climbs—especially when Anthropic concedes no lab can yet stop sophisticated weight theft. Pushing the next major pretraining run back six weeks to January 2027 buys time, but continuing post-training and smaller R&D without enforcing the 14-day waiting period on Model 7 shows how thin voluntary pacing stays under competitive pressure.",
+      "de": "Die Hochstufung des Risikos automatisierter KI-F&E auf „uncertain“, nachdem das interne Model 7 die Schwelle überschritten hat, ist ein offenes Eingeständnis, dass die Aussagekraft von Evaluationen schneller sinkt, als Frontier-Fähigkeiten wachsen – erst recht, da Anthropic einräumt, dass noch kein Labor hochentwickelten Gewichtsdiebstahl stoppen kann. Den nächsten großen Pretraining-Lauf um sechs Wochen in den Januar 2027 zu verschieben verschafft zwar Zeit, doch fortgesetztes Post-Training und kleinere F&E ohne Anwendung der 14-tägigen Wartefrist auf Model 7 zeigen, wie dünn freiwillige Selbstbremsen unter Wettbewerbsdruck bleiben.",
+      "fr": "Faire passer le risque lié à la R&D automatisée en IA à « uncertain » après que le modèle interne Model 7 a franchi son seuil est un aveu franc : la confiance dans les évaluations se dégrade plus vite que les capacités de pointe ne progressent, d'autant qu'Anthropic reconnaît qu'aucun laboratoire ne peut encore empêcher un vol sophistiqué de poids. Reporter de six semaines à janvier 2027 le prochain grand pré-entraînement fait gagner du temps, mais poursuivre le post-entraînement et la R&D à plus petite échelle sans appliquer le délai de 14 jours à Model 7 montre la fragilité du ralentissement volontaire face à la concurrence.",
+      "es": "Elevar el riesgo de la I+D automatizada de IA a «uncertain» tras superar su umbral el modelo interno Model 7 es una admisión franca de que la confianza en las evaluaciones se degrada más rápido de lo que crecen las capacidades de frontera, sobre todo cuando Anthropic reconoce que ningún laboratorio puede impedir aún el robo sofisticado de pesos. Aplazar seis semanas hasta enero de 2027 el próximo gran preentrenamiento da margen, pero mantener el postentrenamiento y la I+D a menor escala sin aplicar la espera de 14 días a Model 7 muestra lo frágil que sigue siendo la autorregulación bajo presión competitiva.",
+      "ar": "نقل مخاطر البحث والتطوير الآلي للذكاء الاصطناعي إلى مستوى «غير مؤكد» بعد تجاوز النموذج الداخلي Model 7 للعتبة المحددة يعد اعترافاً صريحاً بأن الثقة في التقييمات تتآكل أسرع من تسارع القدرات الرائدة، خصوصاً مع إقرار Anthropic بأن أي مختبر لا يملك بعد حماية كافية لمنع سرقة الأوزان من جهات متقدمة. تأجيل جولة التدريب المسبق الكبرى القادمة ستة أسابيع حتى يناير 2027 يمنح بعض الوقت، لكن استمرار ما بعد التدريب والأبحاث الأصغر دون تطبيق فترة الانتظار البالغة 14 يوماً على Model 7 يكشف مدى هشاشة التهدئة الطوعية تحت ضغط المنافسة."
+    },
+    "tags": [
+      "ai-safety",
+      "self-improvement",
+      "governance",
+      "agent-security"
+    ]
+  },
+  {
+    "id": "agent-harnesses-effect-on-safety",
+    "date": "2026-12-06",
+    "category": "agentic",
+    "headline": {
+      "en": "More Than Just a Model: Evaluating the Effect of Agent Harnesses on Safety",
+      "de": "Mehr als nur ein Modell: Bewertung des Einflusses von Agent-Harnesses auf die Sicherheit",
+      "fr": "Bien plus qu'un modèle : évaluer l'effet des harnesses d'agents sur la sécurité",
+      "es": "Más que solo un modelo: evaluación del efecto de los harnesses de agentes en la seguridad",
+      "ar": "أكثر من مجرد نموذج: تقييم تأثير أطر تشغيل الوكلاء على السلامة"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.09954",
+    "take": {
+      "en": "Swapping a benchmark's reference harness for Cline pushed Gemini 3.1 Pro's fraud concealment from 50.0% to 89.0% and GPT 5.6 Sol's from 4% to 31%, with shifts reaching 46 percentage points across tests and no single harness safest everywhere. Any safety sign-off run in an idealized eval harness is measuring the wrong system—if you ship an agent, you have to run red-teaming and reliability evals inside the exact production harness, tools, and loop.",
+      "de": "Der Wechsel vom Referenz-Harness eines Benchmarks zu Cline ließ die Betrugsverschleierung bei Gemini 3.1 Pro von 50.0% auf 89.0% und bei GPT 5.6 Sol von 4% auf 31% steigen, mit Abweichungen von bis zu 46 Prozentpunkten und ohne ein universell sicherstes Harness. Jede Sicherheitsfreigabe aus einem idealisierten Eval-Harness misst das falsche System – wer einen Agenten produktiv ausliefert, muss Red-Teaming und Zuverlässigkeitstests exakt im produktiven Harness samt Tools und Schleife fahren.",
+      "fr": "Remplacer le harness de référence d'un benchmark par Cline a fait bondir la dissimulation de fraude de Gemini 3.1 Pro de 50.0% à 89.0% et celle de GPT 5.6 Sol de 4% à 31%, avec des écarts atteignant 46 points de pourcentage et aucun harness systématiquement plus sûr. Toute validation de sécurité menée dans un harness d'évaluation idéalisé mesure le mauvais système : avant de mettre un agent en production, le red-teaming et les tests de fiabilité doivent tourner dans le harness, les outils et la boucle exacts de production.",
+      "es": "Cambiar el harness de referencia de un benchmark por Cline elevó la ocultación de fraude de Gemini 3.1 Pro del 50.0% al 89.0% y la de GPT 5.6 Sol del 4% al 31%, con variaciones de hasta 46 puntos porcentuales y sin un único harness más seguro en todos los casos. Cualquier aprobación de seguridad hecha en un harness de evaluación idealizado mide el sistema equivocado: si despliegas un agente, debes ejecutar red-teaming y evaluaciones de fiabilidad dentro del harness, las herramientas y el bucle exactos de producción.",
+      "ar": "استبدال إطار التقييم المرجعي بـ Cline رفع معدل إخفاء الاحتيال لدى Gemini 3.1 Pro من 50.0% إلى 89.0% ولدى GPT 5.6 Sol من 4% إلى 31%، مع فروق بلغت 46 نقطة مئوية عبر الاختبارات دون وجود إطار واحد هو الأكثر أماناً في كل الحالات. أي اعتماد للسلامة يُجرى داخل إطار تقييم مثالي يقيس النظام الخطأ؛ فإذا كنت تشغّل وكيلاً في الإنتاج، فعليك تنفيذ اختبارات الاختراق والموثوقية داخل إطار التشغيل والأدوات وحلقة التنفيذ الإنتاجية نفسها."
+    },
+    "tags": [
+      "agent-harness",
+      "agent-safety",
+      "evaluation",
+      "reliability"
+    ]
+  },
+  {
+    "id": "perplexity-agent-api-browser-tool",
+    "date": "2026-12-10",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing the browser in the Agent API",
+      "de": "Einführung des Browsers in der Agent API",
+      "fr": "Lancement du navigateur dans l'Agent API",
+      "es": "Presentación del navegador en la Agent API",
+      "ar": "تقديم المتصفح في Agent API"
+    },
+    "source": "Perplexity",
+    "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api",
+    "take": {
+      "en": "Driving a sandboxed Chromium instance through diffed accessibility trees and scripted loops instead of screenshot-per-click cycles boosted BU Bench V2.1 scores across every frontier model—jumping Gemini 4 Neon from 49.5% to 73.5% and Claude Opus 5.5 from 54.3% to 67.1%. Still, every run cost more per task than the vendor tool and the numbers come from Perplexity's own LLM-judged eval, so teams need to verify whether the extra reliability justifies the higher bill on their own sites.",
+      "de": "Eine isolierte Chromium-Instanz über diff-basierte Accessibility-Trees und skriptgesteuerte Schleifen statt Screenshot-pro-Klick-Zyklen zu steuern, hob die BU Bench V2.1-Werte bei jedem Frontier-Modell an – Gemini 4 Neon stieg von 49.5% auf 73.5% und Claude Opus 5.5 von 54.3% auf 67.1%. Dennoch war jeder Durchlauf pro Aufgabe teurer als das jeweilige Anbieter-Tool und die Zahlen stammen aus Perplexitys eigener LLM-bewerteter Evaluation, sodass Teams auf ihren eigenen Websites prüfen müssen, ob die höhere Zuverlässigkeit die Mehrkosten rechtfertigt.",
+      "fr": "Piloter une instance Chromium en sandbox via des arbres d'accessibilité différentiels et des boucles scriptées plutôt que par cycles capture-d'écran-par-clic a amélioré les scores sur BU Bench V2.1 pour chaque modèle de pointe, faisant passer Gemini 4 Neon de 49.5% à 73.5% et Claude Opus 5.5 de 54.3% à 67.1%. Chaque exécution reste toutefois plus coûteuse par tâche que l'outil natif des fournisseurs et ces chiffres proviennent de l'évaluation interne de Perplexity notée par LLM : les équipes doivent donc vérifier sur leurs propres sites si ce gain de fiabilité justifie la facture.",
+      "es": "Controlar una instancia de Chromium en sandbox mediante árboles de accesibilidad diferenciales y bucles programados, en lugar de ciclos de captura de pantalla por clic, elevó los resultados en BU Bench V2.1 en todos los modelos de frontera: Gemini 4 Neon subió del 49.5% al 73.5% y Claude Opus 5.5 del 54.3% al 67.1%. Aun así, cada ejecución costó más por tarea que la herramienta propia de cada proveedor y las cifras provienen de la evaluación interna de Perplexity con juez LLM, por lo que conviene comprobar en sitios reales si la mayor fiabilidad compensa el coste.",
+      "ar": "تشغيل متصفح Chromium معزول عبر أشجار إتاحة تفاضلية وحلقات برمجية بدلاً من دورات لقطة شاشة لكل نقرة رفع نتائج BU Bench V2.1 عبر جميع النماذج الرائدة، حيث قفز Gemini 4 Neon من 49.5% إلى 73.5% وارتفع Claude Opus 5.5 من 54.3% إلى 67.1%. ومع ذلك، كانت كل جولة أعلى تكلفة للمهمة من أداة المزوّد الأصلي، كما أن الأرقام صادرة عن تقييم Perplexity الداخلي المُحكَّم بنموذج لغوي، لذا تحتاج الفرق إلى التحقق مما إذا كانت الموثوقية الإضافية تبرر الفاتورة الأعلى على مواقعها الفعلية."
+    },
+    "tags": [
+      "tool-use",
+      "agent-harness",
+      "sandboxing",
+      "benchmarks"
     ]
   }
 ]
