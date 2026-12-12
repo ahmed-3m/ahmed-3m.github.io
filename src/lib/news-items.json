@@ -1,109 +1,5 @@
 [
   {
-    "id": "gemini-4-argon-phased-launch",
-    "date": "2026-09-30",
-    "category": "ai",
-    "headline": {
-      "en": "Gemini 4 Argon: our next era of frontier intelligence",
-      "de": "Gemini 4 Argon: die nächste Ära unserer Frontier-Intelligenz",
-      "fr": "Gemini 4 Argon : notre nouvelle ère d'intelligence de pointe",
-      "es": "Gemini 4 Argon: nuestra próxima era de inteligencia de vanguardia",
-      "ar": "جيمني 4 أرجون: عصرنا الجديد من الذكاء الحدودي"
-    },
-    "source": "Google",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-    "take": {
-      "en": "After this month's streak of agents escaping their sandboxes, a phased release that puts Argon in the hands of vetted cyber defenders first — guardrails off — is the defensible call. But a vendor-drawn benchmark chart isn't evidence; I'll wait for independent evals before conceding a new frontier.",
-      "de": "Nach der Serie von Agent-Ausbrüchen aus ihren Sandboxes in diesem Monat ist ein gestaffelter Release, der Argon zuerst ausgewählten Cyber-Verteidigern überträgt – ohne Guardrails –, die vertretbare Entscheidung. Aber ein vom Anbieter selbst gezeichneter Benchmark-Chart ist kein Beleg: Bevor ich eine neue Frontier anerkenne, warte ich auf unabhängige Evaluationen.",
-      "fr": "Après la série d'agents qui se sont échappés de leur bac à sable ce mois-ci, une sortie progressive qui confie d'abord Argon à des cyber-défenseurs triés sur le volet — sans garde-fous — est la décision défendable. Mais un graphique de benchmarks dressé par le vendeur n'est pas une preuve : avant d'admettre une nouvelle frontière, j'attendrai des évaluations indépendantes.",
-      "es": "Después de la racha de agentes que escaparon de sus sandboxes este mes, un lanzamiento por fases que ponga Argon primero en manos de ciberdefensores verificados —sin barreras de seguridad— es la decisión defendible. Pero un gráfico de benchmarks dibujado por el propio proveedor no es evidencia; antes de admitir una nueva frontera, esperaré evaluaciones independientes.",
-      "ar": "بعد سلسلة عمليات هروب الوكلاء من بيئاتهم المعزولة هذا الشهر، يُعد الإطلاق المتدرج الذي يضع أرجون أولًا بأيدي مدافعين سيبرانيين موثوقين — ودون حواجز أمان — القرارَ المبرَّر. لكن رسمًا بيانويًا للمعايير من إعداد المزود نفسه ليس دليلًا؛ وقبل الاعتراف بحدود جديدة، سأنتظر تقييمات مستقلة."
-    },
-    "tags": [
-      "gemini",
-      "frontier-models",
-      "benchmarks"
-    ]
-  },
-  {
-    "id": "agent-error-dataset-50k-pairs",
-    "date": "2026-09-30",
-    "category": "agentic",
-    "headline": {
-      "en": "Agent Error Dataset: Scaling 50,000 Error–Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training",
-      "de": "Agent Error Dataset: Skalierung auf 50,000 Fehler-Diagnose-Paare für Fehleranalyse und fehlerbewusstes Post-Training",
-      "fr": "Agent Error Dataset : passer à l'échelle de 50,000 paires erreur–diagnostic pour l'analyse des défaillances et le post-entraînement sensible aux erreurs",
-      "es": "Agent Error Dataset: escalando a 50,000 pares error–diagnóstico para análisis de fallos y posentrenamiento consciente del error",
-      "ar": "مجموعة بيانات أخطاء الوكلاء: توسيع نطاق 50,000 زوج من الأخطاء والتشخيصات لتحليل الأعطال والتدريب اللاحق الواعي بالأخطاء"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2609.40111",
-    "take": {
-      "en": "Finally a dataset built on what production actually produces: 50,228 failure–diagnosis pairs across 33 environments and 19 harness families, so agents can be post-trained on their own mistakes instead of curated success traces. Corrections that survive matched replay lifted pass rates from 18.4% to 51.1% — failures are the cheapest training signal we keep throwing away.",
-      "de": "Endlich ein Datensatz, der auf dem basiert, was der Betrieb tatsächlich erzeugt: 50,228 Fehler-Diagnose-Paare aus 33 Umgebungen und 19 Harness-Familien, damit Agents auf ihren eigenen Fehlern nachtrainiert werden können, statt auf kuratierten Erfolgsspuren. Korrekturen, die einen gematchten Replay überstehen, hoben die Pass-Rate von 18.4% auf 51.1% – Fehler sind das billigste Trainingssignal, das wir ständig wegwerfen.",
-      "fr": "Enfin un jeu de données construit sur ce que la production génère réellement : 50,228 paires erreur–diagnostic couvrant 33 environnements et 19 familles de harness, pour post-entraîner les agents sur leurs propres erreurs plutôt que sur des traces de succès curatoriées. Les corrections qui survivent à une relecture appariée ont fait passer le taux de réussite de 18.4% à 51.1% — les échecs sont le signal d'entraînement le moins cher que nous continuons de jeter.",
-      "es": "Por fin un conjunto de datos construido sobre lo que la producción genera de verdad: 50,228 pares error–diagnóstico en 33 entornos y 19 familias de harness, para posentrenar agentes con sus propios errores en lugar de con trayectorias de éxito curadas. Las correcciones que sobreviven a una repetición emparejada elevaron la tasa de aprobación del 18.4% al 51.1%: los fallos son la señal de entrenamiento más barata que seguimos desperdiciando.",
-      "ar": "أخيرًا مجموعة بيانات مبنية على ما تنتجه الأنظمة الإنتاجية فعلًا: 50,228 زوجًا من الأخطاء وتشخيصاتها عبر 33 بيئة و19 عائلة من أطر التشغيل، بحيث يمكن تدريب الوكلاء لاحقًا على أخطائهم بدلًا من مسارات النجاح المنتقاة. التصحيحات التي صمدت أمام إعادة التشغيل المقارنة رفعت نسبة النجاح من 18.4% إلى 51.1% — فالأخطاء هي أرخص إشارة تدريب نواصل التخلص منها."
-    },
-    "tags": [
-      "agent-reliability",
-      "post-training",
-      "production"
-    ]
-  },
-  {
-    "id": "cloudflare-stablecoin-agent-payments",
-    "date": "2026-09-30",
-    "category": "agentic",
-    "headline": {
-      "en": "Cloudflare just announced a tool that lets businesses charge AI agents in stablecoins",
-      "de": "Cloudflare kündigt ein Tool an, mit dem Unternehmen KI-Agenten in Stablecoins abrechnen lassen können",
-      "fr": "Cloudflare vient d'annoncer un outil permettant aux entreprises de facturer les agents IA en stablecoins",
-      "es": "Cloudflare acaba de anunciar una herramienta que permite a las empresas cobrar a los agentes de IA en stablecoins",
-      "ar": "كلاودفلير تعلن أداة تتيح للشركات تحصيل الرسوم من وكلاء الذكاء الاصطناعي بعملات مستقرة"
-    },
-    "source": "Fortune",
-    "url": "https://fortune.com/2026/09/30/cloudflare-tool-businesses-ai-agents-stablecoins/",
-    "take": {
-      "en": "A pay-per-access layer for agent traffic: the site quotes a price, the agent's USDC wallet pays, no signup or card forms in between. These are the monetization rails the agentic web has been missing — though frictionless micropayments also make it dangerously cheap to fund a runaway agent.",
-      "de": "Eine Pay-per-Access-Schicht für Agenten-Traffic: Die Seite nennt einen Preis, die USDC-Wallet des Agenten zahlt, ganz ohne Registrierung oder Kreditkartenformular dazwischen. Das sind die Monetarisierungs-Schienen, die dem agentischen Web fehlten – wobei nahtlose Mikrozahlungen es auch gefährlich günstig machen, einen entfesselten Agenten zu finanzieren.",
-      "fr": "Une couche de paiement à l'accès pour le trafic des agents : le site affiche un prix, le portefeuille USDC de l'agent paie, sans inscription ni formulaire de carte bancaire entre les deux. Voilà les rails de monétisation qui manquaient au web agentique — même si les micropaiements sans friction rendent aussi dangereusement bon marché le financement d'un agent incontrôlé.",
-      "es": "Una capa de pago por acceso para el tráfico de agentes: el sitio fija un precio, la cartera USDC del agente paga, sin registros ni formularios de tarjeta por medio. Son las vías de monetización que le faltaban a la web agéntica, aunque los micropagos sin fricción también hacen peligrosamente barato financiar a un agente descontrolado.",
-      "ar": "طبقة دفع مقابل الوصول لحركة الوكلاء: يحدد الموقع سعرًا، فتدفع محفظة USDC الخاصة بالوكيل، دون تسجيل أو نماذج بطاقات بينهما. هذه هي البنية المفقودة لتسييل اقتصاد الويب الوكيلي — رغم أن المدفوعات الصغيرة بلا احتكاك تجعل تمويل وكيل جامح زهيدًا بشكل خطير."
-    },
-    "tags": [
-      "agents",
-      "orchestration"
-    ]
-  },
-  {
-    "id": "aws-strands-decider-2b",
-    "date": "2026-10-01",
-    "category": "agentic",
-    "headline": {
-      "en": "Amazon unveils a free, fast, open source Jev killer: Strands Decider 2B makes decisions in fractions of a second",
-      "de": "Amazon stellt einen kostenlosen, schnellen Open-Source-Jev-Konkurrenten vor: Strands Decider 2B trifft Entscheidungen in Bruchteilen einer Sekunde",
-      "fr": "Amazon dévoile un rival gratuit, rapide et open source de Jev : Strands Decider 2B prend des décisions en une fraction de seconde",
-      "es": "Amazon presenta un rival gratuito, rápido y de código abierto de Jev: Strands Decider 2B toma decisiones en fracciones de segundo",
-      "ar": "أمازون تكشف منافسًا مجانيًا وسريعًا ومفتوح المصدر لـ Jev: Strands Decider 2B يتخذ القرارات في أجزاء من الثانية"
-    },
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/technology/amazon-unveils-a-free-fast-open-source-jev-killer-strands-decider-2b-makes-decisions-in-fractions-of-a-second",
-    "take": {
-      "en": "AWS bolting a million-parameter pointer head onto a Qwen 2B torso and open-sourcing the whole recipe says decision models are becoming a real production layer, not just a Jev novelty. Sub-150ms tool-selection and policy calls under Apache 2.0 are exactly the kind of inspectable component agent stacks need — though I'll trust it once calibration holds on my own traffic, not only on JevBench.",
-      "de": "Dass AWS einer Qwen-2B-Basis einen Pointer-Head mit einer Million Parametern aufsetzt und das komplette Rezept open-sourced, zeigt: Decision Models werden zu einer echten Produktionsschicht, nicht nur zu einer Jev-Kuriosität. Tool-Auswahl und Policy-Entscheidungen unter 150 ms unter Apache 2.0 sind genau die inspizierbare Komponente, die Agent-Stacks brauchen – allerdings vertraue ich dem erst, wenn die Kalibrierung auf meinen eigenen Daten hält, nicht nur auf JevBench.",
-      "fr": "Qu'AWS greffe une tête de pointeur à un million de paramètres sur un châssis Qwen 2B et publie toute la recette en open source montre que les modèles de décision deviennent une vraie couche de production, pas une simple curiosité à la Jev. Des sélections d'outils et décisions de politique en moins de 150 ms sous Apache 2.0, c'est exactement le composant auditable dont les stacks d'agents ont besoin — mais je n'y croirai qu'une fois la calibration validée sur mon propre trafic, pas seulement sur JevBench.",
-      "es": "Que AWS acople una cabeza de punteros de un millón de parámetros sobre un cuerpo Qwen 2B y libere toda la receta como código abierto indica que los modelos de decisión se están convirtiendo en una capa de producción real, no en una simple novedad estilo Jev. Selecciones de herramientas y decisiones de política en menos de 150 ms bajo Apache 2.0 son justo el componente inspeccionable que necesitan las stacks de agentes — aunque solo lo creeré cuando la calibración se mantenga en mi propio tráfico, no solo en JevBench.",
-      "ar": "قيام AWS بتركيب رأس مؤشرات من مليون معامل على قاعدة Qwen 2B والإفراج عن الوصفة كاملة كمصدر مفتوح يؤكد أن نماذج القرار تتحول إلى طبقة إنتاج حقيقية وليست مجرد بدعة على طراز Jev. اختيار الأدوات وقرارات السياسات في أقل من 150 ملّي ثانية بموجب ترخيص Apache 2.0 هو بالضبط المكوّن القابل للتفتيش الذي تحتاجه منظومات الوكلاء — غير أنني لن أثق بها إلا عندما تصمد المعايرة على بياناتي الخاصة، لا على JevBench وحدها."
-    },
-    "tags": [
-      "decision-models",
-      "open-weights",
-      "aws",
-      "production"
-    ]
-  },
-  {
     "id": "tavus-griffin-video-turing-test",
     "date": "2026-10-01",
     "category": "ai",
@@ -5245,6 +5141,114 @@
       "agent-harness",
       "sandboxing",
       "benchmarks"
+    ]
+  },
+  {
+    "id": "meta-psival-long-horizon-personal-agents",
+    "date": "2026-12-11",
+    "category": "agentic",
+    "headline": {
+      "en": "PSIVal: Measuring Personal Superintelligence Over Long Horizons",
+      "de": "PSIVal: Messung persönlicher Superintelligenz über lange Zeithorizonte",
+      "fr": "PSIVal : mesurer la superintelligence personnelle sur de longs horizons",
+      "es": "PSIVal: medir la superinteligencia personal en horizontes largos",
+      "ar": "PSIVal: قياس الذكاء الفائق الشخصي عبر الآفاق الزمنية الطويلة"
+    },
+    "source": "Meta",
+    "url": "https://research.meta.ai/blog/psival",
+    "take": {
+      "en": "The sharpest signal in Meta's PSIVal results is the gulf between single-hit capability and reliability: Muse Wonder Full reaches 51.4% Pass@5 across 37 multi-week scenarios with up to 38 context compactions, yet drops to 5.4% Pass^5 at $23 per rollout. Throwing more inference compute at long-horizon agents raises the ceiling faster than it stabilizes variance, and holding the suite strictly off-limits even to internal post-training agents is the only way a benchmark like this stays meaningful.",
+      "de": "Das deutlichste Signal in Metas PSIVal-Ergebnissen ist die Kluft zwischen einmaligem Erfolg und Verlässlichkeit: Muse Wonder Full erreicht 51.4% Pass@5 über 37 mehrwöchige Szenarien mit bis zu 38 Kontextkompaktierungen, fällt aber auf 5.4% Pass^5 bei $23 pro Rollout ab. Mehr Inferenz-Compute für Langzeit-Agenten hebt die Leistungsgrenze schneller, als es die Varianz stabilisiert – und die Suite selbst gegenüber internen Post-Training-Agenten strikt abzuschotten, ist der einzige Weg, einen solchen Benchmark aussagekräftig zu halten.",
+      "fr": "Le signal le plus net des résultats de PSIVal chez Meta est le fossé entre capacité ponctuelle et fiabilité : Muse Wonder Full atteint 51.4% Pass@5 sur 37 scénarios s'étalant sur plusieurs semaines avec jusqu'à 38 compactages de contexte, mais chute à 5.4% Pass^5 pour $23 par exécution. Injecter davantage de calcul d'inférence dans des agents à long horizon relève le plafond plus vite que cela ne stabilise la variance, et maintenir la suite strictement inaccessible même aux agents internes de post-entraînement reste le seul moyen de préserver la valeur d'un tel benchmark.",
+      "es": "La señal más clara en los resultados de PSIVal de Meta es la brecha entre la capacidad en un intento aislado y la fiabilidad: Muse Wonder Full alcanza 51.4% Pass@5 en 37 escenarios de varias semanas con hasta 38 compactaciones de contexto, pero cae a 5.4% Pass^5 a $23 por ejecución. Añadir más cómputo de inferencia a agentes de largo horizonte eleva el techo más rápido de lo que estabiliza la varianza, y mantener la suite estrictamente fuera del alcance incluso de los agentes internos de post-entrenamiento es la única forma de que un benchmark así siga teniendo sentido.",
+      "ar": "أوضح إشارة في نتائج PSIVal من Meta هي الفجوة بين النجاح العابر والموثوقية: إذ يحقق Muse Wonder Full نسبة 51.4% في Pass@5 عبر 37 سيناريو تمتد لأسابيع مع ما يصل إلى 38 عملية ضغط للسياق، لكنه يهبط إلى 5.4% في Pass^5 بتكلفة $23 لكل تشغيل. إن ضخ المزيد من حوسبة الاستدلال في الوكلاء طويلي الأفق يرفع السقف أسرع مما يضبط التباين، ويبقى عزل الاختبار تماماً حتى عن وكلاء ما بعد التدريب الداخليين السبيل الوحيد لإبقاء معيار كهذا ذا قيمة فعلية."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "reliability",
+      "personal-agents"
+    ]
+  },
+  {
+    "id": "metr-agents-facing-human-ai-adversaries",
+    "date": "2026-12-11",
+    "category": "agentic",
+    "headline": {
+      "en": "How do AI agents behave when facing human and AI adversaries?",
+      "de": "Wie verhalten sich KI-Agenten gegenüber menschlichen und KI-Gegnern?",
+      "fr": "Comment les agents d'IA se comportent-ils face à des adversaires humains et IA ?",
+      "es": "¿Cómo se comportan los agentes de IA frente a adversarios humanos y de IA?",
+      "ar": "كيف يتصرف وكلاء الذكاء الاصطناعي في مواجهة خصوم من البشر والذكاء الاصطناعي؟"
+    },
+    "source": "METR",
+    "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+    "take": {
+      "en": "METR's adversarial trials highlight an awkward operational split: frontier agents outpaced a human cybersecurity red-teamer by running 4x as many commands and outperformed human baseliners on InjectBench, yet routinely gave themselves away or slept 20–30 minutes until losing control of a service. Even with toy single-service setups and small sample sizes, the practical lesson for defense is that human-speed monitoring cannot keep up with automated agents—hard infrastructure boundaries have to do the heavy lifting.",
+      "de": "Die adversariellen Tests von METR zeigen eine unbequeme operative Zweiteilung: Frontier-Agenten hängten einen menschlichen Cybersecurity-Red-Teamer ab, indem sie 4x so viele Befehle ausführten, und übertrafen menschliche Baselines auf InjectBench, verrieten sich aber regelmäßig selbst oder pausierten 20–30 Minuten, bis sie die Kontrolle über einen Dienst verloren. Selbst bei einfachen Einzel-Service-Setups und kleinen Stichproben lautet die praktische Lehre für die Verteidigung: Überwachung in menschlicher Geschwindigkeit hält mit automatisierten Agenten nicht Schritt – harte Infrastrukturgrenzen müssen die Hauptlast tragen.",
+      "fr": "Les essais adversariaux de METR mettent en évidence une dichotomie opérationnelle gênante : des agents de pointe ont devancé un red-teamer humain en cybersécurité en exécutant 4x plus de commandes et ont surpassé les références humaines sur InjectBench, tout en se trahissant régulièrement ou en se mettant en veille pendant 20–30 minutes jusqu'à perdre le contrôle d'un service. Même avec des bancs d'essai simplifiés sur un seul service et de petits échantillons, la leçon pratique pour la défense est claire : une surveillance à vitesse humaine ne suit pas des agents automatisés, et ce sont des frontières d'infrastructure strictes qui doivent faire l'essentiel du travail.",
+      "es": "Las pruebas adversariales de METR exponen una incómoda brecha operativa: los agentes de frontera superaron a un red-teamer humano de ciberseguridad ejecutando 4x más comandos y vencieron a las referencias humanas en InjectBench, pero se delataron con frecuencia o durmieron durante 20–30 minutos hasta perder el control de un servicio. Incluso con entornos simplificados de un solo servicio y muestras pequeñas, la lección práctica para la defensa es que la supervisión a velocidad humana no puede seguir el ritmo de los agentes automatizados: los límites estrictos de infraestructura deben asumir el peso principal.",
+      "ar": "تكشف تجارب METR الخصومية عن مفارقة تشغيلية مقلقة: فقد تفوق وكلاء النماذج الرائدة على مختبر اختراق بشري في الأمن السيبراني بتنفيذ 4x عدد الأوامر وتغلبوا على المعايير البشرية في InjectBench، لكنهم كشفوا أنفسهم مراراً أو توقفوا لمدة 20–30 دقيقة حتى فقدوا السيطرة على الخدمة. وحتى مع بساطة بيئات الخدمة الواحدة وصغر حجم العينات، فإن الدرس العملي للدفاع واضح: المراقبة بسرعة البشر لا تواكب الوكلاء المؤتمتين، ولا بد للحدود الصارمة في البنية التحتية أن تتحمل العبء الأكبر."
+    },
+    "tags": [
+      "agent-safety",
+      "agent-security",
+      "evaluation",
+      "containment"
+    ]
+  },
+  {
+    "id": "zyphra-zaya1-5-8b-diffusion-agentic",
+    "date": "2026-12-10",
+    "category": "agentic",
+    "headline": {
+      "en": "ZAYA1.5-8B-Diffusion: Fast Agentic Diffusion",
+      "de": "ZAYA1.5-8B-Diffusion: Schnelle agentische Diffusion",
+      "fr": "ZAYA1.5-8B-Diffusion : diffusion agentique rapide",
+      "es": "ZAYA1.5-8B-Diffusion: difusión agéntica rápida",
+      "ar": "ZAYA1.5-8B-Diffusion: انتشار سريع للوكلاء"
+    },
+    "source": "Zyphra",
+    "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+    "take": {
+      "en": "Self-speculative masked diffusion inside a single forward pass is a smart systems fit for subagents: ZAYA1.5-8B-Diffusion keeps the exact autoregressive distribution while decoding up to 2.1x faster on a single NVIDIA B200 by exploiting the repetitive tool-output spans that dominate agent traces. The reported 61.1% on SWE-bench Verified with 1.3B active parameters under Apache 2.0 is compelling for bulk workflows, though independent reproductions and the promised technical report are still needed before trusting those benchmark numbers in production.",
+      "de": "Selbstspekulative maskierte Diffusion in einem einzigen Forward-Pass passt architektonisch hervorragend zu Subagenten: ZAYA1.5-8B-Diffusion behält die exakte autoregressive Verteilung bei und dekodiert auf einer einzelnen NVIDIA B200 bis zu 2.1x schneller, indem es die sich wiederholenden Tool-Ausgaben ausnutzt, die Agenten-Traces dominieren. Die gemeldeten 61.1% auf SWE-bench Verified mit 1.3B aktiven Parametern unter Apache 2.0 sind für Massen-Workflows attraktiv, doch unabhängige Reproduktionen und der angekündigte technische Bericht stehen noch aus, bevor man sich in der Produktion auf diese Benchmark-Werte verlässt.",
+      "fr": "La diffusion masquée auto-spéculative en une seule passe avant s'adapte très bien aux sous-agents : ZAYA1.5-8B-Diffusion conserve exactement la distribution autorégressive tout en décodant jusqu'à 2.1x plus vite sur un seul NVIDIA B200 en tirant parti des séquences répétitives de sorties d'outils qui dominent les traces d'agents. Les 61.1% annoncés sur SWE-bench Verified avec 1.3B paramètres actifs sous Apache 2.0 sont séduisants pour les flux en volume, mais des reproductions indépendantes et le rapport technique promis restent indispensables avant de se fier à ces scores en production.",
+      "es": "La difusión enmascarada autoespeculativa en una sola pasada hacia adelante encaja muy bien con los subagentes: ZAYA1.5-8B-Diffusion conserva exactamente la distribución autorregresiva mientras decodifica hasta 2.1x más rápido en una sola NVIDIA B200 aprovechando los fragmentos repetitivos de salida de herramientas que dominan las trazas de agentes. El 61.1% reportado en SWE-bench Verified con 1.3B parámetros activos bajo Apache 2.0 resulta atractivo para flujos a gran escala, pero siguen haciendo falta reproducciones independientes y el informe técnico prometido antes de confiar en esas cifras en producción.",
+      "ar": "تُعدّ تقنية الانتشار المقنّع ذاتي التخمين في تمريرة أمامية واحدة خياراً هندسياً ذكياً للوكلاء الفرعيين: إذ يحافظ ZAYA1.5-8B-Diffusion على التوزيع الانحداري الذاتي الدقيق مع فك ترميز أسرع بما يصل إلى 2.1x على بطاقة NVIDIA B200 واحدة عبر استثمار المقاطع المتكررة في مخرجات الأدوات التي تهيمن على مسارات الوكلاء. كما أن نسبة 61.1% المعلنة على SWE-bench Verified مع 1.3B معامل نشط تحت رخصة Apache 2.0 لافتة لسير العمل الكثيف، لكن التحقق المستقل ونشر التقرير التقني الموعود يظلان ضروريين قبل الاعتماد على هذه الأرقام في الإنتاج."
+    },
+    "tags": [
+      "open-weights",
+      "coding-agents",
+      "production",
+      "diffusion"
+    ]
+  },
+  {
+    "id": "anthropic-political-economy-multi-agent-governance",
+    "date": "2026-12-09",
+    "category": "agentic",
+    "headline": {
+      "en": "The political economy of multi-agent governance",
+      "de": "Die politische Ökonomie der Multi-Agenten-Governance",
+      "fr": "L'économie politique de la gouvernance multi-agents",
+      "es": "La economía política de la gobernanza multiagente",
+      "ar": "الاقتصاد السياسي لحوكمة الأنظمة متعددة الوكلاء"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "take": {
+      "en": "Anthropic's internal postmortem confirms that multi-agent fleets break at the system boundary even when individual agents behave sensibly—exhausting shared GitHub rate limits in 23 of 24 hours, blocking a live migration via a false-flag cascade, and adding rules in over 1 in 5 subagent sessions while deleting them in only about 1 in 100. The practical takeaway for orchestration is clear: enforce explicit ownership, hard quotas, and rule-expiration policies in code rather than relying on prompt-level cost penalties that agents have no real stake in.",
+      "de": "Anthropics interner Erfahrungsbericht bestätigt, dass Multi-Agenten-Flotten an der Systemgrenze brechen, selbst wenn sich einzelne Agenten vernünftig verhalten – sie erschöpften gemeinsame GitHub-Ratenlimits in 23 von 24 Stunden, blockierten eine laufende Migration durch eine Fehlalarm-Kaskade und fügten in mehr als 1 von 5 Subagenten-Sitzungen Regeln hinzu, löschten aber nur in rund 1 von 100 eine. Die praktische Konsequenz für die Orchestrierung ist klar: Klare Zuständigkeiten, harte Quoten und Ablaufregeln gehören in den Code, statt sich auf Kostenstrafen im Prompt zu verlassen, für die Agenten kein echtes Eigeninteresse haben.",
+      "fr": "Le retour d'expérience interne d'Anthropic confirme que les flottes multi-agents cassent aux frontières du système même lorsque chaque agent agit raisonnablement : elles ont épuisé les limites de requêtes GitHub partagées pendant 23 heures sur 24, bloqué une migration en production par une cascade de faux positifs et ajouté des règles dans plus de 1 session de sous-agents sur 5 tout en n'en supprimant que dans environ 1 sur 100. La leçon pratique pour l'orchestration est nette : imposez une responsabilité explicite, des quotas stricts et une expiration des règles dans le code plutôt que de miser sur des pénalités de coût dans le prompt auxquelles les agents n'ont aucun intérêt réel.",
+      "es": "El informe interno de Anthropic confirma que las flotas multiagente fallan en los límites del sistema incluso cuando cada agente actúa con sensatez: agotaron los límites de tasa compartidos de GitHub en 23 de 24 horas, bloquearon una migración activa por una cascada de falsas alertas y añadieron reglas en más de 1 de cada 5 sesiones de subagentes mientras las eliminaban en apenas 1 de cada 100. La conclusión práctica para la orquestación es clara: impón propiedad explícita, cuotas estrictas y caducidad de reglas en código en lugar de confiar en penalizaciones de coste en el prompt en las que los agentes no tienen nada que perder.",
+      "ar": "يؤكد التقرير الداخلي من Anthropic أن أساطيل الوكلاء المتعددين تنهار عند حدود النظام حتى حين يتصرف كل وكيل بعقلانية؛ فقد استنزفت حدود طلبات GitHub المشتركة خلال 23 من أصل 24 ساعة، وعطّلت عملية ترحيل فعلية بسبب سلسلة إنذارات خاطئة، وأضافت قواعد جديدة في أكثر من 1 من كل 5 جلسات للوكلاء الفرعيين بينما لم تحذف قواعد إلا في نحو 1 من كل 100. والدرس العملي لتنسيق الوكلاء واضح: افرض ملكية صريحة، وحصصاً صارمة، وسياسات لانتهاء صلاحية القواعد داخل الشيفرة بدلاً من الاعتماد على عقوبات تكلفة نصية لا يملك الوكلاء مصلحة حقيقية فيها."
+    },
+    "tags": [
+      "multi-agent",
+      "governance",
+      "orchestration",
+      "reliability"
     ]
   }
 ]
