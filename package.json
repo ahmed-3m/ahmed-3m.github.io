@@ -16,7 +16,7 @@
     "genie:worker-prompt": "node --import ./tools/test-hooks.mjs tools/genie/emit-worker-prompt.mjs"
   },
   "dependencies": {
-    "lucide-react": "^1.79.0",
+    "lucide-react": "^1.88.0",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
