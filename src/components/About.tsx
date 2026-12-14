@@ -13,11 +13,11 @@ const copy = {
     ar: 'مهندس ذكاء اصطناعي - بحث يتحول إلى منتج.',
   },
   p1: {
-    en: 'I am an AI/ML engineer who holds an M.Sc. in Artificial Intelligence from JKU Linz (graduated September 2026; Defensio 25 Sep 2026), supervised by Prof. Sepp Hochreiter. My thesis was graded 1, the top mark.',
-    de: 'Ich bin AI/ML Engineer und habe mein M.Sc.-Studium in Artificial Intelligence an der JKU Linz abgeschlossen (Abschluss September 2026; Defensio am 25. September 2026), betreut von Prof. Sepp Hochreiter. Meine Masterarbeit wurde mit 1 (Sehr gut) bewertet.',
-    fr: "Je suis ingénieur IA/ML et j'ai obtenu un M.Sc. en intelligence artificielle à JKU Linz (diplômé en septembre 2026; Defensio le 25 septembre 2026), sous la supervision du Prof. Sepp Hochreiter. Mon mémoire a obtenu la note 1, la meilleure note.",
-    es: 'Soy ingeniero de IA/ML y completé un M.Sc. en Inteligencia Artificial en JKU Linz (graduado en septiembre de 2026; Defensio el 25 de septiembre de 2026), bajo la supervisión del Prof. Sepp Hochreiter. Mi tesis obtuvo un 1, la nota máxima.',
-    ar: 'أنا مهندس ذكاء اصطناعي وتعلم آلي، وحاصل على درجة الماجستير في الذكاء الاصطناعي من JKU Linz (تخرجت في 25 سبتمبر 2026) تحت إشراف البروفيسور سيب هوخرايتر، وحصلت رسالتي على تقدير 1، وهو أعلى درجة.',
+    en: 'I am an AI/ML engineer who holds an M.Sc. in Artificial Intelligence from JKU Linz (graduated September 2026; Defensio 25 Sep 2026), supervised by Prof. Sepp Hochreiter. My thesis was graded 1.',
+    de: 'Ich bin AI/ML Engineer und habe mein M.Sc.-Studium in Artificial Intelligence an der JKU Linz abgeschlossen (Abschluss September 2026; Defensio am 25. September 2026), betreut von Prof. Sepp Hochreiter. Meine Masterarbeit wurde mit Note 1 bewertet.',
+    fr: "Je suis ingénieur IA/ML et j'ai obtenu un M.Sc. en intelligence artificielle à JKU Linz (diplômé en septembre 2026; Defensio le 25 septembre 2026), sous la supervision du Prof. Sepp Hochreiter. Mon mémoire a obtenu la note 1.",
+    es: 'Soy ingeniero de IA/ML y completé un M.Sc. en Inteligencia Artificial en JKU Linz (graduado en septiembre de 2026; Defensio el 25 de septiembre de 2026), bajo la supervisión del Prof. Sepp Hochreiter. Mi tesis obtuvo un 1.',
+    ar: 'أنا مهندس ذكاء اصطناعي وتعلم آلي، وحاصل على درجة الماجستير في الذكاء الاصطناعي من JKU Linz (تخرجت في 25 سبتمبر 2026) تحت إشراف البروفيسور سيب هوخرايتر، وحصلت رسالتي على تقدير 1.',
   },
   p2: {
     en: 'My work spans the full stack: from class-conditional separation loss for diffusion-based OOD detection to industrial computer vision pipelines evaluated under rigorous cross-validation. I also ship LLM products and the deterministic tooling that keeps AI coding agents honest.',
@@ -70,11 +70,11 @@ const copy = {
   mastersDates: { en: 'Oct 2020 to Sep 2026', de: 'Okt. 2020 bis Sept. 2026', fr: 'Oct. 2020 à sept. 2026', es: 'Oct. 2020 a sept. 2026', ar: 'أكتوبر 2020 إلى سبتمبر 2026' },
   bachelorsDates: { en: 'Feb 2015 to Jan 2018', de: 'Feb. 2015 bis Jan. 2018', fr: 'Févr. 2015 à janv. 2018', es: 'Feb. 2015 a ene. 2018', ar: 'فبراير 2015 إلى يناير 2018' },
   desc2: {
-    en: 'Capstone project (grade: Excellent): SCARA robot for tracking moving objects.',
-    de: 'Abschlussprojekt (Note: Excellent): SCARA-Roboter zur Verfolgung bewegter Objekte.',
-    fr: 'Projet de fin d’études (note : Excellent) : robot SCARA pour le suivi d’objets en mouvement.',
-    es: 'Proyecto de fin de grado (calificación: Excelente): robot SCARA para el seguimiento de objetos en movimiento.',
-    ar: 'مشروع التخرج (التقدير: ممتاز): روبوت SCARA لتتبّع الأجسام المتحركة.',
+    en: 'Capstone project (grade A): SCARA robot for tracking moving objects.',
+    de: 'Abschlussprojekt (Note A): SCARA-Roboter zur Verfolgung bewegter Objekte.',
+    fr: 'Projet de fin d’études (note A) : robot SCARA pour le suivi d’objets en mouvement.',
+    es: 'Proyecto de fin de grado (calificación A): robot SCARA para el seguimiento de objetos en movimiento.',
+    ar: 'مشروع التخرج (التقدير: A): روبوت SCARA لتتبّع الأجسام المتحركة.',
   },
 } satisfies Record<string, TranslationMap>
 

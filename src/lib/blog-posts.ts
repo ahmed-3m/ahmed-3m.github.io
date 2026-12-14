@@ -1436,7 +1436,7 @@ loss = L_diffusion + lambda * L_separation
     lastModified: '2026-11-22',
     translations: {
       en: {
-        title: 'Diffusion Models for Industrial Defect Detection at PROFACTOR GmbH',
+        title: 'Diffusion Models for Industrial Defect Detection on PROFACTOR Zer0P Data',
         excerpt:
           'How I evaluated a two-stage YOLOv8m detector and conditional diffusion pipeline on the FTI_Zer0P benchmark under strict 5-fold image-level cross-validation, reaching a 0.8673 ± 0.0230 AUROC baseline and mapping where separation loss does not transfer.',
         tags: ['Diffusion Models', 'Anomaly Detection', 'Industrial AI', 'YOLOv8', 'Quality Control'],
@@ -1504,7 +1504,7 @@ Artifacts:
         `,
       },
       de: {
-        title: 'Diffusionsmodelle für industrielle Defekterkennung bei PROFACTOR GmbH',
+        title: 'Diffusionsmodelle für industrielle Defekterkennung auf Zer0P-Daten von PROFACTOR',
         excerpt:
           'Wie ich eine zweistufige Pipeline aus YOLOv8m-Detektor und konditionalem Diffusionsmodell auf FTI_Zer0P unter strenger 5-facher bildbasierter Kreuzvalidierung evaluiert habe (0.8673 ± 0.0230 AUROC Baseline).',
         tags: ['Diffusionsmodelle', 'Anomalieerkennung', 'Industrielle KI', 'YOLOv8', 'Qualitätskontrolle'],
@@ -1572,7 +1572,7 @@ Artefakte:
         `,
       },
       fr: {
-        title: 'Modèles de diffusion pour la détection de défauts industriels chez PROFACTOR GmbH',
+        title: 'Modèles de diffusion pour la détection de défauts industriels sur les données Zer0P de PROFACTOR',
         excerpt:
           "Comment j'ai évalué une pipeline en deux étapes (détecteur YOLOv8m + diffusion conditionnelle) sur FTI_Zer0P avec validation croisée stricte par image source à 5 plis, obtenant une baseline de 0.8673 ± 0.0230 AUROC.",
         tags: ['Modèles de diffusion', "Détection d'anomalie", 'IA industrielle', 'YOLOv8', 'Contrôle qualité'],
@@ -1640,7 +1640,7 @@ Artefacts :
         `,
       },
       es: {
-        title: 'Modelos de difusión para detección de defectos industriales en PROFACTOR GmbH',
+        title: 'Modelos de difusión para detección de defectos industriales con datos Zer0P de PROFACTOR',
         excerpt:
           'Cómo evalué una pipeline de dos etapas (detector YOLOv8m + difusión condicional) en el benchmark FTI_Zer0P bajo validación cruzada estricta de 5 folds a nivel de imagen, logrando una base de 0.8673 ± 0.0230 AUROC.',
         tags: ['Modelos de difusión', 'Detección de anomalías', 'IA industrial', 'YOLOv8', 'Control de calidad'],
@@ -1708,7 +1708,7 @@ Artefactos:
         `,
       },
       ar: {
-        title: 'نماذج الانتشار لكشف العيوب الصناعية في PROFACTOR GmbH',
+        title: 'نماذج الانتشار لكشف العيوب الصناعية على بيانات Zer0P من PROFACTOR',
         excerpt:
           'كيف قيّمت خطاً من مرحلتين يجمع بين كاشف YOLOv8m ونموذج انتشار شرطي على معيار FTI_Zer0P بتحقق تقاطعي صارم من 5 طيات على مستوى الصورة الأصلية، محقّقاً خط أساس 0.8673 ± 0.0230 AUROC.',
         tags: ['نماذج الانتشار', 'كشف الشذوذ', 'الذكاء الاصطناعي الصناعي', 'YOLOv8', 'ضبط الجودة'],
