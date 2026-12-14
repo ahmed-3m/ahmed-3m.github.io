@@ -11,7 +11,7 @@ Last updated: 2026-12-04
 - **Email:** ahmed.mo.0595@gmail.com
 - **Portfolio:** https://ahmed-3m.github.io (shareable locale links via `?lang=de|en|fr|es|ar`)
 - **Current work:** Sihem (independent project in the tech2b incubator in Linz, running in invitation-only beta on Telegram and the web; native Android client in private testing) alongside freelance AI consulting on integrations, workflow automation, and LLM applications.
-- **Availability:** Available now; eligible for the Rot-Weiß-Rot Karte für Studienabsolventen (Austria's Red-White-Red Card, the graduate work-permit track; no labour-market test)
+- **Availability:** Available now; eligible for the Rot-Weiß-Rot Karte (Austria's Red-White-Red Card)
 - **Open to:** AI/ML engineering roles · Research collaborations · Enterprise partnerships
 
 ## Key Achievements

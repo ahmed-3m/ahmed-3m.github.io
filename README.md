@@ -23,7 +23,7 @@ I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to i
 
 - **M.Sc. in Artificial Intelligence, JKU Linz** — graduated September 2026 (Defensio 25 Sep 2026). Thesis on conditional diffusion models for out-of-distribution (OOD) detection, supervised by **Prof. Sepp Hochreiter**, **graded 1** (top mark).
 - **Background:** mechatronics and electronics before AI, so I bring a hardware and systems view to computer vision and production ML.
-- **Open to:** AI/ML engineering roles and research collaborations. Available full time now (eligible for Austria's Rot-Weiß-Rot Karte für Studienabsolventen — no labour-market test). Full background on <a href="https://ahmed-3m.github.io/about/">About</a>.
+- **Open to:** AI/ML engineering roles and research collaborations. Available full time now (eligible for Austria's Rot-Weiß-Rot Karte). Full background on <a href="https://ahmed-3m.github.io/about/">About</a>.
 
 <sub><code>// Experience</code></sub>
 
