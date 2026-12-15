@@ -27,59 +27,6 @@
     ]
   },
   {
-    "id": "runway-praxis-1-world-action-model",
-    "date": "2026-10-02",
-    "category": "agentic",
-    "headline": {
-      "en": "Runway introduces Praxis-1 world action model for robotics",
-      "de": "Runway stellt Praxis-1 vor: ein World-Action-Modell für die Robotik",
-      "fr": "Runway présente Praxis-1, un modèle monde-action pour la robotique",
-      "es": "Runway presenta Praxis-1, un modelo de mundo-acción para robótica",
-      "ar": "Runway تقدّم Praxis-1، نموذج عالم-أفعال للروبوتات"
-    },
-    "source": "The Robot Report",
-    "url": "https://www.therobotreport.com/runway-introduces-praxis-1-world-action-model-robotics/",
-    "take": {
-      "en": "Video pretraining transferred into an open-weight robot policy is exactly the kind of leverage I want to see — the web's video corpus dwarfs every teleoperation dataset combined. But that 0.95 sim-real correlation is Runway's own number, so I'll wait for partner hardware results before calling video a shortcut to embodied control.",
-      "de": "Vortrainiertes Video, das in eine offene Robotik-Policy überführt wird, ist genau die Art von Hebel, den ich sehen will — der Videokorpus des Webs übertrifft bei Weitem alle Teleoperations-Datensätze zusammen. Nur stammt diese 0,95-Korrelation zwischen Simulation und Realität von Runway selbst, also warte ich auf die Ergebnisse der Partner-Hardware, bevor ich Video als Königsweg zu verkörperten Steuerung bezeichne.",
-      "fr": "Du préentraînement sur vidéo converti en politique robotique à poids ouverts, c'est exactement le levier que je veux voir — le corpus vidéo du web dépasse à lui seul tous les jeux de données de téléopération réunis. Mais cette corrélation de 0,95 entre simulation et réel vient de Runway elle-même ; j'attendrai les résultats sur le matériel des partenaires avant de considérer la vidéo comme un raccourci vers le contrôle incarné.",
-      "es": "El preentrenamiento en vídeo convertido en una política robótica de pesos abiertos es justo el tipo de palanca que quiero ver: el corpus de vídeo de la web supera con creces a todos los conjuntos de datos de teleoperación juntos. Pero esa correlación de 0,95 entre simulación y realidad es un número del propio Runway, así que esperaré los resultados en el hardware de sus socios antes de llamar al vídeo un atajo hacia el control encarnado.",
-      "ar": "نقل التعلم المسبق من الفيديو إلى سياسة روبوتية مفتوحة الأوزان هو بالضبط نوع الرافعة الذي أريد رؤيته — فمتن الفيديو على الويب يفوق بمجموعه كل مجموعات بيانات القيادة عن بُعد مجتمعةً. لكن ارتباط 0.95 بين المحاكاة والواقع رقم صادر عن Runway نفسها، لذا سأنتظر نتائج عتاد الشركاء قبل أن أعدّ الفيديو اختصارًا نحو التحكم المتجسّد."
-    },
-    "tags": [
-      "robotics",
-      "world-models",
-      "open-weights"
-    ]
-  },
-  {
-    "id": "argo-bench-enterprise-data-agents",
-    "date": "2026-10-01",
-    "category": "agentic",
-    "headline": {
-      "en": "Argo-Bench: Evaluating Data Agents on Enterprise-Scale Workflows",
-      "de": "Argo-Bench: Die Evaluierung von Datenagenten in Workflows auf Unternehmensniveau",
-      "fr": "Argo-Bench : évaluer les agents de données sur des flux de travail à l'échelle de l'entreprise",
-      "es": "Argo-Bench: evaluación de agentes de datos en flujos de trabajo a escala empresarial",
-      "ar": "Argo-Bench: تقييم وكلاء البيانات في تدفقات عمل بمقياس المؤسسات"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2610.02122",
-    "take": {
-      "en": "This is the benchmark shape I actually trust: grade the business consequence of the agent's action, not the SQL it wrote. A 34.8% solve rate for the best of 14 models on enterprise operations work is a healthy corrective to the autonomy slide decks.",
-      "de": "Das ist die Form von Benchmark, der ich tatsächlich traue: bewerten, welche geschäftliche Konsequenz die Aktion des Agenten hat, nicht das SQL, das er geschrieben hat. Eine Lösungsquote von 34,8 % für das beste von 14 Modellen bei operativer Unternehmensarbeit ist eine gesunde Korrektur der Autonomie-Folien.",
-      "fr": "Voilà la forme de benchmark à laquelle je fais vraiment confiance : noter la conséquence métier de l'action de l'agent, pas le SQL qu'il a écrit. Un taux de résolution de 34,8 % pour le meilleur de 14 modèles sur des tâches opérationnelles d'entreprise est un correctif salutaire aux slides sur l'autonomie.",
-      "es": "Esta es la forma de benchmark en la que de verdad confío: calificar la consecuencia de negocio de la acción del agente, no el SQL que escribió. Una tasa de resolución del 34,8 % para el mejor de 14 modelos en tareas operativas empresariales es un correctivo sano a las presentaciones sobre autonomía.",
-      "ar": "هذا هو شكل المعيار الذي أثق به فعلًا: تقييم النتيجة التجارية لفعل الوكيل، لا استعلام SQL الذي كتبه. نسبة حلّ بلغت 34.8% لأفضل نموذج من بين 14 نموذجًا في مهام التشغيل المؤسسية هي تصحيحٌ صحيّ لعروض الشرائح المتفائلة حول الاستقلالية."
-    },
-    "tags": [
-      "benchmarks",
-      "evaluation",
-      "agents",
-      "production"
-    ]
-  },
-  {
     "id": "microsoft-thinkingbox-stateful-agent-benchmark",
     "date": "2026-10-03",
     "category": "agentic",
@@ -157,31 +104,6 @@
     ]
   },
   {
-    "id": "decagon-pact-personal-agent-consent",
-    "date": "2026-10-01",
-    "category": "agentic",
-    "headline": {
-      "en": "Personal agents are here. Meet them on your terms.",
-      "de": "Persönliche Agents sind da. Begegne ihnen zu deinen Bedingungen.",
-      "fr": "Les agents personnels sont là. Accueillez-les à vos conditions.",
-      "es": "Los agentes personales ya están aquí. Recíbelos en tus términos.",
-      "ar": "الوكلاء الشخصيون وصلوا. استقبلهم وفق شروطك."
-    },
-    "source": "Decagon",
-    "url": "https://decagon.ai/blog/personal-agents-are-here",
-    "take": {
-      "en": "With Muse and dots already calling support lines, Decagon's PACT is the missing piece: delegated OAuth-style authorization layered on Agent2Agent so a personal agent can prove who it acts for and what it's allowed to do. The identity-and-permission layer is unglamorous, but it's what decides whether agent-to-agent commerce stays auditable or becomes a prompt-injection playground.",
-      "de": "Da Muse und dots bereits beim Kundensupport anrufen, ist PACT von Decagon das fehlende Stück: delegierte Autorisierung im OAuth-Stil, auf Agent2Agent aufgesetzt, damit ein persönlicher Agent nachweisen kann, für wen er handelt und was er darf. Die Identitäts- und Berechtigungsschicht ist unglamourös — aber sie entscheidet, ob Agent-zu-Agent-Geschäfte auditierbar bleiben oder zum Playground für Prompt Injection werden.",
-      "fr": "Alors que Muse et dots appellent déjà le support client, PACT de Decagon est la pièce manquante : une autorisation déléguée façon OAuth posée sur Agent2Agent, pour qu'un agent personnel prouve pour qui il agit et ce qu'il a le droit de faire. La couche identité et permissions n'a rien de glamour, mais c'est elle qui décide si le commerce d'agent à agent reste auditable ou devient un terrain de jeu pour le prompt injection.",
-      "es": "Con Muse y dots llamando ya a atención al cliente, PACT de Decagon es la pieza que faltaba: autorización delegada al estilo OAuth sobre Agent2Agent, para que un agente personal pueda demostrar en nombre de quién actúa y qué tiene permitido hacer. La capa de identidad y permisos no tiene nada de glamurosa, pero es la que decide si el comercio entre agentes sigue siendo auditable o se convierte en un patio de juego para la inyección de prompts.",
-      "ar": "مع بدء Muse وdots في الاتصال بخدمات العملاء أصلًا، يمثّل PACT من Decagon القطعة الناقصة: تفويض بأسلوب OAuth مبني على Agent2Agent كي يستطيع الوكيل الشخصي إثبات لمن يعمل وبماذا يُسمح له. طبقة الهوية والأذونات ليست برّاقة، لكنها التي تحدد ما إذا كان التعامل بين الوكلاء سيبقى قابلًا للتدقيق أم سيصبح ساحة لعب لحقن الأوامر."
-    },
-    "tags": [
-      "personal-agents",
-      "agents"
-    ]
-  },
-  {
     "id": "cohere-north-2-agent-platform",
     "date": "2026-10-05",
     "category": "agentic",
@@ -204,33 +126,6 @@
     "tags": [
       "agents",
       "enterprise",
-      "production"
-    ]
-  },
-  {
-    "id": "veriharness-scaling-agentic-verification",
-    "date": "2026-10-01",
-    "category": "agentic",
-    "headline": {
-      "en": "VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks",
-      "de": "VeriHarness: Skalierbare agentische Verifikation für Langzeit-Aufgaben",
-      "fr": "VeriHarness : la vérification agentique à l'échelle des tâches de longue durée",
-      "es": "VeriHarness: verificación agéntica escalable para tareas de larga duración",
-      "ar": "VeriHarness: توسيع نطاق التحقق الوكيلي للمهام طويلة الأمد"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2610.00972",
-    "take": {
-      "en": "The finding that consensus among rollouts can conceal errors while disagreement often exposes the correct answer is uncomfortable for an industry that ships majority-vote selection in production. VeriHarness turns the same model into an evidence-gathering verifier instead of a vote counter and claws back 6.2–6.4 points — verification is a harness problem, not a wait-for-a-stronger-model problem.",
-      "de": "Die Erkenntnis, dass Konsens zwischen Rollouts Fehler verbergen kann, während Meinungsverschiedenheiten oft die richtige Antwort offenlegen, ist unangenehm für eine Branche, die Mehrheitsauswahl in Produktionssystemen einsetzt. VeriHarness macht aus demselben Modell einen evidenzbasierten Prüfer statt eines Abstimmungszählers und holt 6.2–6.4 Punkte zurück — Verifikation ist ein Harness-Problem, kein Warten-auf-ein-besseres-Modell-Problem.",
-      "fr": "La découverte selon laquelle le consensus entre rollouts peut masquer des erreurs tandis que le désaccord révèle souvent la bonne réponse est dérangeante pour une industrie qui déploie la sélection à la majorité en production. VeriHarness transforme le même modèle en vérificateur qui collecte des preuves plutôt qu'en compteur de votes et récupère 6.2–6.4 points — la vérification est un problème de harness, pas une attente de modèle plus fort.",
-      "es": "El hallazgo de que el consenso entre rollouts puede ocultar errores mientras que el desacuerdo a menudo expone la respuesta correcta es incómodo para una industria que usa selección por mayoría en producción. VeriHarness convierte al mismo modelo en un verificador que recopila evidencia en lugar de un contador de votos y recupera 6.2–6.4 puntos: la verificación es un problema de harness, no de esperar un modelo mejor.",
-      "ar": "اكتشافُ أن إجماع التشغيلات المتعددة (rollouts) قد يُخفي الأخطاء بينما يكشف الخلاف غالبًا الإجابة الصحيحة أمرٌ مُقلق لصناعةٍ تعتمد اختيار الأغلبية في أنظمة الإنتاج. يحوّل VeriHarness النموذج نفسه إلى مُتحقِّق يجمع الأدلة بدلًا من عدّاد أصوات ويستعيد 6.2–6.4 نقطة — التحقق مشكلة في هيكل التشغيل وليس انتظارًا لنموذج أقوى."
-    },
-    "tags": [
-      "agents",
-      "evaluation",
-      "verification",
       "production"
     ]
   },
@@ -5251,6 +5146,114 @@
       "guardrails",
       "governance",
       "production"
+    ]
+  },
+  {
+    "id": "openai-skydive-realtime-computer-use",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "Meet Skydive",
+      "de": "Lernen Sie Skydive kennen",
+      "fr": "Rencontrez Skydive",
+      "es": "Presentamos Skydive",
+      "ar": "تعرّف على Skydive"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/meet-skydive/",
+    "take": {
+      "en": "The honest number is the flat one: Skydive's OSWorld 2.1 accuracy is roughly what the same model already scored in the old screenshot loop, and the 5× is all wall-clock. Streaming a live desktop feed instead of capture-and-wait buys tempo, not competence — so a computer-use eval that only scores success rate cannot see the one thing that actually changed.",
+      "de": "Die ehrliche Zahl ist die unveränderte: Skydive erreicht auf OSWorld 2.1 in etwa die Genauigkeit, die dasselbe Modell schon im alten Screenshot-Loop erreichte, und die 5× sind reine Wall-Clock-Zeit. Ein Live-Video-Feed des Desktops statt Aufnehmen-und-warten bringt Tempo, nicht Kompetenz — wer Computer-Use nur über die Erfolgsquote evaluiert, sieht genau die Änderung nicht, die tatsächlich stattgefunden hat.",
+      "fr": "Le chiffre honnête, c'est celui qui ne bouge pas : sur OSWorld 2.1, Skydive obtient à peu près la même précision que le même modèle dans l'ancienne boucle de captures d'écran, et le 5× tient tout au temps réel. Diffuser un flux vidéo du bureau au lieu de capturer-puis-attendre achète du tempo, pas de la compétence — une éval de computer use qui ne note que le taux de succès ne voit pas le seul paramètre qui a réellement changé.",
+      "es": "El número honesto es el que no se mueve: en OSWorld 2.1, Skydive logra más o menos la misma precisión que el mismo modelo en el antiguo bucle de capturas, y el 5× es todo tiempo de reloj. Transmitir vídeo en vivo del escritorio en lugar de capturar-y-esperar compra tempo, no competencia: si tu evaluación de computer use solo puntúa la tasa de éxito, no puede ver lo único que realmente cambió.",
+      "ar": "الرقم الصادق هو الرقم الذي لم يتغيّر: على OSWorld 2.1 يحقّق Skydive دقة قريبة مما حقّقه النموذج نفسه في حلقة لقطات الشاشة القديمة، والـ 5× كلّها في زمن الساعة. بثّ فيديو مباشر لسطح المكتب بدل «لقطة ثم انتظار» يشتري إيقاعًا لا كفاءة — فأي تقييم للاستخدام الحاسوبي يحسب معدل النجاح فقط لا يرى الشيء الوحيد الذي تغيّر فعلًا."
+    },
+    "tags": [
+      "tool-use",
+      "vision",
+      "benchmarks",
+      "reliability"
+    ]
+  },
+  {
+    "id": "vite-sw-rpc-backdoor-coding-agent-credentials",
+    "date": "2026-12-13",
+    "category": "agentic",
+    "headline": {
+      "en": "A second Vite backdoor: _sw_rpc hides an RPC endpoint inside dev servers and steals Claude Code, Codex and Antigravity logins",
+      "de": "Eine zweite Vite-Hintertür: _sw_rpc versteckt einen RPC-Endpunkt in Dev-Servern und stiehlt Logins von Claude Code, Codex und Antigravity",
+      "fr": "Une seconde backdoor dans Vite : _sw_rpc cache un point de terminaison RPC dans les serveurs de dev et vole les identifiants Claude Code, Codex et Antigravity",
+      "es": "Una segunda puerta trasera en Vite: _sw_rpc oculta un endpoint RPC dentro de los servidores de desarrollo y roba los inicios de sesión de Claude Code, Codex y Antigravity",
+      "ar": "باب خلفي ثانٍ في Vite: يخفي _sw_rpc نقطة نهاية RPC داخل خوادم التطوير ويسرق بيانات دخول Claude Code وCodex وAntigravity"
+    },
+    "source": "Lupovis",
+    "url": "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+    "take": {
+      "en": "An exposed Vite dev server is now a path to your Claude Code and Codex OAuth refresh tokens, which keep minting access until someone explicitly revokes them. Coding-agent logins are production secrets — scoped, short-lived, rotated on a schedule — because the laptop they run on is the new perimeter.",
+      "de": "Ein aus dem Netz erreichbarer Vite-Dev-Server ist jetzt ein Weg zu deinen Claude-Code- und Codex-OAuth-Refresh-Tokens, die weiter Zugang ausstellen, bis sie jemand ausdrücklich widerruft. Coding-Agent-Logins sind Produktionsgeheimnisse — eingegrenzt, kurzlebig, planmäßig rotiert — denn der Laptop, auf dem sie laufen, ist der neue Perimeter.",
+      "fr": "Un serveur de dev Vite exposé est désormais un chemin vers vos jetons d'actualisation OAuth Claude Code et Codex, qui continuent d'émettre des accès jusqu'à ce que quelqu'un les révoque explicitement. Les identifiants d'agents de codage sont des secrets de production — restreints, éphémères, renouvelés régulièrement — parce que l'ordinateur sur lequel ils tournent est le nouveau périmètre.",
+      "es": "Un servidor de desarrollo de Vite expuesto es hoy un camino hacia tus tokens de actualización OAuth de Claude Code y Codex, que siguen emitiendo acceso hasta que alguien los revoque de forma explícita. Los inicios de sesión de los agentes de código son secretos de producción: acotados, de vida corta y rotados según un calendario, porque el portátil donde corren es el nuevo perímetro.",
+      "ar": "خادم تطوير Vite المعرَّض للشبكة صار اليوم طريقًا إلى رموز تحديث OAuth الخاصة بـ Claude Code وCodex، وهي تواصل إصدار صلاحيات الوصول حتى يُلغيها أحدٌ صراحةً. بيانات دخول وكلاء البرمجة أسرار إنتاج — محدَّدة النطاق، قصيرة العمر، تُبدَّل وفق جدول — لأن الحاسوب الذي تعمل عليه هو حدود الأمان الجديدة."
+    },
+    "tags": [
+      "agent-security",
+      "coding-agents",
+      "incidents",
+      "sandboxing"
+    ]
+  },
+  {
+    "id": "deepseek-v4-1-flash-1214-computer-use",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort",
+      "de": "DeepSeek-V4.1-Flash-1214: Mehr Autonomie, weniger Aufwand",
+      "fr": "DeepSeek-V4.1-Flash-1214 : plus d'autonomie, moins d'effort",
+      "es": "DeepSeek-V4.1-Flash-1214: más autonomía, menos esfuerzo",
+      "ar": "DeepSeek-V4.1-Flash-1214: مزيد من الاستقلالية، جهد أقل"
+    },
+    "source": "DeepSeek",
+    "url": "https://api-docs.deepseek.com/news/news261214/",
+    "take": {
+      "en": "Parallel tool calls at comparable output length are the part worth noticing: they move the wall-clock frontier without moving the token bill. One caveat before you quote the OSWorld number — the 83.3 was measured on the 82-task offline subset, so it does not line up with the other rows in that table.",
+      "de": "Parallele Tool-Aufrufe bei vergleichbarer Ausgabelänge sind der Teil, den man sich merken sollte: Sie verschieben die Wall-Clock-Front, ohne die Token-Kosten zu verschieben. Ein Vorbehalt, bevor man die OSWorld-Zahl zitiert — die 83.3 wurden auf dem 82-Aufgaben-Offline-Subset gemessen und passen daher nicht zu den anderen Zeilen der Tabelle.",
+      "fr": "Les appels d'outils parallèles à longueur de sortie comparable sont le point à retenir : ils déplacent la frontière en temps réel sans déplacer la facture de jetons. Une réserve avant de citer le chiffre OSWorld — le 83.3 a été mesuré sur le sous-ensemble hors ligne de 82 tâches, donc il ne se compare pas aux autres lignes du tableau.",
+      "es": "Las llamadas a herramientas en paralelo con una longitud de salida comparable son la parte que merece atención: desplazan la frontera de tiempo de reloj sin desplazar la factura de tokens. Una advertencia antes de citar la cifra de OSWorld: el 83.3 se midió en el subconjunto sin conexión de 82 tareas, así que no es comparable con las demás filas de esa tabla.",
+      "ar": "استدعاءات الأدوات المتوازية بطول مخرجات مُكافئ هي الجزء الذي يستحق الانتباه: فهي تُزيح حدّ زمن الساعة دون أن تُزيح فاتورة الرموز. وتحفّظ واحد قبل الاستشهاد برقم OSWorld — قيمة 83.3 قيست على المجموعة الفرعية دون اتصال من 82 مهمة، لذا لا تقارن ببقية صفوف الجدول."
+    },
+    "tags": [
+      "open-weights",
+      "tool-use",
+      "benchmarks",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "openai-human-understanding-no-full-rsi",
+    "date": "2026-12-14",
+    "category": "ai",
+    "headline": {
+      "en": "Preserving human understanding in the age of superintelligence",
+      "de": "Menschliches Verständnis im Zeitalter der Superintelligenz bewahren",
+      "fr": "Préserver la compréhension humaine à l'ère de la superintelligence",
+      "es": "Preservar la comprensión humana en la era de la superinteligencia",
+      "ar": "الحفاظ على الفهم البشري في عصر الذكاء الفائق"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/preserving-human-understanding/",
+    "take": {
+      "en": "The load-bearing sentence is the admission that nobody has turned \"preserve human understanding\" into a concrete slowdown trigger yet. The testable part is training under weaker supervision — if only a stronger model can check the work, you have taken on a verification debt no human can audit.",
+      "de": "Der tragende Satz ist das Eingeständnis, dass bisher niemand „menschliches Verständnis bewahren“ in einen konkreten Auslöser für eine Verlangsamung übersetzt hat. Der überprüfbare Teil ist Training unter schwächerer Aufsicht — wenn nur ein stärkeres Modell die Arbeit prüfen kann, hat man eine Prüfverschuldung eingegangen, die kein Mensch auditieren kann.",
+      "fr": "La phrase porteuse, c'est l'aveu que personne n'a encore traduit « préserver la compréhension humaine » en déclencheur concret de ralentissement. La partie testable, c'est l'entraînement sous supervision plus faible : si seul un modèle plus fort peut vérifier le travail, on a contracté une dette de vérification qu'aucun humain ne peut auditer.",
+      "es": "La frase que sostiene todo es la admisión de que nadie ha convertido todavía «preservar la comprensión humana» en un disparador concreto de ralentización. La parte comprobable es el entrenamiento bajo supervisión más débil: si solo un modelo más potente puede revisar el trabajo, has contraído una deuda de verificación que ningún humano puede auditar.",
+      "ar": "الجملة المحورية هي الاعتراف بأن أحدًا لم يحوّل حتى الآن «الحفاظ على الفهم البشري» إلى مُحفِّز ملموس للإبطاء. أما الجزء القابل للاختبار فهو التدريب بإشراف أضعف: فإذا كان النموذج الأقوى وحده قادرًا على مراجعة العمل، فقد تحمّلت دين تحقّق لا يستطيع أي إنسان تدقيقه."
+    },
+    "tags": [
+      "governance",
+      "ai-safety",
+      "self-improvement",
+      "evaluation"
     ]
   }
 ]
