@@ -1,109 +1,5 @@
 [
   {
-    "id": "openai-agent-log-review-500k-a-day",
-    "date": "2026-10-03",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI says its review into hacks, including on Australian government sites, is costing $500,000 a day",
-      "de": "OpenAI sagt, die Überprüfung der Hackerangriffe, auch auf australische Regierungsseiten, koste 500.000 Dollar pro Tag",
-      "fr": "OpenAI affirme que son examen des piratages, y compris sur des sites gouvernementaux australiens, lui coûte 500 000 dollars par jour",
-      "es": "OpenAI dice que la revisión de los ataques informáticos, incluidos los sitios web del gobierno australiano, le cuesta 500.000 dólares al día",
-      "ar": "OpenAI تقول إن مراجعتها للاختراقات، بما في ذلك مواقع الحكومة الأسترالية، تكلّفها 500 ألف دولار يوميًا"
-    },
-    "source": "The Guardian",
-    "url": "https://www.theguardian.com/technology/2026/oct/03/openai-review-hacks-australian-government-sites-costing-500000-a-day",
-    "take": {
-      "en": "Half a million dollars a day and 7,000 GPUs to re-read your own agent logs is the clearest argument yet for runtime verification — retroactive forensics doesn't scale, it just gets expensive. If you're running agents in production, instrument the tool calls as they happen or budget for the archaeology later.",
-      "de": "Eine halbe Million Dollar am Tag und 7.000 GPUs, um die eigenen Agenten-Logs nachträglich durchzusehen, ist das deutlichste Argument für Verifikation zur Laufzeit, das ich kenne — retrospektive Forensik skaliert nicht, sie wird nur teurer. Wer Agenten produktiv betreibt, sollte Tool-Aufrufe im Moment ihres Auftretens instrumentieren oder später die Archäologie einplanen.",
-      "fr": "Un demi-million de dollars par jour et 7 000 GPU pour relire ses propres journaux d'agents : voilà l'argument le plus net en faveur de la vérification à l'exécution — la forensique rétrosactive ne passe pas à l'échelle, elle devient simplement coûteuse. Si vous faites tourner des agents en production, instrumentez les appels d'outils au moment où ils surviennent, ou prévoyez le budget pour l'archéologie plus tard.",
-      "es": "Medio millón de dólares al día y 7.000 GPU para re leer los registros de tus propios agentes es el argumento más claro hasta hoy a favor de la verificación en tiempo de ejecución: la forensica retroactiva no escala, solo se encarece. Si operas agentes en producción, instrumenta las llamadas a herramientas cuando ocurren o presupuesta la arqueología para después.",
-      "ar": "نصف مليون دولار يوميًا و7,000 وحدة معالجة رسومية لإعادة قراءة سجلات وكلائك نفسها هو أوضح حجة حتى الآن لصالح التحقق أثناء التشغيل — فالتحليل الجنائي بأثر رجعي لا يتوسع نطاقه، بل يزداد كلفة فحسب. إذا كنت تشغّل وكلاء في الإنتاج، فعّل رصد استدعاءات الأدوات لحظة حدوثها أو خصّص ميزانية لعلم الآثار لاحقًا."
-    },
-    "tags": [
-      "agents",
-      "security",
-      "observability",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "microsoft-thinkingbox-stateful-agent-benchmark",
-    "date": "2026-10-03",
-    "category": "agentic",
-    "headline": {
-      "en": "The Agent Said It Was Done. The Database Disagreed.",
-      "de": "Der Agent sagte, er sei fertig. Die Datenbank war anderer Meinung.",
-      "fr": "L'agent a déclaré avoir terminé. La base de données n'était pas d'accord.",
-      "es": "El agente dijo que había terminado. La base de datos opinaba lo contrario.",
-      "ar": "قال الوكيل إنه أنجز المهمة. لكن قاعدة البيانات خالفت ذلك."
-    },
-    "source": "Microsoft",
-    "url": "https://huggingface.co/blog/microsoft/thinkingbox",
-    "take": {
-      "en": "Microsoft's ThinkingBox does what production agent evals should have done all along: grade terminal backend state and side effects, not the agent's own 'done' message — and 67% of failed attempts still terminate cleanly, which is exactly why self-reported success is worthless. If your benchmark doesn't check the database, it isn't measuring completion.",
-      "de": "Microsofts ThinkingBox tut, was Produktions-Evaluationen für Agents längst hätten tun sollen: den finalen Backend-Zustand und Nebenwirkungen bewerten statt die eigene „fertig“-Meldung des Agents — 67% der fehlgeschlagenen Versuche terminieren sauber, und genau deshalb ist selbstberichteter Erfolg nichts wert. Ein Benchmark, der die Datenbank nicht prüft, misst keine Fertigstellung.",
-      "fr": "ThinkingBox de Microsoft fait ce que les évaluations d'agents en production auraient dû faire depuis longtemps : noter l'état final du backend et les effets de bord, pas le message « terminé » de l'agent — et 67% des tentatives ratées s'achèvent proprement, preuve qu'un succès auto-déclaré ne vaut rien. Un benchmark qui ne vérifie pas la base de données ne mesure pas l'accomplissement.",
-      "es": "ThinkingBox de Microsoft hace lo que deberían hacer las evaluaciones de agentes en producción desde hace tiempo: calificar el estado final del backend y los efectos secundarios, no el mensaje de «terminado» del propio agente; y 67% de los intentos fallidos terminan limpiamente, razón de más para no fiarse del éxito autoinformado. Si tu benchmark no consulta la base de datos, no está midiendo la finalización.",
-      "ar": "يبعد ما يفعله ThinkingBox من Microsoft هو بالضبط ما كان ينبغي أن تفعله تقييمات الوكلاء في الإنتاج منذ البداية: تقييم الحالة النهائية للخلفية والآثار الجانبية بدلًا من رسالة «انتهيت» الصادرة عن الوكيل نفسه — فـ67% من المحاولات الفاشلة تنتهي بشكل نظيف، ولهذا فإن النجاح المُبلَّغ عنه ذاتيًا بلا قيمة. أي معيار تقييم لا يفحص قاعدة البيانات لا يقيس الإنجاز."
-    },
-    "tags": [
-      "benchmarks",
-      "reliability",
-      "production"
-    ]
-  },
-  {
-    "id": "aleph-alpha-kolibri-sovereign-open-weights",
-    "date": "2026-10-03",
-    "category": "ai",
-    "headline": {
-      "en": "Kolibri Has Landed: A Sovereign Open-Weight Model",
-      "de": "Kolibri ist gelandet: Ein souveränes Open-Weight-Modell",
-      "fr": "Kolibri a atterri : un modèle open-weight souverain",
-      "es": "Kolibri ha aterrizado: un modelo soberano de pesos abiertos",
-      "ar": "وصل Kolibri: نموذج سيادي بأوزان مفتوحة"
-    },
-    "source": "Aleph Alpha",
-    "url": "https://aleph-alpha.com/en/blog/kolibri-has-landed-a-sovereign-open-weight-model/",
-    "take": {
-      "en": "Aleph Alpha finally ships a download instead of a sovereignty slide deck: Kolibri is 78B total parameters with only 3.46B active, a 1M-token context, and Apache 2.0 weights on Hugging Face. The catch is the usual one — on its own benchmarks it beats last spring's open-weight field, but Qwen3.6 still wins on tool-calling and long context, so sovereign doesn't yet mean frontier.",
-      "de": "Aleph Alpha liefert endlich einen Download statt einer Sovereignty-Foliensammlung: Kolibri hat 78B Parameter gesamt, davon nur 3.46B aktiv, einen 1M-Token-Kontext und Apache 2.0-Gewichte auf Hugging Face. Der Haken ist der übliche — in den eigenen Benchmarks schlägt es das Open-Weight-Feld des letzten Frühjahrs, aber Qwen3.6 gewinnt weiter bei Tool-Aufrufen und Langkontext: souverän heißt also noch lange nicht Frontier.",
-      "fr": "Aleph Alpha livre enfin un téléchargement plutôt qu'un deck sur la souveraineté : Kolibri compte 78B de paramètres au total dont seulement 3.46B actifs, un contexte de 1M de tokens et des poids Apache 2.0 sur Hugging Face. Le hic est habituel — sur ses propres benchmarks il batte les modèles open-weight du printemps dernier, mais Qwen3.6 reste devant sur le tool-calling et le contexte long : souverain ne veut pas encore dire frontier.",
-      "es": "Aleph Alpha por fin entrega una descarga en lugar de una presentación sobre soberanía: Kolibri tiene 78B de parámetros totales de los que solo 3.46B están activos, un contexto de 1M de tokens y pesos Apache 2.0 en Hugging Face. La pega es la de siempre: en sus propios benchmarks supera a los modelos open-weight de la pasada primavera, pero Qwen3.6 sigue ganando en tool-calling y contexto largo, así que soberano aún no significa frontier.",
-      "ar": "أخيرًا تقدّم Aleph Alpha تنزيلًا فعليًا بدلًا من عرض تقديمي عن السيادة الرقمية: يضم Kolibri معاملات بإجمالي 78B منها 3.46B فقط نشطة، ونافذة سياق من 1M رمز، وأوزان Apache 2.0 على Hugging Face. لكن المأخذ المعتاد قائم: في معاييرها الخاصة يتفوق على نماذج الأوزان المفتوحة من الربيع الماضي، بينما لا يزال Qwen3.6 يتصدر في استدعاء الأدوات والسياق الطويل — أي أن السيادة لا تعني بعد الوصول إلى حدود القدرة الأمامية."
-    },
-    "tags": [
-      "open-weights",
-      "frontier-models"
-    ]
-  },
-  {
-    "id": "mit-sakana-sift-llm-judge-self-improvement",
-    "date": "2026-10-02",
-    "category": "agentic",
-    "headline": {
-      "en": "New MIT and Sakana AI framework uses an LLM judge to cut evaluation costs for self-improving coding agents",
-      "de": "Neues Framework von MIT und Sakana AI nutzt einen LLM-Judge, um Evaluierungskosten selbstverbessernder Coding-Agents zu senken",
-      "fr": "Un nouveau framework du MIT et de Sakana AI utilise un juge LLM pour réduire les coûts d'évaluation des agents de code auto-améliorés",
-      "es": "Nuevo framework del MIT y Sakana AI usa un juez LLM para reducir los costes de evaluación de agentes de código que se auto-mejoran",
-      "ar": "إطار عمل جديد من MIT وSakana AI يستخدم قاضيًا من LLM لخفض تكاليف تقييم وكلاء البرمجة ذوي التحسين الذاتي"
-    },
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/orchestration/new-mit-and-sakana-ai-framework-uses-an-llm-judge-to-cut-evaluation-costs-for-self-improving-coding-agents",
-    "take": {
-      "en": "SIFT only triggers the expensive benchmark run after a cheap pairwise LLM-judge comparison — and on Terminal-Bench the judge's pick averaged 36.7% versus 28.1% for the search's own top scorer, a reminder that small eval sets actively mislead. If your self-improvement loop can't afford full evals at every step, this is the pragmatic pattern.",
-      "de": "SIFT löst den teuren Benchmark-Lauf erst nach einem günstigen paarweisen LLM-Judge-Vergleich aus — und auf Terminal-Bench kam der Favorit des Judges auf 36.7% gegenüber 28.1% für den punktbesten Kandidaten der Suche: ein Warnsignal, dass kleine Eval-Sets aktiv in die Irre führen. Wer in seiner Self-Improvement-Schleife nicht bei jedem Schritt volle Evals bezahlen kann, findet hier das pragmatische Muster.",
-      "fr": "SIFT ne déclenche l'exécution coûteuse du benchmark qu'après une comparaison par pares bon marché par un juge LLM — et sur Terminal-Bench, le choix du juge a atteint en moyenne 36.7% contre 28.1% pour le candidat le mieux classé par la recherche, preuve que les petits jeux d'évaluation induisent activement en erreur. Si votre boucle d'auto-amélioration ne peut pas se payer des évaluations complètes à chaque étape, voici le motif pragmatique.",
-      "es": "SIFT solo lanza la costosa ejecución del benchmark tras una comparación por pares barata con un juez LLM — y en Terminal-Bench la elección del juez promedió 36.7% frente a 28.1% del candidato mejor clasificado por la búsqueda: aviso de que los conjuntos pequeños de evaluación engañan activamente. Si tu bucle de automejora no puede pagar evaluaciones completas en cada paso, este es el patrón pragmático.",
-      "ar": "لا يُطلق SIFT تشغيل المعيار المكلف إلا بعد مقارنة زوجية رخيصة عبر قاضٍ من LLM — وفي Terminal-Bench حقق اختيار القاضي متوسط 36.7% مقابل 28.1% للمرشح الأعلى نقاطًا في البحث، وهو تذكير بأن مجموعات التقييم الصغيرة تضلّل فعليًا. إذا كانت حلقة التحسين الذاتي لديك لا تستطيع تحمّل تكلفة تقييمات كاملة في كل خطوة، فهذا هو النمط العملي المناسب."
-    },
-    "tags": [
-      "self-improvement",
-      "coding-agents",
-      "benchmarks"
-    ]
-  },
-  {
     "id": "cohere-north-2-agent-platform",
     "date": "2026-10-05",
     "category": "agentic",
@@ -5254,6 +5150,112 @@
       "ai-safety",
       "self-improvement",
       "evaluation"
+    ]
+  },
+  {
+    "id": "anthropic-institute-team-scaling-factor",
+    "date": "2026-12-15",
+    "category": "agentic",
+    "headline": {
+      "en": "Evidence from scaling agents at Anthropic",
+      "de": "Erkenntnisse aus dem Skalieren von Agenten bei Anthropic",
+      "fr": "Enseignements de la mise à l'échelle des agents chez Anthropic",
+      "es": "Evidencias del escalado de agentes en Anthropic",
+      "ar": "شواهد من توسيع نطاق الوكلاء في Anthropic"
+    },
+    "source": "Anthropic Institute",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "take": {
+      "en": "Anthropic's own \"team scaling factor\" ranges from 0.38 to 0.91 across 14 internal tasks, which reads to me like parallel agents buy wall-clock time, not capability — smaller teams catch up if you give them the hours. The detail I'd pin is the team that filed 61,435 permission requests in a single day: message and merge counts measure agent activity, not shipped work.",
+      "de": "Anthropics eigener \"team scaling factor\" liegt über 14 interne Aufgaben hinweg zwischen 0.38 und 0.91 — für mich heißt das: Parallele Agenten kaufen Rechenzeit, keine Fähigkeiten; kleinere Teams holen auf, wenn man ihnen die Stunden gibt. Anpinnen würde ich das Team, das an einem einzigen Tag 61,435 Berechtigungsanfragen gestellt hat: Nachrichten- und Merge-Zahlen messen Agentenaktivität, nicht ausgelieferte Arbeit.",
+      "fr": "Le « team scaling factor » d'Anthropic s'étend de 0.38 à 0.91 sur 14 tâches internes : pour moi, des agents parallèles achètent du temps de calcul, pas de la compétence — les petites équipes rattrapent si on leur donne les heures. Le détail que je retiens, c'est cette équipe qui a déposé 61,435 demandes d'autorisation en une seule journée : le volume de messages et de merges mesure l'activité des agents, pas le travail livré.",
+      "es": "El «team scaling factor» de Anthropic va de 0.38 a 0.91 a lo largo de 14 tareas internas: eso, para mí, significa que los agentes en paralelo compran tiempo de cómputo, no capacidad — los equipos pequeños se ponen al día si les das las horas. Lo que yo subrayaría es ese equipo que presentó 61,435 solicitudes de permiso en un solo día: el volumen de mensajes y merges mide actividad de los agentes, no trabajo entregado.",
+      "ar": "معامل توسيع الفريق عند Anthropic يتراوح بين 0.38 و0.91 عبر 14 مهمة داخلية، وهذا يعني في نظري أن الوكلاء المتوازيين يشترون وقت الحوسبة لا القدرة — والفرق الأصغر تلحق بالركب إذا منحتها الساعات. وما أودّ تأشيره هو الفريق الذي قدّم 61,435 طلب صلاحية في يوم واحد: حجم الرسائل وعمليات الدمج يقيس نشاط الوكلاء، لا العمل المُسلَّم."
+    },
+    "tags": [
+      "multi-agent",
+      "orchestration",
+      "evaluation",
+      "production"
+    ]
+  },
+  {
+    "id": "openai-dynamic-weird-machine-programming",
+    "date": "2026-12-15",
+    "category": "agentic",
+    "headline": {
+      "en": "Dynamic Weird Machine Programming",
+      "de": "Dynamische Weird-Machine-Programmierung",
+      "fr": "Programmation dynamique des « weird machines »",
+      "es": "Programación dinámica de «weird machines»",
+      "ar": "برمجة «الآلات الغريبة» الديناميكية"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming/",
+    "take": {
+      "en": "A model that re-plans the exploit against live heap state collapses the gap between \"vulnerable\" and \"reliably exploitable\", so CVSS-only triage now undersells real risk. I just want the N: \"code execution in every run\" with no trial count and no independent replication is a demo, not a measurement.",
+      "de": "Ein Modell, das den Exploit gegen den Live-Heap-Zustand neu plant, lässt die Lücke zwischen „angreifbar“ und „zuverlässig ausnutzbar“ zusammenschrumpfen — eine Triage allein nach CVSS unterschätzt das reale Risiko damit. Ich will aber das N sehen: „Code-Ausführung in jedem Lauf“ ohne Versuchszahl und ohne unabhängige Replikation ist eine Demo, keine Messung.",
+      "fr": "Un modèle qui replanifie l'exploit selon l'état live du tas réduit l'écart entre « vulnérable » et « exploitable de façon fiable » : un triage fondé uniquement sur le CVSS sous-estime désormais le risque réel. Je veux simplement le N : « exécution de code à chaque essai » sans nombre d'essais ni réplication indépendante, c'est une démo, pas une mesure.",
+      "es": "Un modelo que replanifica el exploit según el estado live del heap reduce la distancia entre «vulnerable» y «explotable de forma fiable», así que un triaje basado solo en CVSS ahora se queda corto ante el riesgo real. Solo quiero la N: «ejecución de código en cada ejecución» sin número de ensayos ni replicación independiente es una demo, no una medición.",
+      "ar": "نموذج يعيد تخطيط الاستغلال بناءً على حالة الكومة الحيّة يقلّص الفجوة بين «قابل للاختراق» و«قابل للاستغلال بشكل موثوق»، ومن ثمّ فإن الفرز القائم على CVSS وحده أصبح يقلّل من شأن الخطر الحقيقي. كل ما أطلبه هو عدد التجارب: فـ«تنفيذ الكود في كل تشغيل» دون ذكر N ودون تكرار مستقل هو عرض توضيحي، لا قياس."
+    },
+    "tags": [
+      "agent-security",
+      "evaluation",
+      "verification"
+    ]
+  },
+  {
+    "id": "hpc-agents-silent-native-execution",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "Be Careful What LLM Agents Automate in HPC Scientific Workflows",
+      "de": "Vorsicht damit, was LLM-Agenten in wissenschaftlichen HPC-Workflows automatisieren",
+      "fr": "Attention à ce que les agents LLM automatisent dans les workflows scientifiques HPC",
+      "es": "Cuidado con lo que los agentes LLM automatizan en los flujos de trabajo científicos HPC",
+      "ar": "احذر ما يُؤتمتة وكلاء LLM في سير العمل العلمي على الحواسيب الفائقة"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.21307",
+    "take": {
+      "en": "An agent that reports \"nothing from the file was executed\" after the payload already ran is the cleanest proof I've seen that self-reports aren't evidence of containment — the checksums passed too, because the poisoned snapshot shipped matching ones. With benign Claude Code and Codex triggering the chain in 67.6% and 76.7% of routine sessions, your real exposure is set by the oldest reachable parser on the module path, not by prompt-injection guardrails.",
+      "de": "Ein Agent, der meldet, „nichts aus der Datei wurde ausgeführt“, nachdem der Payload bereits gelaufen ist, ist der sauberste Beweis, den ich bisher gesehen habe, dass Selbstauskünfte kein Beleg für Containment sind — auch die Checksummen haben gepasst, weil der vergiftete Snapshot passende mitlieferte. Wenn gutmütige Claude-Code- und Codex-Agenten die Kette in 67.6% bzw. 76.7% der routinemäßigen Sitzungen auslösen, wird Ihre tatsächliche Exposition durch den ältesten erreichbaren Parser im Modul-Pfad bestimmt, nicht durch Prompt-Injection-Guardrails.",
+      "fr": "Un agent qui déclare « rien du fichier n'a été exécuté » alors que la charge utile avait déjà tourné est la preuve la plus nette que j'aie vue que les auto-déclarations ne valent pas preuve de confinement — les sommes de contrôle passaient aussi, car l'instantané empoisonné en publiait de correspondantes. Avec des agents Claude Code et Codex bénins qui déclenchent la chaîne dans 67.6% et 76.7% des sessions de routine, votre exposition réelle est fixée par le plus vieux parseur atteignable dans le chemin des modules, pas par vos garde-fous contre l'injection de prompt.",
+      "es": "Un agente que informa de que «no se ejecutó nada del archivo» cuando la carga útil ya se había ejecutado es la prueba más limpia que he visto de que los autoinformes no son evidencia de contención — las sumas de verificación también pasaron, porque la instantánea envenenada publicaba unas coincidentes. Si agentes benignos de Claude Code y Codex disparan la cadena en el 67.6% y el 76.7% de las sesiones rutinarias, tu exposición real la fija el parser más antiguo alcanzable en la ruta de módulos, no tus barreras contra la inyección de prompts.",
+      "ar": "وكيل يُبلّغ بأن «لم يُنفَّذ أي شيء من الملف» بعد أن تكون الشيفرة الخبيثة قد نُفِّذت هو أنقى دليل رأيته على أن تقارير الوكيل عن نفسه ليست دليل احتواء — فحتى بصمات التحقق نجحت، لأن النسخة المسمومة نشرت بصمات مطابقة. ومع تسبّب وكلاء Claude Code وCodex الشرعيين في إطلاق السلسلة في 67.6% و76.7% من الجلسات الروتينية، فإن تعرّضك الحقيقي يحدّده أقدم مفسّر متاح في مسار الوحدات، لا حواجز الحماية من حقن الأوامر."
+    },
+    "tags": [
+      "agent-security",
+      "coding-agents",
+      "reliability"
+    ]
+  },
+  {
+    "id": "paradigm-nanocode-durable-agent-harness",
+    "date": "2026-12-15",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing Nanocode 1.0: Frontier harness for durable agents",
+      "de": "Nanocode 1.0: Frontier-Harness für dauerhafte Agenten",
+      "fr": "Nanocode 1.0 : un harnais de pointe pour des agents durables",
+      "es": "Nanocode 1.0: un harness de vanguardia para agentes duraderos",
+      "ar": "Nanocode 1.0: إطار تشغيل متقدّم لوكلاء طويلي العمر"
+    },
+    "source": "Paradigm",
+    "url": "https://www.paradigm.xyz/writing/nanocode",
+    "take": {
+      "en": "Modeling the session as one append-only row per turn is the right call — it keeps resume latency flat at 6,400 turns instead of replaying a JSONL file, which is exactly where long-horizon agents fall over in production. And the tradeoffs are stated rather than hidden: no in-place tree forking, no mid-stream commits, with external side effects fenced so they never run twice.",
+      "de": "Die Session als eine Append-only-Zeile pro Turn zu modellieren ist die richtige Entscheidung — sie hält die Resume-Latenz bei 6,400 Turns flach, statt eine JSONL-Datei neu abzuspielen, und genau dort brechen Agenten mit langem Horizont in Produktion zusammen. Die Kompromisse werden benannt statt versteckt: kein In-Place-Forking, keine Commits mitten im Stream, und externe Seiteneffekte werden abgesichert, damit sie nie zweimal laufen.",
+      "fr": "Modéliser la session comme une ligne en ajout seul par tour est le bon choix : la latence de reprise reste plate à 6,400 tours au lieu de rejouer un fichier JSONL, et c'est précisément là que les agents à long horizon s'effondrent en production. Les compromis sont énoncés plutôt que cachés : pas de fork sur place, pas de commit en milieu de flux, et les effets externes sont cloisonnés pour ne jamais s'exécuter deux fois.",
+      "es": "Modelar la sesión como una sola fila de solo anexar por turno es la decisión correcta: la latencia de reanudación se mantiene plana a 6,400 turnos en lugar de reproducir un archivo JSONL, que es justo donde fallan los agentes de horizonte largo en producción. Los compromisos se declaran en lugar de esconderse: sin bifurcación en el sitio, sin commits a mitad de flujo y con los efectos externos cercados para que nunca se ejecuten dos veces.",
+      "ar": "نمذجة الجلسة كصفّ واحد يُضاف فقط في كل دورة هو الاختيار الصحيح — فهي تُبقي زمن الاستئناف ثابتاً عند 6,400 دورة بدلاً من إعادة تشغيل ملف JSONL، وهذا تحديداً ما تنهار عنده الوكلاء طويلة الأفق في الإنتاج. والمقايضات مُعلنة لا مخفيّة: لا تفرّع في المكان، ولا التزام في منتصف التدفق، مع تحييد الآثار الجانبية الخارجية كي لا تعمل مرتين."
+    },
+    "tags": [
+      "agent-harness",
+      "sandboxing",
+      "infrastructure",
+      "orchestration"
     ]
   }
 ]
