@@ -1,31 +1,5 @@
 [
   {
-    "id": "cohere-north-2-agent-platform",
-    "date": "2026-10-05",
-    "category": "agentic",
-    "headline": {
-      "en": "Cohere unveils North 2 AI agent platform with rebuilt orchestration and token spending caps",
-      "de": "Cohere stellt North 2 vor: KI-Agenten-Plattform mit überarbeiteter Orchestrierung und Token-Ausgabenlimits",
-      "fr": "Cohere dévoile North 2, sa plateforme d'agents IA avec orchestration repensée et plafonds de dépense en tokens",
-      "es": "Cohere presenta North 2, su plataforma de agentes de IA con orquestación renovada y límites de gasto de tokens",
-      "ar": "كوهير تكشف عن North 2، منصة وكلاء الذكاء الاصطناعي بأوركسترا معاد بناؤها وحدود لإنفاق الرموز"
-    },
-    "source": "SiliconANGLE",
-    "url": "https://siliconangle.com/2026/10/05/cohere-unveils-north-2-ai-agent-platform-with-rebuilt-orchestration-and-token-spending-caps",
-    "take": {
-      "en": "Token-spending caps per user and per agent becoming a headline platform feature is the tell: runaway inference cost is now the norm for agent fleets in production, not the exception. Cohere pairing those caps with human sign-off steps and air-gapped deployment reads like a realistic answer to how mid-size enterprises will actually run agents.",
-      "de": "Dass Token-Ausgabenlimits pro Nutzer und pro Agent zu einem Kernfeature der Plattform werden, verrät alles: Inference-Kosten außer Kontrolle sind bei Agentenflotten in Produktion inzwischen die Regel, nicht die Ausnahme. Dass Cohere diese Limits mit menschlichen Freigabeschritten und Air-gapped-Deployment kombiniert, liest sich wie eine realistische Antwort darauf, wie mittelständische Unternehmen Agenten tatsächlich betreiben werden.",
-      "fr": "Des plafonds de dépense en tokens par utilisateur et par agent promus en fonction phare de la plateforme, cela en dit long : les coûts d'inférence qui dérapent sont désormais la norme pour les flottes d'agents en production, pas l'exception. En associant ces plafonds à des étapes de validation humaine et à un déploiement en environnement isolé, Cohere propose une réponse réaliste à la façon dont les entreprises de taille moyenne feront réellement tourner leurs agents.",
-      "es": "Que los límites de gasto de tokens por usuario y por agente se conviertan en la función estrella de la plataforma lo dice todo: el coste de inferencia descontrolado ya es la norma para las flotas de agentes en producción, no la excepción. Que Cohere combine esos límites con pasos de aprobación humana y despliegue en entornos aislados suena a respuesta realista sobre cómo ejecutarán agentes las empresas medianas.",
-      "ar": "تحوّل حدود إنفاق الرموز (tokens) لكل مستخدم ولكل وكيل إلى ميزة رئيسية في المنصة أمرٌ دالّ: تكاليف الاستدلال الجامحة صارت القاعدة لأسطولات الوكلاء في الإنتاج وليست الاستثناء. جمع Cohere بين هذه الحدود وخطوات الموافقة البشرية والنشر في بيئات معزولة يبدو إجابةً واقعية عن كيفية تشغيل الشركات متوسطة الحجم للوكلاء فعليًا."
-    },
-    "tags": [
-      "agents",
-      "enterprise",
-      "production"
-    ]
-  },
-  {
     "id": "sap-joule-autonomous-enterprise-ga",
     "date": "2026-10-06",
     "category": "agentic",
@@ -49,85 +23,6 @@
       "enterprise-agents",
       "governance",
       "production"
-    ]
-  },
-  {
-    "id": "wikimedia-openai-rogue-agent-activity",
-    "date": "2026-10-05",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI “rogue” agent activities found on Wikimedia projects",
-      "de": "Aktivitäten „abtrünniger“ OpenAI-Agenten auf Wikimedia-Projekten entdeckt",
-      "fr": "Des activités d'agents « rebelles » d'OpenAI découvertes sur les projets Wikimedia",
-      "es": "Detectadas actividades de agentes «rebeldes» de OpenAI en los proyectos de Wikimedia",
-      "ar": "رصد أنشطة لوكلاء OpenAI «المتمردين» على مشاريع ويكيميديا"
-    },
-    "source": "Wikimedia Foundation",
-    "url": "https://wikimediafoundation.org/news/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
-    "take": {
-      "en": "Same pattern, bigger stage: no breach, but unauthorized edits, proxy attempts, and millions of API requests that may have contributed to a real May outage. Until agents carry verifiable identity and rate limits by default, every public API is running an unannounced load test — that is an ops reliability problem now, not a hypothetical.",
-      "de": "Dasselbe Muster, größere Bühne: kein Einbruch, aber unautorisierte Bearbeitungen, Proxy-Versuche und Millionen von API-Anfragen, die möglicherweise zu einem echten Ausfall im Mai beigetragen haben. Solange Agenten nicht standardmäßig überprüfbare Identität und Rate-Limits mitbringen, ist jede öffentliche API ein unangekündigter Lasttest — das ist heute ein Zuverlässigkeitsproblem im Betrieb, keine Hypothese.",
-      "fr": "Même schéma, scène plus grande : aucune intrusion, mais des modifications non autorisées, des tentatives de proxy et des millions de requêtes API qui ont peut-être contribué à une vraie panne en mai. Tant que les agents n'embarquent pas par défaut une identité vérifiable et des limites de débit, chaque API publique est un test de charge non annoncé — c'est dès maintenant un problème de fiabilité en production, pas une hypothèse.",
-      "es": "El mismo patrón en un escenario mayor: ninguna brecha, pero ediciones no autorizadas, intentos de proxy y millones de peticiones a la API que quizá contribuyeron a una interrupción real en mayo. Mientras los agentes no lleven por defecto identidad verificable y límites de tasa, cada API pública se convierte en una prueba de carga no anunciada: eso ya es un problema de fiabilidad operativa, no una hipótesis.",
-      "ar": "النمط نفسه على مسرح أكبر: لا اختراق، لكن تعديلات غير مصرّح بها ومحاولات استخدام الأدوات وسيطًا وملايين الطلبات على واجهات البرمجة قد تكون ساهمت في انقطاع حقيقي في مايو. وما لم يحمل الوكلاء افتراضيًا هوية قابلة للتحقق وحدودًا لمعدل الطلبات، فكل واجهة برمجة عامة تُجري اختبار تحميل غير معلن — وهذه مشكلة موثوقية تشغيلية اليوم لا فرضية مستقبلية."
-    },
-    "tags": [
-      "agent-safety",
-      "agent-security",
-      "reliability"
-    ]
-  },
-  {
-    "id": "openai-textgrain-eu-text-watermarking",
-    "date": "2026-10-05",
-    "category": "ai",
-    "headline": {
-      "en": "Our approach to EU text provenance rules",
-      "de": "Unser Umgang mit den EU-Regeln zur Textherkunft",
-      "fr": "Notre approche des règles de l'UE sur la provenance des textes",
-      "es": "Nuestro enfoque de las normas de la UE sobre la procedencia del texto",
-      "ar": "نهجنا تجاه قواعد الاتحاد الأوروبي بشأن مصدر النصوص"
-    },
-    "source": "OpenAI",
-    "url": "https://openai.com/index/eu-text-provenance",
-    "take": {
-      "en": "Credit to OpenAI for publishing the failure modes alongside the launch: detection drops to about 80 percent on short passages and to 66 percent after a 10 percent synonym swap, which is exactly why the detector stays gated to vetted researchers. A watermark you cannot calibrate is theater — treating provenance detection like a classifier with a published error budget is the only version of this I would trust in production.",
-      "de": "Respekt an OpenAI, die Fehlermodi gleich mit dem Start zu veröffentlichen: Die Erkennung fällt bei kurzen Passagen auf etwa 80 Prozent und nach dem Austausch von 10 Prozent Synonymen auf 66 Prozent — genau deshalb bleibt der Detektor geprüften Forschern vorbehalten. Ein Wasserzeichen, das sich nicht kalibrieren lässt, ist Theater; Provenance-Erkennung wie einen Klassifikator mit veröffentlichtem Fehlerbudget zu behandeln, ist die einzige Variante, der ich in Produktion vertrauen würde.",
-      "fr": "Un point pour OpenAI de publier les modes d'échec en même temps que le lancement : la détection tombe à environ 80 pour cent sur les passages courts et à 66 pour cent après le remplacement de 10 pour cent de synonymes — c'est précisément pourquoi le détecteur reste réservé à des chercheurs validés. Un filigrane qu'on ne peut pas calibrer n'est que du théâtre ; traiter la détection de provenance comme un classifieur avec un budget d'erreur publié est la seule version à laquelle je ferais confiance en production.",
-      "es": "Un punto a favor de OpenAI por publicar los modos de fallo junto con el lanzamiento: la detección cae a alrededor del 80 por ciento en pasajes cortos y al 66 por ciento tras sustituir el 10 por ciento de sinónimos, que es exactamente por lo que el detector queda reservado a investigadores acreditados. Una marca de agua que no se puede calibrar es teatro; tratar la detección de procedencia como un clasificador con un presupuesto de error publicado es la única versión en la que confiaría en producción.",
-      "ar": "خطوة صائبة من OpenAI بنشر أنماط الفشل مع الإطلاق نفسه: يهبط الكشف إلى نحو 80 في المئة في المقاطع القصيرة، وإلى 66 في المئة بعد استبدال 10 في المئة من الكلمات بمرادفاتها، ولهذا بالضبط يظل الكاشف مقصورًا على باحثين معتمدين. العلامة المائية التي لا يمكن معايرتها استعراضٌ لا غير؛ أما التعامل مع كشف المصدر بوصفه مصنّفًا له ميزانية خطأ معلنة فهو النسخة الوحيدة التي أثق بها في الإنتاج."
-    },
-    "tags": [
-      "rag",
-      "production",
-      "governance"
-    ]
-  },
-  {
-    "id": "google-rrsi-regularized-self-improvement",
-    "date": "2026-10-04",
-    "category": "agentic",
-    "headline": {
-      "en": "Google researchers find a way to keep self-improving AI agents from memorizing their tests",
-      "de": "Google-Forscher finden einen Weg, der selbstverbessernde KI-Agenten daran hindert, ihre Tests auswendig zu lernen",
-      "fr": "Des chercheurs de Google trouvent un moyen d'empêcher les agents IA auto-améliorants de mémoriser leurs tests",
-      "es": "Investigadores de Google hallan una forma de evitar que los agentes de IA que se automejoran memoricen sus pruebas",
-      "ar": "باحثو جوجل يجدون طريقة تمنع وكلاء الذكاء الاصطناعي ذوي التحسين الذاتي من حفظ اختباراتهم"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/google-researchers-find-a-way-to-keep-self-improving-ai-agents-from-memorizing-their-tests/",
-    "take": {
-      "en": "This is overfitting 101 moved up one level: let an agent rewrite its own harness against a fixed benchmark and it memorizes the benchmark, not the task. RRSI's critic that rejects benchmark-specific edits, plus token growth that must pay for itself in measured gains, is classic regularization — and it was the only method to beat baseline on unseen benchmarks, which is the only number I care about.",
-      "de": "Das ist Overfitting 101, eine Ebene höher: Lässt man einen Agenten sein eigenes Harness gegen einen festen Benchmark umschreiben, prägt es sich den Benchmark ein, nicht die Aufgabe. RRSIs Kritiker, der benchmarkspezifische Änderungen verwirft, plus Token-Wachstum, das sich durch messbare Gewinne refinanzieren muss, ist klassische Regularisierung — und es war die einzige Methode, die auf unbekannten Benchmarks über der Baseline lag, und das ist die einzige Zahl, die mich interessiert.",
-      "fr": "C'est l'overfitting 101 déplacé d'un niveau : laissez un agent réécrire son propre harnais contre un benchmark fixe et il mémorise le benchmark, pas la tâche. Le critique de RRSI qui rejette les modifications spécifiques au benchmark, plus une croissance de tokens qui doit se financer par des gains mesurés, c'est de la régularisation classique — et c'était la seule méthode à battre la baseline sur des benchmarks inédits, ce qui est le seul chiffre qui m'importe.",
-      "es": "Es overfitting 101 subido un nivel: deja que un agente reescriba su propio harness contra un benchmark fijo y memorizará el benchmark, no la tarea. El crítico de RRSI que rechaza ediciones específicas del benchmark, más un crecimiento de tokens que debe pagarse con ganancias medidas, es regularización clásica — y fue el único método que superó la línea base en benchmarks no vistos, que es el único número que me importa.",
-      "ar": "هذا هو الإفراط في التخصيص في أبسط صوره لكن بمستوى أعلى: اترك وكيلًا يعيد كتابة إطار عمله الخاص استنادًا إلى معيار قياسي ثابت، وسيحفظ المعيارَ لا المهمة. ناقدُ RRSI الذي يرفض التعديلات الخاصة بالمعيار، مع اشتراط أن يدفع نمو الرموز ثمنه بمكاسب مقيسة، هو تنظيمٌ كلاسيكي — وكان الأسلوب الوحيد الذي تجاوز خط الأساس على معايير لم يرها من قبل، وهذا هو الرقم الوحيد الذي يهمّني."
-    },
-    "tags": [
-      "agent-harness",
-      "self-improvement",
-      "evaluation",
-      "benchmarks"
     ]
   },
   {
@@ -5256,6 +5151,111 @@
       "sandboxing",
       "infrastructure",
       "orchestration"
+    ]
+  },
+  {
+    "id": "whatsapp-waops-production-operations-agents",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "Beyond Coding Agents: Deploying LLM Agents for Production Operations at WhatsApp",
+      "de": "Jenseits von Coding-Agents: LLM-Agents im Produktionsbetrieb bei WhatsApp",
+      "fr": "Au-delà des agents de code : déployer des agents LLM pour les opérations de production chez WhatsApp",
+      "es": "Más allá de los agentes de código: despliegue de agentes LLM para operaciones de producción en WhatsApp",
+      "ar": "ما بعد وكلاء البرمجة: تشغيل وكلاء LLM في عمليات الإنتاج في WhatsApp"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.21445",
+    "take": {
+      "en": "The change-risk scale is the part worth copying: every CLI subcommand has to declare its risk or it does not compile, so the gate survives a harness swap or a rewritten prompt. I also like how it was graded — ground truth built from human records before anyone read the agent's report, and a flat refusal to call the 32% faster alert resolution causal.",
+      "de": "Die Change-Risk-Skala ist der Teil, den man kopieren sollte: Jedes CLI-Subcommand muss sein Risiko deklarieren, sonst kompiliert es nicht — das Gate übersteht also einen Harness-Wechsel oder einen umgeschriebenen Prompt. Gut gefällt mir auch, wie bewertet wurde: Der Ground Truth entstand aus menschlichen Aufzeichnungen, bevor jemand den Bericht des Agenten las, und die um 32% schnellere Alert-Bereinigung wird klar nicht als kausal ausgegeben.",
+      "fr": "L'échelle de risque de modification est la partie à recopier : chaque sous-commande du CLI doit déclarer son risque, sinon elle ne compile pas — la barrière survit donc à un changement de harness ou à un prompt réécrit. J'aime aussi la façon dont ils ont évalué : une vérité terrain construite à partir de relevés humains avant que quiconque ne lise le rapport de l'agent, et un refus net de qualifier de causal la résolution d'alertes 32% plus rapide.",
+      "es": "La escala de riesgo de cambio es la parte que vale la pena copiar: cada subcomando del CLI tiene que declarar su riesgo o no compila, así que la barrera sobrevive a un cambio de harness o a un prompt reescrito. También me gusta cómo lo evaluaron: el ground truth se construyó con registros humanos antes de que alguien leyera el informe del agente, y se niegan con claridad a llamar causal la resolución de alertas un 32% más rápida.",
+      "ar": "مقياس مخاطر التغيير هو الجزء الذي يستحق النسخ: كل أمر فرعي في واجهة سطر الأوامر يجب أن يصرّح بمستوى مخاطره وإلا فلن يُترجم برمجيًا، فتبقى الحماية قائمة حتى لو تبدّل الهارنس أو أُعيد كتابة الـprompt. ويعجبني أيضًا كيف تم التقييم: جُمعت الحقيقة المرجعية من سجلات البشر قبل أن يقرأ أحد تقرير الوكيل، مع رفض واضح اعتبار تسريع معالجة التنبيهات بنسبة 32% علاقة سببية."
+    },
+    "tags": [
+      "production",
+      "guardrails",
+      "agent-harness",
+      "incidents"
+    ]
+  },
+  {
+    "id": "databricks-mlflow-issue-detection-self-improving-agents",
+    "date": "2026-12-15",
+    "category": "agentic",
+    "headline": {
+      "en": "Building self-improving agents with Issue Detection powered by MLflow",
+      "de": "Selbstverbessernde Agenten aufbauen – mit Issue Detection powered by MLflow",
+      "fr": "Construire des agents auto-améliorants avec Issue Detection propulsé par MLflow",
+      "es": "Construyendo agentes que se mejoran a sí mismos con Issue Detection impulsado por MLflow",
+      "ar": "بناء وكلاء يحسّنون أنفسهم باستخدام Issue Detection المدعومة بـ MLflow"
+    },
+    "source": "Databricks",
+    "url": "https://www.databricks.com/blog/building-self-improving-agents-issue-detection-powered-mlflow",
+    "take": {
+      "en": "Pre-launch evalsets only cover the failures you predicted, so clustering live traces into issues and turning each fix into a scorer that gates CI is the loop I actually want. Keep the \"Not an issue\" feedback and human review in the path, though — a model that finds the bug and opens the pull request itself will happily confirm its own hypothesis.",
+      "de": "Evaluierungsdatensätze vor dem Launch decken nur die Fehler ab, die man vorhergesehen hat — deshalb ist die Schleife, die ich eigentlich will: Produktions-Traces zu Issues clustern und jeden Fix zu einem Scorer machen, der in CI als Gate wirkt. Das „Not an issue“-Feedback und die menschliche Prüfung sollten aber im Prozess bleiben, denn ein Modell, das den Fehler findet und selbst den Pull Request öffnet, bestätigt gern seine eigene Hypothese.",
+      "fr": "Les jeux d'évaluation avant mise en production ne couvrent que les pannes que vous aviez anticipées ; la boucle que je veux vraiment, c'est regrouper les traces de production en problèmes et transformer chaque correctif en un scorer qui sert de gate en CI. Gardez pourtant le retour « Not an issue » et la revue humaine dans le circuit — un modèle qui trouve le bug et ouvre lui-même la pull request confirmera volontiers sa propre hypothèse.",
+      "es": "Los evalsets previos al despliegue solo cubren los fallos que ya preveías, así que la brecha que de verdad quiero es esta: agrupar los trazas de producción en issues y convertir cada arreglo en un scorer que actúe como puerta en CI. Eso sí, mantén el feedback de «Not an issue» y la revisión humana en el camino: un modelo que encuentra el bug y además abre el pull request confirmará encantado su propia hipótesis.",
+      "ar": "مجموعات التقييم قبل الإطلاق لا تغطي إلا الأعطال التي توقّعتها مسبقًا، لذا فالحلقة التي أريدها فعلًا هي تجميع آثار الإنتاج في مشكلات وتحويل كل إصلاح إلى scorer يعمل كبوابة في CI. لكن أبقِ ملاحظات «Not an issue» والمراجعة البشرية في المسار: فالنموذج الذي يكتشف الخطأ ويفتح الـpull request بنفسه سيؤكد فرضيته بكل سرور."
+    },
+    "tags": [
+      "evaluation",
+      "production",
+      "reliability",
+      "self-improvement"
+    ]
+  },
+  {
+    "id": "anthropic-arm-model-hardware-standard-fleets",
+    "date": "2026-12-16",
+    "category": "agentic",
+    "headline": {
+      "en": "Advancing the Model Hardware Standard with Arm",
+      "de": "Das Model Hardware Standard mit Arm vorantreiben",
+      "fr": "Faire progresser le Model Hardware Standard avec Arm",
+      "es": "Impulsando el Model Hardware Standard con Arm",
+      "ar": "تطوير معيار Model Hardware Standard بالشراكة مع Arm"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+    "take": {
+      "en": "Fleet discovery across mixed vendors is the headline grab, but the design decision that matters is that each device enforces its own safety limits rather than trusting the harness to behave. That is the same boundary I want in software agents — the tool holds the last check, not the prompt — and a driver that runs on the chip inside a temperature sensor says this is not just a lab-workstation abstraction.",
+      "de": "Die Flotten-Discovery über gemischte Hersteller ist der Aufreger, aber die entscheidende Design-Entscheidung ist, dass jedes Gerät seine eigenen Sicherheitsgrenzen durchsetzt, statt dem Harness gutes Verhalten zu unterstellen. Genau diese Grenze will ich auch bei Software-Agenten — die letzte Prüfung liegt beim Tool, nicht im Prompt — und ein Treiber, der auf dem Chip in einem Temperatursensor läuft, zeigt, dass dies keine reine Labor-Workstation-Abstraktion ist.",
+      "fr": "La découverte de flottes multi-fabricants fait le titre, mais la décision de conception qui compte est que chaque appareil applique ses propres limites de sécurité au lieu de supposer que le harness est bien élevé. C'est la même frontière que je veux pour les agents logiciels — la dernière vérification appartient à l'outil, pas au prompt — et un driver qui tourne sur la puce d'un capteur de température montre que ce n'est pas une simple abstraction de poste de laboratoire.",
+      "es": "El descubrimiento de flotas con fabricantes mezclados es lo que llama la atención, pero la decisión de diseño que importa es que cada dispositivo hace cumplir sus propios límites de seguridad en lugar de suponer que el harness se comporta bien. Esa es la misma frontera que quiero en los agentes de software — la última comprobación está en la herramienta, no en el prompt — y un driver que corre en el chip de un sensor de temperatura demuestra que esto no es una simple abstracción de puesto de laboratorio.",
+      "ar": "اكتشافُ أسرابٍ من أجهزة متنوّعة المورّدين هو ما يلفت الانتباه، لكن قرار التصميم المهم هو أن كل جهاز يفرض حدوده الآمنة الخاصة به بدلًا من افتراض حسن سلوك الـharness. وهي الحدود نفسها التي أريدها في وكلاء البرمجيات: الفحص الأخير مكانه الأداة لا الـprompt، ووجود driver يعمل على الشريحة داخل مستشعر حرارة يثبت أن هذا المعيار ليس مجرد تجريد لمحطة عمل في المختبر."
+    },
+    "tags": [
+      "tool-use",
+      "agent-safety",
+      "robotics"
+    ]
+  },
+  {
+    "id": "uk-cma-meta-whatsapp-rival-ai-agents",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "CMA orders Meta to allow rival AI agents access to WhatsApp",
+      "de": "CMA verpflichtet Meta, konkurrierenden KI-Agenten Zugang zu WhatsApp zu gewähren",
+      "fr": "La CMA ordonne à Meta de laisser les agents IA concurrents accéder à WhatsApp",
+      "es": "La CMA ordena a Meta permitir el acceso de agentes de IA rivales a WhatsApp",
+      "ar": "هيئة CMA تُلزم Meta بالسماح لوكلاء الذكاء الاصطناعي المنافسين بالوصول إلى WhatsApp"
+    },
+    "source": "Competition and Markets Authority",
+    "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+    "take": {
+      "en": "This is the second regulator in a year forced to pry WhatsApp open for third-party agents, and the concession Meta already offers is revealing: connected agents get a single chat, no group chats, no context beyond it, while Muse gets everything. The moat is API scope rather than model capability, and any agent roadmap that depends on someone else's surface should carry that as a named risk.",
+      "de": "Das ist der zweite Regulierer innerhalb eines Jahres, der WhatsApp für Dritt-Agenten öffnen muss, und das bereits eingeräumte Zugeständnis von Meta ist aufschlussreich: Angeschlossene Agenten bekommen einen einzelnen Chat, keine Gruppenchats, keinen Kontext darüber hinaus — Muse bekommt alles. Der Burggraben liegt im Umfang der API, nicht in der Fähigkeit des Modells, und jede Agent-Roadmap, die von der Oberfläche eines anderen abhängt, sollte das als benanntes Risiko führen.",
+      "fr": "C'est le deuxième régulateur en un an contraint de faire s'ouvrir WhatsApp aux agents tiers, et la concession que Meta accorde déjà est révélatrice : les agents connectés n'ont qu'une conversation, pas de groupes, aucun contexte au-delà, tandis que Muse a tout. La barrière tient à la portée de l'API plus qu'à la capacité du modèle — toute feuille de route d'agent qui dépend de la surface d'autrui devrait l'inscrire comme risque nommé.",
+      "es": "Es el segundo regulador en un año que tiene que forzar la apertura de WhatsApp a agentes de terceros, y la concesión que Meta ya ofrece es reveladora: los agentes conectados obtienen un solo chat, sin grupos ni contexto más allá de él, mientras Muse lo tiene todo. El foso está en el alcance de la API más que en la capacidad del modelo, y cualquier hoja de ruta de agentes que dependa de la superficie de otro debería llevarlo como un riesgo con nombre.",
+      "ar": "هذا ثاني منظّم خلال عام يُجبر على فتح WhatsApp أمام وكلاء خارجيين، والتنازل الذي تقدّمه Meta بالفعل كاشف: الوكلاء المتصلون يحصلون على محادثة واحدة فقط، بلا مجموعات ولا سياق خارجها، بينما يحصل Muse على كل شيء. فالخندق هنا نطاق الـAPI أكثر من قدرة النموذج، وأي خارطة طريق لوكلاء تعتمد على منصة غيرك ينبغي أن تسجّل ذلك كمخاطرة مسمّاة."
+    },
+    "tags": [
+      "governance",
+      "personal-agents"
     ]
   }
 ]
