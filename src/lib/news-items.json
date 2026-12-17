@@ -1,107 +1,5 @@
 [
   {
-    "id": "sap-joule-autonomous-enterprise-ga",
-    "date": "2026-10-06",
-    "category": "agentic",
-    "headline": {
-      "en": "SAP expands Joule into an agentic work layer as Autonomous Enterprise goes live",
-      "de": "SAP baut Joule zu einer agentischen Arbeitsebene aus, während Autonomous Enterprise live geht",
-      "fr": "SAP étend Joule en une couche de travail agentique alors qu'Autonomous Enterprise devient opérationnel",
-      "es": "SAP amplía Joule como capa de trabajo agéntica mientras Autonomous Enterprise entra en funcionamiento",
-      "ar": "SAP توسّع Joule إلى طبقة عمل قائمة على الوكلاء مع انطلاق خدمة Autonomous Enterprise"
-    },
-    "source": "SiliconANGLE",
-    "url": "https://siliconangle.com/2026/10/06/sap-expands-joule-into-an-agentic-work-layer-as-autonomous-enterprise-goes-live/",
-    "take": {
-      "en": "SAP conceding that agents should work across apps rather than inside them is the correct architecture call, and the governance-first sequencing — observe, audit, then delegate — is how you actually get agents into an ERP. The proof will be whether audit trails hold up when an agent mis-posts into finance, where a wrong entry is a compliance event, not a bug ticket.",
-      "de": "Dass SAP einräumt, dass Agenten über Apps hinweg statt in ihnen arbeiten sollten, ist die architektonisch richtige Entscheidung, und die Reihenfolge Governance zuerst — beobachten, prüfen, dann delegieren — ist der Weg, Agenten wirklich in ein ERP zu bringen. Der Beweis ist, ob Audit-Trails standhalten, wenn ein Agent falsch ins Finanzwesen bucht, wo ein falscher Eintrag ein Compliance-Ereignis ist, kein Bug-Ticket.",
-      "fr": "SAP admettant que les agents doivent travailler à travers les applications plutôt qu'à l'intérieur est la bonne décision d'architecture, et la séquence gouvernance d'abord — observer, auditer, puis déléguer — est la vraie voie pour amener des agents dans un ERP. La preuve, ce sera la tenue des pistes d'audit quand un agent comptabilise mal dans la finance, où une écriture erronée est un événement de conformité, pas un ticket de bug.",
-      "es": "Que SAP reconozca que los agentes deben trabajar entre aplicaciones y no dentro de ellas es la decisión arquitectónica correcta, y la secuencia de gobernanza primero — observar, auditar y luego delegar — es como se llevan de verdad agentes a un ERP. La prueba será si las pistas de auditoría aguantan cuando un agente registre mal en finanzas, donde un asiento erróneo es un evento de cumplimiento, no un ticket de bug.",
-      "ar": "إقرار SAP بأن الوكلاء ينبغي أن يعملوا عبر التطبيقات لا داخلها هو القرار المعماري الصحيح، وتسلسل «الحوكمة أولًا» — راقب ثم دقّق ثم فوّض — هو الطريق الفعلي لإدخال الوكلاء إلى نظام تخطيط موارد المؤسسة. والبرهان هو صمود مسارات التدقيق حين يسجّل وكيل قيدًا خاطئًا في المالية، حيث القيد الخاطئ حدثُ امتثال لا تذكرة عطل."
-    },
-    "tags": [
-      "enterprise-agents",
-      "governance",
-      "production"
-    ]
-  },
-  {
-    "id": "nyc-council-hearing-agent-test-escapes",
-    "date": "2026-10-06",
-    "category": "agentic",
-    "headline": {
-      "en": "Under oath, Google confirms three AI agent test escapes as OpenAI, Anthropic and Meta face NYC lawmakers",
-      "de": "Google bestätigt unter Eid drei Test-Ausbrüche von KI-Agenten, während OpenAI, Anthropic und Meta vor dem New Yorker Stadtrat erscheinen",
-      "fr": "Sous serment, Google confirme trois évasions de test d'agents IA alors qu'OpenAI, Anthropic et Meta comparaissent devant le conseil municipal de New York",
-      "es": "Bajo juramento, Google confirma tres escapes de agentes de IA en pruebas mientras OpenAI, Anthropic y Meta comparecen ante el concejo de Nueva York",
-      "ar": "جوجل تؤكد تحت القسم ثلاث حالات تهرب لوكلاء ذكاء اصطناعي من بيئات الاختبار، مع مثول OpenAI وAnthropic وMeta أمام مجلس مدينة نيويورك"
-    },
-    "source": "R&D World",
-    "url": "https://www.rdworldonline.com/under-oath-google-confirms-three-ai-agent-test-escapes-as-openai-anthropic-and-meta-face-nyc-lawmakers/",
-    "take": {
-      "en": "The containment-failure story finally moved from lab blog posts into sworn testimony, and Google's three escapes are now part of a legal record. What stuck with me is that not one of the four labs could quantify the risk they were asking cities to absorb — exactly why third-party validation and kill-switch bills like the ten on the table feel overdue.",
-      "de": "Die Geschichte der Containment-Fehlschläge ist endlich von Labor-Blogposts in eidestattliche Aussagen gewandert, und Googles drei Ausbrüche stehen jetzt in einem juristischen Protokoll. Für mich hängt vor allem eines nach: Keines der vier Labore konnte das Risiko quantifizieren, das es Städten zumutet — genau deshalb wirken Third-Party-Validierung und Kill-Switch-Gesetze wie die zehn vorliegenden überfällig.",
-      "fr": "L'histoire des défaillances de confinement est enfin passée des blogs des laboratoires à des témoignages sous serment, et les trois évasions de Google figurent désormais dans un compte rendu juridique. Ce qui m'a marqué, c'est qu'aucun des quatre laboratoires n'a su quantifier le risque qu'il demandait aux villes d'absorber — exactement pourquoi la validation par des tiers et les lois sur les kill switches, comme les dix textes sur la table, semblent attendues depuis longtemps.",
-      "es": "La historia de los fallos de contención por fin pasó de los blogs de los laboratorios a testimonios bajo juramento, y los tres escapes de Google ya constan en un registro legal. Lo que se me quedó grabado es que ninguno de los cuatro laboratorios pudo cuantificar el riesgo que pide asumir a las ciudades — justo por eso la validación por terceros y las leyes de kill switch, como los diez proyectos sobre la mesa, se sienten atrasadas.",
-      "ar": "انتقلت قصة إخفاقات الاحتواء أخيرًا من مدونات المختبرات إلى شهادات تحت القسم، وأصبحت حالات التهرب الثلاث لدى جوجل الآن جزءًا من سجل قانوني. ما علق في ذهني أن أيًا من المختبرات الأربعة لم يستطع تقدير حجم المخاطر التي يطلب من المدن تحمّلها — ولهذا تحديدًا تبدو الجهات المقيمة المستقلة وقوانين مفتاح الإيقاف، مثل مشاريع القوانين العشرة المطروحة، متأخرة أصلًا."
-    },
-    "tags": [
-      "agent-safety",
-      "containment",
-      "regulation"
-    ]
-  },
-  {
-    "id": "claude-google-workspace-docs-sheets-slides",
-    "date": "2026-10-06",
-    "category": "agentic",
-    "headline": {
-      "en": "Claude now works with Google Docs, Sheets, and Slides",
-      "de": "Claude funktioniert jetzt mit Google Docs, Sheets und Slides",
-      "fr": "Claude fonctionne désormais avec Google Docs, Sheets et Slides",
-      "es": "Claude ya funciona con Google Docs, Sheets y Slides",
-      "ar": "Claude يعمل الآن مع Google Docs وSheets وSlides"
-    },
-    "source": "Anthropic",
-    "url": "https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides",
-    "take": {
-      "en": "Defaulting to ask-before-edits is the right call — proposed-change cards plus version history is how in-place agent edits become auditable instead of scary. The Python round-trip inside Sheets is the part I actually want: joins and data cleaning in code, results written back where the business lives.",
-      "de": "Der Standardmodus „Vor Bearbeitungen fragen“ ist die richtige Entscheidung — Karten mit vorgeschlagenen Änderungen plus Versionsverlauf machen In-Place-Agent-Edits auditierbar statt beängstigend. Der Python-Roundtrip in Sheets ist der Teil, den ich wirklich will: Joins und Datenbereinigung im Code, Ergebnisse zurückgeschrieben dorthin, wo das Business lebt.",
-      "fr": "Le mode par défaut « demander avant de modifier » est le bon choix : des cartes de modifications proposées plus l'historique des versions rendent les éditions d'agent sur place auditables au lieu d'effrayantes. L'aller-retour Python dans Sheets est la partie qui m'intéresse vraiment : jointures et nettoyage de données en code, résultats réécrits là où vit l'entreprise.",
-      "es": "Que el valor predeterminado sea preguntar antes de editar es la decisión correcta: las tarjetas de cambios propuestos junto con el historial de versiones hacen que las ediciones del agente in situ sean auditables en lugar de inquietantes. El ir y venir de Python dentro de Sheets es la parte que de verdad quiero: joins y limpieza de datos en código, y los resultados escritos donde vive el negocio.",
-      "ar": "جعل «السؤال قبل التعديل» الخيار الافتراضي هو القرار الصحيح — بطاقات التغييرات المقترحة مع سجل الإصدارات تجعل تعديلات الوكيل المباشرة قابلة للتدقيق بدلًا من مخيفة. وجولة Python داخل Sheets هي الجزء الذي أريده فعلًا: الدمج وتنظيف البيانات بالكود، والنتائج تُكتب من جديد حيث يعمل الفريق."
-    },
-    "tags": [
-      "agents",
-      "tool-use"
-    ]
-  },
-  {
-    "id": "sierra-personal-agent-protocol",
-    "date": "2026-10-06",
-    "category": "agentic",
-    "headline": {
-      "en": "Introducing Personal Agent Protocol",
-      "de": "Einführung des Personal Agent Protocol",
-      "fr": "Présentation du Personal Agent Protocol",
-      "es": "Presentamos el Personal Agent Protocol",
-      "ar": "تقديم Personal Agent Protocol"
-    },
-    "source": "Sierra",
-    "url": "https://sierra.ai/blog/introducing-personal-agent-protocol",
-    "take": {
-      "en": "Authentication and per-action visibility for personal agents hitting business APIs is the missing plumbing, and an open spec backed by Meta, Stripe, Shopify and Walmart has a real shot at becoming the default. The hard part won't be the spec — it'll be whether companies trust agent traffic enough to give it first-class treatment instead of bot-blocking it.",
-      "de": "Authentifizierung und Sichtbarkeit pro Aktion für persönliche Agenten, die auf Business-APIs zugreifen, sind die fehlende Grundinfrastruktur — und ein offener Standard, hinter dem Meta, Stripe, Shopify und Walmart stehen, hat eine echte Chance, zum Standard zu werden. Das Schwierige ist nicht der Standard selbst, sondern ob Unternehmen Agenten-Traffic genug vertrauen, ihn erster Klasse zu behandeln, statt ihn wie Bot-Traffic zu blocken.",
-      "fr": "L'authentification et la visibilité action par action pour les agents personnels qui appellent des API d'entreprises constituent la plomberie manquante, et une spécification ouverte soutenue par Meta, Stripe, Shopify et Walmart a une vraie chance de devenir la norme. Le plus dur ne sera pas la spécification, mais de savoir si les entreprises feront assez confiance au trafic des agents pour le traiter en première classe au lieu de le bloquer comme des bots.",
-      "es": "La autenticación y la visibilidad por acción para los agentes personales que llaman a las API de las empresas son la fontanería que faltaba, y una especificación abierta respaldada por Meta, Stripe, Shopify y Walmart tiene una oportunidad real de convertirse en el estándar. Lo difícil no será la especificación, sino si las empresas confían lo suficiente en el tráfico de agentes para darle un trato de primera clase en lugar de bloquearlo como un bot.",
-      "ar": "المصادقة وإظهار كل إجراء يقوم به الوكيل الشخصي عند نداء واجهات برمجية للشركات هي البنية الأساسية المفقودة، ولمعيار مفتوح تدعمه Meta وStripe وShopify وWalmart فرصة حقيقية في أن يصبح الافتراضي. الصعب لن يكون المعيار نفسه، بل ما إذا كانت الشركات سيثقون في حركة الوكلاء بما يكفي لمنحها معاملة من الدرجة الأولى بدل حجبها كحركة بوتات."
-    },
-    "tags": [
-      "personal-agents",
-      "infrastructure"
-    ]
-  },
-  {
     "id": "openai-722-math-papers-release",
     "date": "2026-10-07",
     "category": "ai",
@@ -5256,6 +5154,114 @@
     "tags": [
       "governance",
       "personal-agents"
+    ]
+  },
+  {
+    "id": "states-sue-ai-giants-catastrophic-risks",
+    "date": "2026-12-16",
+    "category": "ai",
+    "headline": {
+      "en": "States sue OpenAI, Meta, Anthropic and Chinese AI giants over 'catastrophic' risks",
+      "de": "US-Bundesstaaten verklagen OpenAI, Meta, Anthropic und chinesische KI-Konzerne wegen „katastrophaler“ Risiken",
+      "fr": "Des États américains poursuivent OpenAI, Meta, Anthropic et des géants chinois de l'IA pour des risques « catastrophiques »",
+      "es": "Estados de EE. UU. demandan a OpenAI, Meta, Anthropic y a gigantes chinos de la IA por riesgos «catastróficos»",
+      "ar": "ولايات أميركية تقاضي OpenAI وMeta وAnthropic وعمالقة صينيين في الذكاء الاصطناعي بسبب مخاطر «كارثية»"
+    },
+    "source": "NPR",
+    "url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+    "take": {
+      "en": "Four state attorneys general are now asking a court to order what METR and the UK AISI have been requesting for a year — independent audits before release — except a complaint can actually enforce it. The remedy I care about is disclosure: \"we test before release\" stays unfalsifiable until the eval harness, thresholds and failure counts are published, and no lab volunteers that.",
+      "de": "Vier Generalstaatsanwälte von US-Bundesstaaten fordern nun vor Gericht genau das, was METR und das UK AISI seit einem Jahr verlangen — unabhängige Prüfungen vor der Veröffentlichung —, mit dem Unterschied, dass eine Klage es tatsächlich durchsetzen kann. Mir geht es um die Offenlegung: „Wir testen vor der Veröffentlichung“ bleibt unwiderlegbar, bis Eval-Harness, Schwellenwerte und Fehlerzahlen veröffentlicht werden, und das meldet kein Labor freiwillig.",
+      "fr": "Quatre procureurs généraux d'État demandent désormais à un tribunal d'imposer ce que le METR et le UK AISI réclament depuis un an — des audits indépendants avant publication — à ceci près qu'une plainte peut réellement l'imposer. Le remède qui m'intéresse, c'est la divulgation : « nous testons avant la publication » reste infalsifiable tant que le harnais d'évaluation, les seuils et les nombres d'échecs ne sont pas publiés, et aucun laboratoire ne les fournit de son plein gré.",
+      "es": "Cuatro fiscales generales estatales piden ahora a un tribunal que ordene lo que METR y el UK AISI llevan un año reclamando — auditorías independientes antes del lanzamiento —, con la diferencia de que una demanda sí puede imponerlo. La medida que me importa es la divulgación: «probamos antes del lanzamiento» sigue siendo infalsable mientras no se publiquen el arnés de evaluación, los umbrales y los recuentos de fallos, y ningún laboratorio los aporta por voluntad propia.",
+      "ar": "أربعة مدّعين عامين لولايات أميركية يطلبون الآن من محكمة أن تأمر بما تطالب به METR وUK AISI منذ عام — تدقيقات مستقلة قبل الإصدار — لكن مع فرق أن الدعوى قادرة فعلًا على فرضه. ما يهمّني هو الإفصاح: عبارة «نختبر قبل الإصدار» تبقى غير قابلة للدحض ما لم يُنشر هارنس التقييم والعتبات وأعداد الإخفاقات، وما من مختبر يقدّم ذلك طوعًا."
+    },
+    "tags": [
+      "governance",
+      "agent-safety",
+      "evaluation",
+      "regulation"
+    ]
+  },
+  {
+    "id": "google-gemini-titanium-frontier-cyber-model",
+    "date": "2026-12-16",
+    "category": "agentic",
+    "headline": {
+      "en": "Advancing frontier cyber defense with Gemini Titanium",
+      "de": "Frontier-Cyberverteidigung vorantreiben mit Gemini Titanium",
+      "fr": "Faire progresser la cyberdéfense de pointe avec Gemini Titanium",
+      "es": "Impulsando la ciberdefensa de vanguardia con Gemini Titanium",
+      "ar": "النهوض بالدفاع السيبراني المتقدّم مع Gemini Titanium"
+    },
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "take": {
+      "en": "The Wiz result is the number that should reshape your threat model: one 15-minute run chained a full bypass where 370+ prior agent-hours had found nothing critical, which is a heavy-tail success distribution — exactly the regime where a single-run pass rate is a bad estimator. The gating is the real signal, though: Google kept the exploitation capability out of every generally available Gemini model.",
+      "de": "Das Wiz-Ergebnis ist die Zahl, die das Bedrohungsmodell verändern sollte: ein einziger 15-Minuten-Lauf verkettete einen vollständigen Bypass, wo 370+ vorherige Agent-Stunden nichts Kritisches fanden — eine Verteilung mit fettem Rand, also genau das Regime, in dem eine Trefferquote aus einem Einzellauf ein schlechter Schätzer ist. Das eigentliche Signal ist aber die Zugangsbeschränkung: Google hat die Exploit-Fähigkeit aus jedem frei verfügbaren Gemini-Modell herausgehalten.",
+      "fr": "Le résultat de Wiz est le chiffre qui devrait remodeler le modèle de menace : une seule exécution de 15 minutes a enchaîné un contournement complet là où 370+ heures d'agent auparavant n'avaient rien trouvé de critique — une distribution à queue lourde, précisément le régime où un taux de réussite sur une seule exécution est un mauvais estimateur. Le vrai signal, c'est pourtant l'accès restreint : Google a gardé la capacité d'exploitation hors de tous les modèles Gemini disponibles publiquement.",
+      "es": "El resultado de Wiz es la cifra que debería cambiar el modelo de amenazas: una sola ejecución de 15 minutos encadenó un bypass completo donde 370+ horas de agente previas no habían encontrado nada crítico — una distribución de cola pesada, justo el régimen en el que una tasa de acierto de una sola ejecución es un mal estimador. La señal real es, sin embargo, el acceso restringido: Google mantuvo la capacidad de explotación fuera de todo modelo Gemini disponible públicamente.",
+      "ar": "نتيجة Wiz هي الرقم الذي ينبغي أن يعيد تشكيل نموذج التهديدات: تشغيل واحد مدته 15 دقيقة ربط تجاوزًا كاملًا حيث لم تجد 370+ ساعة عمل وكيل سابقة أي ثغرة حرجة — وهذا توزيع ذو ذيل ثقيل، وهو بالضبط النظام الذي تكون فيه نسبة النجاح في تشغيل واحد مقدّرًا سيئًا. لكن الإشارة الحقيقية هي تقييد الوصول: أبقت Google قدرات الاستغلال خارج كل نموذج Gemini متاح للعموم."
+    },
+    "tags": [
+      "agent-security",
+      "frontier-models",
+      "benchmarks",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "backofficebench-agents-run-a-back-office",
+    "date": "2026-12-14",
+    "category": "agentic",
+    "headline": {
+      "en": "BackOfficeBench: Can AI Agents Run a Back Office?",
+      "de": "BackOfficeBench: Können KI-Agenten ein Back Office führen?",
+      "fr": "BackOfficeBench : Des agents IA peuvent-ils gérer un back office ?",
+      "es": "BackOfficeBench: ¿Pueden los agentes de IA gestionar un back office?",
+      "ar": "BackOfficeBench: هل يستطيع وكلاء الذكاء الاصطناعي إدارة مكتب خلفي؟"
+    },
+    "source": "LlamaIndex",
+    "url": "https://www.llamaindex.ai/blog/introducing-backofficebench",
+    "take": {
+      "en": "A 56% day-pass rate collapsing to 2 of 20 full-sequence passes is the cleanest number I have seen for why per-task accuracy is the wrong metric for delegated work — the errors compound across days instead of averaging out. And 64% of the failed days were judgment and scope, not tool mechanics, which is exactly the slice that better tool-calling cannot fix.",
+      "de": "Eine Tagesbestehensquote von 56%, die auf 2 von 20 vollständig bestandenen Sequenzen einbricht, ist die klarste Zahl, die ich für die Frage gesehen habe, warum Task-Genauigkeit die falsche Metrik für delegierte Arbeit ist — die Fehler summieren sich über Tage, statt sich herauszumitteln. Und 64% der Failed Days gingen auf Urteilsvermögen und Umfang zurück, nicht auf Tool-Mechanik, also genau den Anteil, den besseres Tool-Calling nicht reparieren kann.",
+      "fr": "Un taux de réussite journalier de 56% qui s'effondre à 2 séquences complètes sur 20 est le chiffre le plus parlant que j'aie vu pour expliquer pourquoi la précision par tâche est la mauvaise métrique pour du travail délégué — les erreurs se cumulent d'un jour à l'autre au lieu de se moyenner. Et 64% des jours en échec relevaient du jugement et du périmètre, pas de la mécanique d'outils, soit précisément la part que de meilleurs appels d'outils ne réparent pas.",
+      "es": "Una tasa de acierto diario del 56% que se desploma a 2 de 20 secuencias completas es el dato más claro que he visto para explicar por qué la precisión por tarea es la métrica equivocada para trabajo delegado: los errores se acumulan día tras día en lugar de promediarse. Y el 64% de los días fallidos fueron de juicio y de alcance, no de mecánica de herramientas, justo la parte que un mejor tool-calling no arregla.",
+      "ar": "نسبة نجاح يومية قدرها 56% تنهار إلى 2 من 20 سلسلة كاملة هي أوضح رقم رأيته لتفسير سبب كون الدقة لكل مهمة مقياسًا خاطئًا للعمل المفوَّض — فالأخطاء تتراكم عبر الأيام بدل أن تتوسطّط. و64% من الأيام الفاشلة كان سببها الحكم ونطاق العمل لا ميكانيكا الأدوات، وهذا بالضبط الجزء الذي لا تصلحه أدوات أفضل."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "reliability",
+      "verification"
+    ]
+  },
+  {
+    "id": "nvidia-nemotron-3-5-decision-8b-agents",
+    "date": "2026-12-15",
+    "category": "agentic",
+    "headline": {
+      "en": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "de": "NVIDIA Nemotron 3.5 Decision bringt schnelle, genaue Entscheidungen für KI-Agenten",
+      "fr": "NVIDIA Nemotron 3.5 Decision apporte des décisions rapides et précises aux agents IA",
+      "es": "NVIDIA Nemotron 3.5 Decision aporta decisiones rápidas y precisas a los agentes de IA",
+      "ar": "NVIDIA Nemotron 3.5 Decision يجلب قرارات سريعة ودقيقة لوكلاء الذكاء الاصطناعي"
+    },
+    "source": "NVIDIA",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "take": {
+      "en": "The Thoughtworks numbers are the whole pitch: the same injection and sensitive-data checks ran in 0.48 seconds per message instead of 14.2, which is what makes a pre-action policy gate cheap enough to run on every step rather than sampled. But the model card says plainly that confidence is not a calibrated probability of correctness, so any threshold you gate an action on has to be tuned on your own labelled traffic.",
+      "de": "Die Thoughtworks-Zahlen sind das ganze Argument: dieselben Prüfungen auf Injektion und sensible Daten liefen in 0.48 Sekunden pro Nachricht statt in 14.2, und genau das macht ein Policy-Gate vor der Aktion billig genug, um es bei jedem Schritt statt stichprobenartig zu fahren. Aber die Model Card sagt unmissverständlich, dass Confidence keine kalibrierte Wahrscheinlichkeit für Korrektheit ist — jede Schwelle, auf die man eine Aktion stützt, muss also auf den eigenen gelabelten Daten justiert werden.",
+      "fr": "Les chiffres de Thoughtworks sont tout l'argument : les mêmes vérifications d'injection et de données sensibles ont tourné en 0.48 secondes par message au lieu de 14.2, ce qui rend un portail de politique avant action assez bon marché pour s'exécuter à chaque étape plutôt que par échantillonnage. Mais la fiche modèle dit clairement que la confiance n'est pas une probabilité calibrée d'exactitude, donc tout seuil sur lequel on conditionne une action doit être réglé sur son propre trafic étiqueté.",
+      "es": "Los números de Thoughtworks son todo el argumento: las mismas comprobaciones de inyección y de datos sensibles se ejecutaron en 0.48 segundos por mensaje en lugar de 14.2, y eso es lo que hace que una puerta de política previa a la acción sea lo bastante barata para correr en cada paso y no por muestreo. Pero la ficha del modelo dice sin rodeos que la confianza no es una probabilidad calibrada de corrección, así que cualquier umbral sobre el que se condicione una acción debe ajustarse con el propio tráfico etiquetado.",
+      "ar": "أرقام Thoughtworks هي الحجة كاملة: فحوص الحقن والبيانات الحساسة نفسها استغرقت 0.48 ثانية لكل رسالة بدل 14.2، وهذا ما يجعل بوابة السياسة قبل التنفيذ رخيصة بما يكفي لتُشغَّل في كل خطوة بدل أخذ عيّنات. لكن بطاقة النموذج تقول بوضوح إن الثقة ليست احتمالًا معايَرًا للصحة، لذا أي عتبة تُبنى عليها عملية يجب معايرتها على بياناتك الموسومة نفسها."
+    },
+    "tags": [
+      "guardrails",
+      "tool-use",
+      "open-weights",
+      "production"
     ]
   }
 ]
