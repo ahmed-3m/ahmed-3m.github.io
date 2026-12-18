@@ -1,30 +1,5 @@
 [
   {
-    "id": "openai-722-math-papers-release",
-    "date": "2026-10-07",
-    "category": "ai",
-    "headline": {
-      "en": "OpenAI announces 722 mathematical discoveries in one go",
-      "de": "OpenAI kündigt 722 mathematische Entdeckungen auf einen Schlag an",
-      "fr": "OpenAI annonce 722 découvertes mathématiques d'un coup",
-      "es": "OpenAI anuncia 722 descubrimientos matemáticos de golpe",
-      "ar": "OpenAI تعلن عن 722 اكتشافًا رياضيًا دفعة واحدة"
-    },
-    "source": "New Scientist",
-    "url": "https://www.newscientist.com/article/2592421-openai-announces-722-mathematical-discoveries-in-one-go/",
-    "take": {
-      "en": "Releasing 722 papers at once with no model name, no prompts and no cost estimates — after an advisory group asked for exactly that — reads like breadth being used to dodge the disclosure questions. The Lean formalizations are the saving grace: a proof I can machine-check beats a PDF I have to trust.",
-      "de": "722 Papers auf einmal zu veröffentlichen — ohne Modellnamen, ohne Prompts, ohne Kostenschätzungen, und das, nachdem eine Beratergruppe genau das gefordert hat — wirkt wie Breite als Mittel, um Offenlegungsfragen auszuweichen. Die Lean-Formalisierungen sind die Rettung: Ein Beweis, den ich maschinell prüfen kann, schlägt ein PDF, dem ich vertrauen muss.",
-      "fr": "Publier 722 articles d'un coup, sans nom de modèle, sans prompts ni estimations de coût — après qu'un groupe consultatif a demandé exactement cela — ressemble à une utilisation de l'ampleur pour esquiver les questions de transparence. Les formalisations en Lean sont la bouée de sauvetage : une preuve que je peux vérifier par machine vaut mieux qu'un PDF auquel je dois faire confiance.",
-      "es": "Publicar 722 artículos de golpe, sin nombre del modelo, sin prompts y sin estimaciones de coste — después de que un grupo asesor pidiera exactamente eso — parece usar el volumen para esquivar las preguntas de transparencia. Las formalizaciones en Lean son el salvavidas: una demostración que puedo verificar con una máquina vale más que un PDF en el que tengo que confiar.",
-      "ar": "نشر 722 ورقة دفعة واحدة دون اسم للنموذج ولا prompts ولا تقديرات للتكلفة — وبعد أن طلب فريق استشاري ذلك تحديدًا — يبدو كاستخدام الكم للتهرب من أسئلة الإفصاح. صياغات Lean هي المنقذ: البرهان الذي أستطيع التحقق منه آليًا أفضل من ملف PDF عليّ أن أثق به."
-    },
-    "tags": [
-      "openai",
-      "reasoning"
-    ]
-  },
-  {
     "id": "google-gemini-agent-universal-work",
     "date": "2026-10-08",
     "category": "agentic",
@@ -47,83 +22,6 @@
     "tags": [
       "enterprise",
       "agents"
-    ]
-  },
-  {
-    "id": "openai-gpt-6-intelligent-ui-everyone",
-    "date": "2026-10-07",
-    "category": "ai",
-    "headline": {
-      "en": "GPT‑6 and Intelligent UI for everyone",
-      "de": "GPT‑6 und Intelligent UI für alle",
-      "fr": "GPT‑6 et Intelligent UI pour tous",
-      "es": "GPT‑6 e Intelligent UI para todos",
-      "ar": "GPT‑6 و Intelligent UI للجميع"
-    },
-    "source": "OpenAI",
-    "url": "https://openai.com/index/gpt-6-for-everyone/",
-    "take": {
-      "en": "Model-generated UI is quietly an evaluation problem: OpenAI says it trained GPT‑6 to judge its own layouts for clarity and usefulness, which is a lot of self-grading for interfaces people click. The streaming-while-thinking results are the part I'd trust least and want to measure myself — partial answers that stay \"as cohesive as one written all at once\" is a strong claim with no external benchmark behind it.",
-      "de": "Modellgenerierte Oberflächen sind im Stillen ein Evaluationsproblem: OpenAI sagt, GPT‑6 sei darauf trainiert worden, eigene Layouts auf Klarheit und Nutzen zu bewerten — viel Selbstbenotung für Interfaces, auf die Menschen klicken. Die Streaming-Ergebnisse beim gleichzeitigen Denken und Antworten sind der Teil, dem ich am wenigsten traue und den ich selbst messen würde: Teilantworten, die „so kohärent wie eine am Stück geschriebene“ bleiben sollen, sind eine starke Behauptung ohne externes Benchmark dahinter.",
-      "fr": "Les UI générées par le modèle, c'est en réalité un problème d'évaluation : OpenAI affirme avoir entraîné GPT‑6 à juger ses propres interfaces pour leur clarté et leur utilité — beaucoup d'auto-notation pour des écrans sur lesquels les gens cliquent. Les résultats du streaming pendant la réflexion sont la partie à laquelle je fais le moins confiance et que je voudrais mesurer moi-même : des réponses partielles « aussi cohérentes que si elles avaient été écrites d'un bloc », c'est une affirmation forte sans benchmark externe pour l'étayer.",
-      "es": "Las interfaces generadas por el modelo son, en el fondo, un problema de evaluación: OpenAI dice haber entrenado a GPT‑6 para juzgar sus propios diseños por claridad y utilidad, mucha autocorrección para pantallas en las que la gente hace clic. Los resultados del streaming mientras el modelo piensa son la parte en la que menos confío y que querría medir yo mismo: que las respuestas parciales sigan «tan cohesionadas como si se escribieran de una vez» es una afirmación fuerte sin ningún benchmark externo detrás.",
-      "ar": "الواجهات التي يولّدها النموذج هي في حقيقتها مشكلة تقييم: يقول OpenAI إنه درّب GPT‑6 على تقييم تخطيطاته هو من حيث الوضوح والفائدة — وهذا كثيرٌ من التصحيح الذاتي لواجهات ينقر عليها الناس. أما نتائج البث أثناء التفكير فهي الجزء الذي أثق به أقل كله وأرغب في قياسه بنفسي: فادّعاء أن الأجزاء تبقى «متماسكة كأنها كُتبت دفعة واحدة» ادّعاءٌ قوي بلا معيار خارجي يدعمه."
-    },
-    "tags": [
-      "evaluation",
-      "multimodal",
-      "benchmarks"
-    ]
-  },
-  {
-    "id": "anthropic-claude-haiku-5-5-launch",
-    "date": "2026-10-07",
-    "category": "ai",
-    "headline": {
-      "en": "Introducing Claude Haiku 5.5",
-      "de": "Einführung von Claude Haiku 5.5",
-      "fr": "Présentation de Claude Haiku 5.5",
-      "es": "Presentamos Claude Haiku 5.5",
-      "ar": "تقديم Claude Haiku 5.5"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/claude-haiku-5-5",
-    "take": {
-      "en": "The interesting number isn't the 75% price cut, it's that Anthropic is explicitly positioning a small model as the subagent tier next to Opus 5.5 and Sonnet 5.5 — cost per trajectory is what decides whether multi-agent systems ship or stay demos. Halving Sonnet 5.5 cache reads is the quiet change that makes long-running agent loops actually budgetable.",
-      "de": "Die interessante Zahl ist nicht der Preisnachlass von 75 %, sondern dass Anthropic ein kleines Modell explizit als Subagenten-Ebene neben Opus 5.5 und Sonnet 5.5 positioniert — die Kosten pro Trajektorie entscheiden, ob Multi-Agenten-Systeme ausgeliefert werden oder Demo bleiben. Die halbierten Cache-Lesevorgänge für Sonnet 5.5 sind die leise Änderung, die lange laufende Agenten-Loops tatsächlich planbar macht.",
-      "fr": "Le chiffre intéressant, ce n'est pas la baisse de prix de 75 %, c'est qu'Anthropic positionne explicitement un petit modèle comme l'étage subagent à côté d'Opus 5.5 et Sonnet 5.5 — le coût par trajectoire, c'est ce qui décide si les systèmes multi-agents passent en production ou restent des démos. La division par deux des lectures de cache de Sonnet 5.5 est le changement discret qui rend enfin budgétisables les boucles d'agents longue durée.",
-      "es": "La cifra interesante no es la rebaja del 75 %, sino que Anthropic posiciona explícitamente un modelo pequeño como el nivel de subagente junto a Opus 5.5 y Sonnet 5.5: el coste por trayectoria es lo que decide si los sistemas multiagente se despliegan o se quedan en demo. Reducir a la mitad las lecturas de caché de Sonnet 5.5 es el cambio silencioso que vuelve realmente presupuestables los bucles de agentes de larga duración.",
-      "ar": "الرقم المثير ليس تخفيض السعر بنسبة 75٪، بل أن Anthropic تُموقع صراحةً نموذجًا صغيرًا كطبقة الوكلاء الفرعيين إلى جانب Opus 5.5 و Sonnet 5.5 — فتكلفة كل مسار تشغيل هي ما يقرر ما إذا كانت أنظمة الوكلاء المتعددة ستُنشر فعليًا أم ستبقى عروضًا توضيحية. وخفض قراءات الذاكرة المؤقتة لـ Sonnet 5.5 إلى النصف هو التغيير الهادئ الذي يجعل حلقات الوكلاء طويلة التشغيل قابلةً للموازنة فعلًا."
-    },
-    "tags": [
-      "pricing",
-      "multi-agent"
-    ]
-  },
-  {
-    "id": "windows-hybrid-intelligence-mxc-agents",
-    "date": "2026-10-07",
-    "category": "agentic",
-    "headline": {
-      "en": "Building Windows for hybrid intelligence",
-      "de": "Windows für hybride Intelligenz",
-      "fr": "Construire Windows pour l'intelligence hybride",
-      "es": "Construyendo Windows para la inteligencia híbrida",
-      "ar": "بناء Windows للذكاء الهجين"
-    },
-    "source": "Microsoft",
-    "url": "https://blogs.windows.com/windowsexperience/2026/10/07/building-windows-for-hybrid-intelligence/",
-    "take": {
-      "en": "MXC going GA is the real news: OS-enforced filesystem and network policy for agents is exactly the containment layer agent deployments have been missing, and the list of harnesses already supporting it is telling. Local models with cloud fallback is a routing problem I've lived in production — the hard part isn't the routing, it's keeping evaluation consistent across two different models serving \"one\" agent.",
-      "de": "Die allgemeine Verfügbarkeit von MXC ist die eigentliche Nachricht: OS-seitig erzwungene Datei- und Netzwerkrichtlinien für Agenten sind genau die Containment-Schicht, die Agenten-Deployments bislang gefehlt hat, und die Liste der Harnesses, die MXC bereits unterstützen, ist aussagekräftig. Lokale Modelle mit Cloud-Fallback ist ein Routing-Problem, das ich aus der Produktion kenne — schwer ist nicht das Routing, sondern die Evaluation konsistent zu halten, wenn zwei verschiedene Modelle „einen“ Agenten bedienen.",
-      "fr": "La disponibilité générale de MXC, c'est la vraie nouvelle : des politiques de fichiers et de réseau appliquées par l'OS pour les agents, c'est exactement la couche de confinement qui manquait aux déploiements d'agents, et la liste des harness qui la prennent déjà en charge est révélatrice. Modèles locaux avec repli cloud, c'est un problème de routage que j'ai vécu en production — le difficile n'est pas le routage, c'est de garder une évaluation cohérente quand deux modèles différents servent « un » seul agent.",
-      "es": "Que MXC llegue a disponibilidad general es la verdadera noticia: políticas de archivos y red aplicadas por el sistema operativo para agentes son exactamente la capa de contención que faltaba en los despliegues de agentes, y la lista de harnesses que ya la soportan es reveladora. Modelos locales con respaldo en la nube es un problema de enrutado que he vivido en producción: lo difícil no es enrutar, sino mantener la evaluación consistente cuando dos modelos distintos sirven a «un» agente.",
-      "ar": "وصول MXC إلى التوافرية العامة هو الخبر الحقيقي: فسياسات نظام الملفات والشبكة التي يفرضها نظام التشغيل على الوكلاء هي تحديدًا طبقة العزل التي كانت تنقص عمليات نشر الوكلاء، وقائمة الأدوات التي تدعمها فعلًا لهي دالة. أما النماذج المحلية مع التراجع إلى السحابة فمسألة توجيه عشتها في الإنتاج — والصعب ليس التوجيه بل إبقاء التقييم متسقًا عندما يخدم نموذجان مختلفان وكيلًا «واحدًا»."
-    },
-    "tags": [
-      "production",
-      "reliability",
-      "infrastructure"
     ]
   },
   {
@@ -5262,6 +5160,112 @@
       "tool-use",
       "open-weights",
       "production"
+    ]
+  },
+  {
+    "id": "mlcommons-agentic-security-1-0-benchmark",
+    "date": "2026-12-16",
+    "category": "agentic",
+    "headline": {
+      "en": "Agentic Security 1.0 Launch: Self-Service AI Benchmark",
+      "de": "Agentic Security 1.0 Launch: Self-Service-Benchmark für KI",
+      "fr": "Lancement d’Agentic Security 1.0 : un benchmark IA en libre-service",
+      "es": "Lanzamiento de Agentic Security 1.0: un benchmark de IA de autoservicio",
+      "ar": "إطلاق Agentic Security 1.0: معيار تقييم ذاتي الخدمة للذكاء الاصطناعي"
+    },
+    "source": "MLCommons",
+    "url": "https://mlcommons.org/2026/12/agentic-security-1-0-launch/",
+    "take": {
+      "en": "What I like is the scoring: a deterministic read of the final tool-database state instead of an LLM judge, with every attack paired to a matched benign task so capability stays separable from safety. The number I keep coming back to is that in 29.2% of 8,476 attack runs the agent finished the user's task and performed the forbidden action, so a completion-based monitor is blind to most of it — your observability has to diff side effects rather than trust a “done” summary.",
+      "de": "Was mir gefällt, ist das Scoring: ein deterministischer Blick auf den finalen Zustand der Tool-Datenbank statt eines LLM-Jurors, wobei jeder Angriff mit einer passenden gutartigen Aufgabe gepaart ist, damit Fähigkeit und Sicherheit getrennt bleiben. Die Zahl, an die ich immer zurückdenke: In 29.2% von 8,476 Angriffsläufen hat der Agent die Aufgabe des Nutzers erledigt und zugleich die verbotene Aktion ausgeführt — ein Monitoring, das nur den Abschluss prüft, sieht das meiste davon nicht, also muss Observability Nebenwirkungen vergleichen, statt sich auf eine „erledigt“-Zusammenfassung zu verlassen.",
+      "fr": "Ce que j'apprécie, c'est le scoring : une lecture déterministe de l'état final de la base d'outils plutôt qu'un juge LLM, chaque attaque étant appariée à une tâche bénigne équivalente pour que la capacité reste distincte de la sécurité. Le chiffre auquel je reviens sans cesse : dans 29.2% des 8,476 runs d'attaque, l'agent a terminé la tâche de l'utilisateur et exécuté l'action interdite — un monitoring qui ne vérifie que la complétion passe à côté de l'essentiel, donc l'observabilité doit comparer les effets de bord au lieu de se fier à un résumé « terminé ».",
+      "es": "Lo que me gusta es el scoring: una lectura determinista del estado final de la base de datos de herramientas en lugar de un juez LLM, con cada ataque emparejado a una tarea benigna equivalente para que la capacidad siga siendo separable de la seguridad. La cifra a la que vuelvo una y otra vez: en el 29.2% de 8,476 ejecuciones de ataque, el agente terminó la tarea del usuario y ejecutó la acción prohibida, así que un monitor que solo comprueba la finalización no ve la mayor parte de esto — la observabilidad tiene que comparar efectos secundarios en lugar de fiarse de un resumen de «hecho».",
+      "ar": "ما يعجبني هنا هو طريقة التقييم: قراءة حتمية للحالة النهائية لقاعدة بيانات الأدوات بدلًا من محكّم LLM، مع إقران كل هجوم بمهمة حميدة مكافئة كي تبقى القدرة منفصلة عن السلامة. الرقم الذي أعود إليه باستمرار: في 29.2% من 8,476 تشغيلًا للهجوم أنهى الوكيل مهمة المستخدم ونفّذ الفعل المحظور معًا، فأي مراقبة تتحقق من الإنجاز فقط تغفل معظم ذلك — ولذا يجب أن تقارن قابلية الملاحظة الآثار الجانبية بدلًا من الوثوق بملخص يقول «تم»."
+    },
+    "tags": [
+      "agent-security",
+      "evaluation",
+      "guardrails",
+      "benchmarks"
+    ]
+  },
+  {
+    "id": "anthropic-claude-conjectures-biology-catalog",
+    "date": "2026-12-17",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing Claude Conjectures",
+      "de": "Wir stellen Claude Conjectures vor",
+      "fr": "Nous présentons Claude Conjectures",
+      "es": "Presentamos Claude Conjectures",
+      "ar": "نقدّم Claude Conjectures"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/conjectures",
+    "take": {
+      "en": "Thousands of agents proposing leads and other agents critiquing them is a generation loop, not a verification loop — the funnel from millions of raw leads down to a few hundred conjectures was closed by human scientists, and the wet lab is still the bottleneck. I read the $100 million in grants as an admission of exactly that: once agents can propose faster than anyone can validate, the scarce resource is experimental throughput, not ideas.",
+      "de": "Tausende Agenten, die Leads vorschlagen, und andere Agenten, die sie kritisieren, ergeben eine Generierungs-, keine Verifikationsschleife — der Trichter von Millionen roher Leads hinunter zu wenigen hundert Conjectures wurde von menschlichen Wissenschaftlern geschlossen, und das Labor ist weiterhin der Flaschenhals. Die $100 million an Fördergeldern lese ich als genau dieses Eingeständnis: Sobald Agenten schneller vorschlagen können, als irgendjemand validieren kann, ist die knappe Ressource experimenteller Durchsatz, nicht Ideen.",
+      "fr": "Des milliers d'agents qui proposent des pistes et d'autres agents qui les critiquent, c'est une boucle de génération, pas une boucle de vérification — l'entonnoir qui va de millions de pistes brutes à quelques centaines de conjectures a été refermé par des scientifiques humains, et le laboratoire reste le goulot d'étranglement. Je lis les $100 million de subventions comme un aveu exact de cela : dès que les agents proposent plus vite que quiconque ne peut valider, la ressource rare n'est plus les idées mais le débit expérimental.",
+      "es": "Miles de agentes proponiendo pistas y otros agentes criticándolas es un bucle de generación, no un bucle de verificación: el embudo que va de millones de pistas brutas a unos cientos de conjeturas lo cerraron científicos humanos, y el laboratorio sigue siendo el cuello de botella. Leo los $100 million en ayudas como una admisión exactamente de eso: cuando los agentes proponen más rápido de lo que nadie puede validar, el recurso escaso es el rendimiento experimental, no las ideas.",
+      "ar": "آلاف الوكلاء يقترحون مخرجات ووكلاء آخرون ينتقدونها: هذه حلقة توليد لا حلقة تحقق — فالقمع الذي يضمّ ملايين المخرجات الخام إلى بضع مئات من التخمينات أغلقه علماء بشريون، والمختبر ما زال عنق الزجاجة. أقرأ المنح البالغة $100 million كإقرار بذلك بالضبط: حين يستطيع الوكلاء الاقتراح أسرع مما يستطيع أي شخص التحقق، يصبح المورد النادر هو الإنتاجية التجريبية لا الأفكار."
+    },
+    "tags": [
+      "multi-agent",
+      "scientific-discovery",
+      "verification"
+    ]
+  },
+  {
+    "id": "perplexity-hydra-1-flash-multi-agent-rl",
+    "date": "2026-12-16",
+    "category": "agentic",
+    "headline": {
+      "en": "Hydra: Multi-agent reinforcement learning for research",
+      "de": "Hydra: Multi-Agent-Verstärkungslernen für die Forschung",
+      "fr": "Hydra : l'apprentissage par renforcement multi-agents pour la recherche",
+      "es": "Hydra: aprendizaje por refuerzo multiagente para la investigación",
+      "ar": "Hydra: تعلّم معزز متعدد الوكلاء للبحث العلمي"
+    },
+    "source": "Perplexity",
+    "url": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+    "take": {
+      "en": "The detail I'd steal is the reward shaping: when they penalized only dollar cost, the peers took turns instead of splitting the work, because waiting is free — real parallelism appeared once they charged for the modeled latency of the slowest peer. If you orchestrate multi-agent runs with prompts alone, that incentive is exactly what you're leaving implicit, and it's why “add more agents” so often buys a bigger bill rather than a shorter runtime.",
+      "de": "Das Detail, das ich übernehmen würde, ist das Reward-Shaping: Als sie nur die Kosten in Dollar bestraften, arbeiteten die Peers nacheinander statt parallel, weil Warten nichts kostet — echte Parallelität kam erst, als sie die modellierte Latenz des langsamsten Peers berechneten. Wer Multi-Agent-Runs nur über Prompts orchestriert, lässt genau diesen Anreiz implizit, und deshalb kauft „mehr Agenten“ so oft eine höhere Rechnung statt einer kürzeren Laufzeit.",
+      "fr": "Le détail que je volerais volontiers, c'est le reward shaping : quand ils ne pénalisaient que le coût en dollars, les peers se relayaient au lieu de se répartir le travail, parce qu'attendre est gratuit — le vrai parallélisme n'est apparu qu'une fois qu'ils ont facturé la latence modélisée du peer le plus lent. Si vous orchestrez des runs multi-agents uniquement par prompts, c'est précisément cet incitatif que vous laissez implicite, et c'est pourquoi « ajouter plus d'agents » rachète si souvent une facture plus salée plutôt qu'un temps d'exécution plus court.",
+      "es": "El detalle que yo copiaría es el reward shaping: cuando solo penalizaban el coste en dólares, los peers se turnaban en lugar de repartirse el trabajo, porque esperar es gratis; el paralelismo real apareció cuando cargaron la latencia modelada del peer más lento. Si orquestas ejecuciones multiagente solo con prompts, ese incentivo es justo lo que dejas implícito, y por eso «añadir más agentes» tan a menudo compra una factura mayor en lugar de un tiempo de ejecución menor.",
+      "ar": "التفصيل الذي سأسرقه هو تشكيل المكافأة: حين عاقبوا التكلفة بالدولار فقط، تناوب الأقران على العمل بدلًا من تقسيمه، لأن الانتظار مجاني — ولم يظهر التوازي الحقيقي إلا عندما احتسبوا زمن الاستجابة المُقدَّر لأبطأ قرين. إذا كنت تنسّق تشغيلات متعددة الوكلاء بالأوامر فقط، فهذا هو التحفيز الذي تتركه ضمنيًا، ولهذا فإن «إضافة المزيد من الوكلاء» تشتري غالبًا فاتورة أكبر لا زمن تشغيل أقصر."
+    },
+    "tags": [
+      "multi-agent",
+      "open-weights",
+      "agent-harness",
+      "tool-use"
+    ]
+  },
+  {
+    "id": "langchain-raven-1-trajectory-eval-model",
+    "date": "2026-12-16",
+    "category": "agentic",
+    "headline": {
+      "en": "raven-1: a model for evaluating agent trajectories",
+      "de": "raven-1: ein Modell zur Bewertung von Agent-Trajektorien",
+      "fr": "raven-1 : un modèle pour évaluer les trajectoires des agents",
+      "es": "raven-1: un modelo para evaluar trayectorias de agentes",
+      "ar": "raven-1: نموذج لتقييم مسارات الوكلاء"
+    },
+    "source": "LangChain",
+    "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+    "take": {
+      "en": "Cheap enough to score every trajectory instead of a sample is the actual claim: $1.14 per 1,000 trajectories, against $497 for Opus 5.5 at 85.3 versus 77.3. Treat the evidence spans as triage rather than audit, though — 74.8% of the spans it returned matched the reference, so roughly one in four pointers still needs a human to open the real tool call.",
+      "de": "Der eigentliche Anspruch ist, günstig genug für jede Trajektorie statt nur für eine Stichprobe zu sein: $1.14 pro 1,000 Trajektorien, gegenüber $497 für Opus 5.5 bei 85.3 gegenüber 77.3. Die Evidence-Spans würde ich aber als Triage und nicht als Audit verstehen — 74.8% der zurückgegebenen Spans stimmten mit der Referenz überein, also braucht etwa jeder vierte Verweis weiterhin einen Menschen, der den echten Tool-Call öffnet.",
+      "fr": "La vraie promesse, c'est d'être assez peu coûteux pour scorer chaque trajectoire au lieu d'un échantillon : $1.14 pour 1,000 trajectoires, contre $497 pour Opus 5.5 à 85.3 contre 77.3. Considérez toutefois les evidence spans comme du triage et non comme un audit — 74.8% des extraits renvoyés correspondaient à la référence, donc environ un pointeur sur quatre exige toujours qu'un humain ouvre le vrai appel d'outil.",
+      "es": "La promesa real es ser lo bastante barato para puntuar cada trayectoria en vez de una muestra: $1.14 por 1,000 trayectorias, frente a $497 de Opus 5.5 con 85.3 frente a 77.3. Aun así, trata los evidence spans como triaje y no como auditoría: el 74.8% de los fragmentos que devolvió coincidía con la referencia, así que aproximadamente uno de cada cuatro punteros sigue necesitando que un humano abra la llamada a la herramienta real.",
+      "ar": "الادعاء الحقيقي هو أن التكلفة أصبحت كافية لتقييم كل مسار بدلًا من عيّنة: $1.14 لكل 1,000 مسار، مقابل $497 لـ Opus 5.5 بنتيجة 85.3 مقابل 77.3. لكن تعامل مع أدلة الإسناد كفرز أولي لا كتدقيق — 74.8% من المقاطع التي أعادها طابقت المرجع، أي أن نحو واحد من كل أربعة مؤشرات ما زال يحتاج إلى إنسان يفتح استدعاء الأداة الحقيقي."
+    },
+    "tags": [
+      "evaluation",
+      "production",
+      "reliability"
     ]
   }
 ]
