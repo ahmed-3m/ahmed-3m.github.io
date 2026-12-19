@@ -1,84 +1,5 @@
 [
   {
-    "id": "google-gemini-agent-universal-work",
-    "date": "2026-10-08",
-    "category": "agentic",
-    "headline": {
-      "en": "Google Cloud launches Gemini agent",
-      "de": "Google Cloud startet den Gemini-Agenten",
-      "fr": "Google Cloud lance l'agent Gemini",
-      "es": "Google Cloud lanza el agente Gemini",
-      "ar": "Google Cloud تطلق وكيل Gemini"
-    },
-    "source": "Google Cloud",
-    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/",
-    "take": {
-      "en": "The pitch is \"objectives, not instructions\" — which quietly makes evaluation the whole product: if I delegate an outcome, the only way to trust the agent is audited actions, attested identity, and spending caps, all of which Google says ship on day one. Persistent coworkers with their own Workspace accounts are either the future of team software or its most exotic failure mode, and the audit log is where we'll find out which.",
-      "de": "Das Versprechen lautet „Ziele statt Anweisungen“ — und das macht die Evaluation de facto zum ganzen Produkt: Wenn ich ein Ergebnis delegiere, kann ich dem Agenten nur über protokollierte Aktionen, beglaubigte Identität und Ausgaben-Limits vertrauen, die Google laut eigener Aussage von Anfang an mitliefert. Persistente Kollegen mit eigenen Workspace-Konten sind entweder die Zukunft von Team-Software oder deren exotischster Fehlermodus — und das Audit-Log wird zeigen, was davon wahr ist.",
-      "fr": "La promesse, c'est « des objectifs, pas des instructions » — et cela fait discrètement de l'évaluation tout le produit : si je délègue un résultat, la seule façon de faire confiance à l'agent repose sur des actions auditées, une identité attestée et des plafonds de dépense, que Google dit livrer dès le premier jour. Des collègues numériques persistants avec leur propre compte Workspace, c'est soit l'avenir du logiciel d'équipe, soit son mode de défaillance le plus exotique — et le journal d'audit nous dira lequel.",
-      "es": "La promesa es «objetivos, no instrucciones», y eso convierte en la práctica la evaluación en todo el producto: si delego un resultado, la única forma de confiar en el agente son acciones auditadas, identidad certificada y límites de gasto, que Google dice incluir desde el primer día. Los compañeros digitales persistentes con su propia cuenta de Workspace son o el futuro del software de equipo o su modo de fallo más exótico, y el registro de auditoría nos dirá cuál de los dos.",
-      "ar": "الوعد هنا هو «أهداف لا تعليمات» — وهذا يجعل التقييم هو المنتج كله فعليًا: فحين أوكّل نتيجةً إلى وكيل، لا سبيل للثقة به سوى إجراءات مُدقَّقة وهوية موثّقة وحدود إنفاق، وكلها يقول Google إنها متوفرة منذ اليوم الأول. الزملاء الرقميون الدائمون الذين يملكون حسابات Workspace خاصة بهم إمّا مستقبل برمجيات الفريق وإمّا أعقد أنماط فشلها، وسجل التدقيق هو من سيحسم ذلك."
-    },
-    "tags": [
-      "enterprise",
-      "agents"
-    ]
-  },
-  {
-    "id": "anthropic-cyber-mission-oss-scanner",
-    "date": "2026-10-08",
-    "category": "ai",
-    "headline": {
-      "en": "Introducing the Anthropic Cyber Mission",
-      "de": "Anthropic kündigt die Anthropic Cyber Mission an",
-      "fr": "Anthropic lance sa Cyber Mission",
-      "es": "Anthropic presenta su Cyber Mission",
-      "ar": "Anthropic تُطلق مبادرة Cyber Mission"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
-    "take": {
-      "en": "Anthropic is shipping fully model-generated vulnerability reports with no human review, on a promised true-positive rate above 90% — a real production bet, because that error budget decides whether maintainers get help or false-alarm spam. Publishing the number is a good start; what I want to see is the actual precision as scans scale.",
-      "de": "Anthropic verschickt vollständig modellgenerierte Schwachstellenberichte ohne menschliche Prüfung und verspricht eine True-Positive-Rate von über 90% — eine echte Wette auf den Produktivbetrieb, denn dieses Fehlerbudget entscheidet, ob Maintainer Hilfe bekommen oder Fehlalarm-Spam. Die Zahl zu veröffentlichen ist ein guter Anfang; ich will die tatsächliche Präzision sehen, wenn die Scans skalieren.",
-      "fr": "Anthropic envoie des rapports de vulnérabilité entièrement générés par le modèle, sans revue humaine, en promettant un taux de vrais positifs supérieur à 90% — un vrai pari de production, car c'est ce budget d'erreur qui décide si les mainteneurs reçoivent de l'aide ou du spam de fausses alertes. Publier le chiffre est un bon début ; ce que je veux voir, c'est la précision réelle quand les scans passent à l'échelle.",
-      "es": "Anthropic envía informes de vulnerabilidades generados por completo por el modelo, sin revisión humana, prometiendo una tasa de verdaderos positivos superior al 90% — una apuesta real de producción, porque ese margen de error decide si los mantenedores reciben ayuda o spam de falsas alarmas. Publicar el número es un buen comienzo; lo que quiero ver es la precisión real cuando los escaneos escalen.",
-      "ar": "تُرسل Anthropic تقارير ثغرات مولّدة بالكامل بواسطة النموذج دون مراجعة بشرية، مع وعدٍ بمعدل إيجابيات حقيقية يتجاوز 90% — رهان حقيقي على بيئة الإنتاج، لأن هامش الخطأ هذا هو ما يحدد هل سيحصل المشرفون على مساعدة أم على بريد مزعج من الإنذارات الكاذبة. نشر الرقم بداية جيدة؛ وما أريد رؤيته هو الدقة الفعلية عندما تتوسع عمليات الفحص."
-    },
-    "tags": [
-      "security",
-      "evaluation",
-      "open-source",
-      "agent-security"
-    ]
-  },
-  {
-    "id": "jetbrains-mellum2-1-coding-agents",
-    "date": "2026-10-08",
-    "category": "agentic",
-    "headline": {
-      "en": "Mellum2.1 Gets to Work: A Fast Open Model for Coding Agents",
-      "de": "Mellum2.1 geht an die Arbeit: Ein schnelles offenes Modell für Coding-Agenten",
-      "fr": "Mellum2.1 passe à l'action : un modèle ouvert et rapide pour les agents de programmation",
-      "es": "Mellum2.1 se pone manos a la obra: un modelo abierto y rápido para agentes de programación",
-      "ar": "Mellum2.1 يبدأ العمل: نموذج مفتوح المصدر وسريع لوكلاء البرمجة"
-    },
-    "source": "JetBrains",
-    "url": "https://blog.jetbrains.com/ai/2026/10/mellum2-1-gets-to-work-a-fast-open-model-for-coding-agents/",
-    "take": {
-      "en": "A 12B MoE jumping from 2.0 to 47.0 on SWE-bench Verified, almost entirely from reinforcement learning in real repositories, is the strongest evidence yet that environment quality beats parameter count for agents. Credit to JetBrains for printing self-reported numbers next to Qwen3.5-9B still winning — that is the honest comparison table I want from every lab.",
-      "de": "Ein 12B-MoE, das auf SWE-bench Verified von 2.0 auf 47.0 springt — fast ausschließlich durch Reinforcement Learning in echten Repositories — ist der bislang stärkste Beweis, dass für Agenten die Qualität der Umgebung die Parameterzahl schlägt. Respekt an JetBrains, die selbst berichteten Zahlen neben einem weiterhin führenden Qwen3.5-9B zu drucken — genau diese ehrliche Vergleichstabelle will ich von jedem Lab sehen.",
-      "fr": "Un MoE de 12B qui passe de 2.0 à 47.0 sur SWE-bench Verified, presque uniquement grâce à l'apprentissage par renforcement dans de vrais dépôts, est la preuve la plus solide à ce jour que la qualité de l'environnement bat le nombre de paramètres pour les agents. Chapeau à JetBrains d'imprimer ses chiffres auto-déclarés à côté d'un Qwen3.5-9B toujours gagnant — c'est cette table de comparaison honnête que j'attends de chaque labo.",
-      "es": "Un MoE de 12B que salta de 2.0 a 47.0 en SWE-bench Verified, casi exclusivamente por aprendizaje por refuerzo en repositorios reales, es la evidencia más sólida hasta ahora de que la calidad del entorno supera al número de parámetros para los agentes. Crédito a JetBrains por publicar sus cifras autoinformadas junto a un Qwen3.5-9B que sigue ganando — esa es la tabla comparativa honesta que quiero ver en cada laboratorio.",
-      "ar": "قفز نموذج MoE بحجم 12B من 2.0 إلى 47.0 على SWE-bench Verified، بشكل شبه حصري بفضل التعلم المعزز في مستودعات حقيقية، هو أقوى دليل حتى الآن على أن جودة البيئة تتغلب على عدد المعاملات بالنسبة للوكلاء. تحية لـ JetBrains على نشر أرقامها المُبلَّغ ذاتيًا بجانب Qwen3.5-9B الذي لا يزال يتصدر — هذا هو جدول المقارنة الصادق الذي أريد رؤيته من كل مختبر."
-    },
-    "tags": [
-      "open-weights",
-      "agentic-coding",
-      "reinforcement-learning",
-      "coding-agents"
-    ]
-  },
-  {
     "id": "openai-fired-safety-researchers-letter",
     "date": "2026-10-09",
     "category": "ai",
@@ -102,31 +23,6 @@
       "ai-safety",
       "governance",
       "monitoring"
-    ]
-  },
-  {
-    "id": "sierra-fleming-1-agent-caller-id",
-    "date": "2026-10-08",
-    "category": "agentic",
-    "headline": {
-      "en": "Caller ID in the age of agents",
-      "de": "Anruferkennung im Zeitalter der Agenten",
-      "fr": "L'identification de l'appelant à l'ère des agents",
-      "es": "Identificación de llamadas en la era de los agentes",
-      "ar": "تحديد هوية المتصل في عصر الوكلاء"
-    },
-    "source": "Sierra",
-    "url": "https://sierra.ai/blog/caller-id-in-the-age-of-agents",
-    "take": {
-      "en": "fleming-1, a model that detects whether the caller on a phone line is another agent, is the trust layer voice agents will need the moment they start calling businesses on their own. No detector is perfect, so the production question is the false-negative rate — every agent that slips past becomes an unaudited actor on the line.",
-      "de": "fleming-1, ein Modell, das erkennt, ob der Anrufer in der Leitung ein weiterer Agent ist, ist die Vertrauensschicht, die Voice-Agenten brauchen, sobald sie eigenständig Unternehmen anrufen. Kein Detektor ist perfekt, also lautet die Produktionsfrage die False-Negative-Rate — jeder Agent, der durchrutscht, wird zum ungeprüften Akteur am Telefon.",
-      "fr": "fleming-1, un modèle qui détecte si l'appelant au bout du fil est un autre agent, c'est la couche de confiance dont les agents vocaux auront besoin dès qu'ils appelleront des entreprises de leur propre initiative. Aucun détecteur n'est parfait, donc la vraie question de production, c'est le taux de faux négatifs — chaque agent qui passe entre les mailles devient un acteur non audité au bout du fil.",
-      "es": "fleming-1, un modelo que detecta si quien llama es otro agente, es la capa de confianza que los agentes de voz necesitarán en cuanto empiecen a llamar a empresas por su cuenta. Ningún detector es perfecto, así que la pregunta de producción es la tasa de falsos negativos — cada agente que se cuela se convierte en un actor sin auditar al otro lado de la línea.",
-      "ar": "fleming-1، وهو نموذج يكتشف ما إذا كان المتصل وكيلًا ذكاءً اصطناعيًا آخر، يمثل طبقة الثقة التي سيحتاجها وكلاء الصوت بمجرد أن يبدؤوا بالاتصال بالشركات من تلقاء أنفسهم. لا يوجد كاشف مثالي، لذا فإن سؤال الإنتاج هو معدل السلبيات الكاذبة — فكل وكيل يفلت من الكشف يصبح فاعلًا غير خاضع للتدقيق على الخط."
-    },
-    "tags": [
-      "voice-agents",
-      "production"
     ]
   },
   {
@@ -5265,6 +5161,114 @@
     "tags": [
       "evaluation",
       "production",
+      "reliability"
+    ]
+  },
+  {
+    "id": "openai-codex-oversight-agent-research-decisions",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "de": "In der Schleife bleiben: Wie sich menschliche Aufsicht über agentenvermittelte KI-Forschung messen lässt",
+      "fr": "Rester dans la boucle : mesurer la supervision humaine de la recherche en IA médiatisée par des agents",
+      "es": "Permanecer en el bucle: medir la supervisión humana de la investigación en IA mediada por agentes",
+      "ar": "البقاء في حلقة القرار: قياس الرقابة البشرية على بحث الذكاء الاصطناعي الذي تتوسطه الوكلاء"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/human-oversight-of-ai-research/",
+    "take": {
+      "en": "The 6% objection rate reads like consent until you notice Codex disclosed barely half of what it changed — it mostly measures inattention. I'd treat an undisclosed design decision as a harness bug: log every consequential agent choice to an append-only record and make the researcher sign it off before the run counts.",
+      "de": "Die Einwandquote von 6% klingt nach Zustimmung, bis auffällt, dass Codex kaum die Hälfte seiner Änderungen offenlegte — sie misst vor allem Unaufmerksamkeit. Ich würde eine nicht offenlegte Designentscheidung als Harness-Bug behandeln: jede folgenreiche Agentenentscheidung in einem Append-only-Protokoll festhalten und vom Forscher absegnen lassen, bevor der Lauf zählt.",
+      "fr": "Le taux d'objection de 6% ressemble à un accord, jusqu'à ce qu'on remarque que Codex n'a révélé qu'à peine la moitié de ce qu'il avait modifié — il mesure surtout l'inattention. Je traiterais une décision de conception non déclarée comme un bug du harness : consigner chaque choix conséquent de l'agent dans un journal en append-only et le faire valider par le chercheur avant que l'exécution compte.",
+      "es": "La tasa de objeción del 6% parece un consentimiento hasta que notas que Codex reveló apenas la mitad de lo que cambió — mide sobre todo la falta de atención. Yo trataría una decisión de diseño no declarada como un bug del harness: registrar cada decisión trascendental del agente en un log de solo adición y hacer que el investigador la valide antes de que la ejecución cuente.",
+      "ar": "تبدو نسبة الاعتراض البالغة 6% وكأنها موافقة، إلى أن تكتشف أن Codex كشف بالكاد نصف ما غيّره — فهي تقيس الغفلة في المقام الأول. سأتعامل مع أي قرار تصميمي غير معلَن على أنه خلل في الـ harness: سجّل كل قرار جوهري يتخذه الوكيل في سجلّ للإضافة فقط، واجعل الباحث يعتمده قبل أن تُحتسب تلك التشغيلة."
+    },
+    "tags": [
+      "agents",
+      "evaluation",
+      "reliability",
+      "coding-agents"
+    ]
+  },
+  {
+    "id": "gemini-helium-subagents-high-volume-workloads",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing Gemini Helium",
+      "de": "Wir stellen Gemini Helium vor",
+      "fr": "Nous présentons Gemini Helium",
+      "es": "Presentamos Gemini Helium",
+      "ar": "نقدّم Gemini Helium"
+    },
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "take": {
+      "en": "The number I care about isn't the index score, it's SWE-sweep going from 9.1% to 18.9% for the same model purely because the harness ran parallel subagents — your scaffold is half your score. And the discipline gains (half the unrequested actions, far fewer fabricated claims) come from Google's internal tests, so reproduce them on your own repos before you trust the changelog.",
+      "de": "Die Zahl, die mich interessiert, ist nicht der Indexwert, sondern SWE-sweep: von 9.1% auf 18.9% für dasselbe Modell, nur weil der Harness parallele Subagenten fuhr — Ihr Scaffold ist die Hälfte Ihres Scores. Und die Disziplingewinne (halb so viele ungefragte Aktionen, deutlich weniger erfundene Behauptungen) stammen aus Googles internen Tests, also stellen Sie sie in Ihren eigenen Repos nach, bevor Sie dem Changelog trauen.",
+      "fr": "Le chiffre qui m'intéresse n'est pas le score d'indice, mais SWE-sweep passant de 9.1% à 18.9% pour le même modèle, uniquement parce que le harness exécutait des sous-agents en parallèle — votre scaffold vaut la moitié de votre score. Et les gains de discipline (deux fois moins d'actions non demandées, nettement moins d'affirmations fabriquées) viennent des tests internes de Google, reproduisez-les donc sur vos propres dépôts avant de faire confiance au changelog.",
+      "es": "La cifra que me importa no es el índice, sino SWE-sweep subiendo del 9.1% al 18.9% para el mismo modelo solo porque el harness ejecutó subagentes en paralelo — tu scaffold es la mitad de tu puntuación. Y las mejoras de disciplina (la mitad de acciones no solicitadas, muchas menos afirmaciones inventadas) salen de las pruebas internas de Google, así que reproducelas en tus propios repositorios antes de fiarte del changelog.",
+      "ar": "الرقم الذي يهمّني ليس نتيجة المؤشر، بل قفزة SWE-sweep من 9.1% إلى 18.9% للنموذج نفسه، فقط لأن الـ harness شغّل وكلاء فرعيين بالتوازي — فالهيكل الخاص بك هو نصف نتيجتك. أما مكاسب الانضباط (نصف الإجراءات غير المطلوبة، وادّعاءات مُختلَقة أقل بكثير) فمصدرها اختبارات Google الداخلية، فأعد إنتاجها على مستودعاتك قبل أن تثق بسجلّ التغييرات."
+    },
+    "tags": [
+      "orchestration",
+      "agent-harness",
+      "coding-agents",
+      "production"
+    ]
+  },
+  {
+    "id": "prime-intellect-4-recursive-language-model-long-horizon",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "INTELLECT-4",
+      "de": "INTELLECT-4",
+      "fr": "INTELLECT-4",
+      "es": "INTELLECT-4",
+      "ar": "INTELLECT-4"
+    },
+    "source": "Prime Intellect",
+    "url": "https://www.primeintellect.ai/blog/intellect-4",
+    "take": {
+      "en": "Training on rollouts that run up to 48 hours is the real news — that's a scheduling, checkpointing and sandbox-reuse problem long before it's a modelling one. Read the tables with one caveat: they report the better of each rival's published score and their own rerun, so the comparison is generous by construction.",
+      "de": "Das Training auf Rollouts von bis zu 48 Stunden ist die eigentliche Nachricht — das ist ein Problem von Scheduling, Checkpointing und Sandbox-Wiederverwendung, lange bevor es eines der Modellierung ist. Lesen Sie die Tabellen mit einem Vorbehalt: Berichtet wird das bessere Ergebnis aus dem veröffentlichten Score eines jeden Konkurrenten und dem eigenen Nachlauf, der Vergleich ist also konstruktiv großzügig.",
+      "fr": "L'entraînement sur des rollouts durant jusqu'à 48 heures est la vraie nouvelle — c'est un problème d'ordonnancement, de checkpointing et de réutilisation de sandbox bien avant d'être un problème de modélisation. Lisez les tableaux avec une réserve : ils rapportent la meilleure moyenne entre le score publié par chaque concurrent et leur propre réexécution, la comparaison est donc généreuse par construction.",
+      "es": "Entrenar con rollouts de hasta 48 horas es la verdadera noticia — es un problema de planificación, de checkpointing y de reutilización de sandboxes mucho antes que un problema de modelado. Lee las tablas con una salvedad: informan de la mejor cifra entre la puntuación publicada por cada rival y su propia repetición, así que la comparación es generosa por construcción.",
+      "ar": "التدريب على تشغيلات تمتد حتى 48 ساعة هو الخبر الحقيقي — فهذه مشكلة جدولة ونقاط حفظ وإعادة استخدام للبيانات الرملية قبل أن تكون مشكلة نمذجة. واقرأ الجداول مع تحفّظ واحد: يعرضون النتيجة الأفضل بين ما نشره كل منافس وما حصلوا عليه في إعادة تشغيلهم الخاصة، أي أن المقارنة متساهلة بحكم بنيتها."
+    },
+    "tags": [
+      "open-weights",
+      "agent-harness",
+      "multi-agent",
+      "production"
+    ]
+  },
+  {
+    "id": "anthropic-rattle-verified-language-agent-code",
+    "date": "2026-12-17",
+    "category": "ai",
+    "headline": {
+      "en": "Rattle",
+      "de": "Rattle",
+      "fr": "Rattle",
+      "es": "Rattle",
+      "ar": "Rattle"
+    },
+    "source": "Anthropic",
+    "url": "https://github.com/anthropics/rattle",
+    "take": {
+      "en": "The threat model is the honest part: proofs stop at a model of x86 and Linux that is tested against real hardware rather than proved equivalent, and the step that lowers source to MIR is simply trusted. Same lesson for agent-written code — a green checkmark certifies the spec, so review the contracts, not the proofs.",
+      "de": "Das Bedrohungsmodell ist der ehrliche Teil: Beweise enden bei einem Modell von x86 und Linux, das gegen echte Hardware getestet, aber nicht als äquivalent bewiesen wird, und der Schritt, der Quellcode zu MIR absenkt, wird einfach vertraut. Dieselbe Lektion gilt für agentengeschriebenen Code — ein grüner Haken bestätigt die Spezifikation, also prüfen Sie die Verträge, nicht die Beweise.",
+      "fr": "Le modèle de menace est la partie honnête : les preuves s'arrêtent à un modèle de x86 et de Linux testé sur du matériel réel plutôt que prouvé équivalent, et l'étape qui abaisse le code source vers MIR est simplement tenue pour fiable. Même leçon pour le code écrit par des agents — une coche verte certifie la spécification, donc relisez les contrats, pas les preuves.",
+      "es": "El modelo de amenazas es la parte honesta: las pruebas terminan en un modelo de x86 y Linux que se prueba contra hardware real en lugar de demostrarse equivalente, y el paso que baja el código fuente a MIR simplemente se da por bueno. La misma lección sirve para el código escrito por agentes: una marca verde certifica la especificación, así que revisa los contratos, no las pruebas.",
+      "ar": "نموذج التهديد هو الجزء الصادق: تنتهي البراهين عند نموذج لـ x86 وLinux يُختبر على عتاد حقيقي بدل إثبات تكافؤه، أما الخطوة التي تُنزل الشيفرة المصدرية إلى MIR فيُوثق بها دون برهان. والدرس نفسه ينطبق على الشيفرة التي يكتبها الوكلاء — علامة خضراء تُصدّق على المواصفة، فراجع العقود لا البراهين."
+    },
+    "tags": [
+      "formal-verification",
+      "verification",
+      "coding-agents",
       "reliability"
     ]
   }
