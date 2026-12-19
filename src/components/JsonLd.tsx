@@ -231,7 +231,7 @@ export function ProjectsSchema() {
         item: {
           '@type': 'SoftwareApplication',
           name: 'EEG Signal Classification — Brain-Computer Interface',
-          description: 'Deep RNN architectures (LSTM, Bi-LSTM, GRU) for EEG motor imagery classification in brain-computer interface applications. Hyperparameter optimization across multiple architectures. Karunya Institute of Technology and Sciences, 2023.',
+          description: 'Deep learning architectures (LSTM, Bi-LSTM, CNN+GRU, CNN-LSTM) for EEG motor imagery classification on the PhysioNet dataset; the best result was a Bi-LSTM at 91% accuracy. Karunya Institute of Technology and Sciences, 2023.',
           url: 'https://github.com/ahmed-3m/Motor-Imagery-classification',
           author: { '@type': 'Person', name: 'Ahmed Mohammed' },
         },
