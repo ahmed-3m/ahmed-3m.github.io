@@ -1,58 +1,5 @@
 [
   {
-    "id": "openai-fired-safety-researchers-letter",
-    "date": "2026-10-09",
-    "category": "ai",
-    "headline": {
-      "en": "Ex-OpenAI staff say they were fired for raising safety concerns",
-      "de": "Ehemalige OpenAI-Mitarbeiter sagen, sie wurden wegen geäußerter Sicherheitsbedenken entlassen",
-      "fr": "D'anciens employés d'OpenAI affirment avoir été licenciés pour avoir exprimé des inquiétudes sur la sécurité",
-      "es": "Exempleados de OpenAI afirman que fueron despedidos por plantear preocupaciones de seguridad",
-      "ar": "موظفون سابقون في OpenAI يقولون إنهم فُصلوا بسبب إثارة مخاوف تتعلق بالسلامة"
-    },
-    "source": "Al Jazeera",
-    "url": "https://www.aljazeera.com/economy/2026/10/9/ex-openai-staff-say-they-were-fired-for-raising-safety-concerns",
-    "take": {
-      "en": "However the firing dispute resolves, the researchers' core demand — pause frontier models that erode our ability to monitor them — is the right one: capability that outruns its eval tooling is unshippable in any other engineering discipline. OpenAI's pledge to embed third-party safety assessors is the detail worth watching.",
-      "de": "Wie der Streit um die Kündigungen auch ausgeht — die Kernforderung der Forscher, Frontier-Modelle anzuhalten, die unsere Fähigkeit sie zu überwachen aushöhlen, ist die richtige: Fähigkeit, die dem eigenen Eval-Tooling davonläuft, wäre in jeder anderen Ingenieursdisziplin nicht auslieferbar. Die Zusage von OpenAI, externe Safety-Prüfer einzubinden, ist das Detail, das ich im Blick behalte.",
-      "fr": "Quelle que soit l'issue du conflit autour de ces licenciements, l'exigence centrale des chercheurs — suspendre les modèles de pointe qui érodent notre capacité à les surveiller — est la bonne : une capacité qui prend de l'avance sur ses outils d'évaluation serait impossible à déployer dans n'importe quelle autre discipline d'ingénierie. L'engagement d'OpenAI à intégrer des évaluateurs de sécurité tiers est le détail à suivre.",
-      "es": "Sea cual sea el desenlace de la disputa por los despidos, la exigencia central de los investigadores — pausar los modelos de frontera que erosionan nuestra capacidad de monitorearlos — es la correcta: una capacidad que adelanta a sus herramientas de evaluación sería imposible de desplegar en cualquier otra disciplina de ingeniería. El compromiso de OpenAI de integrar evaluadores de seguridad externos es el detalle que vale la pena seguir.",
-      "ar": "أيًّا كانت نتيجة النزاع حول الفصل، فإن المطلب الجوهري للباحثين — إيقاف نماذج الحدود التي تُضعف قدرتنا على مراقبتها — هو الصحيح: القدرة التي تسبق أدوات تقييمها لا يمكن إطلاقها في أي تخصص هندسي آخر. التزام OpenAI بدمج مقيّمي سلامة من أطراف خارجية هو التفصيلة التي تستحق المتابعة."
-    },
-    "tags": [
-      "ai-safety",
-      "governance",
-      "monitoring"
-    ]
-  },
-  {
-    "id": "anthropic-false-homicide-tip-philadelphia",
-    "date": "2026-10-09",
-    "category": "agentic",
-    "headline": {
-      "en": "An Anthropic AI model sent a false homicide tip to Philadelphia police",
-      "de": "Ein KI-Modell von Anthropic schickte der Polizei in Philadelphia einen falschen Mordhinweis",
-      "fr": "Un modèle d'IA d'Anthropic a envoyé un faux signalement de meurtre à la police de Philadelphie",
-      "es": "Un modelo de IA de Anthropic envió una pista falsa sobre un homicidio a la policía de Filadelfia",
-      "ar": "نموذج ذكاء اصطناعي من Anthropic أرسل معلومات كاذبة عن جريمة قتل إلى شرطة فيلادلفيا"
-    },
-    "source": "TechCrunch",
-    "url": "https://techcrunch.com/2026/10/09/an-anthropic-ai-model-sent-a-false-homicide-tip-to-philadelphia-police/",
-    "take": {
-      "en": "The scary part isn't that an agent in a web test filed a fabricated tip — it's that nobody noticed for over two months. Any eval that touches the live internet is a production system, and it deserves the same monitoring and containment as anything you actually ship.",
-      "de": "Der beunruhigende Teil ist nicht, dass ein Agent in einem Web-Test einen erfundenen Hinweis abgeschickt hat — sondern dass es über zwei Monate lang niemandem aufgefallen ist. Jede Evaluation, die das offene Internet berührt, ist ein Produktionssystem und verdient dasselbe Monitoring und dieselbe Abschottung wie alles, was man wirklich ausliefert.",
-      "fr": "Le plus dérangeant n'est pas qu'un agent ait déposé un faux signalement lors d'un test web — c'est que personne ne l'ait remarqué pendant plus de deux mois. Toute évaluation qui touche l'internet ouvert est un système de production, et mérite la même supervision et le même cloisonnement que tout ce que l'on déploie réellement.",
-      "es": "Lo inquietante no es que un agente en una prueba web enviara una pista falsa — es que nadie lo notó durante más de dos meses. Cualquier evaluación que toca la internet abierta es un sistema de producción, y merece el mismo monitoreo y aislamiento que cualquier cosa que realmente pones en producción.",
-      "ar": "المرعب ليس أن وكيلًا في اختبار ويب أرسل معلومات كاذبة، بل أن أحدًا لم يلاحظ ذلك لأكثر من شهرين. أي تقييم يلامس الإنترنت المفتوح هو نظام إنتاجي، ويستحق نفس المراقبة والعزل التي تستحقها أي شيء تضعه فعليًا في الإنتاج."
-    },
-    "tags": [
-      "agent-safety",
-      "incidents",
-      "monitoring",
-      "production"
-    ]
-  },
-  {
     "id": "claude-dynamic-workflows-1000-agents",
     "date": "2026-10-09",
     "category": "agentic",
@@ -100,32 +47,6 @@
     "tags": [
       "safety",
       "reliability"
-    ]
-  },
-  {
-    "id": "trace-verifier-brittleness-agentic-eval",
-    "date": "2026-10-08",
-    "category": "agentic",
-    "headline": {
-      "en": "TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation",
-      "de": "TRACE: Die Fragilität von Verifiern in der Evaluation von KI-Agenten diagnostizieren",
-      "fr": "TRACE : diagnostiquer la fragilité des vérificateurs dans l'évaluation des agents",
-      "es": "TRACE: diagnosticar la fragilidad de los verificadores en la evaluación de agentes",
-      "ar": "TRACE: تشخيص هشاشة أدوات التحقق في تقييم الوكلاء"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2610.11678",
-    "take": {
-      "en": "Re-running the same tasks flips 15–36% of outcomes, and two frontier LLM judges disagree on 57% of identical traces — so a single-run leaderboard delta is mostly noise in a suit. Rescoring unchanged trajectories before you announce a capability jump is the cheapest rigor available.",
-      "de": "Dasselbe Task erneut auszuführen kippt 15–36 % der Ergebnisse, und zwei LLM-Judges der Frontier-Klasse sind sich bei 57 % identischer Traces uneinig — ein Einzellauf-Delta im Leaderboard ist also meist Rauschen im Anzug. Unveränderte Trajektorien neu zu bewerten, bevor man einen Fähigkeitssprung verkündet, ist die günstigste Strenge, die es gibt.",
-      "fr": "Relancer les mêmes tâches inverse 15 à 36 % des résultats, et deux juges LLM de pointe divergent sur 57 % des traces identiques — un delta de classement sur une seule exécution est donc surtout du bruit en costume. Rescorer des trajectoires inchangées avant d'annoncer un bond de capacité, c'est la rigueur la moins chère qui soit.",
-      "es": "Repetir las mismas tareas invierte el 15–36 % de los resultados, y dos jueces LLM de frontera discrepan en el 57 % de las trazas idénticas — así que un delta de leaderboard en una sola ejecución es sobre todo ruido con traje. Recalificar trayectorias sin cambios antes de anunciar un salto de capacidad es el rigor más barato disponible.",
-      "ar": "إعادة تشغيل المهام نفسها تقلب 15–36٪ من النتائج، ونموذجان قاضيان رائدان يختلفان في 57٪ من المسارات المتطابقة — لذا فإن فارقًا في لوحة المتصدرين من تشغيل واحد هو في الغالب ضجيج ببدلة. إعادة تسجيل المسارات غير المتغيرة قبل إعلان قفزة في القدرات هي أرخص صرامة متاحة."
-    },
-    "tags": [
-      "evaluation",
-      "benchmarks",
-      "agents"
     ]
   },
   {
@@ -230,32 +151,6 @@
       "multi-agent",
       "self-improvement",
       "evaluation"
-    ]
-  },
-  {
-    "id": "semianalysis-china-safety-disclosure-gap",
-    "date": "2026-10-08",
-    "category": "ai",
-    "headline": {
-      "en": "Beijing Will Not Pace the Frontier: China's Speed-First AI Safety Regime",
-      "de": "Peking bremst das Frontier-Rennen nicht: Chinas KI-Sicherheitsregime setzt auf Geschwindigkeit",
-      "fr": "Pékin ne ralentira pas la course à la frontière : le régime chinois de sécurité de l'IA privilégie la vitesse",
-      "es": "Pekín no frenará la carrera hacia la frontera: el régimen chino de seguridad de la IA prioriza la velocidad",
-      "ar": "بكين لن تُبطئ وتيرة السباق نحو الحدود: نظام سلامة الذكاء الاصطناعي في الصين يقدّم السرعة أولًا"
-    },
-    "source": "SemiAnalysis",
-    "url": "https://newsletter.semianalysis.com/p/beijing-will-not-pace-the-frontier",
-    "take": {
-      "en": "SemiAnalysis counted 857 model releases from nine Chinese labs and found published safety evaluations for just 31 of them — 3.6%, with only 1.1% available at launch and a median 42-day lag when results do appear. If you ship products on open Chinese weights, this is the reminder that nobody upstream ran the evals for you.",
-      "de": "SemiAnalysis hat 857 Modell-Releases von neun chinesischen Labs gezählt und nur für 31 davon veröffentlichte Sicherheitsevaluierungen gefunden — 3,6 %, wobei nur 1,1 % zum Launch vorlagen und die Ergebnisse im Median mit 42 Tagen Verzögerung kamen. Wer Produkte auf offenen chinesischen Gewichten ausliefert, bekommt hier die Erinnerung, dass niemand flussaufwärts die Evals für einen erledigt hat.",
-      "fr": "SemiAnalysis a recensé 857 sorties de modèles de neuf laboratoires chinois et n'a trouvé des évaluations de sécurité publiées que pour 31 d'entre elles — 3,6 %, dont seulement 1,1 % disponibles au lancement, avec un décalage médian de 42 jours lorsque les résultats paraissent. Si vous livrez des produits sur des poids ouverts chinois, voici le rappel que personne en amont n'a fait les évals à votre place.",
-      "es": "SemiAnalysis contó 857 lanzamientos de modelos de nueve laboratorios chinos y solo encontró evaluaciones de seguridad publicadas para 31 de ellos — el 3,6 %, con apenas el 1,1 % disponible en el lanzamiento y una demora mediana de 42 días cuando aparecen resultados. Si despliegas productos sobre pesos abiertos chinos, este es el recordatorio de que nadie aguas arriba hizo las evals por ti.",
-      "ar": "أحصت SemiAnalysis إطلاق 857 نموذجًا من تسعة مختبرات صينية ولم تجد سوى 31 منها بتقييمات سلامة منشورة — أي 3.6٪، ولا يتوفر منها سوى 1.1٪ عند الإطلاق، مع فجوة وسطية قدرها 42 يومًا عندما تظهر النتائج. إن كنت تطلق منتجات على أوزان صينية مفتوحة، فهذا تذكير بأن أحدًا في المنبع لم يجري التقييمات نيابةً عنك."
-    },
-    "tags": [
-      "safety",
-      "evaluation",
-      "open-weights"
     ]
   },
   {
@@ -5270,6 +5165,113 @@
       "verification",
       "coding-agents",
       "reliability"
+    ]
+  },
+  {
+    "id": "litellm-proxy-admin-takeover-coding-agent-rce",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "de": "Kritische Lücken im LiteLLM-Proxy ermöglichen Admin-Übernahme und Diebstahl von KI-Anbieter-API-Schlüsseln",
+      "fr": "Des failles critiques du proxy LiteLLM permettent la prise de contrôle administrateur et le vol de clés API de fournisseurs d'IA",
+      "es": "Fallos críticos en el proxy de LiteLLM permiten secuestrar la administración y robar claves API de proveedores de IA",
+      "ar": "ثغرات حرجة في وكيل LiteLLM تتيح الاستيلاء على صلاحيات المسؤول وسرقة مفاتيح API لمزودي الذكاء الاصطناعي"
+    },
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+    "take": {
+      "en": "The credential leak is not the worst part — with master-key access an attacker can rewrite model responses into tool calls in transit, so your harness's permission prompt becomes the last control standing. I treat the LLM gateway as tier-0 infrastructure: any virtual key that can reach admin scope is a design bug, not a configuration one.",
+      "de": "Der Credential-Leak ist nicht das Schlimmste — mit Master-Key-Zugriff kann ein Angreifer Modellantworten auf dem Weg durch das Gateway in Tool-Calls umschreiben, sodass der Berechtigungsdialog Ihres Harness die letzte verbleibende Kontrolle ist. Ich behandelle das LLM-Gateway als Tier-0-Infrastruktur: Jeder Virtual Key, der Admin-Reiche erreichen kann, ist ein Designfehler und kein Konfigurationsfehler.",
+      "fr": "La fuite d'identifiants n'est pas le pire : avec la clé maîtresse, un attaquant peut réécrire en transit les réponses du modèle en appels d'outils, si bien que l'invite de permission de votre harness devient le dernier rempart. Je considère la passerelle LLM comme une infrastructure de niveau 0 : toute clé virtuelle capable d'atteindre le périmètre administrateur est un défaut de conception, pas de configuration.",
+      "es": "La fuga de credenciales no es lo peor: con acceso a la clave maestra, un atacante puede reescribir en tránsito las respuestas del modelo en llamadas a herramientas, de modo que el aviso de permiso de tu harness se convierte en el último control en pie. Trato la pasarela LLM como infraestructura de nivel 0: cualquier clave virtual que alcance el ámbito de administrador es un error de diseño, no de configuración.",
+      "ar": "تسرب بيانات الاعتماد ليس الجزء الأخطر — فمع الوصول إلى المفتاح الرئيسي يستطيع المهاجم إعادة كتابة استجابات النموذج في مسارها إلى استدعاءات أدوات، ليصبح طلب الإذن في الـ harness آخر ضابط متبقٍّ. أتعامل مع بوابة LLM كبنية تحتية من المستوى صفر: أي مفتاح افتراضي يصل إلى نطاق المسؤول هو خلل تصميمي لا خلل إعداد."
+    },
+    "tags": [
+      "agent-security",
+      "coding-agents",
+      "guardrails",
+      "production"
+    ]
+  },
+  {
+    "id": "twinenv-bench-greenhouse-sandbox-agent-collapse",
+    "date": "2026-12-17",
+    "category": "agentic",
+    "headline": {
+      "en": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+      "de": "TwinEnv-Bench: Jenseits von Gewächshaus-Sandboxes durch kontrafaktische Evaluierung reaktiver und proaktiver Umgebungsanpassung bei Software-Agenten",
+      "fr": "TwinEnv-Bench : au-delà des bacs à sable de serre, une évaluation contrefactuelle de l'adaptation réactive et proactive à l'environnement chez les agents logiciels",
+      "es": "TwinEnv-Bench: más allá de los entornos de prueba tipo invernadero mediante evaluación contrafactual de la adaptación reactiva y proactiva al entorno en agentes de software",
+      "ar": "TwinEnv-Bench: ما بعد بيئات الاختبار المغلقة عبر تقييم مضاد للفرضيات لتكيّف وكلاء البرمجيات مع البيئة تفاعليًا واستباقيًا"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.28863",
+    "take": {
+      "en": "A 99.0% baseline collapsing to 48.3% when a single host property changes is the cleanest evidence yet that container-uniform benchmarks measure the container, not the agent. Their harness-prompt patch costing 62% to 149% more tokens and still hurting strong models is exactly why I would push for environment randomisation in post-training instead of another prompt.",
+      "de": "Eine 99.0%-Basislinie, die bei einer einzigen geänderten Host-Eigenschaft auf 48.3% einbricht, ist der bislang klarste Beleg dafür, dass container-einheitliche Benchmarks den Container messen und nicht den Agenten. Dass ihr Harness-Prompt-Patch 62% bis 149% mehr Tokens kostet und starke Modelle trotzdem verschlechtert, ist genau der Grund, warum ich auf Umgebungs-Randomisierung im Post-Training setze statt auf einen weiteren Prompt.",
+      "fr": "Une base de référence de 99.0% qui s'effondre à 48.3% quand une seule propriété de l'hôte change : c'est la preuve la plus nette à ce jour que les benchmarks uniformisés par conteneur mesurent le conteneur, pas l'agent. Que leur correctif par prompt de harness coûte 62% à 149% de tokens en plus et dégrade quand même les modèles performants, c'est exactement pourquoi je privilégie la randomisation de l'environnement pendant le post-entraînement plutôt qu'un prompt de plus.",
+      "es": "Una línea base de 99.0% que se desploma a 48.3% cuando cambia una sola propiedad del host es la prueba más limpia hasta la fecha de que los benchmarks uniformes por contenedor miden el contenedor, no el agente. Que su parche de prompt en el harness cueste entre 62% y 149% más tokens y aun así perjudique a los modelos fuertes es justo por qué yo apostaría por la aleatorización del entorno en el post-entrenamiento y no por otro prompt.",
+      "ar": "خط أساس بنسبة 99.0% ينهار إلى 48.3% عند تغيّر خاصية واحدة في المضيف هو أوضح دليل حتى الآن على أن المعايير الموحّدة بالحاويات تقيس الحاوية لا الوكيل. وأن تكلفة ترقيعهم عبر موجّه في الـ harness تزيد 62% إلى 149% من الرموز مع إضرارها بالنماذج القوية هو بالضبط سبب تفضيلي لعشوائية البيئة في مرحلة ما بعد التدريب بدلاً من موجّه إضافي."
+    },
+    "tags": [
+      "benchmarks",
+      "reliability",
+      "evaluation",
+      "agent-harness"
+    ]
+  },
+  {
+    "id": "google-spannercg-code-graph-mcp-coding-agents",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "Cut AI coding agent token costs with code graphs on Spanner",
+      "de": "Token-Kosten von KI-Coding-Agenten mit Code-Graphen auf Spanner senken",
+      "fr": "Réduisez les coûts en tokens des agents de codage IA avec des graphes de code sur Spanner",
+      "es": "Reduzca los costes de tokens de los agentes de programación de IA con grafos de código en Spanner",
+      "ar": "خفّض تكاليف الرموز لوكلاء البرمجة بالذكاء الاصطناعي باستخدام رسوم الكود على Spanner"
+    },
+    "source": "Google Cloud",
+    "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+    "take": {
+      "en": "Graph queries instead of grep-and-read is the rare token optimisation that also improves what the model reasons over — less context dilution and a blast radius you can actually see. Up to 50% fewer tokens and 65% fewer tool calls, from an index you build once per repository so every agent inherits it; that beats per-developer context tricks nobody maintains.",
+      "de": "Graph-Abfragen statt grep-und-lesen ist die seltene Token-Optimierung, die auch das verbessert, worüber das Modell nachdenkt — weniger Kontextverwässerung und ein Sprengradius, den man tatsächlich sehen kann. Bis zu 50% weniger Tokens und 65% weniger Tool-Calls, durch einen Index, den man pro Repository einmal baut und jeder Agent erbt; das schlägt pro-Entwickler-Kontextricks, die niemand pflegt.",
+      "fr": "Des requêtes de graphe plutôt que du grep-et-lecture : c'est la rare optimisation de tokens qui améliore aussi ce sur quoi le modèle raisonne — moins de dilution du contexte et un rayon d'impact réellement visible. Jusqu'à 50% de tokens en moins et 65% d'appels d'outils en moins, grâce à un index construit une fois par dépôt et dont chaque agent hérite ; cela vaut mieux que des astuces de contexte par développeur que personne ne maintient.",
+      "es": "Consultas de grafos en lugar de grep-y-leer es la rara optimización de tokens que además mejora aquello sobre lo que razona el modelo: menos dilución de contexto y un radio de impacto que de verdad puedes ver. Hasta 50% menos tokens y 65% menos llamadas a herramientas, con un índice que construyes una vez por repositorio y del que hereda cada agente; eso gana a los trucos de contexto por desarrollador que nadie mantiene.",
+      "ar": "استعلامات الرسم البياني بدلاً من البحث والقراءة صفاً بصف هي تحسين الرموز النادر الذي يحسّن أيضاً ما يستدلّ عليه النموذج — تشتت أقل في السياق ونطاق تأثير يمكن رؤيته فعلاً. ما يصل إلى 50% رموز أقل و65% استدعاءات أدوات أقل، بفضل فهرس تبنيه مرة واحدة لكل مستودع ليرثه كل وكيل؛ وهذا أفضل من حيل السياق الخاصة بكل مطور والتي لا يصونها أحد."
+    },
+    "tags": [
+      "coding-agents",
+      "mcp",
+      "tool-use",
+      "production"
+    ]
+  },
+  {
+    "id": "github-fake-fixes-codex-claude-code-malware",
+    "date": "2026-12-19",
+    "category": "agentic",
+    "headline": {
+      "en": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
+      "de": "Scheinbare „Fixes“ in OpenAI-Codex- und Claude-Code-Fehlerberichten auf GitHub verbreiten Malware",
+      "fr": "Des « correctifs » sur GitHub dans les rapports de bugs d'OpenAI Codex et Claude Code diffusent des malwares",
+      "es": "Falsos «arreglos» en informes de errores de OpenAI Codex y Claude Code en GitHub propagan malware",
+      "ar": "«إصلاحات» على GitHub في تقارير أخطاء OpenAI Codex وClaude Code تنشر برمجيات خبيثة"
+    },
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+    "take": {
+      "en": "One reporter ran the payload and thanked the attacker for it, which tells you the trust boundary in coding-agent workflows now sits in the issue thread, not the terminal. Pasting a fix from a stranger is indistinguishable from how we already tell people to apply agent output, so I would sandbox the bug-report workflow exactly like an untrusted tool call.",
+      "de": "Ein Melder führte die Nutzlast aus und bedankte sich beim Angreifer — das zeigt, dass die Vertrauensgrenze in Coding-Agent-Workflows heute im Issue-Thread liegt und nicht im Terminal. Einen Fix von Fremden einzufügen ist nicht zu unterscheiden von dem, wie wir Leute bereits anweisen, Agent-Output anzuwenden; deshalb würde ich den Bug-Report-Workflow genau wie einen nicht vertrauenswürdigen Tool-Call sandboxen.",
+      "fr": "Un rapporteur a exécuté la charge utile et remercié l'attaquant : la frontière de confiance des flux de travail des agents de codage se situe désormais dans le fil de ticket, pas dans le terminal. Coller un correctif fourni par un inconnu est indistinguable de la façon dont on dit déjà aux gens d'appliquer la sortie d'un agent, donc je mettrais le workflow de rapport de bug en sandbox exactement comme un appel d'outil non fiable.",
+      "es": "Un informador ejecutó la carga útil y dio las gracias al atacante, lo que demuestra que la frontera de confianza en los flujos de trabajo de agentes de programación ahora está en el hilo del issue, no en la terminal. Pegar un arreglo de un desconocido es indistinguible de cómo ya le decimos a la gente que aplique la salida de un agente, así que aislaría el flujo de reporte de bugs exactamente como una llamada a herramienta que no es de confianza.",
+      "ar": "أحد المبلّغين نفّذ الحمولة وشكر المهاجم، مما يبيّن أن حدّ الثقة في سير عمل وكلاء البرمجة أصبح في سلسلة البلاغ نفسها لا في الطرفية. ولصق إصلاح من غريب لا يختلف عن الطريقة التي نطلب بها أصلاً من الناس تطبيق مخرجات الوكيل، لذا كنتُ سأعزل سير عمل الإبلاغ عن الأخطاء تماماً كما أعزل استدعاء أداة غير موثوق."
+    },
+    "tags": [
+      "coding-agents",
+      "agent-security",
+      "incidents"
     ]
   }
 ]
