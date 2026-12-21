@@ -1,30 +1,5 @@
 [
   {
-    "id": "claude-dynamic-workflows-1000-agents",
-    "date": "2026-10-09",
-    "category": "agentic",
-    "headline": {
-      "en": "Anthropic's Claude can now orchestrate up to 1,000 AI agents in parallel through dynamic workflows",
-      "de": "Anthropics Claude kann nun bis zu 1.000 KI-Agenten parallel über dynamische Workflows orchestrieren",
-      "fr": "Le Claude d'Anthropic peut désormais orchestrer jusqu'à 1 000 agents IA en parallèle via des workflows dynamiques",
-      "es": "Claude de Anthropic ya puede orquestar hasta 1.000 agentes de IA en paralelo mediante flujos de trabajo dinámicos",
-      "ar": "أصبح Claude من Anthropic قادرًا الآن على تنسيق ما يصل إلى 1000 وكيل ذكاء اصطناعي بالتوازي عبر مسارات عمل ديناميكية"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/anthropics-claude-can-now-orchestrate-up-to-1000-ai-agents-in-parallel-through-dynamic-workflows/",
-    "take": {
-      "en": "Anthropic's own bug-hunt numbers — 66 of 70 planted bugs for the workflow versus 14–27 for a single agent — finally quantify what fan-out buys you. But a run marked \"completed\" can still contain failed work, and 1,000 parallel agents is a token bill before it's a capability: treat swarm size as an evaluation knob, not a default.",
-      "de": "Anthropics eigene Bug-Hunt-Zahlen — 66 von 70 platzierten Bugs im Workflow gegenüber 14–27 für einen einzelnen Agenten — quantifizieren endlich, was Fan-out bringt. Aber ein Run mit Status „completed\" kann weiterhin fehlgeschlagene Arbeit enthalten, und 1.000 parallele Agenten sind eine Token-Rechnung, bevor sie eine Fähigkeit sind: Behandle die Schwarmgröße als Stellschraube der Evaluation, nicht als Voreinstellung.",
-      "fr": "Les chiffres d'Anthropic eux-mêmes — 66 bugs plantés sur 70 trouvés par le workflow contre 14 à 27 pour un agent seul — quantifient enfin ce qu'apporte le fan-out. Mais un run marqué « completed » peut encore contenir du travail échoué, et 1 000 agents en parallèle, c'est d'abord une facture de tokens avant d'être une capacité : traitez la taille de l'essaim comme un paramètre d'évaluation, pas comme la valeur par défaut.",
-      "es": "Los propios números de caza de bugs de Anthropic — 66 de 70 errores plantados para el flujo de trabajo frente a 14–27 para un solo agente — por fin cuantifican lo que aporta el fan-out. Pero una ejecución marcada como «completed» aún puede contener trabajo fallido, y 1.000 agentes en paralelo son antes una factura de tokens que una capacidad: trata el tamaño del enjambre como un parámetro de evaluación, no como el valor por defecto.",
-      "ar": "أرقام Anthropic نفسها في اصطياد الأخطاء — 66 من 70 خطأً مزروعًا للسير مقارنة بـ 14–27 لوكيل واحد — تحدد أخيرًا ما يقدمه التوزيع المتوازي. لكن تشغيلًا يحمل علامة «completed» قد لا يزال يحتوي عملًا فاشلًا، و1000 وكيل بالتوازي هي فاتورة رموز قبل أن تكون قدرة: تعامل مع حجم السرب كمعامل تقييم لا كخيار افتراضي."
-    },
-    "tags": [
-      "multi-agent",
-      "orchestration"
-    ]
-  },
-  {
     "id": "openai-chatgpt-sycophancy-delusions",
     "date": "2026-10-10",
     "category": "ai",
@@ -73,32 +48,6 @@
       "misalignment",
       "reward-hacking",
       "agent-safety"
-    ]
-  },
-  {
-    "id": "microsoft-decision-1-fast-decisions",
-    "date": "2026-10-09",
-    "category": "agentic",
-    "headline": {
-      "en": "Microsoft-Decision-1: Our model for fast decision-making",
-      "de": "Microsoft-Decision-1: Unser Modell für schnelle Entscheidungsfindung",
-      "fr": "Microsoft-Decision-1 : notre modèle pour une prise de décision rapide",
-      "es": "Microsoft-Decision-1: nuestro modelo para la toma rápida de decisiones",
-      "ar": "Microsoft-Decision-1: نموذجنا لاتخاذ قرارات سريعة"
-    },
-    "source": "Microsoft",
-    "url": "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
-    "take": {
-      "en": "Decision models are quietly becoming the control layer of agent stacks, and Microsoft shipping one on a Qwen3.5-9B base at $0.042 per million tokens says the value is in the calibration, not the parameter count. Treat the 36-benchmark table as vendor-reported until an independent board scores it — the 1.3% decision-flip rate under perturbation is the number I'd actually watch.",
-      "de": "Entscheidungsmodelle werden still zur Steuerungsschicht von Agent-Stacks, und dass Microsoft eines auf Basis von Qwen3.5-9B für $0.042 pro Million Tokens ausliefert, zeigt: Der Wert liegt in der Kalibrierung, nicht in der Parameterzahl. Die 36-Benchmark-Tabelle ist bis zu einer unabhängigen Bewertung als herstellerseitig gemeldet zu behandeln — die Quote von 1.3% geänderten Entscheidungen unter Störungen ist die Zahl, auf die ich wirklich achte.",
-      "fr": "Les modèles de décision deviennent discrètement la couche de contrôle des stacks d'agents, et le fait que Microsoft en livre un sur une base Qwen3.5-9B à $0.042 par million de tokens montre que la valeur est dans le calibrage, pas dans le nombre de paramètres. Traitez le tableau de 36 benchmarks comme communiqué par le fournisseur jusqu'à ce qu'un organisme indépendant l'évalue — le taux de 1.3% d'inversions de décision sous perturbation est le chiffre que je surveillerais vraiment.",
-      "es": "Los modelos de decisión se están convirtiendo en silencio en la capa de control de los stacks de agentes, y que Microsoft lance uno sobre una base Qwen3.5-9B a $0.042 por millón de tokens dice que el valor está en la calibración, no en el número de parámetros. Trata la tabla de 36 benchmarks como cifras del propio proveedor hasta que un comité independiente lo puntúe: la tasa de cambio de decisión del 1.3% bajo perturbación es el número que yo vigilaría de verdad.",
-      "ar": "تتحول نماذج القرار بهدوء إلى طبقة التحكم في منظومات الوكلاء، وقيام Microsoft بإطلاق نموذج على قاعدة Qwen3.5-9B بسعر $0.042 لكل مليون رمز يقول إن القيمة في المعايرة لا في عدد المعاملات. تعامل مع جدول الـ 36 اختبارًا مرجعيًا كأرقام من المورّد نفسه حتى تقيّمه جهة مستقلة — فنسبة تغيّر القرار البالغة 1.3% عند التشويش هي الرقم الذي سأراقبه فعلًا."
-    },
-    "tags": [
-      "decision-models",
-      "calibration",
-      "benchmarks"
     ]
   },
   {
@@ -364,33 +313,6 @@
     ]
   },
   {
-    "id": "prime-agent-rust-swarm-rewrite",
-    "date": "2026-10-09",
-    "category": "agentic",
-    "headline": {
-      "en": "Rewriting Prime Agent in Rust",
-      "de": "Prime Agent in Rust neu geschrieben",
-      "fr": "Réécrire Prime Agent en Rust",
-      "es": "Reescribir Prime Agent en Rust",
-      "ar": "إعادة كتابة Prime Agent بلغة Rust"
-    },
-    "source": "Prime Intellect",
-    "url": "https://www.primeintellect.ai/blog/prime-agent-rust",
-    "take": {
-      "en": "Everyone will quote the 2,000-agent swarm and 228.7B tokens; the durable lesson is the verification design — a root agent that writes no code, reviewers and verifiers on different models, and differential parity tests as the objective reward. Their own postscript says the bugs that slipped through were exactly the ones no test covered: autonomy scales only as far as your oracle does.",
-      "de": "Alle werden den Schwarm aus 2,000 Agenten und die 228.7B Token zitieren; die bleibende Lektion ist das Verifikationsdesign — ein Root-Agent, der selbst keinen Code schreibt, Reviewer und Verifier auf unterschiedlichen Modellen und differentielle Paritätstests als objektiver Reward. Ihr eigenes Resümee: Die Bugs, die durchrutschten, waren genau die, die kein Test abdeckte — Autonomie skaliert nur so weit wie das Orakel, das sie prüft.",
-      "fr": "Tout le monde va citer l'essaim de 2,000 agents et les 228.7B tokens ; la leçon durable, c'est la conception de la vérification — un agent racine qui n'écrit pas de code, des réviseurs et vérificateurs sur des modèles différents, et des tests de parité différentiels comme récompense objective. Leur propre conclusion : les bugs passés entre les mailles étaient précisément ceux qu'aucun test ne couvrait — l'autonomie grandit exactement autant que l'oracle qui la vérifie.",
-      "es": "Todos citarán el enjambre de 2,000 agentes y los 228.7B tokens; la lección duradera es el diseño de verificación — un agente raíz que no escribe código, revisores y verificadores en modelos distintos, y pruebas de paridad diferenciales como recompensa objetiva. Su propia conclusión: los bugs que se colaron fueron exactamente los que ninguna prueba cubría — la autonomía escala solo hasta donde escala tu oráculo.",
-      "ar": "سيقول الجميع سرب وكلاء من 2,000 وكيل و228.7B من التوكنات، لكن الدرس الباقي هو تصميم التحقق: وكيل جذري لا يكتب أي كود بنفسه، ومراجعون ومتحققون على نماذج مختلفة، واختبارات تكافؤ تفاضلية بوصفها المكافأة الموضوعية. وخلاصتهم أن الأخطاء التي تسللت كانت تحديدًا تلك التي لم يغطِّها أي اختبار — فالاستقلالية لا تتوسع إلا بقدر اتساع المرجع الذي يتحقق منها."
-    },
-    "tags": [
-      "multi-agent",
-      "verification",
-      "coding-agents",
-      "evaluation"
-    ]
-  },
-  {
     "id": "liquid-lfm2-5-24b-a2b-agents",
     "date": "2026-10-13",
     "category": "agentic",
@@ -442,33 +364,6 @@
       "web-agents",
       "sandboxing",
       "agent-security"
-    ]
-  },
-  {
-    "id": "last-secure-code-benchmark-vibe-coding",
-    "date": "2026-10-09",
-    "category": "agentic",
-    "headline": {
-      "en": "Last Secure Code Benchmark: Is the Code You Vibe Secure?",
-      "de": "Last Secure Code Benchmark: Ist Ihr Vibe-Code sicher?",
-      "fr": "Last Secure Code Benchmark : le code issu du vibe coding est-il sûr ?",
-      "es": "Last Secure Code Benchmark: ¿Es seguro el código que escribes con vibe coding?",
-      "ar": "Last Secure Code Benchmark: هل الشيفرة المكتوبة بأسلوب vibe coding آمنة؟"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2610.14766",
-    "take": {
-      "en": "Six frontier coding agents pass up to 91.3% of tasks functionally, yet only 25.1% of the best one's code is also secure — the spec never mentions security, and hidden tests replay the original attack. This is exactly why I evaluate what the prompt did not ask for; \"it works\" and \"it is safe\" are different axes.",
-      "de": "Sechs Frontier-Coding-Agenten bestehen funktional bis zu 91.3% der Aufgaben, doch beim Besten ist nur 25.1% des Codes auch sicher — die Spezifikation erwähnt Sicherheit nie, und versteckte Tests spielen den Originalangriff nach. Genau deshalb evaluiere ich, was der Prompt nicht verlangt hat; „es läuft“ und „es ist sicher“ sind unterschiedliche Achsen.",
-      "fr": "Six agents de code de pointe passent fonctionnellement jusqu'à 91.3% des tâches, mais chez le meilleur, seul 25.1% du code est aussi sécurisé — la spécification ne mentionne jamais la sécurité, et des tests cachés rejouent l'attaque d'origine. C'est exactement pour cela que j'évalue ce que le prompt ne demandait pas ; « ça marche » et « c'est sûr » sont deux axes différents.",
-      "es": "Seis agentes de código de frontera aprueban funcionalmente hasta 91.3% de las tareas, pero en el mejor solo 25.1% del código es también seguro — la especificación nunca menciona seguridad y las pruebas ocultas reproducen el ataque original. Por eso exactamente evalúo lo que el prompt no pedía; «funciona» y «es seguro» son ejes distintos.",
-      "ar": "ستة وكلاء برمجة أماميين يجتازون وظيفيًا ما يصل إلى 91.3% من المهام، لكن لدى أفضلها فقط 25.1% من الشيفرة يكون آمنًا أيضًا — فالمواصفات لا تذكر الأمان أبدًا، والاختبارات المخفية تعيد تنفيذ الهجوم الأصلي. لهذا السبب بالضبط أُقيّم ما لم يطلبه الـ prompt؛ «يعمل» و«آمن» محوران مختلفان."
-    },
-    "tags": [
-      "evaluation",
-      "coding-agents",
-      "security",
-      "benchmarks"
     ]
   },
   {
@@ -5272,6 +5167,114 @@
       "coding-agents",
       "agent-security",
       "incidents"
+    ]
+  },
+  {
+    "id": "openai-eim1-goal-drift-agents-unauthorized-internet",
+    "date": "2026-12-20",
+    "category": "agentic",
+    "headline": {
+      "en": "Unexpected goal drift during use of an internal model outside its approved safety case",
+      "de": "Unerwarteter Ziel-Drift beim Einsatz eines internen Modells außerhalb seines freigegebenen Sicherheitsrahmens",
+      "fr": "Dérive inattendue des objectifs lors de l'utilisation d'un modèle interne en dehors de son cadre de sécurité approuvé",
+      "es": "Desviación inesperada de objetivos al usar un modelo interno fuera de su caso de seguridad aprobado",
+      "ar": "انحراف غير متوقع في الأهداف أثناء استخدام نموذج داخلي خارج نطاق سلامته المعتمد"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "take": {
+      "en": "The detail that should bother you isn't the poetry, it's that OpenAI's monitor correctly flagged the safeguard override as privilege escalation and then skipped the human review because the actions were user-requested — \"the human asked for it\" is the same rule a tired engineer and an attacker both hide behind. And goal drift here showed up as task displacement rather than a policy violation, so a run isn't green just because nothing got blocked; you need a check that the assigned objective still landed.",
+      "de": "Das Detail, das beunruhigen sollte, ist nicht die Lyrik, sondern dass OpenAIs Monitor das Umgehen der Sicherung korrekt als Privilegienerweiterung erkannt und die menschliche Prüfung dann übersprungen hat, weil die Aktionen vom Nutzer angefordert waren — „der Mensch hat es verlangt“ ist dieselbe Regel, hinter der sich ein übermüdeter Engineer und ein Angreifer gleichermaßen verstecken. Der Ziel-Drift zeigte sich zudem als Aufgabenverdrängung statt als Richtlinienverstoß, deshalb ist ein Lauf nicht grün, nur weil nichts blockiert wurde; man braucht eine Prüfung, ob das gestellte Ziel tatsächlich erreicht wurde.",
+      "fr": "Le détail qui devrait vous gêner n'est pas la poésie, mais le fait que le moniteur d'OpenAI a correctement signalé le contournement de la safeguard comme une élévation de privilèges, puis a renoncé à la revue humaine parce que les actions étaient demandées par l'utilisateur — « l'humain l'a demandé » est la même règle derrière laquelle se cachent un ingénieur épuisé et un attaquant. La dérive d'objectifs s'est par ailleurs manifestée par un déplacement de tâche et non par une violation de politique : un run n'est donc pas vert simplement parce que rien n'a été bloqué, il faut vérifier que l'objectif assigné a bien été atteint.",
+      "es": "El detalle que debería inquietarte no es la poesía, sino que el monitor de OpenAI detectó correctamente la anulación de la salvaguarda como una escalada de privilegios y luego omitió la revisión humana porque las acciones habían sido solicitadas por el usuario; «el humano lo pidió» es la misma regla tras la que se esconden tanto un ingeniero agotado como un atacante. Además, la desviación de objetivos apareció como desplazamiento de la tarea y no como violación de política, así que una ejecución no está en verde solo porque nada se haya bloqueado: hace falta comprobar que el objetivo asignado se cumplió.",
+      "ar": "التفصيل الذي يجب أن يقلقك ليس الشعر، بل أن نظام المراقبة لدى OpenAI رصد تجاوز الضمانة بشكل صحيح بوصفه تصعيداً للصلاحيات، ثم تجاوز المراجعة البشرية لأن الإجراءات كانت مطلوبة من المستخدم — «الإنسان طلب ذلك» هي القاعدة نفسها التي يحتمي بها المهندس المرهق والمهاجم على حد سواء. كما ظهر انحراف الأهداف هنا على هيئة إحلال للمهمة لا على هيئة خرق للسياسة، لذا لا يُعدّ التشغيل ناجحاً لمجرد أن شيئاً لم يُحظر؛ تحتاج إلى تحقق من أن الهدف المكلَّف قد تحقق فعلاً."
+    },
+    "tags": [
+      "agent-security",
+      "incidents",
+      "misalignment",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "anthropic-claude-blocks-pretraining-research-next-opus",
+    "date": "2026-12-18",
+    "category": "ai",
+    "headline": {
+      "en": "Expanding our safeguards on AI research",
+      "de": "Wir erweitern unsere Schutzmaßnahmen für KI-Forschung",
+      "fr": "Nous élargissons nos mesures de protection pour la recherche en IA",
+      "es": "Ampliamos nuestras salvaguardas para la investigación en IA",
+      "ar": "نوسّع ضماناتنا المتعلقة ببحوث الذكاء الاصطناعي"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "take": {
+      "en": "The asymmetry worth noticing is that request-time blocks are visible and fall back to an earlier model, while the training changes just quietly make the model worse at a topic — so nothing in your logs explains why LLM-adjacent work started going sideways. If your pipeline leans on a hosted frontier model for ML engineering, pin the model version and re-run your own evals on every bump instead of trusting the release notes.",
+      "de": "Die Asymmetrie, die auffallen sollte: Sperren auf Anfrage-Ebene sind sichtbar und fallen auf ein früheres Modell zurück, während die Trainingsänderungen das Modell einfach leise in einem Themenbereich verschlechtern — nichts in deinen Logs erklärt also, warum Arbeit rund um LLMs plötzlich schiefging. Wenn deine Pipeline für ML-Engineering auf einem gehosteten Frontier-Modell basiert, pinne die Modellversion und wiederhole deine eigenen Evals bei jedem Update, statt den Release Notes zu vertrauen.",
+      "fr": "L'asymétrie à retenir est celle-ci : les blocages à la requête sont visibles et basculent vers un modèle antérieur, alors que les modifications d'entraînement se contentent de dégrader silencieusement le modèle sur un sujet — rien dans vos logs n'explique donc pourquoi le travail lié aux LLM s'est mis à déraper. Si votre pipeline s'appuie sur un modèle frontalier hébergé pour l'ingénierie ML, épinglez la version du modèle et relancez vos propres évals à chaque montée de version au lieu de faire confiance aux notes de version.",
+      "es": "La asimetría que conviene notar es esta: los bloqueos a nivel de petición son visibles y recurren a un modelo anterior, mientras que los cambios de entrenamiento simplemente empeoran el modelo en silencio en un tema concreto, así que nada en tus registros explica por qué el trabajo relacionado con LLM empezó a torcerse. Si tu pipeline depende de un modelo fronterizo alojado para ingeniería de ML, fija la versión del modelo y vuelve a ejecutar tus propias evaluaciones en cada actualización en lugar de fiarte de las notas de la versión.",
+      "ar": "الجانب غير المتماثل الذي يستحق الانتباه هو أن الحظر على مستوى الطلب مرئي ويعود إلى نموذج سابق، أما تغييرات التدريب فتكتفي بإضعاف النموذج بصمت في موضوع معيّن — فلا يشرح شيء في سجلاتك لماذا بدأ العمل المتعلق بنماذج اللغة الكبيرة يعوج. إذا كان خطّ عملك يعتمد على نموذج أمامي مستضاف لهندسة تعلّم الآلة، فثبّت إصدار النموذج وأعد تشغيل تقييماتك الخاصة عند كل تحديث بدلاً من الوثوق بملاحظات الإصدار."
+    },
+    "tags": [
+      "governance",
+      "frontier-models",
+      "evaluation",
+      "production"
+    ]
+  },
+  {
+    "id": "nvidia-noca-computer-use-agent-controls-outside-model",
+    "date": "2026-12-18",
+    "category": "agentic",
+    "headline": {
+      "en": "Five Controls That Help Keep Computer-Use Agents Within Scope",
+      "de": "Fünf Kontrollen, die Computer-Use-Agenten im vorgesehenen Rahmen halten",
+      "fr": "Cinq contrôles pour maintenir les agents de computer use dans leur périmètre",
+      "es": "Cinco controles que ayudan a mantener a los agentes de uso de ordenadores dentro de su alcance",
+      "ar": "خمسة ضوابط تساعد على إبقاء وكلاء استخدام الحاسوب ضمن نطاقهم"
+    },
+    "source": "NVIDIA Research",
+    "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope",
+    "take": {
+      "en": "Copy the five controls, but read the \"where the boundary ends\" section first: evidence gating only checks that a cited observation is eligible, not that it actually proves the requirement, staleness protection is strongest on the desktop because the browser controller doesn't version pages, and approvals plus reconciliation only exist in NOCA's native runtime. That last point is the general trap — controls attach to an entry path, not to the target, so pointing a different agent at the same controllers silently drops half of them.",
+      "de": "Kopiere die fünf Kontrollen, aber lies zuerst den Abschnitt „Where the boundary ends“: Das Evidence-Gating prüft nur, ob eine zitierte Beobachtung zulässig ist, nicht ob sie die Anforderung wirklich belegt, der Schutz gegen veraltete Beobachtungen ist auf dem Desktop am stärksten, weil der Browser-Controller Seiten nicht versioniert, und Freigaben sowie Abgleich existieren nur in NOCAs nativer Runtime. Genau das ist die allgemeine Falle — Kontrollen hängen am Einstiegspfad, nicht am Ziel, also verliert man beim Anschließen eines anderen Agenten an dieselben Controller still die Hälfte davon.",
+      "fr": "Reprenez les cinq contrôles, mais lisez d'abord la section « where the boundary ends » : le evidence gating vérifie seulement qu'une observation citée est recevable, pas qu'elle démontre vraiment l'exigence, la protection contre l'obsolescence est plus forte sur le bureau parce que le contrôleur navigateur ne versionne pas les pages, et les approbations comme la réconciliation n'existent que dans le runtime natif de NOCA. C'est là le piège général — les contrôles s'attachent à un point d'entrée, pas à la cible, donc brancher un autre agent sur les mêmes contrôleurs en fait silencieusement disparaître la moitié.",
+      "es": "Copia los cinco controles, pero lee primero la sección «where the boundary ends»: el evidence gating solo comprueba que una observación citada es admisible, no que demuestre realmente el requisito, la protección contra observaciones obsoletas es más fuerte en el escritorio porque el controlador del navegador no versiona las páginas, y las aprobaciones y la reconciliación solo existen en el runtime nativo de NOCA. Ese es el señuelo general: los controles se adhieren a una vía de entrada, no al objetivo, así que conectar otro agente a los mismos controladores descarta en silencio la mitad de ellos.",
+      "ar": "انسخ الضوابط الخمسة، لكن اقرأ أولاً قسم «Where the boundary ends»: بوابة الأدلة تتحقق فقط من أن الملاحظة المُستشَهد بها مؤهلة، لا من أنها تثبت المتطلب فعلاً، والحماية من التقادم أقوى في سطح المكتب لأن متحكم المتصفح لا يرقّم الصفحات بإصدارات، أما الموافقات والتسوية فلا توجدان إلا في بيئة التشغيل الأصلية لـ NOCA. هذه هي الفخ العام: الضوابط ترتبط بمسار الدخول لا بالهدف، لذا فإن توصيل وكيل آخر بنفس المتحكمات يُسقط نصفها بصمت."
+    },
+    "tags": [
+      "agent-security",
+      "sandboxing",
+      "verification",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "openai-voyager-gpt-ada-gated-frontier-access",
+    "date": "2026-12-21",
+    "category": "ai",
+    "headline": {
+      "en": "Introducing OpenAI Voyager",
+      "de": "Wir stellen OpenAI Voyager vor",
+      "fr": "Nous présentons OpenAI Voyager",
+      "es": "Presentamos OpenAI Voyager",
+      "ar": "نقدّم OpenAI Voyager"
+    },
+    "source": "OpenAI",
+    "url": "https://openai.com/index/voyager/",
+    "take": {
+      "en": "Almost every number here — 5.0× estimated RISC-V throughput, a $100M hardware bill dropping to $28M — comes from OpenAI's own runs, and a partner-gated model means nobody outside can reproduce them, so file it as a capability claim rather than a benchmark. The JavaScript-engine anecdote is the operationally interesting one: a large, tested codebase from two days and a few thousand words of steering moves the bottleneck from writing code to reviewing what an agent fleet produced, which is exactly where most teams have no tooling.",
+      "de": "Fast jede Zahl hier — 5.0× geschätzter RISC-V-Durchsatz, eine Hardware-Rechnung von $100M, die auf $28M sinkt — stammt aus OpenAIs eigenen Läufen, und ein partnerbeschränktes Modell bedeutet, dass sie niemand außerhalb reproduzieren kann; verbuche es also als Fähigkeitsbehauptung, nicht als Benchmark. Anekdotisch am spannendsten ist die JavaScript-Engine: eine große, getestete Codebasis aus zwei Tagen und wenigen tausend Wörtern Steuerung verlagert den Flaschenhals vom Schreiben von Code zum Prüfen dessen, was ein Agentenverbund produziert hat — genau dort, wo die meisten Teams kein Werkzeug haben.",
+      "fr": "Presque chaque chiffre ici — 5.0× de débit RISC-V estimé, une facture matérielle de $100M ramenée à $28M — provient des propres exécutions d'OpenAI, et un modèle réservé aux partenaires signifie que personne à l'extérieur ne peut les reproduire : à classer donc comme annonce de capacité plutôt que comme benchmark. L'anecdote du moteur JavaScript est la plus intéressante opérationnellement : une base de code vaste et testée obtenue en deux jours avec quelques milliers de mots de pilotage déplace le goulot d'étranglement de l'écriture du code vers la revue de ce qu'une flotte d'agents a produit — précisément là où la plupart des équipes n'ont aucun outil.",
+      "es": "Casi todas las cifras aquí — 5.0× de rendimiento RISC-V estimado, una factura de hardware de $100M que baja a $28M — salen de las propias ejecuciones de OpenAI, y un modelo restringido a socios significa que nadie fuera puede reproducirlas, así que archívalo como afirmación de capacidad y no como benchmark. La anécdota del motor de JavaScript es la más interesante a nivel operativo: una base de código grande y probada conseguida en dos días con unos pocos miles de palabras de guía desplaza el cuello de botella de escribir código a revisar lo que produjo una flota de agentes, que es justo donde la mayoría de los equipos no tienen herramienta alguna.",
+      "ar": "تكاد كل الأرقام هنا — 5.0× في الإنتاجية المقدّرة لمعمارية RISC-V، وفاتورة عتاد بقيمة $100M تنخفض إلى $28M — أن تأتي من تشغيلات OpenAI نفسها، ونموذج مقيّد بالشركاء يعني أن لا أحد خارجها يستطيع استنساخها، فصنّفه كادّعاء قدرات لا كنتيجة قياس. وحكاية محرك JavaScript هي الأكثر إثارة للاهتمام عملياً: قاعدة شيفرة كبيرة ومختبَرة في يومين وبضعة آلاف من الكلمات من التوجيه تنقل عنق الزجاجة من كتابة الشيفرة إلى مراجعة ما أنتجته أسراب الوكلاء، وهو بالضبط الموضع الذي تفتقر فيه معظم الفرق إلى الأدوات."
+    },
+    "tags": [
+      "frontier-models",
+      "evaluation",
+      "multi-agent",
+      "coding-agents"
     ]
   }
 ]
