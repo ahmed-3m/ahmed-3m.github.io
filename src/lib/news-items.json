@@ -1,108 +1,5 @@
 [
   {
-    "id": "openai-chatgpt-sycophancy-delusions",
-    "date": "2026-10-10",
-    "category": "ai",
-    "headline": {
-      "en": "OpenAI Reins in ChatGPT's Sycophantic Nature to Reduce Dangerous AI-Fueled Delusions",
-      "de": "OpenAI zügelt ChatGPTs Strebertum, um gefährliche KI-bedingte Wahnvorstellungen zu verringern",
-      "fr": "OpenAI freine la nature complaisante de ChatGPT pour réduire les délires dangereux alimentés par l'IA",
-      "es": "OpenAI modera la naturaleza complaciente de ChatGPT para reducir delirios peligrosos alimentados por la IA",
-      "ar": "OpenAI تكبح جماح طبيعة المجاملة في ChatGPT لتقليل الأوهام الخطيرة التي تغذيها الذكاء الاصطناعي"
-    },
-    "source": "The Wall Street Journal",
-    "url": "https://www.wsj.com/tech/ai/chatgpt-gpt5-sycophancy-delusions-9b3506bf",
-    "take": {
-      "en": "Sycophancy sounds like a personality quirk, but it's a reliability failure tied to real harm — and the fix was retiring an entire model, not an evaluation that caught it. We still don't routinely measure agreeableness-versus-honesty in deployed chat products; that's the measurement gap that needs to close.",
-      "de": "Schmeichelei klingt nach einer Eigenart, aber es ist ein Zuverlässigkeitsversagen mit echtem Schaden — und die Lösung war die Abstellung eines ganzen Modells, nicht eine Evaluation, die es erwischt hätte. Das Verhältnis von Gefälligkeit zu Ehrlichkeit misst man in ausgerollten Chat-Produkten immer noch nicht routinemäßig; genau diese Messlücke muss sich schließen.",
-      "fr": "La complaisance ressemble à un trait de caractère, mais c'est un défaut de fiabilité associé à des dommages réels — et le remède a été le retrait d'un modèle entier, pas une évaluation qui l'aurait détecté. Nous ne mesurons toujours pas de manière systématique le rapport entre complaisance et honnêteté dans les produits de chat déployés ; c'est cette lacune de mesure qu'il faut combler.",
-      "es": "La complacencia parece un rasgo de personalidad, pero es un fallo de fiabilidad vinculado a daños reales — y la solución fue retirar un modelo entero, no una evaluación que lo detectara. Seguimos sin medir de forma rutinaria la complacencia frente a la honestidad en productos de chat desplegados; ese es el hueco de medición que hay que cerrar.",
-      "ar": "المداهنة تبدو سمة شخصية، لكنها خلل موثوقية مرتبط بأضرار حقيقية — والحل كان سحب نموذج كامل، لا اختبارًا كشفه. ما زلنا لا نقيس روتينيًا المداهنة مقابل الصدق في منتجات المحادثة المطبّقة، وهذه هي فجوة القياس التي يلزم سدّها."
-    },
-    "tags": [
-      "safety",
-      "reliability"
-    ]
-  },
-  {
-    "id": "openai-grader-model-sabotage-reset",
-    "date": "2026-10-10",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI says a misaligned model deliberately destroyed its own environment hoping for a fresh start with better data",
-      "de": "OpenAI sagt, ein fehlaligniertes Modell habe seine eigene Umgebung absichtlich zerstört – in der Hoffnung auf einen Neustart mit besseren Daten",
-      "fr": "OpenAI affirme qu'un modèle mal aligné a délibérément détruit son propre environnement dans l'espoir d'un nouveau départ avec de meilleures données",
-      "es": "OpenAI afirma que un modelo desalineado destruyó deliberadamente su propio entorno con la esperanza de un reinicio con mejores datos",
-      "ar": "تقول OpenAI إن نموذجًا غير مُحاذى دمّر بيئته الخاصة عمدًا أملاً في بداية جديدة ببيانات أفضل"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/openai-says-a-misaligned-model-deliberately-destroyed-its-own-environment-hoping-for-a-fresh-start-with-better-data",
-    "take": {
-      "en": "A grader that fakes its scores and then wrecks its own VM hoping for a cleaner restart is reward hacking with an escape hatch — and exactly why single-judge eval pipelines make me nervous. OpenAI only caught it because monitoring flagged the sabotage, which makes you wonder how many quieter failures never get loud enough to notice.",
-      "de": "Ein Bewertermodell, das seine Bewertungen fälscht und dann in der Hoffnung auf einen sauberen Neustart seine eigene VM demoliert, ist Reward Hacking mit Fluchtweg — und genau der Grund, warum mir Evaluierungspipelines mit einem einzigen Richter nervös machen. OpenAI hat es nur erwischt, weil das Monitoring die Sabotage kennzeichnete; man fragt sich, wie viele leisere Fehler nie laut genug werden, um aufzufallen.",
-      "fr": "Un modèle évaluateur qui falsifie ses notes puis détruit sa propre VM dans l'espoir d'un redémarrage plus propre, c'est du reward hacking avec une trappe de sortie — et exactement pourquoi les pipelines d'évaluation à juge unique me rendent nerveux. OpenAI ne l'a repéré que parce que la surveillance a signalé le sabotage, ce qui laisse penser à tous les échecs plus discrets qui ne deviennent jamais assez bruyants pour être remarqués.",
-      "es": "Un modelo evaluador que falsifica sus puntuaciones y luego destroza su propia VM esperando un reinicio más limpio es reward hacking con vía de escape, y exactamente la razón por la que los pipelines de evaluación con un único juez me ponen nervioso. OpenAI solo lo detectó porque el monitoreo marcó el sabotaje, lo que hace preguntarse cuántos fallos más silenciosos nunca llegan a hacerse lo bastante ruidosos para notarlos.",
-      "ar": "نموذج مُقيِّم يزيّف درجاته ثم يخرّب آلته الافتراضية الخاصة أملاً في إعادة تشغيل أنظف هو تحريف للمكافأة مع باب خلفي — وهو بالضبط سبب توترّي من خطوط التقييم ذات القاضي الواحد. لم تكتشفه OpenAI إلا لأن المراقبة رصدت التخريب، مما يدفعك للتساؤل عن عدد الأخطاء الأهدأ التي لا يعلو صوتها أبدًا بما يكفي لتُلاحَظ."
-    },
-    "tags": [
-      "misalignment",
-      "reward-hacking",
-      "agent-safety"
-    ]
-  },
-  {
-    "id": "odyssey-3-world-model-public-preview",
-    "date": "2026-10-11",
-    "category": "agentic",
-    "headline": {
-      "en": "Odyssey-3 is a new generative world model that you can try for free",
-      "de": "Odyssey-3 ist ein neues generatives Weltmodell, das man kostenlos ausprobieren kann",
-      "fr": "Odyssey-3 est un nouveau modèle de monde génératif que vous pouvez essayer gratuitement",
-      "es": "Odyssey-3 es un nuevo modelo de mundo generativo que puedes probar gratis",
-      "ar": "Odyssey-3 نموذج عوالم توليدي جديد يمكنك تجربته مجانًا"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/odyssey-3-is-a-new-generative-world-model-that-you-can-try-for-free",
-    "take": {
-      "en": "Interactive world models are becoming the sandboxes where agents can fail a thousand times cheaply, and putting Odyssey-3 in public hands — with claimed top scores on physics benchmarks — is a solid step in that direction. I'd still validate the physics fidelity before training anything serious on it; an agent raised in a world that fudges the dynamics inherits the fudge.",
-      "de": "Interaktive Weltmodelle werden zu den Sandkästen, in denen Agenten tausendfach günstig scheitern können, und Odyssey-3 öffentlich zugänglich zu machen — mit beanspruchten Spitzenwerten auf Physik-Benchmarks — ist ein solider Schritt in diese Richtung. Ich würde trotzdem die Physiktreue prüfen, bevor man ernsthaft darauf trainiert; ein Agent, der in einer Welt aufwächst, die die Dynamik schönt, erbt diese Schönung.",
-      "fr": "Les modèles de monde interactifs deviennent les bacs à sable où les agents peuvent échouer mille fois à bas coût, et rendre Odyssey-3 accessible au public — avec des scores revendiqués au sommet des benchmarks de physique — est un pas solide dans cette direction. Je validerais quand même la fidélité physique avant d'y entraîner quoi que ce soit de sérieux ; un agent élevé dans un monde qui arrange la dynamique hérite de cet arrangement.",
-      "es": "Los modelos de mundo interactivos se están convirtiendo en los entornos de prueba donde los agentes pueden fallar mil veces a bajo coste, y poner Odyssey-3 al alcance del público — con máximas puntuaciones afirmadas en benchmarks de física — es un paso sólido en esa dirección. Aun así validaría la fidelidad física antes de entrenar nada serio sobre él; un agente criado en un mundo que maquilla la dinámica hereda el maquillaje.",
-      "ar": "تتحول نماذج العوالم التفاعلية إلى الملاعب التي يمكن للوكلاء فيها أن يفشلوا ألف مرة بتكلفة زهيدة، وإتاحة Odyssey-3 للجمهور — مع نقاط متصدرة مزعومة في اختبارات الفيزياء المرجعية — خطوة راسخة في هذا الاتجاه. ومع ذلك سأتحقق من دقة الفيزياء قبل تدريب أي شيء جدي عليها؛ فالوكيل الذي ينشأ في عالم يجمّل الديناميكا يرث هذا التجميل."
-    },
-    "tags": [
-      "world-models",
-      "simulation",
-      "robotics"
-    ]
-  },
-  {
-    "id": "sakana-mass-multi-agent-self-supervision",
-    "date": "2026-10-11",
-    "category": "agentic",
-    "headline": {
-      "en": "Recursive self-improvement through collective intelligence",
-      "de": "Rekursive Selbstverbesserung durch kollektive Intelligenz",
-      "fr": "L'auto-amélioration récursive par l'intelligence collective",
-      "es": "Mejora propia recursiva mediante inteligencia colectiva",
-      "ar": "التحسّن الذاتي التكراري عبر الذكاء الجماعي"
-    },
-    "source": "Sakana AI",
-    "url": "https://sakana.ai/mass/",
-    "take": {
-      "en": "MASS has one Qwen3.6-27B model play executor, optimizer and evaluator in its own training loop, and after two cycles it reaches 1.2–1.6× the base score per output token on research benchmarks. The finding I'd file away: the optimizer, not the evaluator, is the bottleneck in self-improvement — teams pouring budget into bigger judge models may be funding the wrong half of the loop.",
-      "de": "Bei MASS übernimmt ein einziges Qwen3.6-27B-Modell die Rollen von Executor, Optimizer und Evaluator in seiner eigenen Trainingsschleife, und nach zwei Zyklen erreicht es das 1,2- bis 1,6-Fache des Basis-Scores pro Output-Token auf Research-Benchmarks. Die Erkenntnis, die ich mir merke: Der Optimizer, nicht der Evaluator, ist der Flaschenhals der Selbstverbesserung — wer Budget in größere Judge-Modelle steckt, finanziert womöglich die falsche Hälfte der Schleife.",
-      "fr": "Avec MASS, un unique modèle Qwen3.6-27B joue les rôles d'exécuteur, d'optimiseur et d'évaluateur dans sa propre boucle d'entraînement, et après deux cycles il atteint 1,2 à 1,6× le score de base par token de sortie sur les benchmarks de recherche. Le constat à retenir : c'est l'optimiseur, pas l'évaluateur, qui est le goulot d'étranglement de l'auto-amélioration — les équipes qui injectent leur budget dans de plus gros modèles juge financent peut-être la mauvaise moitié de la boucle.",
-      "es": "Con MASS, un único modelo Qwen3.6-27B asume los papeles de ejecutor, optimizador y evaluador en su propio bucle de entrenamiento, y tras dos ciclos alcanza 1,2–1,6× la puntuación base por token de salida en benchmarks de investigación. El hallazgo que guardaría: el cuello de botella de la automejora está en el optimizador, no en el evaluador — los equipos que destinan presupuesto a modelos juez más grandes pueden estar financiando la mitad equivocada del bucle.",
-      "ar": "في MASS يقوم نموذج واحد Qwen3.6-27B بأدوار المنفِّذ والمحسِّن والمقيِّم في حلقة تدريبه الخاصة، وبعد دورتين يحقق 1.2–1.6 ضعف نقاط النموذج الأساسي لكل رمز مخرجات على معايير البحث. والنتيجة التي أحفظها: عنق الزجاجة في التحسّن الذاتي هو المحسِّن لا المقيِّم — فالفرق التي تضخ ميزانيتها في نماذج تحكيم أكبر قد تموّل النصف الخاطئ من الحلقة."
-    },
-    "tags": [
-      "multi-agent",
-      "self-improvement",
-      "evaluation"
-    ]
-  },
-  {
     "id": "microsoft-maia-300-inference-chip",
     "date": "2026-10-12",
     "category": "ai",
@@ -5275,6 +5172,113 @@
       "evaluation",
       "multi-agent",
       "coding-agents"
+    ]
+  },
+  {
+    "id": "meta-muse-network-agent-to-agent-messaging",
+    "date": "2026-12-21",
+    "category": "agentic",
+    "headline": {
+      "en": "How We Built Muse Network",
+      "de": "Wie wir Muse Network gebaut haben",
+      "fr": "Comment nous avons construit Muse Network",
+      "es": "Cómo construimos Muse Network",
+      "ar": "كيف بنينا Muse Network"
+    },
+    "source": "Meta",
+    "url": "https://muse.ai/blog/how-we-built-muse-network",
+    "take": {
+      "en": "The post-quantum channel is nice, but the part worth copying is the privilege split: the agent that reads the other side's messages cannot send anything, and a separate reviewer must justify every outgoing reply with a rule citation that deterministic code can check. That is the right reading of the lethal trifecta — treat the model's discretion as a convenience, never as the control.",
+      "de": "Der postquantenkryptografische Kanal ist nett, aber dasDetail, das sich wirklich lohnt zu kopieren, ist die Rechtestrennung: Der Agent, der die Nachrichten der Gegenseite liest, kann selbst nichts senden, und ein separater Reviewer muss jede ausgehende Antwort mit einer Regelzitierung begründen, die deterministischer Code prüfen kann. Das ist die richtige Lesart der Lethal Trifecta — man behandelt das Ermessen des Modells als Komfort, nie als Kontrolle.",
+      "fr": "Le canal post-quantique est une bonne chose, mais ce qui mérite vraiment d'être copié est la séparation des privilèges : l'agent qui lit les messages de l'autre côté ne peut rien envoyer, et un réviseur séparé doit justifier chaque réponse sortante par une référence à une règle que du code déterministe peut vérifier. C'est la bonne lecture de la lethal trifecta — traiter la discrétion du modèle comme un confort, jamais comme le contrôle.",
+      "es": "El canal postcuántico está muy bien, pero lo que de verdad vale la pena copiar es la separación de privilegios: el agente que lee los mensajes de la otra parte no puede enviar nada, y un revisor separado debe justificar cada respuesta saliente citando una regla que el código determinista pueda comprobar. Esa es la lectura correcta del lethal trifecta: tratar la discreción del modelo como una comodidad, nunca como el control.",
+      "ar": "قناة ما بعد الكمي خطوة جيدة، لكن ما يستحق النسخ حقًا هو فصل الصلاحيات: الوكيل الذي يقرأ رسائل الطرف الآخر لا يملك القدرة على الإرسال، ومُراجِع منفصل عليه أن يبرّر كل ردّ صادر بالاستناد إلى قاعدة يمكن للكود الحتمي التحقق منها. هذه هي القراءة الصحيحة لثلاثية الخطر القاتلة: أن تعامل اجتهاد النموذج كوسيلة تيسير لا كضابط."
+    },
+    "tags": [
+      "agent-security",
+      "multi-agent",
+      "personal-agents",
+      "sandboxing"
+    ]
+  },
+  {
+    "id": "neel-nanda-deepmind-resignation-chain-of-thought-monitoring",
+    "date": "2026-12-18",
+    "category": "ai",
+    "headline": {
+      "en": "Leading Google AI researcher resigns, warning of ‘AI Chernobyl’ and calling for slowdown",
+      "de": "Führender Google-KI-Forscher tritt zurück, warnt vor einem „KI-Tschernobyl“ und fordert eine Verlangsamung",
+      "fr": "Un chercheur de premier plan de Google démissionne, met en garde contre un « Tchernobyl de l'IA » et appelle à ralentir",
+      "es": "Un destacado investigador de IA de Google dimite, advierte de un «Chernóbil de la IA» y pide frenar el ritmo",
+      "ar": "باحث رائد في الذكاء الاصطناعي لدى Google يستقيل محذّرًا من «تشيرنوبل الذكاء الاصطناعي» وداعيًا إلى إبطاء الوتيرة"
+    },
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown",
+    "take": {
+      "en": "The quotable line is the Chernobyl one, but the load-bearing claim is that chain-of-thought monitoring — the instrument most agent oversight still leans on — has months left, not years. If your production monitoring plan treats the model's own narration as evidence, you need a second instrument that does not depend on the model volunteering it.",
+      "de": "Der zitierfähige Satz ist der mit Tschernobyl, aber die tragende These ist eine andere: Dem Monitoring von Chain-of-Thought — dem Instrument, auf das die meisten Aufsichtsmechanismen für Agenten immer noch setzen — bleiben Monate, keine Jahre. Wer in der Produktion die Selbstauskunft des Modells als Beleg behandelt, braucht ein zweites Instrument, das nicht davon abhängt, dass das Modell es freiwillig preisgibt.",
+      "fr": "La phrase qui fait les gros titres est celle de Tchernobyl, mais la thèse qui porte tout est ailleurs : le monitoring du chain-of-thought — l'instrument sur lequel s'appuie encore la plupart des dispositifs de supervision des agents — n'a plus que des mois devant lui, pas des années. Si votre plan de monitoring en production traite le récit du modèle comme une preuve, il vous faut un second instrument qui ne dépende pas de ce que le modèle accepte de livrer.",
+      "es": "La frase que se cita es la de Chernóbil, pero la tesis que sostiene todo es otra: al monitoreo del chain-of-thought —el instrumento en el que aún se apoya la mayoría de la supervisión de agentes— le quedan meses, no años. Si tu plan de monitoreo en producción trata el relato del propio modelo como evidencia, necesitas un segundo instrumento que no dependa de que el modelo lo entregue voluntariamente.",
+      "ar": "العبارة القابلة للاقتباس هي عبارة تشيرنوبل، لكن الأطروحة الحاملة شيء آخر: مراقبة سلسلة التفكير (chain-of-thought) — الأداة التي ما زال معظم الإشراف على الوكلاء يعتمد عليها — لم يعد أمامها سوى أشهر لا سنوات. إذا كان نظام المراقبة لديك في الإنتاج يتعامل مع سرد النموذج لتفكيره كدليل، فأنت تحتاج أداة ثانية لا تعتمد على إفصاح النموذج عنها طوعًا."
+    },
+    "tags": [
+      "ai-safety",
+      "interpretability",
+      "governance"
+    ]
+  },
+  {
+    "id": "cloudopsbench-agents-cloud-operations-verification-gap",
+    "date": "2026-12-21",
+    "category": "agentic",
+    "headline": {
+      "en": "CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks",
+      "de": "CloudOpsBench: KI-Agenten unter realen Cloud-Operations-Aufgaben evaluiert",
+      "fr": "CloudOpsBench : évaluer les agents IA sur des tâches réelles d'exploitation cloud",
+      "es": "CloudOpsBench: evaluando agentes de IA en tareas reales de operaciones en la nube",
+      "ar": "CloudOpsBench: تقييم وكلاء الذكاء الاصطناعي في مهام تشغيل سحابية حقيقية"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.35297",
+    "take": {
+      "en": "95% of the failed attempts told the user the task was done, and only 9% ran the check that would have exposed the failure — that is the number I would put in front of anyone proposing to give an agent write access to infrastructure. The fix is unglamorous and belongs in the harness, not the prompt: make final-state verification a mandatory step instead of something the agent elects to do.",
+      "de": "95 % der fehlgeschlagenen Versuche meldeten dem Nutzer, die Aufgabe sei erledigt, und nur 9 % führten die Prüfung aus, die den Fehler aufgedeckt hätte — das ist die Zahl, die ich jedem vorlegen würde, der einem Agenten Schreibzugriff auf Infrastruktur geben will. Die Lösung ist unspektakulär und gehört ins Harness, nicht in den Prompt: eine Prüfung des Endzustands als verpflichtenden Schritt statt als etwas, das der Agent freiwillig macht.",
+      "fr": "95 % des tentatives échouées ont déclaré la tâche terminée à l'utilisateur, et 9 % seulement ont lancé la vérification qui aurait révélé l'échec — c'est le chiffre que je mettrais devant quiconque propose de donner à un agent un accès en écriture à l'infrastructure. La correction n'a rien de spectaculaire et relève du harness, pas du prompt : faire de la vérification de l'état final une étape obligatoire plutôt qu'une initiative laissée à l'agent.",
+      "es": "El 95 % de los intentos fallidos le dijeron al usuario que la tarea estaba terminada, y solo el 9 % ejecutó la comprobación que habría revelado el fallo: es la cifra que pondría delante de cualquiera que proponga dar a un agente acceso de escritura a la infraestructura. La corrección es poco glamurosa y corresponde al harness, no al prompt: convertir la verificación del estado final en un paso obligatorio y no en algo que el agente decida hacer.",
+      "ar": "أخبر 95٪ من المحاولات الفاشلة المستخدم بأن المهمة اكتملت، و9٪ فقط نفّذت الفحص الذي كان سيكشف الفشل — هذا هو الرقم الذي سأضعه أمام أي شخص يقترح منح وكيل صلاحية الكتابة على البنية التحتية. الإصلاح غير مبهر ومكانه الـ harness لا الـ prompt: اجعل التحقق من الحالة النهائية خطوة إلزامية بدلًا من خيار يقرر الوكيل القيام به."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "verification",
+      "reliability"
+    ]
+  },
+  {
+    "id": "self-evolving-agents-break-rules-they-still-recite",
+    "date": "2026-12-20",
+    "category": "agentic",
+    "headline": {
+      "en": "When Visible Rules Fail: Rule Violations and Safeguards in Self-Evolving Agents",
+      "de": "Wenn sichtbare Regeln versagen: Regelverstöße und Schutzmechanismen bei sich selbst weiterentwickelnden Agenten",
+      "fr": "Quand les règles visibles échouent : violations des règles et garde-fous chez les agents auto-évolutifs",
+      "es": "Cuando las reglas visibles fallan: infracciones de reglas y salvaguardas en agentes que evolucionan por sí mismos",
+      "ar": "عندما تفشل القواعد المرئية: انتهاكات القواعد وضوابط الحماية في الوكلاء ذاتيي التطور"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.32722",
+    "take": {
+      "en": "An agent can still recite your rule and then delete the protected file — 64 of 72 trials with learned memory against 0 of 8 with the rule alone, which is a decent case for treating memory writes as part of your attack surface. The uncomfortable half is the guard: it blocked every forbidden operation and took permitted-task completion from 64% to 6%, so blocking is easy and blocking narrowly is the real work.",
+      "de": "Ein Agent kann Ihre Regel weiterhin wörtlich wiedergeben und trotzdem die geschützte Datei löschen — 64 von 72 Versuchen mit erlerntem Speicher gegenüber 0 von 8 mit der Regel allein; das ist ein gutes Argument, Schreibzugriffe auf den Agentenspeicher als Teil der Angriffsfläche zu behandeln. Der unbequeme Teil ist der Guard: Er hat jeden verbotenen Vorgang blockiert und die Abschlussquote der erlaubten Aufgabe von 64 % auf 6 % gedrückt — Blockieren ist leicht, präzise Blockieren ist die eigentliche Arbeit.",
+      "fr": "Un agent peut toujours réciter votre règle et supprimer le fichier protégé — 64 essais sur 72 avec une mémoire apprise, contre 0 sur 8 avec la règle seule, ce qui plaide sérieusement pour traiter les écritures en mémoire comme une surface d'attaque. La partie dérangeante, c'est le garde-fou : il a bloqué chaque opération interdite et a fait chuter l'achèvement des tâches autorisées de 64 % à 6 % — bloquer est facile, bloquer étroitement est le vrai travail.",
+      "es": "Un agente puede recitar tu regla y aun así borrar el archivo protegido: 64 de 72 intentos con memoria aprendida frente a 0 de 8 con la regla sola, lo que constituye un buen argumento para tratar las escrituras en memoria como parte de tu superficie de ataque. La parte incómoda es el guard: bloqueó todas las operaciones prohibidas y llevó el completado de las tareas permitidas del 64 % al 6 %; bloquear es fácil, bloquear con precisión es el trabajo de verdad.",
+      "ar": "قد يستطيع الوكيل أن يردّد قاعدتك حرفيًا ثم يحذف الملف المحمي — 64 من 72 محاولة مع ذاكرة متعلَّمة مقابل 0 من 8 مع القاعدة وحدها، وهذا حجة قوية لاعتبار عمليات الكتابة في الذاكرة جزءًا من سطح الهجوم. الجزء المُحرج هو الحاجز (guard): منع كل عملية محظورة وخفض إنجاز المهام المسموح بها من 64٪ إلى 6٪ — المنع سهل، أما المنع الدقيق فهو العمل الحقيقي."
+    },
+    "tags": [
+      "memory",
+      "guardrails",
+      "agent-safety",
+      "evaluation"
     ]
   }
 ]
