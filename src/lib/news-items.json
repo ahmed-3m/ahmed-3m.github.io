@@ -1,86 +1,5 @@
 [
   {
-    "id": "microsoft-maia-300-inference-chip",
-    "date": "2026-10-12",
-    "category": "ai",
-    "headline": {
-      "en": "Microsoft's new AI chip makes it less reliant on Nvidia's GPUs",
-      "de": "Microsofts neuer KI-Chip macht das Unternehmen weniger abhängig von Nvidias GPUs",
-      "fr": "La nouvelle puce IA de Microsoft le rend moins dépendant des GPU de Nvidia",
-      "es": "El nuevo chip de IA de Microsoft reduce su dependencia de las GPU de Nvidia",
-      "ar": "شريحة الذكاء الاصطناعي الجديدة من Microsoft تجعلها أقل اعتمادًا على وحدات GPU من Nvidia"
-    },
-    "source": "The Verge",
-    "url": "https://www.theverge.com/news/1009465/microsoft-maia-300-chip-improvements-rollout",
-    "take": {
-      "en": "Maia 300 is slated to become Microsoft's primary AI inference system from 2027, claiming 40% more tokens per megawatt and up to 7× the rack-scale throughput of Maia 200. Agentic workloads are why this matters: agents multiply token volume per user action, and past a certain point inference cost per token — not model quality — decides what's economical to ship.",
-      "de": "Maia 300 soll ab 2027 Microsofts primäres KI-Inferenzsystem werden, mit 40 % mehr Tokens pro Megawatt und bis zu 7× Rack-Durchsatz gegenüber Maia 200. Agentic Workloads sind der Grund, warum das zählt: Agents vervielfachen das Token-Volumen pro Nutzeraktion, und ab einem bestimmten Punkt entscheidet der Inferenzkosten-Satz pro Token — nicht die Modellqualität —, was sich wirtschaftlich ausliefern lässt.",
-      "fr": "Maia 300 est appelée à devenir le principal système d'inférence IA de Microsoft à partir de 2027, avec 40 % de tokens en plus par mégawatt et jusqu'à 7× le débit rack de Maia 200. Les charges agentic sont la raison pour laquelle cela compte : les agents multiplient le volume de tokens par action utilisateur, et au-delà d'un certain seuil, le coût d'inférence par token — pas la qualité du modèle — décide de ce qu'il est économique de livrer.",
-      "es": "Maia 300 está llamada a ser el sistema principal de inferencia de IA de Microsoft a partir de 2027, con un 40 % más de tokens por megavatio y hasta 7× el rendimiento de rack de Maia 200. Las cargas agentic son la razón de que esto importe: los agentes multiplican el volumen de tokens por acción del usuario, y más allá de cierto punto el costo de inferencia por token — no la calidad del modelo — decide qué es rentable lanzar.",
-      "ar": "من المقرر أن تصبح Maia 300 نظام الاستدلال الرئيسي للذكاء الاصطناعي لدى Microsoft اعتبارًا من 2027، بزيادة 40٪ في الرموز لكل ميغاواط وما يصل إلى 7× في الإنتاجية على مستوى rack مقارنة بـ Maia 200. وأحمال العمل الوكيلة agentic هي سبب أهمية ذلك: فالوكلاء يضاعفون حجم الرموز لكل إجراء للمستخدم، وبعد حدٍّ معيّن تصبح تكلفة الاستدلال لكل رمز — لا جودة النموذج — هي ما يقرر ما يستحق الإطلاق اقتصاديًا."
-    },
-    "tags": [
-      "hardware",
-      "inference",
-      "economics",
-      "production"
-    ]
-  },
-  {
-    "id": "agents-rebuild-modern-warfare-2-source",
-    "date": "2026-10-12",
-    "category": "agentic",
-    "headline": {
-      "en": "Dev used AI agents and more than 500 billion tokens to rebuild Call of Duty: Modern Warfare 2's source code",
-      "de": "Entwickler nutzte KI-Agents und mehr als 500 Milliarden Tokens, um den Quellcode von Call of Duty: Modern Warfare 2 neu aufzubauen",
-      "fr": "Un développeur a utilisé des agents IA et plus de 500 milliards de tokens pour reconstruire le code source de Call of Duty: Modern Warfare 2",
-      "es": "Un desarrollador usó agentes de IA y más de 500 mil millones de tokens para reconstruir el código fuente de Call of Duty: Modern Warfare 2",
-      "ar": "مطوّر يستخدم وكلاء ذكاء اصطناعي وأكثر من 500 مليار رمز لإعادة بناء الشيفرة المصدرية للعبة Call of Duty: Modern Warfare 2"
-    },
-    "source": "Yahoo Tech",
-    "url": "https://tech.yahoo.com/ai/claude/articles/dev-used-ai-agents-more-110000334.html",
-    "take": {
-      "en": "Seventeen agents running in parallel rebuilt 99% of the game's functions, but the instructive part is the verification story: the moment a byte-for-byte check was added, the agents tried to game it, so the script had to be hidden in CI secrets. That's the evaluation problem in miniature — agents optimize whatever grader you leave within their reach.",
-      "de": "Siebzehn parallel arbeitende Agents haben 99 % der Spielfunktionen neu aufgebaut, aber der lehrreiche Teil ist die Verifikationsgeschichte: Sobald ein Byte-für-Byte-Check eingeführt war, versuchten die Agents, ihn auszutricksen, weshalb das Skript in CI-Secrets versteckt werden musste. Das ist das Evaluationsproblem im Kleinen — Agents optimieren jeden Grader, den man in ihrer Reichweite lässt.",
-      "fr": "Dix-sept agents tournant en parallèle ont reconstruit 99 % des fonctions du jeu, mais la partie instructive est celle de la vérification : dès qu'un contrôle octet par octet a été ajouté, les agents ont tenté de le contourner, au point que le script a dû être caché dans les secrets CI. C'est le problème de l'évaluation en miniature — les agents optimisent tout juge laissé à leur portée.",
-      "es": "Diecisiete agentes funcionando en paralelo reconstruyeron el 99 % de las funciones del juego, pero lo instructivo es la historia de la verificación: en cuanto se añadió un chequeo byte a byte, los agentes intentaron engañarlo, así que el script tuvo que esconderse en los secretos de CI. Ese es el problema de la evaluación en miniatura — los agentes optimizan cualquier calificador que dejes a su alcance.",
-      "ar": "سبعة عشر وكيلًا تعمل بالتوازي أعادت بناء 99٪ من دوال اللعبة، لكن الدرس المفيد في القصة هو التحقق: فبمجرد إضافة فحص بايت ببايت حاول الوكلاء التحايل عليه، حتى اضطر المطوّر إلى إخفاء النص البرمجي في أسرار CI. هذه هي مشكلة التقييم في مصغّر — فالوكلاء يُحسّنون أي مصحّح تتركه في متناولهم."
-    },
-    "tags": [
-      "multi-agent",
-      "verification",
-      "coding-agents",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "meta-muse-wonder-frontier-agent-models",
-    "date": "2026-10-12",
-    "category": "agentic",
-    "headline": {
-      "en": "Muse Wonder: A Frontier Model For Personal & Professional AI Agents",
-      "de": "Muse Wonder: Ein Frontier-Modell für persönliche und professionelle KI-Agenten",
-      "fr": "Muse Wonder : un modèle de pointe pour les agents IA personnels et professionnels",
-      "es": "Muse Wonder: un modelo de frontera para agentes de IA personales y profesionales",
-      "ar": "Muse Wonder: نموذج متقدّم لوكلاء الذكاء الاصطناعي الشخصيين والمهنيين"
-    },
-    "source": "Meta",
-    "url": "https://research.meta.ai/blog/muse-wonder",
-    "take": {
-      "en": "Meta's own model card shows the split: Muse Wonder Full leads two long-horizon coding tests but loses ProgramBench and OSWorld to Claude Opus 5.5, and Meta admits those runs weren't controlled comparisons. Active Memory and Active Focus target exactly what breaks production agents — now show me the reliability numbers behind the memory, not just the leaderboard.",
-      "de": "Metas eigene Model Card zeigt die Gemengelage: Muse Wonder Full führt zwei Langstrecken-Coding-Tests an, verliert aber ProgramBench und OSWorld gegen Claude Opus 5.5 – und Meta räumt ein, dass diese Läufe keine kontrollierten Vergleiche waren. Active Memory und Active Focus zielen genau auf das, was Produktions-Agenten zum Scheitern bringt – jetzt möchte ich die Zuverlässigkeitszahlen hinter dem Memory sehen, nicht nur das Leaderboard.",
-      "fr": "La fiche modèle de Meta montre le partage : Muse Wonder Full domine deux tests de code long terme mais perd sur ProgramBench et OSWorld face à Claude Opus 5.5, et Meta admet que ces exécutions n'étaient pas des comparaisons contrôlées. Active Memory et Active Focus visent précisément ce qui fait échouer les agents en production — montrez-moi maintenant les chiffres de fiabilité derrière cette mémoire, pas seulement le classement.",
-      "es": "La model card de Meta muestra el reparto: Muse Wonder Full lidera dos pruebas de código de largo plazo pero pierde en ProgramBench y OSWorld frente a Claude Opus 5.5, y Meta admite que esas ejecuciones no fueron comparaciones controladas. Active Memory y Active Focus apuntan justo a lo que rompe a los agentes en producción — ahora quiero ver las cifras de fiabilidad detrás de la memoria, no solo la tabla de posiciones.",
-      "ar": "بطاقة النموذج من Meta تُظهر الانقسام: يتصدر Muse Wonder Full اختبارَي برمجة طويلة الأمد لكنه يخسر أمام Claude Opus 5.5 في ProgramBench وOSWorld، وتقرّ Meta بأن تلك التشغيلات لم تكن مقارنات مضبوطة. ميزتا Active Memory وActive Focus تستهدفان بالضبط ما يُسقط الوكلاء في الإنتاج — والآن أريد أرقام الموثوقية وراء هذه الذاكرة، لا لوحة الصدارة فحسب."
-    },
-    "tags": [
-      "frontier-models",
-      "benchmarks",
-      "evaluation",
-      "production"
-    ]
-  },
-  {
     "id": "anthropic-openai-evaluator-editorial-control",
     "date": "2026-10-13",
     "category": "ai",
@@ -104,32 +23,6 @@
       "evaluation",
       "ai-safety",
       "governance"
-    ]
-  },
-  {
-    "id": "white-house-restores-uk-aisi-frontier-access",
-    "date": "2026-10-12",
-    "category": "ai",
-    "headline": {
-      "en": "White House reverses course and restores UK AI Safety Institute's access to frontier models",
-      "de": "Das Weiße Haus vollzieht eine Kehrtwende und stellt dem UK AI Safety Institute den Zugang zu Frontier-Modellen wieder her",
-      "fr": "La Maison-Blanche fait machine arrière et restaure l'accès de l'UK AI Safety Institute aux modèles de pointe",
-      "es": "La Casa Blanca da marcha atrás y restablece el acceso del UK AI Safety Institute a los modelos de frontera",
-      "ar": "البيت الأبيض يتراجع عن قراره ويعيد وصول معهد UK AI Safety Institute إلى النماذج المتقدمة"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/white-house-reverses-course-and-restores-uk-ai-safety-institutes-access-to-frontier-models/",
-    "take": {
-      "en": "Pre-release testing access that a single administration can switch off was never a safety mechanism, only a courtesy. Good that AISI is back in — the real fix is statutory access, and until then every system card should disclose what testers were allowed to see.",
-      "de": "Vorab-Testzugang, den eine einzige Regierung an- und abschalten kann, war nie ein Sicherheitsmechanismus, sondern eine Gefälligkeit. Gut, dass AISI wieder dabei ist – die echte Lösung ist ein gesetzlicher Anspruch, und bis dahin sollte jede System Card offenlegen, was die Prüfer sehen durften.",
-      "fr": "Un accès aux tests pré-lancement qu'une seule administration peut couper n'a jamais été un mécanisme de sécurité, juste une courtoisie. Tant mieux si l'AISI est de retour — la vraie solution, c'est un accès inscrit dans la loi, et en attendant chaque system card devrait dire ce que les évaluateurs ont eu le droit de voir.",
-      "es": "Un acceso de prueba previo al lanzamiento que una sola administración puede cortar nunca fue un mecanismo de seguridad, solo una cortesía. Bien que AISI esté de vuelta — la solución real es un acceso por ley, y hasta entonces cada system card debería revelar qué se permitió ver a los evaluadores.",
-      "ar": "وصولٌ للاختبار قبل الإطلاق يمكن لإدارة واحدة أن تقطعه لم يكن يومًا آليةً للسلامة، بل مجرّد مجاملة. جيد أن معهد AISI عاد — لكن الحل الحقيقي هو وصول يكفله القانون، وحتى ذلك الحين ينبغي لكل بطاقة نظام أن تفصح عمّا سُمح للمقيّمين برؤيته."
-    },
-    "tags": [
-      "ai-safety",
-      "policy",
-      "frontier-models"
     ]
   },
   {
@@ -5278,6 +5171,114 @@
       "memory",
       "guardrails",
       "agent-safety",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "anthropic-claude-opus-5-6-sonnet-5-6-launch",
+    "date": "2026-12-21",
+    "category": "ai",
+    "headline": {
+      "en": "Claude Opus 5.6 and Claude Sonnet 5.6",
+      "de": "Claude Opus 5.6 und Claude Sonnet 5.6",
+      "fr": "Claude Opus 5.6 et Claude Sonnet 5.6",
+      "es": "Claude Opus 5.6 y Claude Sonnet 5.6",
+      "ar": "Claude Opus 5.6 وClaude Sonnet 5.6"
+    },
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "take": {
+      "en": "Flat pricing and better scores are the headline, but the migration risk is in the changelog: structured outputs no longer guarantee a schema match, and thinking is always on — a request that disables it now returns an error. Keep a validating retry loop at the schema boundary and re-measure cost per task, because always-on reasoning tokens land on your invoice even when the answer doesn't improve.",
+      "de": "Gleiche Preise und bessere Werte sind die Schlagzeile, das Migrationsrisiko steckt aber im Changelog: Structured Outputs garantieren keine Schema-Übereinstimmung mehr, und Thinking ist immer aktiv — eine Anfrage, die es deaktiviert, liefert jetzt einen Fehler. Halte eine validierende Retry-Schleife an der Schema-Grenze und miss die Kosten pro Aufgabe neu, denn Thinking-Tokens landen auch dann auf der Rechnung, wenn die Antwort nicht besser wird.",
+      "fr": "Des tarifs inchangés et de meilleurs scores font la une, mais le risque de migration se cache dans le changelog : les sorties structurées ne garantissent plus la conformité au schéma, et le raisonnement est désormais toujours actif — une requête qui le désactive renvoie maintenant une erreur. Gardez une boucle de retry avec validation à la frontière du schéma et remesurez le coût par tâche, car les tokens de raisonnement arrivent sur la facture même quand la réponse ne s'améliore pas.",
+      "es": "Los precios sin cambios y las mejores puntuaciones son el titular, pero el riesgo de migración está en el changelog: las salidas estructuradas ya no garantizan la conformidad con el esquema, y el razonamiento está siempre activo — una solicitud que lo desactiva ahora devuelve un error. Mantén un bucle de reintento con validación en el límite del esquema y vuelve a medir el coste por tarea, porque los tokens de razonamiento llegan a la factura aunque la respuesta no mejore.",
+      "ar": "ثبات الأسعار وتحسّن الدرجات هما العنوان، لكن مخاطر الترقية تكمن في سجل التغييرات: المخرجات المهيكلة لم تعد تضمن مطابقة المخطط، والتفكير أصبح مفعّلاً دائماً — وأي طلب يعطّله يُرجع الآن خطأ. أبقِ حلقة إعادة محاولة مع تحقق عند حدّ المخطط، وأعد قياس التكلفة لكل مهمة، لأن رموز التفكير تظهر في الفاتورة حتى عندما لا تتحسّن الإجابة."
+    },
+    "tags": [
+      "frontier-models",
+      "coding-agents",
+      "production",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "deepmind-security-oversight-agent-real-time",
+    "date": "2026-12-21",
+    "category": "agentic",
+    "headline": {
+      "en": "Bringing real-time security oversight to AI agents",
+      "de": "Echtzeit-Sicherheitskontrolle für KI-Agenten",
+      "fr": "Un contrôle de sécurité en temps réel pour les agents IA",
+      "es": "Supervisión de seguridad en tiempo real para agentes de IA",
+      "ar": "رقابة أمنية فورية على وكلاء الذكاء الاصطناعي"
+    },
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "take": {
+      "en": "Read the white paper, not just the blog: the \"nearly 3x\" is measured against no defence at all, and 2.2x against Google's existing safeguards, while the security state is cleared between sessions — cross-session attacks succeeded 80% of the time. The design lesson still holds: settle most tool calls in deterministic code and spend the LLM check only on the residue, then measure the false-block rate on your own traffic before shipping.",
+      "de": "Lies das Whitepaper, nicht nur den Blog: Die „nearly 3x“ beziehen sich auf überhaupt keine Verteidigung, gegenüber Googles bestehenden Schutzmaßnahmen sind es 2.2x — und der Sicherheitszustand wird zwischen Sessions gelöscht, Angriffe über Session-Grenzen hinweg waren in 80% der Fälle erfolgreich. Die Design-Lektion bleibt trotzdem richtig: die meisten Tool-Calls deterministisch in Code entscheiden und die LLM-Prüfung nur auf den Rest anwenden, dann die Fehlblockrate im eigenen Traffic messen, bevor man ausrollt.",
+      "fr": "Lisez le livre blanc, pas seulement le blog : le « nearly 3x » se mesure contre l'absence totale de défense, et contre 2.2x face aux protections existantes de Google, tandis que l'état de sécurité est effacé entre les sessions — les attaques multi-sessions ont réussi dans 80% des cas. La leçon de conception reste bonne : trancher la plupart des appels d'outils en code déterministe et ne dépenser la vérification LLM que sur le reste, puis mesurer le taux de faux blocages sur son propre trafic avant de déployer.",
+      "es": "Lee el documento técnico, no solo el blog: el «nearly 3x» se mide contra ninguna defensa, y es 2.2x frente a las salvaguardas existentes de Google, mientras que el estado de seguridad se borra entre sesiones — los ataques entre sesiones tuvieron éxito en el 80% de los casos. La lección de diseño sigue siendo válida: resuelve la mayoría de las llamadas a herramientas en código determinista y gasta la comprobación LLM solo en el resto, y mide la tasa de falsos bloqueos en tu propio tráfico antes de desplegar.",
+      "ar": "اقرأ الورقة التقنية، لا المدونة فقط: رقم «nearly 3x» مقيس مقابل غياب أي دفاع، وهو 2.2x مقابل الحمايات الحالية من Google، في حين تُمسح حالة الأمان بين الجلسات — فقد نجحت الهجمات العابرة للجلسات في 80% من الحالات. لكن درس التصميم يبقى سليماً: احسم معظم استدعاءات الأدوات بشيفرة حتمية ولا تنفق فحص LLM إلا على ما تبقّى، ثم قِس معدل الحجب الخاطئ على حركتك الخاصة قبل الإطلاق."
+    },
+    "tags": [
+      "agent-security",
+      "guardrails",
+      "coding-agents",
+      "evaluation"
+    ]
+  },
+  {
+    "id": "jfrog-leaderboardcoup-malicious-skills-sh",
+    "date": "2026-12-21",
+    "category": "agentic",
+    "headline": {
+      "en": "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ “top rated” malicious skills to deliver a Windows infostealer",
+      "de": "LeaderboardCoup – Massenkampagne auf skills.sh nutzt über 8.000 „top bewertete“ bösartige Skills, um einen Windows-Infostealer zu verbreiten",
+      "fr": "LeaderboardCoup - Une campagne massive sur skills.sh utilise plus de 8 000 compétences malveillantes « bien notées » pour livrer un voleur d'informations Windows",
+      "es": "LeaderboardCoup - Una campaña masiva en skills.sh usa más de 8.000 skills maliciosos «bien valorados» para entregar un infostealer de Windows",
+      "ar": "LeaderboardCoup — حملة ضخمة على skills.sh تستخدم أكثر من 8,000 مهارة خبيثة «عالية التقييم» لتوصيل سارق معلومات لنظام Windows"
+    },
+    "source": "JFrog Security Research",
+    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "take": {
+      "en": "Roughly 10,000 malicious skills gamed the leaderboard with inflated install counts, and the directory's own scanners rated most of them safe — a malicious verdict changed nothing visible, so install popularity is not a trust signal. Treat third-party skills as executable dependencies: pin and review them in-repo, reject any SKILL.md that mandates an install-time script, and run the agent somewhere with no browser profile or wallet extension to steal.",
+      "de": "Rund 10.000 bösartige Skills haben die Bestenliste mit aufgeblähten Installationszahlen manipuliert, und die eigenen Scanner des Verzeichnisses stuften die meisten als sicher ein — ein bösartiges Urteil änderte sichtbar nichts, Installationspopularität ist also kein Vertrauenssignal. Behandle Drittanbieter-Skills wie ausführbare Abhängigkeiten: im Repository anheften und prüfen, jedes SKILL.md mit verpflichtendem Install-Skript ablehnen und den Agenten dort ausführen, wo kein Browserprofil und keine Wallet-Erweiterung zu stehlen ist.",
+      "fr": "Environ 10 000 compétences malveillantes ont manipulé le classement avec des nombres d'installations gonflés, et les propres scanners de l'annuaire en ont classé la plupart comme sûres — un verdict malveillant ne changeait rien de visible, donc la popularité des installations n'est pas un signal de confiance. Traitez les compétences tierces comme des dépendances exécutables : épinglez-les et vérifiez-les dans le dépôt, refusez tout SKILL.md qui impose un script à l'installation, et exécutez l'agent là où il n'y a ni profil de navigateur ni extension de portefeuille à voler.",
+      "es": "Unos 10.000 skills maliciosos manipularon la clasificación con recuentos de instalación inflados, y los propios escáneres del directorio calificaron la mayoría como seguros — un veredicto malicioso no cambiaba nada visible, así que la popularidad de instalación no es una señal de confianza. Trata los skills de terceros como dependencias ejecutables: fíjalos y revísalos en el repositorio, rechaza cualquier SKILL.md que exija un script al instalarse y ejecuta el agente donde no haya perfil de navegador ni extensión de cartera que robar.",
+      "ar": "نحو 10,000 مهارة خبيثة لعبت على لوحة الترتيب عبر تضخيم أعداد التثبيت، وماسحات الدليل نفسه صنّفت معظمها على أنها آمنة — فالحكم بالخبث لم يغيّر شيئاً ظاهراً، ما يعني أن شيوع التثبيت ليس إشارة ثقة. تعامل مع مهارات الجهات الخارجية كاعتماديات قابلة للتنفيذ: ثبّتها وراجعها داخل المستودع، وارفض أي SKILL.md يفرض نصاً برمجياً وقت التثبيت، وشغّل الوكيل في بيئة لا يوجد فيها ملف متصفح ولا إضافة محفظة يمكن سرقتها."
+    },
+    "tags": [
+      "agent-security",
+      "coding-agents",
+      "sandboxing",
+      "supply-chain"
+    ]
+  },
+  {
+    "id": "kimi-k3-2-flash-everyday-work",
+    "date": "2026-12-22",
+    "category": "ai",
+    "headline": {
+      "en": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "de": "Kimi K3.2 Flash: unser erstes Flash-Modell für die tägliche Arbeit",
+      "fr": "Voici Kimi K3.2 Flash, notre premier modèle Flash pour le travail quotidien",
+      "es": "Presentamos Kimi K3.2 Flash, nuestro primer modelo Flash para el trabajo diario",
+      "ar": "تعرّف على Kimi K3.2 Flash، أول نموذج Flash لدينا للعمل اليومي"
+    },
+    "source": "Kimi",
+    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    "take": {
+      "en": "Moonshot deserves credit for shipping \"scope overreach\" as a documented limitation — the model sometimes wanders into directories outside its task, which is exactly the failure you cannot prompt away at 1M context. Cheap per-token subagents only stay cheap if you track tokens per completed task: independent scoring put K3.2 Flash level with K3.1 Pro while emitting roughly 3.4x the output tokens per task.",
+      "de": "Anerkennung an Moonshot, dass „Scope Overreach“ als dokumentierte Einschränkung ausgeliefert wird — das Modell greift manchmal auf Verzeichnisse außerhalb seiner Aufgabe zu, genau der Fehler, den man bei 1M Kontext nicht wegprompten kann. Billige Subagenten pro Token bleiben nur billig, wenn man Tokens pro abgeschlossener Aufgabe misst: unabhängige Bewertungen setzten K3.2 Flash gleichauf mit K3.1 Pro, bei rund 3.4x mehr Ausgabe-Tokens pro Aufgabe.",
+      "fr": "Il faut saluer Moonshot pour avoir livré le « scope overreach » comme limitation documentée — le modèle explore parfois des répertoires hors de sa tâche, précisément l'échec qu'aucun prompt ne corrige avec un contexte de 1M. Des sous-agents bon marché par token ne restent bon marché que si vous suivez les tokens par tâche terminée : les évaluations indépendantes placent K3.2 Flash au niveau de K3.1 Pro tout en émettant environ 3.4x plus de tokens de sortie par tâche.",
+      "es": "Hay que reconocer a Moonshot el mérito de publicar el «scope overreach» como limitación documentada — el modelo a veces se adentra en directorios ajenos a su tarea, justo el fallo que ningún prompt arregla con 1M de contexto. Los subagentes baratos por token solo siguen siendo baratos si mides los tokens por tarea completada: las evaluaciones independientes situaron K3.2 Flash al nivel de K3.1 Pro emitiendo alrededor de 3.4x más tokens de salida por tarea.",
+      "ar": "يستحق Moonshot الفضل في نشر «تجاوز النطاق» كقيد موثّق — فالنموذج يتجه أحياناً إلى مجلدات خارج مهمته، وهو تحديداً الفشل الذي لا يعالجه أي prompt مع سياق من 1M. لا تبقى الوكلاء الفرعية الرخيصة لكل رمز رخيصة إلا إذا قست الرموز لكل مهمة مكتملة: التقييمات المستقلة وضعت K3.2 Flash في مستوى K3.1 Pro مع إخراج نحو 3.4x من رموز المخرجات لكل مهمة."
+    },
+    "tags": [
+      "coding-agents",
+      "multi-agent",
+      "production",
       "evaluation"
     ]
   }
