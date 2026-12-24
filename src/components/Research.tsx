@@ -51,7 +51,13 @@ const copy = {
     es: 'La puntuación no solo subió, sino que también se volvió mucho más estable entre semillas.',
     ar: 'لم ترتفع النتيجة فقط، بل أصبحت أكثر ثباتاً بكثير عبر البذور.',
   },
-  track1: { en: "Master's Thesis (Track 1) - JKU Linz - 2026", de: 'Masterarbeit (Track 1) - JKU Linz - 2026', fr: 'Mémoire de master (Track 1) - JKU Linz - 2026', es: 'Tesis de máster (Track 1) - JKU Linz - 2026', ar: 'رسالة ماجستير (المسار 1) - JKU لينتس - 2026' },
+  track1: {
+    en: 'Master’s thesis · CIFAR-10 · JKU Linz · 2026',
+    de: 'Masterarbeit · CIFAR-10 · JKU Linz · 2026',
+    fr: 'Mémoire de master · CIFAR-10 · JKU Linz · 2026',
+    es: 'Tesis de máster · CIFAR-10 · JKU Linz · 2026',
+    ar: 'رسالة ماجستير · ⁦CIFAR-10⁩ · ⁦JKU Linz⁩ · 2026',
+  },
   thesisTitle: { en: 'Conditional Diffusion Models as Generative Classifiers for Out-of-Distribution Detection in Inkjet Print Quality Control', de: 'Konditionale Diffusionsmodelle als generative Klassifikatoren für OOD-Erkennung in der Inkjet-Druckqualitätskontrolle', fr: 'Modèles de diffusion conditionnels comme classificateurs génératifs pour détection OOD dans le contrôle qualité impression inkjet', es: 'Modelos de difusión condicional como clasificadores generativos para detección OOD en control de calidad de impresión inkjet', ar: 'نماذج الانتشار الشرطية كمصنفات توليدية لكشف الخارج عن التوزيع في مراقبة جودة الطباعة النافثة' },
   thesisDesc: { en: 'A diffusion model compares how well different class explanations reconstruct an image. The new separation loss pushes those explanations apart, making the anomaly score clearer and more stable.', de: 'Ein Diffusionsmodell vergleicht, wie gut verschiedene Klassenerklärungen ein Bild rekonstruieren. Die neue Separation Loss trennt diese Erklärungen und macht den Anomalie-Score klarer und stabiler.', fr: "Un modèle de diffusion compare la reconstruction selon différentes explications de classe. La separation loss les éloigne et rend le score d'anomalie plus clair et stable.", es: 'Un modelo de difusión compara reconstrucciones bajo distintas explicaciones de clase. La separation loss las separa y hace el score de anomalía más claro y estable.', ar: 'يقارن نموذج الانتشار مدى قدرة تفسيرات الفئات المختلفة على إعادة بناء الصورة. خسارة الفصل تبعد هذه التفسيرات وتجعل درجة الشذوذ أوضح وأكثر ثباتاً.' },
   supervisor: { en: 'Supervisor', de: 'Betreuer', fr: 'Superviseur', es: 'Supervisor', ar: 'المشرف' },
@@ -66,22 +72,28 @@ const copy = {
     ar: 'مسح وزن الفصل · معايرة العتبة · خطأ إعادة البناء',
   },
   thesisPdf: { en: 'View Full Thesis (PDF)', de: 'Vollständige Thesis ansehen (PDF)', fr: 'Voir le mémoire complet (PDF)', es: 'Ver tesis completa (PDF)', ar: 'عرض الرسالة كاملة (PDF)' },
-  track2: { en: "Master's Thesis (Track 2) - JKU Linz - 2026", de: 'Masterarbeit (Track 2) - JKU Linz - 2026', fr: 'Mémoire de master (Track 2) - JKU Linz - 2026', es: 'Tesis de máster (Track 2) - JKU Linz - 2026', ar: 'رسالة ماجستير (المسار 2) - JKU لينتس - 2026' },
+  track2: {
+    en: 'Master’s thesis · Inkjet prints · JKU Linz · 2026',
+    de: 'Masterarbeit · Inkjet-Drucke · JKU Linz · 2026',
+    fr: 'Mémoire de master · Impressions jet d’encre · JKU Linz · 2026',
+    es: 'Tesis de máster · Impresiones inkjet · JKU Linz · 2026',
+    ar: 'رسالة ماجستير · مطبوعات نفث الحبر · ⁦JKU Linz⁩ · 2026',
+  },
   track2Title: { en: 'Rigorous Cross-Domain Transfer & FTI_Zer0P Benchmark', de: 'Strenger Cross-Domain Transfer & FTI_Zer0P Benchmark', fr: 'Transfert cross-domain rigoureux & benchmark FTI_Zer0P', es: 'Transferencia cross-domain rigurosa y benchmark FTI_Zer0P', ar: 'انتقال صارم بين المجالات ومعيار FTI_Zer0P' },
   track2Desc: { en: 'The public YOLO+CDM print-quality pipeline was evaluated on FTI_Zer0P with strict 5-fold cross-validation, showing the limits of transfer.', de: 'Die öffentliche YOLO+CDM Pipeline wurde auf FTI_Zer0P mit strenger 5-facher Kreuzvalidierung evaluiert und zeigt die Grenzen der Übertragbarkeit.', fr: 'La pipeline publique YOLO+CDM a été évaluée sur FTI_Zer0P avec validation croisée stricte en 5 plis, montrant les limites du transfert.', es: 'La pipeline pública YOLO+CDM se evaluó en FTI_Zer0P con validación cruzada estricta de 5 folds, mostrando los límites de transferencia.', ar: 'تم تقييم خط YOLO+CDM العام على FTI_Zer0P بتحقق تقاطعي صارم من 5 طيات، مع توضيح حدود الانتقال.' },
   track2Meta: {
-    en: 'Public Benchmark - InkjetOOD Codebase - FTI_Zer0P Public Dataset',
-    de: 'Öffentlicher Benchmark - InkjetOOD Codebasis - Öffentlicher FTI_Zer0P Datensatz',
-    fr: 'Benchmark public - base de code InkjetOOD - jeu de données public FTI_Zer0P',
-    es: 'Benchmark público - base de código InkjetOOD - conjunto de datos público FTI_Zer0P',
-    ar: 'معيار عام - كود InkjetOOD - مجموعة بيانات FTI_Zer0P العامة',
+    en: 'Public Benchmark · InkjetOOD Codebase · FTI_Zer0P Public Dataset',
+    de: 'Öffentlicher Benchmark · InkjetOOD Codebasis · Öffentlicher FTI_Zer0P Datensatz',
+    fr: 'Benchmark public · base de code InkjetOOD · jeu de données public FTI_Zer0P',
+    es: 'Benchmark público · base de código InkjetOOD · conjunto de datos público FTI_Zer0P',
+    ar: 'معيار عام · كود InkjetOOD · مجموعة بيانات FTI_Zer0P العامة',
   },
   auroc5FoldCv: {
-    en: 'AUROC - 5-Fold CV Baseline',
-    de: 'AUROC - 5-fache Kreuzvalidierungs-Baseline',
-    fr: 'AUROC - baseline validation croisée 5 plis',
-    es: 'AUROC - línea base 5-fold CV',
-    ar: 'AUROC - خط أساس التحقق التقاطعي الخماسي',
+    en: 'AUROC · 5-Fold CV Baseline',
+    de: 'AUROC · 5-fache Kreuzvalidierungs-Baseline',
+    fr: 'AUROC · baseline validation croisée 5 plis',
+    es: 'AUROC · línea base 5-fold CV',
+    ar: 'AUROC · خط أساس التحقق التقاطعي الخماسي',
   },
   publicEval: { en: 'Rigorous Public Evaluation', de: 'Strenge öffentliche Evaluierung', fr: 'Évaluation publique rigoureuse', es: 'Evaluación pública rigurosa', ar: 'تقييم عام صارم' },
   datasetOverview: {
@@ -271,7 +283,7 @@ export default function Research() {
                 {t(copy.thesisDesc)}
               </div>
               <div className="cd-rf-meta">
-                {t(copy.supervisor)}: Prof. Sepp Hochreiter - {t(copy.assistant)}: Claus Hofmann, MSc - JKU Linz - 2026
+                {t(copy.supervisor)}: Prof. Sepp Hochreiter · {t(copy.assistant)}: Claus Hofmann, MSc
               </div>
             </div>
             <div className="cd-rf-metric">

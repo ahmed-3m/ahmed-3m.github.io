@@ -25,7 +25,7 @@ export async function GET() {
   <channel>
     <title>Ahmed Mohammed — AI/ML Blog</title>
     <link>${baseUrl}/blog/</link>
-    <description>Articles on computer vision, diffusion models, OOD detection, and production AI engineering.</description>
+    <description>Articles on computer vision, diffusion models, OOD detection, and LLM applications.</description>
     <language>en-us</language>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <managingEditor>ahmed.mo.0595@gmail.com (Ahmed Mohammed)</managingEditor>

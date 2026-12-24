@@ -58,7 +58,7 @@ Last updated: 2026-12-04
 - **Deep Learning:** PyTorch, PyTorch Lightning, Diffusion Models (DDPM/UNet), CNNs, Transformers, RNNs, LLMs
 - **Computer Vision:** OOD Detection, Object Detection (YOLOv8), Defect Detection, Image Classification
 - **Research:** Hydra, Experiment Design, Ablation Studies, AUROC/FPR95 (false-positive rate at 95% true-positive rate), Monte Carlo, Cross-Validation, Weights & Biases
-- **ML Engineering:** End-to-End Pipelines, LLM Inference, Prompt Engineering, Structured Output Extraction, OpenAI API
+- **ML Engineering:** LLM Inference, Prompt Engineering, Structured Output Extraction, OpenAI API
 - **Infrastructure:** Docker, Git, Linux, REST APIs, TypeScript, Next.js, Supabase, Deno, pgvector, CUDA, Python, OpenCV
 - **Agent Tooling:** mergeproof, Claude Code, GitHub Copilot, deterministic checks for AI coding agents
 

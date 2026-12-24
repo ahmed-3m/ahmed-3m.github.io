@@ -76,7 +76,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Ahmed Mohammed | AI/ML Engineer',
-    description: 'AI/ML engineer with public thesis artifacts, industrial AI evaluation, LLM products, agent tooling (mergeproof), and product case studies.',
+    description: 'AI/ML engineer with public thesis artifacts, industrial AI evaluation, LLM applications, agent tooling (mergeproof), and product case studies.',
     images: ['/og-image.png'],
     // TODO(owner): re-enable with new X account
     // creator: '@Ahmed_mo_93',

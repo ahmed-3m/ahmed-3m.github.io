@@ -37,7 +37,13 @@ const copy = {
   },
   diffusionTag: { en: 'Diffusion models', de: 'Diffusionsmodelle', fr: 'Modèles de diffusion', es: 'Modelos de difusión', ar: 'نماذج الانتشار' },
   thesis: { en: "Master's Thesis · JKU Linz · Graded 1", de: 'Masterarbeit · JKU Linz · Note 1', fr: 'Mémoire M.Sc. · JKU Linz · Note 1', es: 'Tesis M.Sc. · JKU Linz · Nota 1', ar: 'رسالة الماجستير · JKU لينتس · تقدير 1' },
-  track2Eyebrow: { en: "Master's Thesis Track 2 · Industrial CV", de: 'Masterarbeit Track 2 · Industrial CV', fr: 'Mémoire Track 2 · Vision industrielle', es: 'Tesis Track 2 · Visión industrial', ar: 'المسار 2 للرسالة · رؤية صناعية' },
+  track2Eyebrow: {
+    en: 'Master’s thesis · Industrial CV',
+    de: 'Masterarbeit · Industrielle Bildverarbeitung',
+    fr: 'Mémoire · Vision industrielle',
+    es: 'Tesis · Visión industrial',
+    ar: 'رسالة الماجستير · رؤية صناعية',
+  },
   oodTitle: { en: 'DiffusionOOD — OOD Detection Framework', de: 'DiffusionOOD — Framework zur OOD-Erkennung', fr: 'DiffusionOOD — Détection OOD', es: 'DiffusionOOD — Detección OOD', ar: 'DiffusionOOD — إطار كشف الخارج عن التوزيع' },
   oodDesc: {
     en: 'I added a class-conditional separation loss to a diffusion model to distinguish airplane images from the other CIFAR-10 classes. Across three runs, it raised the mean AUROC and reduced the variation between runs.',

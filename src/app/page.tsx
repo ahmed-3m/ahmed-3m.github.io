@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ahmed Mohammed | AI/ML Engineer",
     description:
-      "AI/ML Engineer in Linz, Austria — computer vision, industrial ML, diffusion models, LLM products (Sihem), and deterministic agent tooling (mergeproof).",
+      "AI/ML Engineer in Linz, Austria — computer vision, industrial ML, diffusion models, LLM applications (Sihem), and deterministic agent tooling (mergeproof).",
     type: "website",
     url: "https://ahmed-3m.github.io/",
     images: ogImage("Ahmed Mohammed - AI/ML Engineer"),
