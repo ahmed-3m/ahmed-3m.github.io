@@ -673,7 +673,7 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
   min-width: 0; overflow-wrap: break-word;
 }
 /* Arabic letters reach further below the line than Latin ones. */
-[dir="rtl"] .cd-section-title { line-height: 1.45; margin-bottom: 22px; }
+[dir="rtl"] .cd-section-title { line-height: 1.45; }
 
 /* ── ABOUT ── */
 .cd-about-bio-row {

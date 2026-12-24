@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isolateFigures } from '../src/lib/bidi'
+import { isolateFigures, keepPercentWithNumber } from '../src/lib/bidi'
 import { blogPostBodies, getBlogPost } from '../src/lib/blog-posts'
 import { blogPostsMeta, readingTimeLabel } from '../src/lib/blog-posts-meta'
 import { languageOptions } from '../src/lib/i18n-config'
@@ -59,4 +59,15 @@ test('figures in Arabic text are isolated once, and code and links are left alon
   assert.equal(mark(isolateFigures('(\u20660.8673\u00a0±\u00a00.0230 AUROC\u2069)')), '([0.8673\u00a0±\u00a00.0230 AUROC])')
   const untouched = '`0.1 ± 0.2` و https://example.org/a-1+2 وYOLOv8 و2026-12-24'
   assert.equal(isolateFigures(untouched), untouched)
+})
+
+test('the percent sign stays with its number in German and French posts', () => {
+  assert.equal(keepPercentWithNumber('99,03 % ± 0,07 % und `5 %`'), '99,03\u00a0% ± 0,07\u00a0% und `5 %`')
+  for (const { slug } of blogPostsMeta) {
+    for (const lang of ['de', 'fr'] as const) {
+      const post = getBlogPost(slug, lang)
+      assert.ok(post, slug)
+      assert.doesNotMatch(`${post.title} ${post.excerpt} ${post.content}`.replace(/`[^`]*`/g, ''), /\d %/, `${slug} ${lang}`)
+    }
+  }
 })

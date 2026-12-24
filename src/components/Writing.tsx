@@ -25,7 +25,7 @@ export default function Writing() {
     <section id="writing" className="cd-section">
       <div className="cd-container">
         <div className="cd-section-eyebrow">{t(copy.eyebrow)}</div>
-        <h2 className="cd-section-title" style={{ marginBottom: 8 }}>{t(copy.title)}</h2>
+        <h2 className="cd-section-title" style={{ marginBottom: lang === 'ar' ? 18 : 8 }}>{t(copy.title)}</h2>
         <p style={{ color: 'var(--cd-fg2)', fontSize: 15, marginBottom: 40, maxWidth: 560 }}>
           {t(copy.intro)}
         </p>

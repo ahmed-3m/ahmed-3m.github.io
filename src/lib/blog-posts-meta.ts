@@ -1,4 +1,4 @@
-import { isolateFigures } from '@/lib/bidi'
+import { isolateFigures, keepPercentWithNumber } from '@/lib/bidi'
 import { formatClaim } from '@/lib/claims/format-claim'
 import { type Language } from '@/lib/i18n-config'
 
@@ -752,9 +752,11 @@ export function readingTimeLabel(minutes: number, lang: Language): string {
   }
 }
 
-/** Arabic text gets its figures isolated, so `a ± b` is not laid out as `b ± a`. */
+/** Arabic text gets its figures isolated, so `a ± b` is not laid out as `b ± a`. German and
+ *  French text gets a non-breaking space before the percent sign. */
 export function displayText(text: string, lang: Language): string {
-  return lang === 'ar' ? isolateFigures(text) : text
+  if (lang === 'ar') return isolateFigures(text)
+  return lang === 'de' || lang === 'fr' ? keepPercentWithNumber(text) : text
 }
 
 function localizePostMeta(post: BlogPostMeta, lang: Language = 'en'): LocalizedBlogPostMeta {
