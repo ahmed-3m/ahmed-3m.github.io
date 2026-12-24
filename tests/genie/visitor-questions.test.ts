@@ -95,6 +95,7 @@ describe('questions visitors ask', () => {
       'Spricht er sehr gut Deutsch?',
       'Quelles langues parle Ahmed ?',
       'Parle-t-il allemand ?',
+      'Ahmed parle-t-il allemand ?',
       'Est-ce qu’Ahmed parle allemand ?',
       '¿Qué idiomas habla Ahmed?',
       '¿Habla alemán?',
@@ -127,6 +128,8 @@ describe('questions visitors ask', () => {
       'Quelles langues parle la réception IA ?',
       '¿Qué idiomas habla la recepción de IA?',
       '¿El sitio habla árabe?',
+      'Le site parle-t-il arabe ?',
+      'L’accueil IA parle-t-il allemand ?',
       '¿La recepción de IA habla alemán?',
       'ما اللغات التي يتحدثها الموقع؟',
       'ما اللغات التي يتحدث بها موظف الاستقبال؟',
@@ -143,6 +146,7 @@ describe('nearby questions', () => {
     assert.equal(inferReplyId('What is his Turkish background?'), 'background')
     assert.equal(inferReplyId('Is he available now?'), 'open_to_work')
     assert.equal(inferReplyId('Is Ahmed still available?'), 'open_to_work')
+    assert.equal(inferReplyId('I saw his portfolio, is he still available?'), 'open_to_work')
   })
 
   it('does not answer a question about the site or Genie with his availability', () => {

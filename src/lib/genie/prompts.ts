@@ -627,7 +627,7 @@ const SPOKEN_LANGUAGES_QUESTION = new RegExp(
     String.raw`\bwelche sprachen (?:spricht|kann|beherrscht) (?:er|ahmed)\b`,
     String.raw`\b(?:spricht|kann) (?:er|ahmed) (?:(?:sehr )?gut |auch |flie(?:ß|ss)end )?(?:deutsch|englisch|arabisch|türkisch)\b`,
     String.raw`\bquelles langues (?:parle-t-il|parle ahmed|ahmed parle)\b`,
-    String.raw`\b(?:parle-t-il|(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
+    String.raw`(?:(?:^|[.,?!]\s*|ahmed )parle-t-il|\b(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
     String.raw`\bqu[eé] idiomas habla(?: él| ahmed)?\s*(?:[?.!]|$)`,
     String.raw`(?:^|[¿.,]\s*|él |ahmed )habla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
     String.raw`اللغات التي يتحدث(?:ها| بها)?\s*(?:أحمد|[؟?.!]|$)`,
@@ -666,7 +666,7 @@ export function inferReplyId(text: string): ReplyId | undefined {
   }
   if (/\bblog\b|\barticles?\b|has (?:he|ahmed) written|did (?:he|ahmed) write|artikel|art[ií]culos|مقالات/i.test(text)) return 'writing'
   if (/(what roles|roles fit|welche rollen|quels r[oô]les|qu[eé] puestos|الأدوار الأنسب)/i.test(text)) return 'role_fit'
-  if (/(open to work|^(?!.*\b(?:site|website|homepage|page|portfolio|code|demo|app|genie|chatbot)\b.*\bavailable\b).*\bavailable\b|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
+  if (/(open to work|\b(?:he|ahmed) (?:\w+ )?available\b|^(?!.*\b(?:site|website|homepage|page|portfolio|code|demo|app|genie|chatbot)\b.*\bavailable\b).*\bavailable\b|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
   if (/(tech stack|stack|tools|technolog)/i.test(text)) return 'tech_stack'
   if (/(achievement|accomplishment|highlights|best result|proof points)/i.test(text)) return 'achievements'
   if (/(background|education|mechatronics|ausbildung|parcours|trayectoria|خلفية)/i.test(text)) return 'background'
