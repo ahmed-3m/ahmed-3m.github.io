@@ -21,10 +21,19 @@ const copy = {
     ar: 'الروابط العامة والتقارير والمستودعات التي تدعم ما يظهر في البورتفوليو.',
   },
   caseStudy: { en: 'Case study', de: 'Case Study', fr: 'Étude de cas', es: 'Caso de estudio', ar: 'دراسة حالة' },
+  report: { en: 'Report', de: 'Bericht', fr: 'Rapport', es: 'Informe', ar: 'تقرير' },
   proof: { en: 'Proof', de: 'Nachweis', fr: 'Preuve', es: 'Prueba', ar: 'دليل' },
 } satisfies Record<string, TranslationMap>
 
-const evidenceItems = [
+const labels = { Proof: copy.proof, Report: copy.report, 'Case study': copy.caseStudy }
+
+const evidenceItems: Array<{
+  id: string
+  title: TranslationMap
+  meta: TranslationMap
+  href: string
+  label: keyof typeof labels
+}> = [
   {
     id: 'thesis-pdf',
     title: { en: 'Master thesis PDF', de: 'Masterarbeit PDF', fr: 'PDF du mémoire', es: 'PDF de la tesis', ar: 'PDF الرسالة' },
@@ -49,7 +58,7 @@ const evidenceItems = [
     title: { en: 'Early technical report (2024)', de: 'Frühzeitiger Technischer Bericht (2024)', fr: 'Rapport technique précoce (2024)', es: 'Informe técnico temprano (2024)', ar: 'تقرير تقني مبكر (2024)' },
     meta: { en: 'Negative result — motivated the thesis approach', de: 'Negatives Ergebnis — motivierte den Thesis-Ansatz', fr: "Résultat négatif — a motivé l'approche de la thèse", es: 'Resultado negativo — motivó el enfoque de la tesis', ar: 'نتيجة سلبية — حفّزت نهج الرسالة' },
     href: '/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf',
-    label: 'Case study',
+    label: 'Report',
   },
   {
     id: 'diffusion-ood-repo',
@@ -78,20 +87,6 @@ const evidenceItems = [
     meta: { en: 'Visual summary of the thesis', de: 'Visuelle Zusammenfassung der Thesis', fr: 'Résumé visuel du mémoire', es: 'Resumen visual de la tesis', ar: 'ملخص بصري للرسالة' },
     href: '/research-poster.pdf',
     label: 'Proof',
-  },
-  {
-    id: 'diffusion-ood-case-study',
-    title: { en: 'DiffusionOOD case study', de: 'DiffusionOOD Case Study', fr: 'Étude de cas DiffusionOOD', es: 'Caso de estudio DiffusionOOD', ar: 'دراسة حالة DiffusionOOD' },
-    meta: { en: 'Problem, method, results, lessons', de: 'Problem, Methode, Ergebnisse, Erkenntnisse', fr: 'Problème, méthode, résultats, leçons', es: 'Problema, método, resultados, lecciones', ar: 'المشكلة والمنهج والنتائج والدروس' },
-    href: '/case-studies/diffusion-ood/',
-    label: 'Case study',
-  },
-  {
-    id: 'inkjet-ood-case-study',
-    title: { en: 'InkjetOOD case study', de: 'InkjetOOD Case Study', fr: 'Étude de cas InkjetOOD', es: 'Caso de estudio InkjetOOD', ar: 'دراسة حالة InkjetOOD' },
-    meta: { en: 'Industrial transfer, results, and lessons', de: 'Industrieller Transfer, Ergebnisse und Erkenntnisse', fr: 'Transfert industriel, résultats et leçons', es: 'Transferencia industrial, resultados y lecciones', ar: 'النقل الصناعي والنتائج والدروس' },
-    href: '/case-studies/inkjet-ood/',
-    label: 'Case study',
   },
   {
     id: 'sihem-case-study',
@@ -125,7 +120,7 @@ export default function Evidence() {
                   className="cd-evidence-card-label"
                   style={{ color: item.label === 'Case study' ? 'var(--cd-success)' : 'var(--cd-accent)' }}
                 >
-                  {item.label === 'Case study' ? t(copy.caseStudy) : t(copy.proof)}
+                  {t(labels[item.label])}
                 </div>
                 <div className="cd-evidence-card-title">{t(item.title)}</div>
                 <div className="cd-evidence-card-meta">{t(item.meta)}</div>
