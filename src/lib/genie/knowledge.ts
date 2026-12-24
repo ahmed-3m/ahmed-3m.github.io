@@ -642,7 +642,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Contact, Front-Desk Demo, CV & Public Profiles',
     facts:
-      'Email: ahmed.mo.0595@gmail.com. Schedule a meeting via Calendly. Visitors can also try the live AI front-desk voice/avatar call demo (up to 3 minutes) in the Hero and Contact sections. Public CV PDF: /cv.pdf. Verified public profiles: GitHub (github.com/ahmed-3m), LinkedIn (linkedin.com/in/ahmed-3m), Hugging Face (huggingface.co/ahmed-3m), Weights & Biases (wandb.ai/ahmed-mu-0593), official JKU library thesis record (epub.jku.at/obvulihs/content/titleinfo/14374221), and ORCID (0009-0004-8934-1270).',
+      'Email: ahmed.mo.0595@gmail.com. Schedule a meeting via Calendly. Visitors can also try the live AI front-desk voice/avatar call demo (English or German only, up to 3 minutes; Ahmed does not record or receive calls) in the Hero and Contact sections. Public CV PDF: /cv.pdf. Verified public profiles: GitHub (github.com/ahmed-3m), LinkedIn (linkedin.com/in/ahmed-3m), Hugging Face (huggingface.co/ahmed-3m), Weights & Biases (wandb.ai/ahmed-mu-0593), official JKU library thesis record (epub.jku.at/obvulihs/content/titleinfo/14374221), and ORCID (0009-0004-8934-1270).',
     links: [
       EMAIL_URL,
       CALENDLY_URL,
