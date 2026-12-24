@@ -207,7 +207,7 @@ export default {
     {
       "id": "blog-diffusion-thesis",
       "title": "Blog: How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models",
-      "facts": "How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models (2026-07-12): My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching 99.03% ± 0.07% AUROC (3-seed mean) on CIFAR-10 and adding a stable +6.5pp over the non-separated baseline. Qualifier: the headline 99.03% ± 0.07% AUROC is the 3-seed mean at lambda=0.02 on the binary CIFAR-10 airplane-vs-rest split.",
+      "facts": "How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models (2026-07-12): My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching 99.03% ± 0.07% AUROC (3-seed mean) on CIFAR-10 (airplanes vs. the other nine classes), +6.5 pp over the baseline without that loss. Qualifier: the headline 99.03% ± 0.07% AUROC is the 3-seed mean at lambda=0.02 on the binary CIFAR-10 airplane-vs-rest split.",
       "links": [
         "https://ahmed-3m.github.io/blog/ood-diffusion-thesis/",
         "https://ahmed-3m.github.io/blog/"
@@ -236,7 +236,7 @@ export default {
     {
       "id": "blog-claims-and-worker",
       "title": "Blog: Multilingual Claim Verification & Zero-Leak LLM Proxies",
-      "facts": "Multilingual Claim Verification and Zero-Leak LLM Proxies (2026-12-04): How Spec 008 enforces multilingual figure integrity across five locales, SVGs, OG PNG locks, and llms.txt, paired with Spec 007's zero-leak Cloudflare Worker chat proxy, Durable Object budgets, and content-free telemetry.",
+      "facts": "Multilingual Claim Verification and Zero-Leak LLM Proxies (2026-12-04): How this site checks its result figures in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
       "links": [
         "https://ahmed-3m.github.io/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/",
         "https://ahmed-3m.github.io/blog/"

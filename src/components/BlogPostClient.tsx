@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react'
+import { ArrowLeft, Clock, Tag } from 'lucide-react'
 import { useI18n } from '@/lib/i18n'
-import { languageLocale } from '@/lib/i18n-config'
+import PostDates from '@/components/PostDates'
 import { getBlogPost } from '@/lib/blog-posts'
 import { useHomeHref } from '@/lib/portfolio-view'
 import type { RelatedLink } from '@/lib/related-content'
@@ -37,13 +37,15 @@ function formatContent(content: string | undefined) {
 
   // Inline transform shared by headings, paragraphs, and list items: tokenize
   // inline code, markdown links, and bare URLs first, escape raw HTML on all
-  // surrounding text, then apply bold formatting and restore safe HTML spans.
+  // surrounding text, then apply bold and italic formatting and restore safe HTML spans.
   const inline = (text: string) => {
     // 1. Inline code: `...`
     const codeSpans: string[] = []
     let s = text.replace(/\0/g, '').replace(/`([^`]+)`/g, (_, code) => {
       const idx = codeSpans.length
-      codeSpans.push(`<code class="px-1.5 py-0.5 rounded bg-[var(--cd-elev)] text-[var(--cd-fg1)] font-mono text-sm">${escapeHtml(code)}</code>`)
+      // Short code such as `c = 1` stays on one line; longer code may still wrap.
+      const nowrap = code.length <= 14 ? 'whitespace-nowrap ' : ''
+      codeSpans.push(`<code dir="ltr" class="${nowrap}px-1.5 py-0.5 rounded bg-[var(--cd-elev)] text-[var(--cd-fg1)] font-mono text-sm">${escapeHtml(code)}</code>`)
       return `\0CODE_${idx}\0`
     })
 
@@ -73,8 +75,9 @@ function formatContent(content: string | undefined) {
     // 4. Escape raw HTML in surrounding prose before applying bold or restoring spans
     s = escapeHtml(s)
 
-    // 5. Bold: **text**
+    // 5. Bold: **text**, then italics: *text* (Arabic script has no italics)
     s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    s = s.replace(/(^|[\s(])\*(?=\S)([^*]+?)\*(?=$|[\s.,;:!?)])/g, '$1<em class="rtl:not-italic">$2</em>')
 
     // 6. Restore placeholders
     s = s.replace(/\0LINK_(\d+)\0/g, (_, idx) => links[Number(idx)] ?? '')
@@ -95,7 +98,7 @@ function formatContent(content: string | undefined) {
       }
       if (block.startsWith('```')) {
         const code = block.replace(/```[\w]*\n?/g, '').replace(/```/g, '')
-        return `<pre class="mb-4 overflow-x-auto rounded-lg border border-[var(--cd-b0)] bg-[var(--cd-elev)] p-4"><code>${escapeHtml(code)}</code></pre>`
+        return `<pre dir="ltr" class="mb-4 overflow-x-auto rounded-lg border border-[var(--cd-b0)] bg-[var(--cd-elev)] p-4"><code>${escapeHtml(code)}</code></pre>`
       }
       if (block.startsWith('- ')) {
         const items = block
@@ -174,7 +177,6 @@ export default function BlogPostClient({
 }) {
   const { lang, t } = useI18n()
   const homeHref = useHomeHref()
-  const locale = languageLocale[lang]
   const post = getBlogPost(slug, lang)
 
   if (!post) return null
@@ -295,22 +297,12 @@ export default function BlogPostClient({
         </Link>
 
         <header className="mb-8">
-          <h1 className="mb-4 text-4xl font-bold">{post.title}</h1>
+          <h1 className="mb-4 hyphens-auto break-words text-3xl font-bold sm:text-4xl">{post.title}</h1>
           <p className="mb-5 text-lg text-[var(--cd-fg2)]">{post.excerpt}</p>
 
           <div className="glass-surface glass-subtle glass-noise p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--cd-fg2)]">
-              <span className="flex items-center gap-1">
-                <Calendar size={16} />
-                <time dateTime={post.date}>
-                  {new Date(post.date).toLocaleDateString(locale, {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}
-                </time>
-              </span>
+              <PostDates date={post.date} lastModified={post.lastModified} lang={lang} month="long" iconSize={16} />
               <span className="flex items-center gap-1">
                 <Clock size={16} />
                 {post.readingTime}

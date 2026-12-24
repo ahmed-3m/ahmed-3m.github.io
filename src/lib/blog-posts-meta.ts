@@ -1,3 +1,5 @@
+import { isolateFigures, keepPercentWithNumber } from '@/lib/bidi'
+import { formatClaim } from '@/lib/claims/format-claim'
 import { type Language } from '@/lib/i18n-config'
 
 export interface BlogFaqItem {
@@ -15,13 +17,14 @@ export interface BlogPostMetaTranslation {
   title: string
   excerpt: string
   tags: string[]
-  readingTime: string
   faq: BlogFaqItem[]
 }
 
 export interface BlogPostMeta {
   slug: string
   date: string
+  /** Computed from the English text; tests/blog-posts.test.ts fails when it no longer matches. */
+  readingMinutes: number
   ogImage?: string
   lastModified?: string
   citation?: BlogCitation
@@ -31,6 +34,8 @@ export interface BlogPostMeta {
 export interface LocalizedBlogPostMeta extends BlogPostMetaTranslation {
   slug: string
   date: string
+  /** Reading time as shown to readers, such as `3 min read`. */
+  readingTime: string
   ogImage?: string
   lastModified?: string
   citation?: BlogCitation
@@ -40,11 +45,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "multilingual-claim-verification-and-zero-leak-llm-proxies",
     "date": "2026-12-04",
-    "lastModified": "2026-12-04",
+    "readingMinutes": 8,
+    "ogImage": "/og-claim-verification.png",
+    "lastModified": "2026-12-24",
     "translations": {
       "en": {
         "title": "Multilingual Claim Verification and Zero-Leak LLM Proxies",
-        "excerpt": "How Spec 008 enforces multilingual figure integrity across five locales, SVGs, OG PNG locks, and llms.txt, paired with Spec 007's zero-leak Cloudflare Worker chat proxy, Durable Object budgets, and content-free telemetry.",
+        "excerpt": "How this site checks its result figures in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
         "tags": [
           "LLM Systems",
           "Verification",
@@ -53,7 +60,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Static Export",
           "i18n"
         ],
-        "readingTime": "10 min read",
         "faq": [
           {
             "question": "How does Spec 008 verify numbers across five languages on a single-locale static export?",
@@ -71,7 +77,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "de": {
         "title": "Mehrsprachige Claim-Verifikation und Zero-Leak-LLM-Proxys",
-        "excerpt": "Wie Spec 008 numerische Konsistenz über fünf Sprachen, SVGs, OG-PNG-Locks und llms.txt deterministisch prüft – kombiniert mit Spec 007 für einen Zero-Leak-Cloudflare-Worker-Proxy, Durable-Object-Budgets und inhaltsfreie Telemetrie.",
+        "excerpt": "Wie diese Website ihre Ergebniszahlen vor dem Deployment in fünf Sprachen prüft und wie ihr Chatbot Prompt, Modellwahl und Ausgabenlimits auf dem Server statt im Browser hält.",
         "tags": [
           "LLM-Systeme",
           "Verifikation",
@@ -80,7 +86,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Static Export",
           "i18n"
         ],
-        "readingTime": "10 Min. Lesezeit",
         "faq": [
           {
             "question": "Wie prüft Spec 008 Zahlen über fünf Sprachen hinweg bei einem einsprachigen Static Export?",
@@ -98,7 +103,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "fr": {
         "title": "Vérification multilingue des métriques et proxies LLM sans fuite",
-        "excerpt": "Comment Spec 008 garantit l'intégrité des chiffres sur cinq langues, SVG, verrous PNG OpenGraph et llms.txt, combiné à Spec 007 pour un proxy Cloudflare Worker sans fuite, des budgets Durable Object et une télémétrie sans contenu.",
+        "excerpt": "Comment ce site vérifie ses chiffres de résultats en cinq langues avant la mise en ligne, et comment son chatbot garde le prompt, le choix du modèle et les plafonds de dépenses côté serveur plutôt que dans le navigateur.",
         "tags": [
           "Systèmes LLM",
           "Vérification",
@@ -107,7 +112,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Export statique",
           "i18n"
         ],
-        "readingTime": "10 min de lecture",
         "faq": [
           {
             "question": "Comment Spec 008 vérifie-t-il cinq langues sur un export statique généré en anglais ?",
@@ -125,7 +129,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "es": {
         "title": "Verificación multilingüe de métricas y proxies LLM sin fugas",
-        "excerpt": "Cómo Spec 008 aplica verificación determinista de cifras en cinco idiomas, SVG, bloqueos PNG OpenGraph y llms.txt, junto con Spec 007: un proxy Cloudflare Worker sin fugas, presupuestos en Durable Objects y telemetría sin contenido.",
+        "excerpt": "Cómo este sitio comprueba sus cifras de resultados en cinco idiomas antes del despliegue, y cómo su chatbot mantiene el prompt, la elección del modelo y los límites de gasto en el servidor y no en el navegador.",
         "tags": [
           "Sistemas LLM",
           "Verificación",
@@ -134,7 +138,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Exportación estática",
           "i18n"
         ],
-        "readingTime": "10 min de lectura",
         "faq": [
           {
             "question": "¿Cómo verifica Spec 008 cinco idiomas en una exportación estática generada en inglés?",
@@ -152,7 +155,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "ar": {
         "title": "التحقق متعدد اللغات من الادعاءات الرقمية ووكلاء LLM بلا تسريب",
-        "excerpt": "كيف يفرض Spec 008 اتساق الأرقام عبر خمس لغات وملفات SVG وأقفال صور OpenGraph وllms.txt، مقترناً ببنية Spec 007 لبروكسي Cloudflare Worker بلا تسريب وميزانيات Durable Objects وقياس أداء خالٍ من المحتوى.",
+        "excerpt": "كيف يفحص هذا الموقع أرقام نتائجه بخمس لغات قبل النشر، وكيف يُبقي مساعد المحادثة الموجّه واختيار النموذج وحدود الإنفاق على الخادم بدل المتصفح.",
         "tags": [
           "أنظمة LLM",
           "التحقق",
@@ -161,7 +164,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "التصدير الساكن",
           "i18n"
         ],
-        "readingTime": "10 دقائق قراءة",
         "faq": [
           {
             "question": "كيف يتحقق Spec 008 من الأرقام بخمس لغات في تصدير ساكن يُبنى بالإنجليزية؟",
@@ -182,6 +184,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "deterministic-guardrails-for-llm-and-agent-systems",
     "date": "2026-11-25",
+    "readingMinutes": 4,
     "ogImage": "/og-deterministic-guardrails.png",
     "lastModified": "2026-11-25",
     "translations": {
@@ -196,7 +199,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min read",
         "faq": [
           {
             "question": "How does Sihem separate deterministic decisions from LLM generation?",
@@ -223,7 +225,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 Min. Lesezeit",
         "faq": [
           {
             "question": "Wie trennt Sihem deterministische Entscheidungen von der LLM-Generierung?",
@@ -250,7 +251,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min de lecture",
         "faq": [
           {
             "question": "Comment Sihem sépare-t-il les décisions déterministes de la génération LLM ?",
@@ -277,7 +277,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min de lectura",
         "faq": [
           {
             "question": "¿Cómo separa Sihem las decisiones deterministas de la generación con LLM?",
@@ -304,7 +303,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 دقائق قراءة",
         "faq": [
           {
             "question": "كيف يفصل Sihem القرارات الحتمية عن التوليد اللغوي؟",
@@ -325,8 +323,9 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "ood-diffusion-thesis",
     "date": "2026-07-12",
+    "readingMinutes": 3,
     "ogImage": "/og-ood-diffusion-thesis.png",
-    "lastModified": "2026-11-13",
+    "lastModified": "2026-12-24",
     "citation": {
       "title": "Conditional Diffusion Models as Generative Classifiers for Out-of-Distribution Detection in Inkjet Print Quality Control",
       "date": "2026-07-12",
@@ -334,8 +333,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
     },
     "translations": {
       "en": {
-        "title": "How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models",
-        "excerpt": "My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching 99.03% ± 0.07% AUROC (3-seed mean) on CIFAR-10 and adding a stable +6.5pp over the non-separated baseline.",
+        "title": `How I Reached ${formatClaim('thesis.mean', 'en', 'metric')} (3-seed mean) on OOD Detection with Conditional Diffusion Models`,
+        "excerpt": `My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching ${formatClaim('thesis.mean', 'en', 'metric')} (3-seed mean) on CIFAR-10 (airplanes vs. the other nine classes), +6.5 pp over the baseline without that loss.`,
         "tags": [
           "Diffusion Models",
           "OOD Detection",
@@ -344,11 +343,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Generative Models"
         ],
-        "readingTime": "14 min read",
         "faq": [
           {
             "question": "What result did the thesis achieve on CIFAR-10?",
-            "answer": "The best averaged result was 99.03% +/- 0.07% AUROC across three seeds. Seed-42 reached 98.98% within-CIFAR and generalized zero-shot to five external OOD benchmarks."
+            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, with K = 50 samples per image. In a separate evaluation with K = 100, the seed-42 model reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
           },
           {
             "question": "What is the separation loss?",
@@ -361,8 +359,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
         ]
       },
       "de": {
-        "title": "Wie ich mit konditionalen Diffusionsmodellen 99,03 % ± 0,07 % AUROC (3-Seed-Mittel) für OOD-Erkennung erreicht habe",
-        "excerpt": "Meine Masterarbeit an der JKU Linz führte eine class-conditional separation loss in konditionale Diffusionsmodelle als generative Klassifikatoren ein und erreichte 99,03 % ± 0,07 % AUROC (3-Seed-Mittel) auf CIFAR-10 sowie einen stabilen Gewinn von +6.5 Prozentpunkten gegenüber der Basis ohne Separation.",
+        "title": `Wie ich mit konditionalen Diffusionsmodellen ${formatClaim('thesis.mean', 'de', 'metric')} (3-Seed-Mittel) für OOD-Erkennung erreicht habe`,
+        "excerpt": `Meine Masterarbeit an der JKU Linz führte eine class-conditional separation loss in konditionale Diffusionsmodelle als generative Klassifikatoren ein und erreichte ${formatClaim('thesis.mean', 'de', 'metric')} (3-Seed-Mittel) auf CIFAR-10 (Flugzeuge gegen die übrigen neun Klassen), +6,5 Prozentpunkte gegenüber der Basis ohne diese Loss.`,
         "tags": [
           "Diffusionsmodelle",
           "OOD-Erkennung",
@@ -371,11 +369,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Generative Modelle"
         ],
-        "readingTime": "14 Min. Lesezeit",
         "faq": [
           {
             "question": "Welches Ergebnis wurde auf CIFAR-10 erreicht?",
-            "answer": "Der beste Mittelwert über drei Seeds lag bei 99.03% +/- 0.07% AUROC. Seed-42 erreichte 98.98% innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks."
+            "answer": `Der beste Mittelwert über drei Seeds lag bei ${formatClaim('thesis.mean', 'de', 'metric')}, mit K = 50 Stichproben pro Bild. In einer eigenen Auswertung mit K = 100 erreichte das Seed-42-Modell ${formatClaim('thesis.seed42', 'de', 'value')} innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks.`
           },
           {
             "question": "Was ist die Separation Loss?",
@@ -383,13 +380,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "Warum ist das wichtig?",
-            "answer": "Weil aus einem seed-sensitiven OOD-Detektor ein deutlich verlässlicherer wird. Genau diese Stabilität entscheidet, ob eine Methode später produktionsnah nutzbar ist."
+            "answer": "Weil aus einem seed-sensitiven OOD-Detektor ein deutlich verlässlicherer wird. Das zählt, wenn die Methode eine echte Sicherheitsschicht werden soll und kein einmaliges Experiment."
           }
         ]
       },
       "fr": {
-        "title": "Comment j'ai atteint 99,03 % ± 0,07 % AUROC (moyenne 3 seeds) pour la détection OOD avec des modèles de diffusion conditionnels",
-        "excerpt": "Mon mémoire de master à JKU Linz a introduit une class-conditional separation loss dans des modèles de diffusion conditionnels utilisés comme classificateurs génératifs, atteignant 99,03 % ± 0,07 % AUROC (moyenne 3 seeds) sur CIFAR-10 avec un gain stable de +6.5 points face à la baseline sans séparation.",
+        "title": `Comment j'ai atteint ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds) pour la détection OOD avec des modèles de diffusion conditionnels`,
+        "excerpt": `Mon mémoire de master à JKU Linz a introduit une class-conditional separation loss dans des modèles de diffusion conditionnels utilisés comme classificateurs génératifs, atteignant ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds) sur CIFAR-10 (avions contre les neuf autres classes), soit +6,5 points de pourcentage face à la baseline sans cette loss.`,
         "tags": [
           "Modèles de diffusion",
           "Détection OOD",
@@ -398,11 +395,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Modèles génératifs"
         ],
-        "readingTime": "14 min de lecture",
         "faq": [
           {
             "question": "Quel résultat a été obtenu sur CIFAR-10 ?",
-            "answer": "Le meilleur résultat moyen est de 99.03% +/- 0.07% AUROC (moyenne 3 seeds). Le seed-42 a atteint 98.98% dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes."
+            "answer": `Le meilleur résultat moyen est de ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds, K = 50 échantillons par image). Dans une évaluation distincte avec K = 100, le modèle seed-42 a atteint ${formatClaim('thesis.seed42', 'fr', 'value')} dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes.`
           },
           {
             "question": "Qu'est-ce que la separation loss ?",
@@ -415,8 +411,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
         ]
       },
       "es": {
-        "title": "Cómo alcancé 99.03% ± 0.07% AUROC (media de 3 seeds) en detección OOD con modelos de difusión condicional",
-        "excerpt": "Mi tesis de máster en JKU Linz introdujo una class-conditional separation loss en modelos de difusión condicional usados como clasificadores generativos, alcanzando 99.03% ± 0.07% AUROC (media de 3 seeds) en CIFAR-10 y una mejora estable de +6.5 puntos sobre la base sin separación.",
+        "title": `Cómo alcancé ${formatClaim('thesis.mean', 'es', 'metric')} (media de 3 seeds) en detección OOD con modelos de difusión condicional`,
+        "excerpt": `Mi tesis de máster en JKU Linz introdujo una class-conditional separation loss en modelos de difusión condicional usados como clasificadores generativos, alcanzando ${formatClaim('thesis.mean', 'es', 'metric')} (media de 3 seeds) en CIFAR-10 (aviones frente a las otras nueve clases), +6.5 puntos porcentuales sobre la base sin esa loss.`,
         "tags": [
           "Modelos de difusión",
           "Detección OOD",
@@ -425,11 +421,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Modelos generativos"
         ],
-        "readingTime": "14 min de lectura",
         "faq": [
           {
             "question": "¿Qué resultado se logró en CIFAR-10?",
-            "answer": "El mejor promedio sobre tres semillas fue 99.03% +/- 0.07% AUROC. La seed-42 logró 98.98% dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos."
+            "answer": `El mejor promedio sobre tres semillas fue ${formatClaim('thesis.mean', 'es', 'metric')}, con K = 50 muestras por imagen. En una evaluación aparte con K = 100, el modelo seed-42 logró ${formatClaim('thesis.seed42', 'es', 'value')} dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos.`
           },
           {
             "question": "¿Qué es la separation loss?",
@@ -442,8 +437,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
         ]
       },
       "ar": {
-        "title": "كيف وصلت إلى \u206699.03%\u00a0±\u00a00.07% AUROC\u2069 (متوسط 3 بذور) في كشف OOD باستخدام نماذج الانتشار الشرطية",
-        "excerpt": "قدمت رسالتي في JKU Linz خسارة فصل شرطية داخل نماذج الانتشار الشرطية المستخدمة كمصنفات توليدية، وحققت \u206699.03%\u00a0±\u00a00.07% AUROC\u2069 (متوسط 3 بذور) على CIFAR-10 مع تحسن ثابت قدره +6.5 نقطة مقارنة بالخط الأساسي من دون الفصل.",
+        "title": `كيف وصلت إلى ${formatClaim('thesis.mean', 'ar', 'metric')} (متوسط 3 بذور) في كشف OOD باستخدام نماذج الانتشار الشرطية`,
+        "excerpt": `قدمت رسالتي في JKU Linz خسارة فصل شرطية داخل نماذج الانتشار الشرطية المستخدمة كمصنفات توليدية، وحققت ${formatClaim('thesis.mean', 'ar', 'metric')} (متوسط 3 بذور) على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، أي بزيادة +6.5 نقطة مئوية على الخط الأساسي من دون هذه الخسارة.`,
         "tags": [
           "نماذج الانتشار",
           "كشف OOD",
@@ -452,11 +447,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "نماذج توليدية"
         ],
-        "readingTime": "14 دقيقة قراءة",
         "faq": [
           {
             "question": "ما النتيجة التي حققتها الرسالة على CIFAR-10؟",
-            "answer": "أفضل متوسط عبر ثلاث بذور كان 99.03% +/- 0.07% AUROC. أما seed-42 فحقق 98.98% داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية."
+            "answer": `أفضل متوسط عبر ثلاث بذور كان ${formatClaim('thesis.mean', 'ar', 'metric')} بعدد K = 50 عينة لكل صورة. وفي تقييم منفصل عند K = 100 حقق نموذج seed-42 ${formatClaim('thesis.seed42', 'ar', 'value')} داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية.`
           },
           {
             "question": "ما هي separation loss؟",
@@ -473,12 +467,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "diffusion-models-anomaly-detection",
     "date": "2024-11-20",
+    "readingMinutes": 3,
     "ogImage": "/og-diffusion-models-anomaly-detection.png",
-    "lastModified": "2026-11-22",
+    "lastModified": "2026-12-24",
     "translations": {
       "en": {
         "title": "Diffusion Models for Industrial Defect Detection on PROFACTOR Zer0P Data",
-        "excerpt": "How I evaluated a two-stage YOLOv8m detector and conditional diffusion pipeline on the FTI_Zer0P benchmark under strict 5-fold image-level cross-validation, reaching a 0.8673 ± 0.0230 AUROC baseline and mapping where separation loss does not transfer.",
+        "excerpt": `How I evaluated a two-stage YOLOv8m detector and conditional diffusion pipeline on the FTI_Zer0P benchmark under strict 5-fold image-level cross-validation, reaching a ${formatClaim('inkjet.baseline', 'en', 'metric')} baseline and mapping where separation loss does not transfer.`,
         "tags": [
           "Diffusion Models",
           "Anomaly Detection",
@@ -486,11 +481,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Quality Control"
         ],
-        "readingTime": "11 min read",
         "faq": [
           {
             "question": "What result did the industrial system achieve?",
-            "answer": "On the public FTI_Zer0P benchmark under strict 5-fold image-level CV across 573 source-image groups (6,408 128×128 crops), the λ = 0.0 baseline reached 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 accuracy, K=100)."
+            "answer": `On the public FTI_Zer0P benchmark under strict 5-fold image-level CV across 573 source-image groups (6,408 128×128 crops), the λ = 0.0 baseline reached ${formatClaim('inkjet.baseline', 'en', 'metric')} (0.8094 ± 0.0151 accuracy, K=100).`
           },
           {
             "question": "What was the architecture?",
@@ -504,7 +498,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "de": {
         "title": "Diffusionsmodelle für industrielle Defekterkennung auf Zer0P-Daten von PROFACTOR",
-        "excerpt": "Wie ich eine zweistufige Pipeline aus YOLOv8m-Detektor und konditionalem Diffusionsmodell auf FTI_Zer0P unter strenger 5-facher bildbasierter Kreuzvalidierung evaluiert habe (0.8673 ± 0.0230 AUROC Baseline).",
+        "excerpt": `Wie ich eine zweistufige Pipeline aus YOLOv8m-Detektor und konditionalem Diffusionsmodell auf FTI_Zer0P unter strenger 5-facher bildbasierter Kreuzvalidierung evaluiert habe (${formatClaim('inkjet.baseline', 'de', 'metric')} Baseline).`,
         "tags": [
           "Diffusionsmodelle",
           "Anomalieerkennung",
@@ -512,11 +506,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Qualitätskontrolle"
         ],
-        "readingTime": "11 Min. Lesezeit",
         "faq": [
           {
             "question": "Welches Ergebnis erreichte das industrielle System?",
-            "answer": "Auf dem öffentlichen FTI_Zer0P Benchmark unter strenger 5-facher bildbasierter Kreuzvalidierung über 573 Quellbild-Gruppen (6.408 128×128-Ausschnitte) erreichte die λ = 0.0 Baseline 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 Genauigkeit, K=100)."
+            "answer": `Auf dem öffentlichen FTI_Zer0P Benchmark unter strenger 5-facher bildbasierter Kreuzvalidierung über 573 Quellbild-Gruppen (6.408 128×128-Ausschnitte) erreichte die λ = 0,0 Baseline ${formatClaim('inkjet.baseline', 'de', 'metric')} (0,8094 ± 0,0151 Genauigkeit, K=100).`
           },
           {
             "question": "Wie sah die Architektur aus?",
@@ -524,13 +517,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "Half die Separation Loss auch hier?",
-            "answer": "Nicht signifikant. Bei λ ∈ {0.01, 0.02, 0.05} blieben die Werte innerhalb der Fold-Streuung und zeigten nach Holm-Korrektur keinen signifikanten Vorteil."
+            "answer": "Nicht signifikant. Bei λ ∈ {0,01; 0,02; 0,05} blieben die Werte innerhalb der Fold-Streuung und zeigten nach Holm-Korrektur keinen signifikanten Vorteil."
           }
         ]
       },
       "fr": {
         "title": "Modèles de diffusion pour la détection de défauts industriels sur les données Zer0P de PROFACTOR",
-        "excerpt": "Comment j'ai évalué une pipeline en deux étapes (détecteur YOLOv8m + diffusion conditionnelle) sur FTI_Zer0P avec validation croisée stricte par image source à 5 plis, obtenant une baseline de 0.8673 ± 0.0230 AUROC.",
+        "excerpt": `Comment j'ai évalué une pipeline en deux étapes (détecteur YOLOv8m + diffusion conditionnelle) sur FTI_Zer0P avec validation croisée stricte par image source à 5 plis, obtenant une baseline de ${formatClaim('inkjet.baseline', 'fr', 'metric')}.`,
         "tags": [
           "Modèles de diffusion",
           "Détection d'anomalie",
@@ -538,11 +531,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Contrôle qualité"
         ],
-        "readingTime": "11 min de lecture",
         "faq": [
           {
             "question": "Quel résultat le système industriel a-t-il obtenu ?",
-            "answer": "Sur le benchmark public FTI_Zer0P en validation croisée stricte par image source à 5 plis (573 groupes d’images, 6 408 crops 128×128), la baseline λ = 0.0 a atteint 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 d’exactitude, K=100)."
+            "answer": `Sur le benchmark public FTI_Zer0P en validation croisée stricte par image source à 5 plis (573 groupes d’images, 6 408 crops 128×128), la baseline λ = 0,0 a atteint ${formatClaim('inkjet.baseline', 'fr', 'metric')} (0,8094 ± 0,0151 d’exactitude, K=100).`
           },
           {
             "question": "Quelle était l'architecture ?",
@@ -550,13 +542,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "La separation loss a-t-elle aidé ici aussi ?",
-            "answer": "Pas de façon significative. Pour λ ∈ {0.01, 0.02, 0.05}, les scores restaient dans l'écart-type des plis après correction de Holm — montrant les limites du transfert inter-domaines."
+            "answer": "Pas de façon significative. Pour λ ∈ {0,01; 0,02; 0,05}, les scores restaient dans l'écart-type des plis après correction de Holm — montrant les limites du transfert inter-domaines."
           }
         ]
       },
       "es": {
         "title": "Modelos de difusión para detección de defectos industriales con datos Zer0P de PROFACTOR",
-        "excerpt": "Cómo evalué una pipeline de dos etapas (detector YOLOv8m + difusión condicional) en el benchmark FTI_Zer0P bajo validación cruzada estricta de 5 folds a nivel de imagen, logrando una base de 0.8673 ± 0.0230 AUROC.",
+        "excerpt": `Cómo evalué una pipeline de dos etapas (detector YOLOv8m + difusión condicional) en el benchmark FTI_Zer0P bajo validación cruzada estricta de 5 folds a nivel de imagen, logrando una base de ${formatClaim('inkjet.baseline', 'es', 'metric')}.`,
         "tags": [
           "Modelos de difusión",
           "Detección de anomalías",
@@ -564,11 +556,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Control de calidad"
         ],
-        "readingTime": "11 min de lectura",
         "faq": [
           {
             "question": "¿Qué resultado logró el sistema industrial?",
-            "answer": "En el benchmark público FTI_Zer0P bajo validación cruzada estricta de 5 folds a nivel de imagen (573 grupos fuente, 6.408 recortes 128×128), la base con λ = 0.0 alcanzó 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 de exactitud, K=100)."
+            "answer": `En el benchmark público FTI_Zer0P bajo validación cruzada estricta de 5 folds a nivel de imagen (573 grupos fuente, 6.408 recortes 128×128), la base con λ = 0.0 alcanzó ${formatClaim('inkjet.baseline', 'es', 'metric')} (0.8094 ± 0.0151 de exactitud, K=100).`
           },
           {
             "question": "¿Cuál era la arquitectura?",
@@ -582,7 +573,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "ar": {
         "title": "نماذج الانتشار لكشف العيوب الصناعية على بيانات Zer0P من PROFACTOR",
-        "excerpt": "كيف قيّمت خطاً من مرحلتين يجمع بين كاشف YOLOv8m ونموذج انتشار شرطي على معيار FTI_Zer0P بتحقق تقاطعي صارم من 5 طيات على مستوى الصورة الأصلية، محقّقاً خط أساس 0.8673 ± 0.0230 AUROC.",
+        "excerpt": `كيف قيّمت خطاً من مرحلتين يجمع بين كاشف YOLOv8m ونموذج انتشار شرطي على معيار FTI_Zer0P بتحقق تقاطعي صارم من 5 طيات على مستوى الصورة الأصلية، محقّقاً خط أساس ${formatClaim('inkjet.baseline', 'ar', 'metric')}.`,
         "tags": [
           "نماذج الانتشار",
           "كشف الشذوذ",
@@ -590,11 +581,10 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "ضبط الجودة"
         ],
-        "readingTime": "11 دقيقة قراءة",
         "faq": [
           {
             "question": "ما النتيجة التي حققها النظام الصناعي؟",
-            "answer": "على معيار FTI_Zer0P العام مع تحقق تقاطعي صارم من 5 طيات على مستوى الصورة الأصلية عبر 573 مجموعة صور (6,408 قصاصات 128×128)، حقق خط الأساس عند λ = 0.0 مقياس 0.8673 ± 0.0230 AUROC (ودقة 0.8094 ± 0.0151، عند K=100)."
+            "answer": `على معيار FTI_Zer0P العام مع تحقق تقاطعي صارم من 5 طيات على مستوى الصورة الأصلية عبر 573 مجموعة صور (6,408 قصاصات 128×128)، حقق خط الأساس عند λ = 0.0 مقياس ${formatClaim('inkjet.baseline', 'ar', 'metric')} (ودقة 0.8094 ± 0.0151، عند K=100).`
           },
           {
             "question": "ما هي البنية المستخدمة؟",
@@ -611,8 +601,9 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "computer-vision-yolo-mastery",
     "date": "2024-10-20",
+    "readingMinutes": 2,
     "ogImage": "/og-computer-vision-yolo-mastery.png",
-    "lastModified": "2026-11-22",
+    "lastModified": "2026-12-24",
     "translations": {
       "en": {
         "title": "YOLOv8m for Industrial Quality Control: Stage-1 Detection & Leakage-Free Splits",
@@ -622,9 +613,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Industrial AI",
           "PyTorch",
-          "Production ML"
+          "Cross-Validation"
         ],
-        "readingTime": "10 min read",
         "faq": [
           {
             "question": "Why use YOLOv8m as a Stage-1 feature detector and cropper?",
@@ -632,7 +622,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "What did the strict 5-fold evaluation show on FTI_Zer0P?",
-            "answer": "Under 5-fold stratified image-level cross-validation across the 573 source-image groups, the YOLO+CDM baseline reached 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 accuracy, K=100), with Dots at 0.9557 ± 0.0353 and Distance 6 at 0.9362 ± 0.0666."
+            "answer": `Under 5-fold stratified image-level cross-validation across the 573 source-image groups, the YOLO+CDM baseline reached ${formatClaim('inkjet.baseline', 'en', 'metric')} (0.8094 ± 0.0151 accuracy, K=100), with Dots at 0.9557 ± 0.0353 and Distance 6 at 0.9362 ± 0.0666.`
           },
           {
             "question": "What mattered most?",
@@ -648,9 +638,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Industrielle KI",
           "PyTorch",
-          "Production ML"
+          "Kreuzvalidierung"
         ],
-        "readingTime": "10 Min. Lesezeit",
         "faq": [
           {
             "question": "Warum YOLOv8m als Stufe-1-Merkmalsdetektor und Cropper einsetzen?",
@@ -658,7 +647,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "Was zeigte die strenge 5-fache Kreuzvalidierung auf FTI_Zer0P?",
-            "answer": "Unter 5-facher stratifizierter bildbasierter CV über 573 Quellbild-Gruppen erreichte die YOLO+CDM-Baseline 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 Genauigkeit, K=100), mit Dots bei 0.9557 ± 0.0353 und Distance 6 bei 0.9362 ± 0.0666."
+            "answer": `Unter 5-facher stratifizierter bildbasierter CV über 573 Quellbild-Gruppen erreichte die YOLO+CDM-Baseline ${formatClaim('inkjet.baseline', 'de', 'metric')} (0,8094 ± 0,0151 Genauigkeit, K=100), mit Dots bei 0,9557 ± 0,0353 und Distance 6 bei 0,9362 ± 0,0666.`
           },
           {
             "question": "Was war am wichtigsten?",
@@ -674,9 +663,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "IA industrielle",
           "PyTorch",
-          "Production ML"
+          "Validation croisée"
         ],
-        "readingTime": "10 min de lecture",
         "faq": [
           {
             "question": "Pourquoi utiliser YOLOv8m comme détecteur et recadreur en phase 1 ?",
@@ -684,7 +672,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "Qu’a montré la validation croisée en 5 plis sur FTI_Zer0P ?",
-            "answer": "En validation croisée stratifiée par image source sur 573 groupes, la baseline YOLO+CDM a atteint 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 d’exactitude, K=100), avec Dots à 0.9557 ± 0.0353 et Distance 6 à 0.9362 ± 0.0666."
+            "answer": `En validation croisée stratifiée par image source sur 573 groupes, la baseline YOLO+CDM a atteint ${formatClaim('inkjet.baseline', 'fr', 'metric')} (0,8094 ± 0,0151 d’exactitude, K=100), avec Dots à 0,9557 ± 0,0353 et Distance 6 à 0,9362 ± 0,0666.`
           },
           {
             "question": "Qu'est-ce qui a le plus compté ?",
@@ -700,9 +688,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "IA industrial",
           "PyTorch",
-          "Production ML"
+          "Validación cruzada"
         ],
-        "readingTime": "10 min de lectura",
         "faq": [
           {
             "question": "¿Por qué usar YOLOv8m como detector y recortador en la etapa 1?",
@@ -710,7 +697,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "¿Qué mostró la evaluación de 5 folds en FTI_Zer0P?",
-            "answer": "Bajo validación cruzada estratificada de 5 folds a nivel de imagen (573 grupos), la base YOLO+CDM alcanzó 0.8673 ± 0.0230 AUROC (0.8094 ± 0.0151 de exactitud, K=100), con Dots en 0.9557 ± 0.0353 y Distance 6 en 0.9362 ± 0.0666."
+            "answer": `Bajo validación cruzada estratificada de 5 folds a nivel de imagen (573 grupos), la base YOLO+CDM alcanzó ${formatClaim('inkjet.baseline', 'es', 'metric')} (0.8094 ± 0.0151 de exactitud, K=100), con Dots en 0.9557 ± 0.0353 y Distance 6 en 0.9362 ± 0.0666.`
           },
           {
             "question": "¿Qué fue lo más importante?",
@@ -726,9 +713,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "الذكاء الاصطناعي الصناعي",
           "PyTorch",
-          "Production ML"
+          "تحقق متقاطع"
         ],
-        "readingTime": "10 دقائق قراءة",
         "faq": [
           {
             "question": "لماذا استُخدم YOLOv8m ككاشف ومقتطع في المرحلة الأولى؟",
@@ -736,7 +722,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "ماذا أظهر التقييم الخماسي الصارم على FTI_Zer0P؟",
-            "answer": "بتحقق تقاطعي طبقي من 5 طيات على مستوى الصورة عبر 573 مجموعة، حقق خط الأساس YOLO+CDM مقياس 0.8673 ± 0.0230 AUROC (ودقة 0.8094 ± 0.0151، عند K=100)، مع 0.9557 ± 0.0353 لـ Dots و0.9362 ± 0.0666 لـ Distance 6."
+            "answer": `بتحقق تقاطعي طبقي من 5 طيات على مستوى الصورة عبر 573 مجموعة، حقق خط الأساس YOLO+CDM مقياس ${formatClaim('inkjet.baseline', 'ar', 'metric')} (ودقة 0.8094 ± 0.0151، عند K=100)، مع 0.9557 ± 0.0353 لـ Dots و0.9362 ± 0.0666 لـ Distance 6.`
           },
           {
             "question": "ما العامل الأهم فعلاً؟",
@@ -748,6 +734,31 @@ export const blogPostsMeta: BlogPostMeta[] = [
   }
 ]
 
+/** `3 min read` in one language. */
+export function readingTimeLabel(minutes: number, lang: Language): string {
+  switch (lang) {
+    case 'de':
+      return `${minutes} Min. Lesezeit`
+    case 'fr':
+      return `${minutes} min de lecture`
+    case 'es':
+      return `${minutes} min de lectura`
+    case 'ar':
+      if (minutes === 1) return 'دقيقة قراءة'
+      if (minutes === 2) return 'دقيقتا قراءة'
+      return `${minutes} ${minutes <= 10 ? 'دقائق' : 'دقيقة'} قراءة`
+    default:
+      return `${minutes} min read`
+  }
+}
+
+/** Arabic text gets its figures isolated, so `a ± b` is not laid out as `b ± a`. German and
+ *  French text gets a non-breaking space before the percent sign. */
+export function displayText(text: string, lang: Language): string {
+  if (lang === 'ar') return isolateFigures(text)
+  return lang === 'de' || lang === 'fr' ? keepPercentWithNumber(text) : text
+}
+
 function localizePostMeta(post: BlogPostMeta, lang: Language = 'en'): LocalizedBlogPostMeta {
   const translation = post.translations[lang] ?? post.translations.en
   return {
@@ -756,11 +767,14 @@ function localizePostMeta(post: BlogPostMeta, lang: Language = 'en'): LocalizedB
     ogImage: post.ogImage,
     lastModified: post.lastModified,
     citation: post.citation,
-    title: translation.title,
-    excerpt: translation.excerpt,
+    title: displayText(translation.title, lang),
+    excerpt: displayText(translation.excerpt, lang),
     tags: translation.tags,
-    readingTime: translation.readingTime,
-    faq: translation.faq,
+    readingTime: readingTimeLabel(post.readingMinutes, lang),
+    faq: translation.faq.map((item) => ({
+      question: displayText(item.question, lang),
+      answer: displayText(item.answer, lang),
+    })),
   }
 }
 

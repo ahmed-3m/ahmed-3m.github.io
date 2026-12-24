@@ -17,8 +17,7 @@ import homepageNews from '@/lib/news-homepage.json' with { type: 'json' }
 
 /** A post's effective last-change date: the later of `date` and `lastModified`. */
 function postDate(post: { date: string; lastModified?: string }): number {
-  // Not `lastModified ?? date`: one post carries a `lastModified` that predates
-  // its own `date`, and `??` would silently discard the newer of the two.
+  // The later date wins, even if a `lastModified` were ever set before `date`.
   const published = new Date(post.date).getTime()
   const modified = post.lastModified ? new Date(post.lastModified).getTime() : 0
   return Math.max(published, modified)
