@@ -346,7 +346,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "What result did the thesis achieve on CIFAR-10?",
-            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, with K = 50 scoring samples per image. In a separate evaluation with K = 100, the seed-42 model reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
+            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, with K = 50 samples per image. In a separate evaluation with K = 100, the seed-42 model reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
           },
           {
             "question": "What is the separation loss?",

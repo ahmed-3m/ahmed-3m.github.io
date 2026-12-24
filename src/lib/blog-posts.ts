@@ -77,7 +77,7 @@ On the edge (\`worker/lib/handler.js\`), checks run in strict order before any p
 1. **Origin & method check:** Allows the production origin (and localhost only when enabled) and answers \`OPTIONS\` preflight with \`204\`.
 2. **Per-client rate limit:** \`clientKey\` uses IPv4 addresses as they are and collapses IPv6 addresses to their \`/64\` prefix (normalizing IPv4-mapped IPv6), enforcing 8 requests per minute per Cloudflare location and failing closed (\`503\`) if the rate-limit binding is missing.
 3. **Body size:** Anything above 64000 bytes, or that is not JSON, is rejected.
-4. **Prompt file:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or fails schema validation. The file also lists the known languages, sections, paths, and entries.
+4. **Prompt file:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or the file fails its schema check. The file also lists the known languages, sections, paths, and entries.
 5. **Schema validation:** \`request.js\` caps \`user\` turns at 2000 characters and \`assistant\` turns at 8000, and rejects any body containing a \`system\` turn or more than 4 \`entryIds\`. An unknown \`lang\`, \`section\`, or \`pathname\` falls back to its default, and unknown \`entryIds\` are dropped, so no client string enters the prompt through these fields.
 6. **Prompt composition:** \`composePrompt\` inserts retrieved facts using function replacement so \`{{slot}}\`-like strings inside entries are never double-expanded, then caps output at 7500 characters.
 
@@ -778,7 +778,7 @@ The point is simple: if the two explanations become more distinct, the reconstru
 
 ## Results
 
-The best setting was **λ = 0.02**. Averaged across three independent seeds, with K = 50 scoring samples per image, it reached:
+The best setting was **λ = 0.02**. Averaged across three independent seeds, with K = 50 samples per image, it reached:
 
 - **${formatClaim('thesis.mean', 'en', 'metric')}** (3-seed mean) on CIFAR-10, airplanes vs. the other nine classes
 - **+6.5 percentage points** over the non-separated baseline
