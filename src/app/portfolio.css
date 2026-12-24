@@ -1168,6 +1168,7 @@ body {
 
 .front-desk-dialog .front-desk-title {
   margin: 0 0 0.75rem;
+  outline: none;
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.3;
