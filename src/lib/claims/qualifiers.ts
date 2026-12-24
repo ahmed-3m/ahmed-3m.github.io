@@ -53,7 +53,14 @@ export const QUALIFIERS: Readonly<Record<QualifierId, Qualifier>> = {
   testSet: {
     id: 'testSet',
     text: { en: 'test set', de: 'Testdaten', fr: 'données de test', es: 'datos de prueba', ar: 'بيانات الاختبار' },
-    accepts: { en: /\btest\b/i, de: /Test/, fr: /\btest\b/i, es: /prueba|\btest\b/i, ar: /الاختبار/ },
+    // Whole words in any script: `\b` is ASCII-only, so it would accept French "testé".
+    accepts: {
+      en: /(?<!\p{L})test(?!\p{L})/iu,
+      de: /(?<!\p{L})Test(?:daten|genauigkeit|set)?(?!\p{L})/iu,
+      fr: /(?<!\p{L})test(?!\p{L})/iu,
+      es: /(?<!\p{L})(?:prueba|test)(?!\p{L})/iu,
+      ar: /(?<!\p{L})الاختبار(?!\p{L})/u,
+    },
   },
   // Candidate only (research R7): measured in PR A, not enforced until a spec amendment.
   airplaneVsRest: {
