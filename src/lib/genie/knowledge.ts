@@ -144,7 +144,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Profile, Experience & Education',
     facts:
-      'Ahmed Mohammed is an AI/ML engineer based in Linz, Austria, open to full-time AI/ML roles. Current work: Independent Developer on Sihem, a side project (May 2026–Present, accepted into the tech2b incubator in Linz), alongside freelance AI development and consulting on LLM applications, AI integration, and workflow automation (May 2026–Present). Previously: Master’s Thesis Researcher at PROFACTOR GmbH (Apr–Nov 2024, Zer0P industrial vision), continued at JKU Linz. M.Sc. in Artificial Intelligence at JKU Linz (Oct 2020–Sep 2026; Defensio 25 Sep 2026; thesis submitted Jul 2026, supervised by Prof. Sepp Hochreiter, grade 1). B.Sc. in Mechatronics Engineering at Eastern Mediterranean University (Feb 2015–Jan 2018; SCARA robot dynamic tracking capstone graded Excellent). Earlier: AI Research Intern at Karunya Institute (Aug–Oct 2023, EEG motor imagery RNN/CNN) and Electronics Technician at Ledzone (Sep 2018–Oct 2020, Istanbul, Arduino/PCB).',
+      'Ahmed Mohammed is an AI/ML engineer based in Linz, Austria, open to full-time AI/ML roles. Current work: Sihem, a spare-time project (May 2026–Present, accepted into the tech2b incubator in Linz), alongside freelance work as an AI Consultant (LLMs & AI agents) on LLM applications, AI integration, and workflow automation (May 2026–Present). Previously: Master’s Thesis Researcher at PROFACTOR GmbH (Apr–Nov 2024, Zer0P industrial vision), continued at JKU Linz. M.Sc. in Artificial Intelligence at JKU Linz (Oct 2020–Sep 2026; Defensio 25 Sep 2026; thesis submitted Jul 2026, supervised by Prof. Sepp Hochreiter, grade 1). B.Sc. in Mechatronics Engineering at Eastern Mediterranean University (Feb 2015–Jan 2018; SCARA robot dynamic tracking capstone graded A). Earlier: Research Intern, Brain-Computer Interfaces at Karunya Institute (Aug–Oct 2023, EEG motor imagery on PhysioNet: LSTM, Bi-LSTM, CNN+GRU and CNN-LSTM, best Bi-LSTM at 91% accuracy) and Electronics Technician at Ledzone (Sep 2018–Oct 2020, Istanbul, Arduino/PCB).',
     links: [BACKGROUND_URL, CV_URL],
   },
   {
@@ -195,7 +195,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Austrian Work Authorization & Role Fit',
     facts:
-      'Ahmed is based in Linz, Austria, available for full-time AI/ML engineering roles across computer vision, industrial ML, and LLM/agentic systems. As a JKU Linz Master’s graduate, he is eligible for Austria’s Rot-Weiß-Rot Karte für Studienabsolventen (Red-White-Red Card graduate work-permit track, with no labour-market test); public pages state eligibility for this track rather than an already-issued card. Specific hiring terms and timelines can be confirmed directly via Contact or Calendly.',
+      'Ahmed is based in Linz, Austria, available for full-time AI/ML engineering roles across computer vision, industrial ML, and LLM/agentic systems. He is eligible for Austria’s Rot-Weiß-Rot Karte (Red-White-Red Card); public pages state eligibility rather than an already-issued card. Specific hiring terms and timelines can be confirmed directly via Contact or Calendly.',
     links: [BACKGROUND_URL, CONTACT_URL, CALENDLY_URL],
   },
   {

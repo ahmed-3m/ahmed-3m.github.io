@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, Production AI. Inspecting inkjet prints at PROFACTOR with two approaches: YOLO only, and YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
+    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, Production AI. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -21,9 +21,9 @@
 
 I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to inspect manufactured products and recognize unfamiliar images. I also build AI assistants for planning and customer support.
 
-- **M.Sc. in Artificial Intelligence, JKU Linz** — graduated September 2026 (Defensio 25 Sep 2026). Thesis on conditional diffusion models for out-of-distribution (OOD) detection, supervised by **Prof. Sepp Hochreiter**, **graded 1** (top mark).
+- **M.Sc. in Artificial Intelligence, JKU Linz** — graduated September 2026 (Defensio 25 Sep 2026). Thesis on conditional diffusion models for out-of-distribution (OOD) detection, supervised by **Prof. Sepp Hochreiter**, **graded 1**.
 - **Background:** mechatronics and electronics before AI, so I bring a hardware and systems view to computer vision and production ML.
-- **Open to:** AI/ML engineering roles and research collaborations. Available full time now (eligible for Austria's Rot-Weiß-Rot Karte für Studienabsolventen — no labour-market test). Full background on <a href="https://ahmed-3m.github.io/about/">About</a>.
+- **Open to:** AI/ML engineering roles and research collaborations. Available full time now (eligible for Austria's Rot-Weiß-Rot Karte). Full background on <a href="https://ahmed-3m.github.io/about/">About</a>.
 
 <sub><code>// Experience</code></sub>
 
@@ -31,11 +31,11 @@ I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to i
 
 | When | Role | Where |
 | :--- | :--- | :--- |
-| May 2026 – present | **Independent developer (side project)** for Sihem, a planning and daily-routine assistant | tech2b incubator, Linz |
-| May 2026 – present | **Freelance AI developer & consultant (LLMs & agents)** for small and medium-sized businesses, covering AI integration, workflow automation, and LLM applications | Remote |
+| May 2026 – present | **Sihem (spare-time project)**, a planning and daily-routine assistant | tech2b incubator, Linz |
+| May 2026 – present | **AI consultant (LLMs & AI agents)**, freelance, for small and medium-sized businesses, covering AI integration, workflow automation, and LLM applications | Remote |
 | Jul 2026 | **M.Sc. thesis submitted** on diffusion-based OOD detection for inkjet print quality control | Johannes Kepler University Linz |
-| Apr – Nov 2024 | **Machine vision research contract** on the Zer0P project. Built a two-stage pipeline for inspecting experimental inkjet prints. | PROFACTOR GmbH, Steyr (remote) |
-| Aug – Oct 2023 | **AI research intern**: RNN/CNN models for EEG motor-imagery classification | Karunya Institute of Technology and Sciences, India |
+| Apr – Nov 2024 | **Machine vision research contract** on the Zer0P project. Built a YOLOv8 visual inspection model for experimental inkjet prints; the diffusion classifier followed in the M.Sc. thesis at JKU. | PROFACTOR GmbH, Steyr (home office) |
+| Aug – Oct 2023 | **Research intern, brain-computer interfaces**: EEG motor-imagery classification on PhysioNet (LSTM, Bi-LSTM, CNN+GRU, CNN-LSTM; best Bi-LSTM at 91% accuracy) | Karunya Institute of Technology and Sciences, India |
 | Sep 2018 – Oct 2020 | **Electronics technician**: PCB assembly, circuit build-up, fault finding and test | Ledzone, Istanbul |
 
 <sub><code>// Projects</code></sub>
@@ -117,7 +117,7 @@ The model scores an image by how well a class-conditional diffusion model recons
 
 - **[Deterministic Guardrails for LLM and Agent Systems: Sihem's Arbiter and mergeproof](https://ahmed-3m.github.io/blog/deterministic-guardrails-for-llm-and-agent-systems/)** *(Nov 2026)* — Separating deterministic scheduling, state, and diff verification from probabilistic LLM synthesis.
 - **[How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models](https://ahmed-3m.github.io/blog/ood-diffusion-thesis/)** *(Jul 2026)* — Class-conditional separation loss, seed stability, and cross-domain boundary conditions.
-- **[Diffusion Models for Industrial Defect Detection at PROFACTOR GmbH](https://ahmed-3m.github.io/blog/diffusion-models-anomaly-detection/)** *(Nov 2024)* — Evaluating a two-stage YOLOv8m + conditional diffusion pipeline on `FTI_Zer0P` under 5-fold CV.
+- **[Diffusion Models for Industrial Defect Detection on PROFACTOR Zer0P Data](https://ahmed-3m.github.io/blog/diffusion-models-anomaly-detection/)** *(Nov 2024)* — Evaluating a two-stage YOLOv8m + conditional diffusion pipeline on `FTI_Zer0P` under 5-fold CV.
 - **[YOLOv8 for Industrial Quality Control: Decisions That Actually Moved the Needle](https://ahmed-3m.github.io/blog/computer-vision-yolo-mastery/)** *(Oct 2024)* — Feature extraction, stratified fold design, and edge-deployment trade-offs.
 
 <sub><code>// Stack</code></sub>

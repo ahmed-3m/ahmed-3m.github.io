@@ -48,11 +48,11 @@ const copy = {
   },
   inkjetTitle: { en: 'InkjetOOD Defect Detection', de: 'InkjetOOD Defekterkennung', fr: 'Détection de défauts InkjetOOD', es: 'Detección de defectos InkjetOOD', ar: 'كشف العيوب InkjetOOD' },
   inkjetDesc: {
-    en: 'I built a two-stage inspection pipeline during a PROFACTOR research contract and evaluated it in my JKU thesis. YOLOv8m locates printed features, then a diffusion model scores anomalies. Across five held-out folds of FTI_Zer0P, the training change that helped on CIFAR-10 showed no reliable gain on the print samples.',
-    de: 'Ich entwickelte während eines Forschungsvertrags bei PROFACTOR eine zweistufige Prüfpipeline und evaluierte sie in meiner JKU-Masterarbeit. YOLOv8m lokalisiert gedruckte Merkmale, danach bewertet ein Diffusionsmodell Anomalien. In fünf Test-Folds von FTI_Zer0P brachte die auf CIFAR-10 erfolgreiche Trainingsänderung bei den Druckproben keinen verlässlichen Vorteil.',
-    fr: 'J’ai développé un système d’inspection en deux étapes lors d’un contrat de recherche chez PROFACTOR, puis je l’ai évalué dans mon mémoire à la JKU. YOLOv8m repère les éléments imprimés, puis un modèle de diffusion évalue les anomalies. Sur cinq plis de test de FTI_Zer0P, la modification utile sur CIFAR-10 n’a pas donné de gain fiable sur les impressions.',
-    es: 'Desarrollé un sistema de inspección de dos etapas durante un contrato de investigación con PROFACTOR y lo evalué en mi tesis en la JKU. YOLOv8m localiza los elementos impresos y un modelo de difusión puntúa las anomalías. En cinco particiones de prueba de FTI_Zer0P, el cambio que funcionó en CIFAR-10 no produjo una mejora fiable en las muestras impresas.',
-    ar: 'طوّرت نظام فحص من مرحلتين خلال عقد بحثي مع PROFACTOR وقيّمته في رسالتي في JKU. يحدّد YOLOv8m مواضع العناصر المطبوعة ثم يقيّم نموذج انتشار الحالات الشاذة. في خمسة أقسام اختبار من FTI_Zer0P، لم يحقّق تعديل التدريب الذي أفاد في CIFAR-10 تحسّنًا موثوقًا على العينات المطبوعة.',
+    en: 'During a PROFACTOR research contract I built a YOLOv8 inspection model. In my JKU thesis I extended it into a two-stage pipeline on PROFACTOR’s data: YOLOv8m locates printed features, then a diffusion model scores anomalies. Across five held-out folds of FTI_Zer0P, the training change that helped on CIFAR-10 showed no reliable gain on the print samples.',
+    de: 'Während eines Forschungsvertrags bei PROFACTOR baute ich ein YOLOv8-Prüfmodell. In meiner JKU-Masterarbeit erweiterte ich es auf PROFACTOR-Daten zu einer zweistufigen Pipeline: YOLOv8m lokalisiert gedruckte Merkmale, danach bewertet ein Diffusionsmodell Anomalien. In fünf Test-Folds von FTI_Zer0P brachte die auf CIFAR-10 erfolgreiche Trainingsänderung bei den Druckproben keinen verlässlichen Vorteil.',
+    fr: 'Pendant un contrat de recherche chez PROFACTOR, j’ai construit un modèle d’inspection YOLOv8. Dans mon mémoire à la JKU, je l’ai étendu en un système en deux étapes sur les données de PROFACTOR : YOLOv8m repère les éléments imprimés, puis un modèle de diffusion évalue les anomalies. Sur cinq plis de test de FTI_Zer0P, la modification utile sur CIFAR-10 n’a pas donné de gain fiable sur les impressions.',
+    es: 'Durante un contrato de investigación con PROFACTOR construí un modelo de inspección YOLOv8. En mi tesis en la JKU lo amplié a un sistema de dos etapas con datos de PROFACTOR: YOLOv8m localiza los elementos impresos y un modelo de difusión puntúa las anomalías. En cinco particiones de prueba de FTI_Zer0P, el cambio que funcionó en CIFAR-10 no produjo una mejora fiable en las muestras impresas.',
+    ar: 'خلال عقد بحثي مع PROFACTOR بنيت نموذج فحص YOLOv8، ثم وسّعته في رسالتي في JKU إلى نظام من مرحلتين على بيانات PROFACTOR: يحدّد YOLOv8m مواضع العناصر المطبوعة ثم يقيّم نموذج انتشار الحالات الشاذة. في خمسة أقسام اختبار من FTI_Zer0P، لم يحقّق تعديل التدريب الذي أفاد في CIFAR-10 تحسّنًا موثوقًا على العينات المطبوعة.',
   },
   sihemTitle: { en: 'Sihem, a planning assistant', de: 'Sihem, ein Planungsassistent', fr: 'Sihem, un assistant de planification', es: 'Sihem, un asistente de planificación', ar: 'Sihem، مساعد للتخطيط' },
   sihemDesc: {
@@ -106,11 +106,11 @@ const copy = {
   },
   eegTitle: { en: 'EEG Signal Classification', de: 'EEG-Signalklassifikation', fr: 'Classification de signaux EEG', es: 'Clasificación de señales EEG', ar: 'تصنيف إشارات EEG' },
   eegDesc: {
-    en: 'LSTM, Bi-LSTM, and GRU architectures for motor imagery classification in brain-computer interface applications.',
-    de: 'LSTM-, Bi-LSTM- und GRU-Architekturen für Motor-Imagery-Klassifikation in Brain-Computer-Interfaces.',
-    fr: "Architectures LSTM, Bi-LSTM et GRU pour la classification d'imagerie motrice dans les interfaces cerveau-ordinateur.",
-    es: 'Arquitecturas LSTM, Bi-LSTM y GRU para clasificación de imaginación motora en interfaces cerebro-computadora.',
-    ar: 'معماريات LSTM وBi-LSTM وGRU لتصنيف التخيل الحركي في تطبيقات واجهة الدماغ والحاسوب.',
+    en: 'LSTM, Bi-LSTM, CNN+GRU and CNN-LSTM architectures for motor imagery classification in brain-computer interface applications.',
+    de: 'LSTM-, Bi-LSTM-, CNN+GRU- und CNN-LSTM-Architekturen für Motor-Imagery-Klassifikation in Brain-Computer-Interfaces.',
+    fr: "Architectures LSTM, Bi-LSTM, CNN+GRU et CNN-LSTM pour la classification d'imagerie motrice dans les interfaces cerveau-ordinateur.",
+    es: 'Arquitecturas LSTM, Bi-LSTM, CNN+GRU y CNN-LSTM para clasificación de imaginación motora en interfaces cerebro-computadora.',
+    ar: 'معماريات LSTM وBi-LSTM وCNN+GRU وCNN-LSTM لتصنيف التخيل الحركي في تطبيقات واجهة الدماغ والحاسوب.',
   },
   moreOssEyebrow: {
     en: 'More open source',

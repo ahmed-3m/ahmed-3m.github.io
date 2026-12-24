@@ -27,10 +27,10 @@ export const contactCopy = {
     ar: 'متاح لأدوار الذكاء الاصطناعي، وتعاونات البحث، وشراكات المنتجات.',
   },
   workPermit: {
-    en: 'Based in Linz, Austria · Eligible for Austria’s Rot-Weiß-Rot Karte für Studienabsolventen (no labour-market test).',
-    de: 'Standort Linz, Österreich · Berechtigt für die Rot-Weiß-Rot-Karte für Studienabsolventen (ohne Arbeitsmarktprüfung).',
-    fr: 'Basé à Linz, Autriche · Éligible à la Rot-Weiß-Rot Karte für Studienabsolventen (sans test du marché du travail).',
-    es: 'Con base en Linz, Austria · Elegible para la Rot-Weiß-Rot Karte für Studienabsolventen (sin prueba del mercado laboral).',
-    ar: 'مقيم في لينتس، النمسا · مؤهل لبطاقة Rot-Weiß-Rot Karte für Studienabsolventen (دون اختبار سوق العمل).',
+    en: 'Based in Linz, Austria · Eligible for Austria’s Rot-Weiß-Rot Karte.',
+    de: 'Standort Linz, Österreich · Berechtigt für die Rot-Weiß-Rot-Karte.',
+    fr: 'Basé à Linz, Autriche · Éligible à la Rot-Weiß-Rot Karte.',
+    es: 'Con base en Linz, Austria · Elegible para la Rot-Weiß-Rot Karte.',
+    ar: 'مقيم في لينتس، النمسا · مؤهل لبطاقة Rot-Weiß-Rot Karte.',
   },
 } satisfies Record<string, TranslationMap>
