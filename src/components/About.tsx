@@ -2,15 +2,16 @@
 import Image from 'next/image'
 import { educationDegrees } from '@/lib/education-copy'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
+import { portfolioCopy } from '@/lib/portfolio-copy'
 
 const copy = {
   eyebrow: { en: '// About', de: '// Profil', fr: '// Profil', es: '// Perfil', ar: '// نبذة' },
   title: {
-    en: 'AI/ML Engineer - research that ships.',
-    de: 'AI/ML Engineer - Forschung, die produktiv wird.',
-    fr: 'Ingénieur IA/ML - recherche qui devient produit.',
-    es: 'Ingeniero IA/ML - investigación que llega a producción.',
-    ar: 'مهندس ذكاء اصطناعي - بحث يتحول إلى منتج.',
+    en: 'AI/ML engineer with a mechatronics background.',
+    de: 'KI- und ML-Ingenieur mit Mechatronik-Hintergrund.',
+    fr: 'Ingénieur IA et ML, de formation mécatronique.',
+    es: 'Ingeniero de IA y ML con formación en mecatrónica.',
+    ar: 'مهندس ذكاء اصطناعي وتعلّم آلي بخلفية في الميكاترونكس.',
   },
   p1: {
     en: 'I am an AI/ML engineer who holds an M.Sc. in Artificial Intelligence from JKU Linz (graduated September 2026; Defensio 25 Sep 2026), supervised by Prof. Sepp Hochreiter. My thesis was graded 1.',
@@ -20,25 +21,18 @@ const copy = {
     ar: 'أنا مهندس ذكاء اصطناعي وتعلم آلي، وحاصل على درجة الماجستير في الذكاء الاصطناعي من JKU Linz (تخرجت في 25 سبتمبر 2026) تحت إشراف البروفيسور سيب هوخرايتر، وحصلت رسالتي على تقدير 1.',
   },
   p2: {
-    en: 'My work spans the full stack: from class-conditional separation loss for diffusion-based OOD detection to industrial computer vision pipelines evaluated under rigorous cross-validation. I also ship LLM products and the deterministic tooling that keeps AI coding agents honest.',
-    de: 'Meine Arbeit umfasst den gesamten Stack: von class-conditional separation loss für diffusionsbasierte OOD-Erkennung bis zu industriellen Computer-Vision-Pipelines mit strenger Kreuzvalidierung. Daneben liefere ich LLM-Produkte und deterministisches Tooling, das KI-Coding-Agenten ehrlich hält.',
-    fr: "Mon travail couvre toute la chaîne : de la separation loss conditionnelle pour la détection OOD par diffusion aux pipelines de vision industrielle validés rigoureusement. Je livre aussi des produits LLM et un outillage déterministe qui garde les agents de code honnêtes.",
-    es: 'Mi trabajo cubre todo el stack: desde separation loss condicional para detección OOD con difusión hasta pipelines industriales de visión por computador evaluados rigurosamente. También lanzo productos LLM y herramientas deterministas que mantienen honestos a los agentes de código.',
-    ar: 'يمتد عملي عبر كامل السلسلة: من خسارة الفصل الشرطية لكشف الخارج عن التوزيع بنماذج الانتشار إلى خطوط رؤية حاسوبية صناعية بتقييم صارم. كما أُطلق منتجات نماذج لغة وأدوات حتمية تُبقي وكلاء البرمجة على المسار الصحيح.',
+    en: 'In my thesis I added a separation loss to a conditional diffusion model. It made detection of unfamiliar images clearly better on the CIFAR-10 benchmark; on inkjet prints, cross-validation showed no significant gain, and the thesis reports that too. I also build LLM applications, and rule-based checks for pull requests written by AI agents.',
+    de: 'In meiner Masterarbeit habe ich ein konditionales Diffusionsmodell um eine Separation Loss ergänzt. Im CIFAR-10-Benchmark verbesserte sie die Erkennung unbekannter Bilder deutlich; auf Inkjet-Drucken zeigte die Kreuzvalidierung keinen signifikanten Gewinn, und auch das steht in der Arbeit. Außerdem entwickle ich LLM-Anwendungen und regelbasierte Prüfungen für Pull Requests, die von KI-Agenten geschrieben wurden.',
+    fr: 'Dans mon mémoire, j’ai ajouté une separation loss à un modèle de diffusion conditionnel. Elle a nettement amélioré la détection des images inhabituelles sur le benchmark CIFAR-10 ; sur des impressions jet d’encre, la validation croisée n’a montré aucun gain significatif, et le mémoire le dit aussi. Je développe également des applications LLM et des contrôles à base de règles pour les pull requests écrites par des agents IA.',
+    es: 'En mi tesis añadí una separation loss a un modelo de difusión condicional. Mejoró claramente la detección de imágenes desconocidas en el benchmark CIFAR-10; en impresiones inkjet, la validación cruzada no mostró una mejora significativa, y la tesis también lo recoge. Además desarrollo aplicaciones con LLM y comprobaciones basadas en reglas para pull requests escritas por agentes de IA.',
+    ar: 'أضفت في رسالتي خسارة فصل إلى نموذج انتشار شرطي. حسّنت كشف الصور غير المألوفة بوضوح على معيار ⁦CIFAR-10⁩، أما على مطبوعات نفث الحبر فلم يُظهر التحقق المتقاطع تحسّنًا ذا دلالة إحصائية، والرسالة تذكر ذلك أيضًا. كما أطوّر تطبيقات قائمة على نماذج اللغة، وفحوصًا قائمة على القواعد لطلبات الدمج التي يكتبها وكلاء الذكاء الاصطناعي.',
   },
   p3: {
-    en: 'Outside research, I build and ship reliable software — including Sihem, a proactive LLM personal-mentor side project accepted into the tech2b incubator, alongside deterministic tooling such as mergeproof. Supporting work in production taught me that operational reliability is its own kind of rigor.',
-    de: 'Abseits der Forschung entwickle und betreibe ich zuverlässige Software — darunter Sihem, ein proaktives LLM-Mentor-Nebenprojekt im tech2b-Inkubator, sowie deterministisches Tooling wie mergeproof. Produktive Systeme haben mir gezeigt, dass Betriebszuverlässigkeit eine eigene Form von Sorgfalt ist.',
-    fr: "En parallèle de la recherche, je conçois et déploie des systèmes fiables — notamment Sihem, un projet personnel de mentor IA proactif accepté dans l'incubateur tech2b, ainsi que des outils déterministes comme mergeproof. Porter un système en production demande une rigueur complémentaire à celle du laboratoire.",
-    es: 'Además de la investigación, construyo y pongo en producción software fiable, incluido Sihem, un proyecto personal de mentor proactivo basado en LLM aceptado en la incubadora tech2b, junto con herramientas deterministas como mergeproof. Llevar sistemas a producción exige su propio tipo de rigor.',
-    ar: 'وإلى جانب البحث، أبني وأُطلق برمجيات موثوقة — بما في ذلك Sihem، وهو مشروع جانبي لمساعد ومرشد شخصي استباقي قائم على نماذج اللغة قُبل في حاضنة tech2b، إلى جانب أدوات حتمية مثل mergeproof. وقد علمني تشغيل الأنظمة في الإنتاج أن الموثوقية التشغيلية نوع مستقل من الدقة.',
-  },
-  path: {
-    en: 'Transitioned from mechatronics engineering to AI/ML - bringing a hardware and systems perspective to computer vision and production ML.',
-    de: 'Übergang von Mechatronik zu AI/ML - mit Hardware- und Systemperspektive auf Computer Vision und produktionstaugliches ML.',
-    fr: "Transition de l'ingénierie mécatronique vers l'AI/ML - apportant une perspective hardware et systèmes à la vision par ordinateur et au ML en production.",
-    es: 'Transición de la ingeniería mecatrónica a la IA/ML - aportando una perspectiva de hardware y sistemas a la visión por computadora y al ML en producción.',
-    ar: 'انتقلت من هندسة الميكاترونكس إلى الذكاء الاصطناعي وتعلم الآلة — جالبًا معي منظور الأنظمة والأجهزة إلى الرؤية الحاسوبية وتعلم الآلة في الإنتاج.',
+    en: 'In my spare time I build Sihem, an LLM planning assistant that was accepted into the tech2b incubator and is in an invitation-only beta, and mergeproof, an open-source tool that checks AI-written pull requests without calling an LLM.',
+    de: 'In meiner Freizeit entwickle ich Sihem, einen LLM-Planungsassistenten, der in den tech2b-Inkubator aufgenommen wurde und als Beta mit Einladung läuft, sowie mergeproof, ein Open-Source-Werkzeug, das KI-geschriebene Pull Requests ohne LLM-Aufrufe prüft.',
+    fr: 'Sur mon temps libre, je développe Sihem, un assistant de planification LLM accepté dans l’incubateur tech2b et proposé en bêta sur invitation, ainsi que mergeproof, un outil open source qui vérifie les pull requests écrites par IA sans appeler de LLM.',
+    es: 'En mi tiempo libre desarrollo Sihem, un asistente de planificación con LLM admitido en la incubadora tech2b y disponible en beta por invitación, y mergeproof, una herramienta de código abierto que comprueba pull requests escritas por IA sin llamar a ningún LLM.',
+    ar: 'في وقت فراغي أطوّر Sihem، وهو مساعد تخطيط قائم على نماذج اللغة قُبل في حاضنة tech2b وهو متاح في نسخة تجريبية بدعوة، وmergeproof، وهي أداة مفتوحة المصدر تفحص طلبات الدمج المكتوبة بالذكاء الاصطناعي من دون استدعاء أي نموذج لغة.',
   },
   education: { en: 'Education', de: 'Ausbildung', fr: 'Formation', es: 'Educación', ar: 'التعليم' },
   skills: { en: 'Skills & Stack', de: 'Skills & Stack', fr: 'Compétences & stack', es: 'Habilidades y stack', ar: 'المهارات والتقنيات' },
@@ -56,7 +50,13 @@ const copy = {
   supervisor: { en: 'Supervisor', de: 'Betreuer', fr: 'Superviseur', es: 'Supervisor', ar: 'المشرف' },
   current: { en: 'Current work', de: 'Aktuell', fr: 'Travail actuel', es: 'Trabajo actual', ar: 'العمل الحالي' },
   openTo: { en: 'Open to', de: 'Offen für', fr: 'Ouvert à', es: 'Abierto a', ar: 'متاح لـ' },
-  roles: { en: 'AI/ML Roles - Research Collaborations', de: 'AI/ML-Rollen - Forschungskooperationen', fr: 'Rôles IA/ML - collaborations recherche', es: 'Roles IA/ML - colaboraciones de investigación', ar: 'أدوار الذكاء الاصطناعي - تعاونات بحثية' },
+  roles: {
+    en: 'AI/ML roles · research collaborations',
+    de: 'KI-/ML-Stellen · Forschungskooperationen',
+    fr: 'Postes IA/ML · collaborations de recherche',
+    es: 'Roles de IA/ML · colaboraciones de investigación',
+    ar: 'وظائف الذكاء الاصطناعي · تعاونات بحثية',
+  },
   currentWork: { en: 'Sihem — LLM side project (tech2b incubator)', de: 'Sihem — LLM-Nebenprojekt (tech2b-Inkubator)', fr: 'Sihem — projet LLM personnel (incubateur tech2b)', es: 'Sihem — proyecto LLM personal (incubadora tech2b)', ar: 'Sihem — مشروع LLM جانبي (حاضنة tech2b)' },
   school1: { en: 'Johannes Kepler University Linz', de: 'Johannes Kepler Universität Linz', fr: 'Université Johannes Kepler de Linz', es: 'Universidad Johannes Kepler de Linz', ar: 'جامعة يوهانس كيبلر لينتس' },
   school2: {
@@ -78,58 +78,68 @@ const copy = {
   },
 } satisfies Record<string, TranslationMap>
 
+// Mirrors the SKILLS section of public/cv.pdf, plus tools the site’s own projects use.
 const skillCategories: { title: TranslationMap; skills: (string | TranslationMap)[] }[] = [
   {
-    title: {
-      en: 'Deep Learning & CV',
-      de: 'Deep Learning & Computer Vision',
-      fr: 'Deep Learning & Vision par ordinateur',
-      es: 'Deep Learning y Visión por Computador',
-      ar: 'التعلم العميق والرؤية الحاسوبية',
-    },
-    skills: ['Python', 'PyTorch', { en: "Diffusion Models (DDPM, UNet)", de: "Diffusionsmodelle (DDPM, UNet)", fr: "Modèles de diffusion (DDPM, UNet)", es: "Modelos de difusión (DDPM, UNet)", ar: "نماذج الانتشار (DDPM, UNet)" }, { en: "OOD Detection", de: "OOD-Erkennung", fr: "Détection OOD", es: "Detección OOD", ar: "كشف OOD" }, 'YOLOv8', { en: "Defect Inspection", de: "Fehlerprüfung", fr: "Inspection des défauts", es: "Inspección de defectos", ar: "فحص العيوب" }],
+    title: { en: 'Deep Learning', de: 'Deep Learning', fr: 'Deep Learning', es: 'Deep Learning', ar: 'التعلم العميق' },
+    skills: [
+      'PyTorch',
+      'PyTorch Lightning',
+      { en: 'Diffusion models (DDPM, UNet)', de: 'Diffusionsmodelle (DDPM, UNet)', fr: 'Modèles de diffusion (DDPM, UNet)', es: 'Modelos de difusión (DDPM, UNet)', ar: 'نماذج الانتشار (DDPM, UNet)' },
+      'CNNs',
+      'Transformers',
+      'LSTM',
+    ],
   },
   {
-    title: {
-      en: 'GenAI & Agentic AI',
-      de: 'Generative & Agentische KI',
-      fr: 'IA générative & agentique',
-      es: 'IA generativa y agéntica',
-      ar: 'الذكاء الاصطناعي التوليدي والوكيلي',
-    },
-    skills: [{ en: "LLM API Integration", de: "LLM-API-Integration", fr: "Intégration d’API LLM", es: "Integración de API LLM", ar: "تكامل واجهات LLM" }, { en: "Multi-Provider Routing & Failover", de: "Routing und Ausfallsicherung über mehrere Anbieter", fr: "Routage et basculement entre fournisseurs", es: "Enrutamiento y conmutación entre proveedores", ar: "التوجيه بين مزودين متعددين وتجاوز الأعطال" }, { en: "pgvector Retrieval", de: "Abruf mit pgvector", fr: "Recherche avec pgvector", es: "Recuperación con pgvector", ar: "الاسترجاع باستخدام pgvector" }],
+    title: { en: 'Computer Vision', de: 'Computer Vision', fr: 'Vision par ordinateur', es: 'Visión artificial', ar: 'الرؤية الحاسوبية' },
+    skills: [
+      { en: 'OOD detection', de: 'OOD-Erkennung', fr: 'Détection OOD', es: 'Detección OOD', ar: 'كشف OOD' },
+      { en: 'Object detection (YOLOv8)', de: 'Objekterkennung (YOLOv8)', fr: 'Détection d’objets (YOLOv8)', es: 'Detección de objetos (YOLOv8)', ar: 'كشف الأجسام (YOLOv8)' },
+      { en: 'Defect inspection', de: 'Fehlerprüfung', fr: 'Inspection des défauts', es: 'Inspección de defectos', ar: 'فحص العيوب' },
+      'Roboflow',
+    ],
   },
   {
-    title: {
-      en: 'ML & Data Science',
-      de: 'ML & Data Science',
-      fr: 'ML & Science des données',
-      es: 'ML y Ciencia de Datos',
-      ar: 'تعلم الآلة وعلوم البيانات',
-    },
-    skills: [{ en: "Ablation Studies", de: "Ablationsstudien", fr: "Études d’ablation", es: "Estudios de ablación", ar: "دراسات الاستئصال" }, { en: "Cross-Validation", de: "Kreuzvalidierung", fr: "Validation croisée", es: "Validación cruzada", ar: "التحقق المتقاطع" }],
+    title: { en: 'Research & MLOps', de: 'Forschung & MLOps', fr: 'Recherche & MLOps', es: 'Investigación y MLOps', ar: 'البحث وعمليات تعلم الآلة' },
+    skills: [
+      'Hydra',
+      'Hugging Face Diffusers',
+      'Weights & Biases',
+      'scikit-learn',
+      'MNE',
+      { en: 'Cross-validation', de: 'Kreuzvalidierung', fr: 'Validation croisée', es: 'Validación cruzada', ar: 'التحقق المتقاطع' },
+      { en: 'Ablation studies', de: 'Ablationsstudien', fr: 'Études d’ablation', es: 'Estudios de ablación', ar: 'دراسات الاستئصال' },
+    ],
   },
   {
-    title: {
-      en: 'Deployment & MLOps',
-      de: 'Deployment & MLOps',
-      fr: 'Déploiement & MLOps',
-      es: 'Despliegue y MLOps',
-      ar: 'النشر وعمليات تعلم الآلة (MLOps)',
-    },
-    skills: ['Docker', { en: "GitHub Actions CI/CD", de: "CI/CD mit GitHub Actions", fr: "CI/CD avec GitHub Actions", es: "CI/CD con GitHub Actions", ar: "التكامل والتسليم المستمران باستخدام GitHub Actions" }, 'Supabase', 'TypeScript', 'React'],
+    title: { en: 'LLMs & Agents', de: 'LLMs & Agenten', fr: 'LLM & agents', es: 'LLM y agentes', ar: 'نماذج اللغة والوكلاء' },
+    skills: [
+      'OpenAI API',
+      { en: 'Multi-provider routing', de: 'Routing über mehrere Anbieter', fr: 'Routage multi-fournisseurs', es: 'Enrutamiento entre proveedores', ar: 'التوجيه بين عدة مزودين' },
+      { en: 'pgvector retrieval', de: 'Abruf mit pgvector', fr: 'Recherche avec pgvector', es: 'Recuperación con pgvector', ar: 'الاسترجاع باستخدام pgvector' },
+      { en: 'Deterministic checks', de: 'Deterministische Prüfungen', fr: 'Vérifications déterministes', es: 'Comprobaciones deterministas', ar: 'فحوصات حتمية' },
+    ],
   },
   {
-    title: {
-      en: 'Agent Tooling',
-      de: 'Agent-Tooling',
-      fr: 'Outillage pour agents',
-      es: 'Herramientas para agentes',
-      ar: 'أدوات الوكلاء',
-    },
-    skills: ['mergeproof', { en: "Deterministic checks", de: "Deterministische Prüfungen", fr: "Vérifications déterministes", es: "Comprobaciones deterministas", ar: "فحوصات حتمية" }],
+    title: { en: 'Software', de: 'Software', fr: 'Logiciel', es: 'Software', ar: 'البرمجيات' },
+    skills: [
+      'Python',
+      'TypeScript',
+      'React',
+      'C/C++',
+      'SQL',
+      'PostgreSQL',
+      'Supabase',
+      'Docker',
+      'Git',
+      'Linux',
+      'GitHub Actions',
+      'MATLAB',
+      'LabVIEW',
+      'Arduino',
+    ],
   },
-
 ]
 
 export default function About() {
@@ -209,9 +219,9 @@ export default function About() {
               />
               <h2 className="cd-section-title" style={{ marginBottom: 0 }}>{t(copy.title)}</h2>
             </div>
-            <p style={{ color: 'var(--cd-fg2)', fontSize: 15, marginBottom: 20 }}>{t(copy.path)}</p>
             <div className="cd-about-text" data-speakable>
               <p>{t(copy.p1)}</p>
+              <p>{t(portfolioCopy.background)}</p>
               <p>{t(copy.p2)}</p>
               <p>{t(copy.p3)}</p>
             </div>
@@ -250,7 +260,7 @@ export default function About() {
               <div key={cat.title.en} className="cd-skill-category" style={i === skillCategories.length - 1 ? { gridColumn: '1 / -1' } : undefined}>
                 <div className="cd-skill-cat-name">{t(cat.title)}</div>
                 <div className="cd-chips" style={{ marginTop: 0 }}>
-                  {cat.skills.map(skill => <span key={typeof skill === 'string' ? skill : skill.en} className="cd-chip">{typeof skill === 'string' ? skill : t(skill)}</span>)}
+                  {cat.skills.map(skill => <span key={typeof skill === 'string' ? skill : skill.en} dir="auto" className="cd-chip">{typeof skill === 'string' ? skill : t(skill)}</span>)}
                 </div>
               </div>
             ))}

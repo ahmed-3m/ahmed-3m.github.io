@@ -2,11 +2,10 @@
 
 import { claimParts, formatClaim, formatLocaleNumber } from '@/lib/claims'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
-import { BENCHMARK_DATASETS, CIFAR_LAMBDA_SWEEP } from '@/lib/ood-explorer-data'
+import { BENCHMARK_DATASETS } from '@/lib/ood-explorer-data'
 
-// The hero's 99.03% is the 3-seed mean at lambda = 0.02; the histogram below is the
-// single seed-42 run (98.98%). Both are shown so the numbers reconcile on screen.
-const SWEEP_002 = CIFAR_LAMBDA_SWEEP.find((e) => e.lambda === '0.02')
+// The hero's 99.03% is the 3-seed mean at K = 50 (shown beside this panel); the histogram
+// below is the seed-42 model scored with K = 100 (98.98%). Each label names its K.
 
 /**
  * Hero "signal panel": the real seed-42 anomaly-score histogram from the thesis
@@ -17,11 +16,11 @@ const SWEEP_002 = CIFAR_LAMBDA_SWEEP.find((e) => e.lambda === '0.02')
 
 const copy = {
   kicker: {
-    en: "Thesis · recorded results",
-    de: "Thesis · aufgezeichnete Ergebnisse",
-    fr: "Thèse · résultats enregistrés",
-    es: "Tesis · resultados registrados",
-    ar: "الرسالة · نتائج مسجلة",
+    en: 'Thesis · recorded results',
+    de: 'Masterarbeit · aufgezeichnete Ergebnisse',
+    fr: 'Mémoire · résultats enregistrés',
+    es: 'Tesis · resultados registrados',
+    ar: 'الرسالة · نتائج مسجلة',
   },
   title: {
     en: 'Diffusion anomaly scores separate ID from OOD',
@@ -53,25 +52,18 @@ const copy = {
     ar: 'درجة الشذوذ →',
   },
   caption: {
-    en: 'CIFAR-10, seed 42, λ = 0.02, K = 100 · 1,000 ID vs 9,000 OOD test images',
-    de: 'CIFAR-10, Seed 42, λ = 0,02, K = 100 · 1.000 ID- vs. 9.000 OOD-Testbilder',
-    fr: 'CIFAR-10, seed 42, λ = 0,02, K = 100 · 1 000 images ID vs 9 000 OOD',
-    es: 'CIFAR-10, seed 42, λ = 0,02, K = 100 · 1.000 imágenes ID vs 9.000 OOD',
-    ar: 'CIFAR-10، seed 42، λ = 0.02، K = 100 · 1,000 صورة داخلية مقابل 9,000 خارجية',
+    en: 'CIFAR-10, λ = 0.02 · K = 100 scoring samples per image · 1,000 ID vs 9,000 OOD test images',
+    de: 'CIFAR-10, λ = 0,02 · K = 100 Stichproben pro Bild · 1.000 ID- vs. 9.000 OOD-Testbilder',
+    fr: 'CIFAR-10, λ = 0,02 · K = 100 échantillons par image · 1 000 images ID vs 9 000 OOD',
+    es: 'CIFAR-10, λ = 0,02 · K = 100 muestras por imagen · 1.000 imágenes ID vs 9.000 OOD',
+    ar: '⁦CIFAR-10, λ = 0.02⁩ · ⁦K = 100⁩ عينة لحساب درجة كل صورة · 1,000 صورة داخلية مقابل 9,000 خارجية',
   },
   runLabel: {
-    en: 'This run · seed 42',
-    de: 'Dieser Lauf · Seed 42',
-    fr: 'Ce run · seed 42',
-    es: 'Esta ejecución · seed 42',
-    ar: 'هذا التشغيل · seed 42',
-  },
-  meanLabel: {
-    en: 'Headline figure · mean of 3 seeds',
-    de: 'Hauptwert · Mittel aus 3 Seeds',
-    fr: 'Chiffre clé · moyenne sur 3 seeds',
-    es: 'Cifra principal · media de 3 seeds',
-    ar: 'الرقم الرئيسي · متوسط 3 بذور',
+    en: 'Seed-42 model · scored with K = 100',
+    de: 'Modell mit Seed 42 · bewertet mit K = 100',
+    fr: 'Modèle seed 42 · évalué avec K = 100',
+    es: 'Modelo con seed 42 · evaluado con K = 100',
+    ar: 'نموذج ⁦seed 42⁩ · التقييم عند ⁦K = 100⁩',
   },
   explore: {
     en: 'Explore the interactive lab',
@@ -109,7 +101,6 @@ function stepArea(pct: readonly number[], yMax: number): string {
 
 export default function HeroSignal() {
   const { lang, t } = useI18n()
-  const mean = claimParts('thesis.mean', lang)
   const auroc = claimParts('thesis.seed42', lang)
   const fpr95 = claimParts('thesis.seed42Fpr95', lang)
   const ds = BENCHMARK_DATASETS.within_cifar
@@ -120,7 +111,7 @@ export default function HeroSignal() {
   const tauX = PAD_X + ((ds.tauTpr95 - h.lo) / (h.hi - h.lo)) * (W - PAD_X * 2)
 
   return (
-    <figure className="cd-signal" dir="ltr">
+    <figure className="cd-signal" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="cd-signal-head">
         <span className="cd-signal-kicker">
           <span className="cd-signal-rec" aria-hidden="true" />
@@ -130,7 +121,8 @@ export default function HeroSignal() {
       </div>
       <p className="cd-signal-title">{t(copy.title)}</p>
 
-      <div className="cd-signal-plot">
+      {/* The score axis always runs left to right, also in Arabic. */}
+      <div className="cd-signal-plot" dir="ltr">
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t(copy.chartLabel)} preserveAspectRatio="none">
           {[0.25, 0.5, 0.75].map((f) => (
             <line key={f} x1={PAD_X} x2={W - PAD_X} y1={BASE - f * (BASE - 8)} y2={BASE - f * (BASE - 8)} className="cd-signal-grid" />
@@ -143,32 +135,22 @@ export default function HeroSignal() {
         </svg>
         <span className="cd-signal-tau-label" style={{ left: `${(tauX / W) * 100}%` }}>{t(copy.threshold)}</span>
       </div>
-      <div className="cd-signal-axis-label">{t(copy.axis)}</div>
+      <div className="cd-signal-axis-label" dir="ltr">{t(copy.axis)}</div>
 
       <ul className="cd-signal-legend">
         <li><span className="sw sw-id" aria-hidden="true" />{t(copy.id)}</li>
         <li><span className="sw sw-ood" aria-hidden="true" />{t(copy.ood)}</li>
       </ul>
 
-      {SWEEP_002 && (
-        <div className="cd-signal-mean">
-          <span className="cd-signal-mean-label">{t(copy.meanLabel)}</span>
-          <span className="cd-signal-mean-value">
-            AUROC {mean.number}{mean.unit}
-            <span> ± {mean.spread}{mean.unit}</span>
-          </span>
-        </div>
-      )}
-
       <p className="cd-signal-run-label">{t(copy.runLabel)}</p>
-      <dl className="cd-signal-metrics">
+      <dl className="cd-signal-metrics" dir="ltr">
         <div><dt>AUROC</dt><dd>{auroc.number}<span>{auroc.unit}</span></dd></div>
         <div><dt>FPR@95</dt><dd>{fpr95.number}<span>{fpr95.unit}</span></dd></div>
         <div><dt>AUPRC</dt><dd>{auprcNumber}<span>{auprcUnit}</span></dd></div>
       </dl>
 
       <figcaption className="cd-signal-caption">{t(copy.caption)}</figcaption>
-      <a href="#ood-explorer" dir={lang === 'ar' ? 'rtl' : undefined} className="cd-signal-link">
+      <a href="#ood-explorer" className="cd-signal-link">
         {t(copy.explore)} <span className="inline-block rtl:rotate-180" aria-hidden="true">&rarr;</span>
       </a>
     </figure>

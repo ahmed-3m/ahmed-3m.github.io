@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, Production AI. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
+    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, AI Assistants. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -17,12 +17,12 @@
 
 <sub><code>// About</code></sub>
 
-## AI/ML engineer — research that ships.
+## AI/ML engineer with a mechatronics background.
 
 I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to inspect manufactured products and recognize unfamiliar images. I also build AI assistants for planning and customer support.
 
 - **M.Sc. in Artificial Intelligence, JKU Linz** — graduated September 2026 (Defensio 25 Sep 2026). Thesis on conditional diffusion models for out-of-distribution (OOD) detection, supervised by **Prof. Sepp Hochreiter**, **graded 1**.
-- **Background:** mechatronics and electronics before AI, so I bring a hardware and systems view to computer vision and production ML.
+- **Background:** mechatronics and electronics before AI, so I bring a hardware and systems view to computer vision.
 - **Open to:** AI/ML engineering roles and research collaborations. Available full time now (eligible for Austria's Rot-Weiß-Rot Karte). Full background on <a href="https://ahmed-3m.github.io/about/">About</a>.
 
 <sub><code>// Experience</code></sub>

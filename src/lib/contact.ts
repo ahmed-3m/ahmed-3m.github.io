@@ -21,8 +21,8 @@ export const contactCopy = {
   title: { en: 'Contact', de: 'Kontakt', fr: 'Contact', es: 'Contacto', ar: 'تواصل' },
   sub: {
     en: 'Open to AI/ML roles, research collaborations, and product partnerships.',
-    de: 'Offen für AI/ML-Rollen, Forschungskooperationen und Produktpartnerschaften.',
-    fr: "Ouvert aux rôles IA/ML, collaborations de recherche et partenariats produit.",
+    de: 'Offen für KI-/ML-Stellen, Forschungskooperationen und Produktpartnerschaften.',
+    fr: "Ouvert aux postes IA/ML, collaborations de recherche et partenariats produit.",
     es: 'Abierto a roles de IA/ML, colaboraciones de investigación y alianzas de producto.',
     ar: 'متاح لأدوار الذكاء الاصطناعي، وتعاونات البحث، وشراكات المنتجات.',
   },

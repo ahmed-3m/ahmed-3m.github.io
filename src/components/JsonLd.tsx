@@ -118,7 +118,7 @@ export function PersonSchema() {
       '@type': 'Occupation',
       name: 'AI/ML Engineer',
       occupationalCategory: '15-1299.08',
-      skills: 'PyTorch, YOLO, Diffusion Models, Computer Vision, Deep Learning, OOD Detection, Industrial Defect Detection, LLM Products, Agent Tooling, TypeScript',
+      skills: 'PyTorch, YOLO, Diffusion Models, Computer Vision, Deep Learning, OOD Detection, Industrial Defect Detection, LLM Applications, Agent Tooling, TypeScript',
     },
     contactPoint: {
       '@type': 'ContactPoint',
@@ -131,7 +131,7 @@ export function PersonSchema() {
       itemOffered: {
         '@type': 'Service',
         name: 'AI/ML Engineering & Consulting',
-        description: 'AI systems end to end: computer vision and anomaly detection, diffusion model research, LLM products and integrations, deterministic agent tooling, and production ML engineering for industrial and software engineering applications.',
+        description: 'Computer vision and anomaly detection, diffusion model research, LLM applications and integrations, and deterministic agent tooling for industrial and software applications.',
       },
     },
   };

@@ -4,20 +4,13 @@ import RequestCvButton from '@/components/RequestCvButton'
 import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import FrontDeskButton from '@/components/FrontDeskButton'
 import HeroSignal from '@/components/HeroSignal'
-import { claimParts, formatClaim } from '@/lib/claims'
+import { claimParts } from '@/lib/claims'
 import { educationDegrees } from '@/lib/education-copy'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { portfolioCopy } from '@/lib/portfolio-copy'
 import { usePortfolioView } from '@/lib/portfolio-view'
 
 const copy = {
-  open: {
-    en: 'Open to AI/ML roles · available full time now',
-    de: 'Offen für AI/ML-Rollen · ab sofort in Vollzeit verfügbar',
-    fr: 'Ouvert aux rôles IA/ML · disponible à temps plein dès maintenant',
-    es: 'Abierto a roles de IA/ML · disponible a tiempo completo ya',
-    ar: 'متاح لأدوار الذكاء الاصطناعي · جاهز للعمل بدوام كامل الآن',
-  },
   based: {
     en: 'Based in Linz, Austria',
     de: 'Standort Linz, Österreich',
@@ -40,11 +33,11 @@ const copy = {
     ar: 'الانتشار وأبحاث OOD',
   },
   title3: {
-    en: 'Production AI Systems',
-    de: 'Produktive KI-Systeme',
-    fr: 'Systèmes IA en production',
-    es: 'Sistemas de IA en producción',
-    ar: 'أنظمة ذكاء اصطناعي إنتاجية',
+    en: 'AI Assistants',
+    de: 'KI-Assistenten',
+    fr: 'Assistants IA',
+    es: 'Asistentes de IA',
+    ar: 'مساعدون بالذكاء الاصطناعي',
   },
   viewWork: { en: 'View work', de: 'Arbeiten ansehen', fr: 'Voir les projets', es: 'Ver trabajos', ar: 'عرض الأعمال' },
   sections: { en: 'Portfolio sections', de: 'Portfolio-Bereiche', fr: 'Sections du portfolio', es: 'Secciones del portafolio', ar: 'أقسام الملف الشخصي' },
@@ -52,21 +45,19 @@ const copy = {
   research: { en: 'Research', de: 'Forschung', fr: 'Recherche', es: 'Investigación', ar: 'الأبحاث' },
   contact: { en: 'Get in touch', de: 'Kontakt', fr: 'Contact', es: 'Contacto', ar: 'تواصل' },
   or: { en: 'or', de: 'oder', fr: 'ou', es: 'o', ar: 'أو' },
-  auroc: { en: 'OOD Detection AUROC', de: 'AUROC für OOD-Erkennung', fr: 'Détection OOD AUROC', es: 'Detección OOD AUROC', ar: 'مقياس AUROC لكشف الخارج عن التوزيع' },
   benchmark: {
-    en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD across three runs',
-    de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen',
-    fr: 'AUROC · CIFAR-10, avions contre les autres classes · moyenne ± écart-type sur trois essais',
-    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres pruebas',
-    ar: 'AUROC · ‏CIFAR-10، الطائرات مقابل بقية الفئات · المتوسط ± الانحراف المعياري عبر ثلاث تجارب',
+    en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD across three runs (K = 50)',
+    de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen (K = 50)',
+    fr: 'AUROC · CIFAR-10, avions contre les autres classes · moyenne ± écart-type sur trois essais (K = 50)',
+    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres pruebas (K = 50)',
+    ar: 'AUROC · ‏CIFAR-10، الطائرات مقابل بقية الفئات · المتوسط ± الانحراف المعياري عبر ثلاث تجارب (⁦K = 50⁩)',
   },
-  gain: { en: 'Gain over baseline (stable)', de: 'Gewinn gegenüber Baseline (stabil)', fr: 'Gain face au baseline (stable)', es: 'Mejora sobre la base (estable)', ar: 'تحسن على خط الأساس (مستقر)' },
-  legend: {
-    en: `${formatClaim('thesis.mean', 'en', 'metric')} = CIFAR-10 thesis (binary, single-class airplane-vs-rest, 3-seed mean) · ${formatClaim('inkjet.baseline', 'en', 'metric')} = industrial FTI_Zer0P 5-fold baseline · ${formatClaim('thesis.gainPp', 'en')} = mean gain over ${formatClaim('thesis.baseline', 'en')} baseline`,
-    de: `${formatClaim('thesis.mean', 'de', 'metric')} = CIFAR-10 Thesis (binär, Einzelklasse Flugzeug-vs-Rest, 3-Seed-Mittel) · ${formatClaim('inkjet.baseline', 'de', 'metric')} = industrielle FTI_Zer0P 5-fach Baseline · ${formatClaim('thesis.gainPp', 'de')} = Gewinn über ${formatClaim('thesis.baseline', 'de')} Baseline`,
-    fr: `${formatClaim('thesis.mean', 'fr', 'metric')} = thèse CIFAR-10 (binaire, classe unique avion-vs-reste, moyenne 3 seeds) · ${formatClaim('inkjet.baseline', 'fr', 'metric')} = baseline industrielle FTI_Zer0P 5-fold · ${formatClaim('thesis.gainPp', 'fr')} = gain sur baseline ${formatClaim('thesis.baseline', 'fr')}`,
-    es: `${formatClaim('thesis.mean', 'es', 'metric')} = tesis CIFAR-10 (binaria, clase única avión-vs-resto, media de 3 seeds) · ${formatClaim('inkjet.baseline', 'es', 'metric')} = baseline industrial FTI_Zer0P 5-fold · ${formatClaim('thesis.gainPp', 'es')} = ganancia sobre base ${formatClaim('thesis.baseline', 'es')}`,
-    ar: `${formatClaim('thesis.mean', 'ar', 'metric')} = رسالة CIFAR-10 (ثنائي، فئة واحدة طائرة مقابل الباقي، متوسط 3 بذور) · ${formatClaim('inkjet.baseline', 'ar', 'metric')} = خط أساس صناعي FTI_Zer0P 5-fold · ${formatClaim('thesis.gainPp', 'ar')} = تحسن على الأساس ${formatClaim('thesis.baseline', 'ar')}`,
+  gain: {
+    en: 'Mean gain over the baseline without separation loss',
+    de: 'Mittlerer Gewinn gegenüber der Baseline ohne Separation Loss',
+    fr: 'Gain moyen par rapport à la référence sans separation loss',
+    es: 'Mejora media frente a la referencia sin separation loss',
+    ar: 'متوسط التحسّن مقارنةً بخط الأساس من دون خسارة الفصل',
   },
 } satisfies Record<string, TranslationMap>
 
@@ -84,7 +75,7 @@ export default function Hero() {
         <div className="cd-hero-status">
           <span className="cd-open-badge">
             <span className="cd-open-dot" aria-hidden="true" />
-            {t(copy.open)}
+            {t(portfolioCopy.availability)}
           </span>
           <span className="cd-hero-eyebrow">{t(copy.based)}</span>
         </div>
@@ -136,8 +127,7 @@ export default function Hero() {
                   {' '}<span className="cd-stat-value u">± {mean.spread}{mean.unit}</span>
                 </div>
                 <div className="cd-stat-label">
-                  <span className="cd-stat-label-wide">{t(copy.auroc)}</span>
-                  <span className="cd-stat-label-compact">{t(copy.benchmark)}</span>
+                  {t(copy.benchmark)}
                 </div>
               </div>
               <div className="cd-stat cd-stat--wide">
@@ -145,7 +135,6 @@ export default function Hero() {
                 <div className="cd-stat-label">{t(copy.gain)}</div>
               </div>
             </div>
-            <p className="cd-hero-legend">{t(copy.legend)}</p>
             <nav className="cd-hero-jump" aria-label={t(copy.sections)}>
               <a href="#projects" className="cd-btn-ghost">{t(portfolioCopy.work)}</a>
               <a href="#experience" className="cd-btn-ghost">{t(copy.experience)}</a>
