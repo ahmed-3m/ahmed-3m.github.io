@@ -29,8 +29,6 @@ const secondaryLinks = [
   { id: 'ood-explorer', href: diffusionExplorerHref, label: copy.explorer },
   { id: 'writing', href: '/blog/', label: copy.writing },
   { id: 'news', href: '/news/', label: copy.news },
-  { href: '/impressum/', label: editorial.impressum },
-  { href: '/privacy/', label: editorial.privacy },
 ]
 
 export default function PortfolioAbstract({ showFull }: { showFull: (hash?: string) => void }) {
@@ -68,7 +66,7 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
             <div className={styles.appearanceControls}>
               <button type="button" className={styles.control} onClick={toggleTheme} aria-pressed={theme === 'dark'}>
                 <Moon size={16} aria-hidden="true" />
-                {t(editorial.dark)}
+                <span className={styles.controlLabel}>{t(editorial.dark)}</span>
               </button>
               <select className={styles.languageControl} aria-label={t(editorial.language)}
                 value={lang} onChange={(event) => {
@@ -84,7 +82,9 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
           <h1 id="portfolio-name"><bdi>Ahmed Mohammed</bdi></h1>
           <p className={styles.role}>{t(copy.role)}</p>
           <p className={styles.lede} data-speakable>{t(editorial.lede)}</p>
-          <p className={styles.meta}>{t(copy.location)} · {t(copy.availability)}</p>
+          <p className={styles.meta}>
+            <Phrases items={[t(copy.location), ...t(copy.availability).split(' · ')]} />
+          </p>
           <div className={styles.heroLinks}>
             <a href={`mailto:${contactEmail}`}>{t(editorial.email)}</a>
             <a href={contactSocials[0].href}>GitHub</a>
@@ -148,7 +148,6 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
               {contactSocials.slice(2).map(({ label, href }) => (
                 <li key={href}><a href={href}><bdi>{label}</bdi></a></li>
               ))}
-              <li><ScheduleMeetingButton variant="link" compact className={styles.linkButton} /></li>
               <li><FrontDeskButton variant="link" compact className={styles.linkButton} /></li>
             </ul>
             <ul className={styles.moreLinks} role="list">
@@ -167,8 +166,15 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
       </main>
 
       <footer id="contact" className={styles.footer}>
-        <a href={`mailto:${contactEmail}`}><bdi>{contactEmail}</bdi></a>
-        <span><bdi>© 2026 Ahmed Mohammed</bdi></span>
+        <div className={styles.footerLinks}>
+          <a href={`mailto:${contactEmail}`}><bdi>{contactEmail}</bdi></a>
+          <ScheduleMeetingButton variant="link" compact className={styles.linkButton} />
+        </div>
+        <div className={styles.footerLinks}>
+          <Link href="/impressum/">{t(editorial.impressum)}</Link>
+          <Link href="/privacy/">{t(editorial.privacy)}</Link>
+          <span><bdi>© Ahmed Mohammed</bdi></span>
+        </div>
       </footer>
     </div>
   )
@@ -177,12 +183,17 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
 function Tags({ tags }: { tags: readonly string[] }) {
   return (
     <span className={styles.meta}>
-      {tags.map((tag, index) => (
-        <Fragment key={tag}>
-          {index > 0 && ' · '}
-          <bdi>{tag}</bdi>
-        </Fragment>
-      ))}
+      <Phrases items={tags} />
     </span>
   )
+}
+
+/** Dot-separated phrases that wrap between phrases, not inside them. */
+function Phrases({ items }: { items: readonly string[] }) {
+  return items.map((item, index) => (
+    <Fragment key={item}>
+      {index > 0 && '\u00a0· '}
+      <bdi className={styles.phrase}>{item}</bdi>
+    </Fragment>
+  ))
 }

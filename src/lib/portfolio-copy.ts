@@ -37,9 +37,9 @@ export const portfolioCopy = {
   location: { en: 'Linz, Austria', de: 'Linz, Österreich', fr: 'Linz, Autriche', es: 'Linz, Austria', ar: 'لينتس، النمسا' },
   availability: {
     en: 'Open to AI/ML roles · full time now · RWR Card eligible',
-    de: 'Offen für KI-/ML-Stellen · ab sofort Vollzeit · RWR-Karte berechtigt',
-    fr: 'Ouvert aux postes IA/ML · temps plein dès maintenant · éligible carte RWR',
-    es: 'Abierto a roles IA/ML · jornada completa ya · elegible tarjeta RWR',
+    de: 'Offen für KI-/ML-Stellen · ab sofort Vollzeit · berechtigt für die RWR-Karte',
+    fr: 'Ouvert aux postes IA/ML · temps plein dès maintenant · éligible à la carte RWR',
+    es: 'Abierto a roles IA/ML · jornada completa inmediata · elegible para la tarjeta RWR',
     ar: 'متاح لوظائف الذكاء الاصطناعي · دوام كامل الآن · مؤهل لبطاقة \u2066RWR\u2069',
   },
   cv: { en: 'View CV (PDF)', de: 'Lebenslauf ansehen (PDF)', fr: 'Voir le CV (PDF)', es: 'Ver CV (PDF)', ar: 'عرض السيرة الذاتية (PDF)' },

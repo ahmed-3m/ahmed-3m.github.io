@@ -54,14 +54,14 @@ export const editorialCopy = {
   inkjet: {
     en: 'Built a YOLO inspection system and tested conditional diffusion for scoring inkjet print defects.',
     de: 'Entwickelte eine YOLO-Druckprüfung und testete bedingte Diffusion zur Bewertung von Druckfehlern.',
-    fr: 'A développé une inspection avec YOLO et testé la diffusion conditionnelle pour évaluer les défauts d’impression jet d’encre.',
+    fr: 'J’ai développé une inspection avec YOLO et testé la diffusion conditionnelle pour évaluer les défauts d’impression jet d’encre.',
     es: 'Desarrollé un sistema de inspección con YOLO y probé la difusión condicional para puntuar defectos de impresión por inyección de tinta.',
     ar: 'بنيت نظام فحص باستخدام YOLO واختبرت الانتشار الشرطي لتقييم عيوب الطباعة بنفث الحبر.',
   },
   diffusion: {
     en: 'Tested conditional diffusion for detecting unfamiliar images on CIFAR-10.',
     de: 'Testete bedingte Diffusion zur Erkennung unbekannter Bilder auf CIFAR-10.',
-    fr: 'A testé la diffusion conditionnelle pour détecter les images inhabituelles sur CIFAR-10.',
+    fr: 'J’ai testé la diffusion conditionnelle pour détecter les images inhabituelles sur CIFAR-10.',
     es: 'Probé la difusión condicional para detectar imágenes desconocidas en CIFAR-10.',
     ar: 'اختبرت الانتشار الشرطي لاكتشاف الصور غير المألوفة على مجموعة CIFAR-10.',
   },
