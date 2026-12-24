@@ -138,7 +138,7 @@ Ablation results on CIFAR-10 (average across seeds):
 - λ=0.05: 98.51% (seed-42)
 - λ=0.1: 96.67% (seed-42)
 
-For λ > 0 these are the best validation scores recorded during training (K=15 samples per image, on images resampled from the CIFAR-10 test set); the λ=0.0 runs were scored separately after training. The headline 99.03% ± 0.07% AUROC (3-seed mean) is therefore not a separate final test. A separate evaluation after training of the seed-42 λ=0.01 model (K=50, 1,000 ID vs 9,000 OOD images) achieved 98.98% within CIFAR-10 and 90.50% to 96.97% zero-shot generalization across five external reproducible benchmarks (CIFAR-100, Places365, FashionMNIST, Textures, SVHN).
+For λ > 0 these are the best validation scores recorded during training (K=15 samples per image, on images resampled from the CIFAR-10 test set); the λ=0.0 runs were scored separately after training. The headline 99.03% ± 0.07% AUROC (3-seed mean) is therefore not a separate final test. A separate evaluation after training of the seed-42 λ=0.01 model (K=50) achieved 98.98% within CIFAR-10 (1,000 ID vs 9,000 OOD images) and 90.50% to 96.97% zero-shot generalization across five external reproducible benchmarks (CIFAR-100, Places365, FashionMNIST, Textures, SVHN).
 
 Applied to industrial data under strict 5-fold cross-validation on the public FTI_Zer0P dataset, the YOLO+CDM crop-based baseline (λ = 0.0) reaches 0.8673 ± 0.0230 AUROC. Separation loss weights do not significantly improve performance (p-values > 0.05 after Holm correction), illustrating a critical boundary condition. This domain-dependent cross-domain analysis is a key thesis contribution.
 

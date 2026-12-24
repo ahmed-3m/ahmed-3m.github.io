@@ -49,7 +49,7 @@ const copy = {
     en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD of three runs, best validation score in training',
     de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen, bester Validierungswert im Training',
     fr: 'AUROC · CIFAR-10, avions contre les autres classes · moyenne ± écart-type sur trois essais, meilleur score de validation à l’entraînement',
-    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres pruebas, mejor puntuación de validación durante el entrenamiento',
+    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres ejecuciones, mejor puntuación de validación durante el entrenamiento',
     ar: 'AUROC · ‏CIFAR-10، الطائرات مقابل بقية الفئات · المتوسط ± الانحراف المعياري عبر ثلاث تجارب، أفضل نتيجة تحقق أثناء التدريب',
   },
   gain: {

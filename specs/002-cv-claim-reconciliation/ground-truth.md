@@ -7,7 +7,7 @@
 Anything not found in the PDF is marked **`UNVERIFIED`**.
 
 **Correction (2026-12-25):** this file records what the PDF prints. The original checkpoints, logs and lab
-notes show two wrong labels. The 99.03% ± 0.07% mean is the best validation score of each run during training
+notes show two wrong labels. The 99.03% ± 0.07% figure is the mean of each run's best validation score during training
 (K = 15), not a K = 50 test. The seed-42 98.98% and the external 90.50–96.97% come from the λ = 0.01 model with
 K = 50, not λ = 0.02 and K = 100. The figures are unchanged, and the site uses the corrected labels.
 

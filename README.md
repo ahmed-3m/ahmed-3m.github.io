@@ -101,11 +101,11 @@ The model scores an image by how well a class-conditional diffusion model recons
 | :--- | ---: | :--- |
 | **CIFAR-10 airplane vs. rest** | **99.03% ± 0.07%** | 3-seed mean, λ = 0.02, best validation score in training (headline) |
 | CIFAR-10 airplane vs. rest | 92.52% ± 11.07% | 3-seed mean, λ = 0 baseline |
-| CIFAR-100 | 96.97% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
-| Places365 | 96.50% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
-| FashionMNIST | 94.03% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
-| Textures | 92.84% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
-| SVHN | 90.50% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
+| CIFAR-100 | 96.97% | seed 42, λ = 0.01, K = 50 |
+| Places365 | 96.50% | seed 42, λ = 0.01, K = 50 |
+| FashionMNIST | 94.03% | seed 42, λ = 0.01, K = 50 |
+| Textures | 92.84% | seed 42, λ = 0.01, K = 50 |
+| SVHN | 90.50% | seed 42, λ = 0.01, K = 50 |
 
 </div>
 
