@@ -372,6 +372,8 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
 }
 @media (max-width: 1120px) {
   .cd-nav-links { gap: 18px; }
+  /* Subpages have a wider view button; keep the contact button on screen. */
+  .cd-nav-optional { display: none; }
 }
 @media (max-width: 960px) {
   .cd-nav-links { display: none; }
@@ -682,7 +684,7 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
 }
 .cd-section-title {
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
-  font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+  font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; line-height: 1.25;
   letter-spacing: -0.03em; color: var(--cd-fg1); margin-bottom: 16px;
   min-width: 0; overflow-wrap: break-word;
 }
@@ -818,7 +820,7 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
   display: flex; flex-wrap: wrap; gap: 12px 16px;
   justify-content: flex-end; align-items: center; margin-top: 16px;
 }
-.cd-proj-actions .cd-proj-link { margin-top: 0; }
+:is(.cd-proj-actions, .cd-wc-footer) .cd-proj-link { margin-top: 0; }
 .cd-project-card {
   min-width: 0;
   background: var(--cd-surf); border: 1px solid var(--cd-b0);
@@ -976,7 +978,7 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
   position: relative; isolation: isolate;
   text-decoration: none; color: inherit;
   border: 1px solid var(--cd-b0); border-radius: 10px;
-  padding: 20px; display: grid; gap: 10px;
+  padding: 20px; display: grid; gap: 10px; grid-template-rows: auto auto 1fr auto;
   overflow: hidden; min-width: 0; overflow-wrap: anywhere;
   transition: border-color 240ms var(--cd-ease), box-shadow 240ms var(--cd-ease), transform 240ms var(--cd-ease);
 }
@@ -1155,6 +1157,7 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
 }
 .glass-surface::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
+  z-index: -1; /* behind the text, or the sheen washes it out */
   pointer-events: none;
   background: linear-gradient(140deg, var(--glass-highlight), transparent 55%);
   opacity: 0.7;

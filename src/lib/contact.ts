@@ -26,13 +26,6 @@ export const contactCopy = {
     es: 'Abierto a roles de IA/ML, colaboraciones de investigación y alianzas de producto.',
     ar: 'متاح لأدوار الذكاء الاصطناعي، وتعاونات البحث، وشراكات المنتجات.',
   },
-  shopExample: {
-    en: "The Elbostan shop bot answers customer questions about prices, opening hours, and delivery.",
-    de: "Der Chatbot von Elbostan beantwortet Kundenfragen zu Preisen, Öffnungszeiten und Lieferung.",
-    fr: "Le bot de la boutique Elbostan répond aux questions sur les prix, les horaires et la livraison.",
-    es: "El bot de la tienda Elbostan responde a preguntas sobre precios, horarios y entregas.",
-    ar: "يجيب مساعد متجر البستان عن أسئلة العملاء حول الأسعار وساعات العمل والتوصيل.",
-  },
   workPermit: {
     en: 'Based in Linz, Austria · Eligible for Austria’s Rot-Weiß-Rot Karte für Studienabsolventen (no labour-market test).',
     de: 'Standort Linz, Österreich · Berechtigt für die Rot-Weiß-Rot-Karte für Studienabsolventen (ohne Arbeitsmarktprüfung).',

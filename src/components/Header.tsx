@@ -10,6 +10,7 @@ import { buildHomeHref, setPortfolioView, usePortfolioView } from '@/lib/portfol
 
 const links = [
   { href: '#projects', label: { en: 'Projects', de: 'Projekte', fr: 'Projets', es: 'Proyectos', ar: 'المشاريع' } },
+  { href: '#experience', label: { en: 'Experience', de: 'Erfahrung', fr: 'Expérience', es: 'Experiencia', ar: 'الخبرة' } },
   { href: '/about/', label: { en: 'About', de: 'Profil', fr: 'Profil', es: 'Perfil', ar: 'نبذة' } },
   { href: '/research/', label: { en: 'Research', de: 'Forschung', fr: 'Recherche', es: 'Investigación', ar: 'الأبحاث' } },
   { href: '/blog/', label: { en: 'Writing', de: 'Artikel', fr: 'Articles', es: 'Artículos', ar: 'المقالات' } },
@@ -185,7 +186,10 @@ export default function Header() {
   const homeContactHref = buildHomeHref(view, '#contact')
   const navLinks = links.map(link => ({
     ...link,
-    href: !isHome && link.href.startsWith('#') ? buildHomeHref(view, link.href) : link.href,
+    // /about/ always shows the full timeline; the concise homepage does not.
+    href: isHome || !link.href.startsWith('#') ? link.href
+      : link.href === '#experience' ? '/about/#experience'
+      : buildHomeHref(view, link.href),
   }))
 
   useEffect(() => {
@@ -218,7 +222,7 @@ export default function Header() {
 
         <ul className="cd-nav-links">
           {navLinks.map(l => (
-            <li key={l.href}>
+            <li key={l.href} className={l.href === '/about/#experience' ? 'cd-nav-optional' : undefined}>
               <NavLink href={l.href} label={l.label} />
             </li>
           ))}

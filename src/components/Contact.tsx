@@ -3,7 +3,7 @@
 import RequestCvButton from '@/components/RequestCvButton'
 import ScheduleMeetingButton from '@/components/ScheduleMeetingButton'
 import FrontDeskButton from '@/components/FrontDeskButton'
-import { contactCopy as copy, contactEmail, contactSocials, elbostanRepository } from '@/lib/contact'
+import { contactCopy as copy, contactEmail, contactSocials } from '@/lib/contact'
 import { useI18n } from '@/lib/i18n'
 
 export default function Contact() {
@@ -23,9 +23,6 @@ export default function Contact() {
         <p className="cd-contact-sub" style={{ marginBottom: 8 }}>{t(copy.sub)}</p>
         <p className="mb-9 text-sm text-[var(--cd-fg3)]">{t(copy.workPermit)}</p>
 
-        <p className="mb-4">
-          <a className="portfolio-text-link" href={elbostanRepository}>{t(copy.shopExample)}</a>
-        </p>
         <div className="cd-contact-links">
           {contactSocials.map((social) => (
             <a key={social.href} href={social.href} target="_blank" rel="noopener noreferrer" className="cd-contact-link">
