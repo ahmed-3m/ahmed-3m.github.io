@@ -102,7 +102,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'inkjet-ood',
-    lastModified: '2026-11-27',
+    lastModified: '2026-12-24',
     stack: ['YOLOv8m', 'PyTorch', 'Roboflow', 'OpenCV', 'Hydra', 'FTI_Zer0P'],
     pipelineStages: [
       {
