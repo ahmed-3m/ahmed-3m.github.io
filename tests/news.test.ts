@@ -147,6 +147,8 @@ describe('news comments never speak in the first person', () => {
       [{ en: 'Fine.', fr: "J'attends les chiffres." }, 'fr'],
       [{ en: 'The number is new (My guess: it will not hold).' }, 'en'],
       [{ en: 'Me, less so.' }, 'en'],
+      [{ en: "This is the paper I've used in production." }, 'en'],
+      [{ en: 'The part I like is the audit log.' }, 'en'],
       [{ en: 'Fine.', ar: 'فأعتقد أن القياس ناقص.' }, 'ar'],
       [{ en: "We've seen this fail in production." }, 'en'],
       [{ en: 'In our experience the eval does not hold.' }, 'en'],

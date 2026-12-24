@@ -106,7 +106,7 @@ export function normalizeIncomingTags(tags: readonly string[]): readonly string[
 const NOT_FIRST_PERSON_RES = [
   /"[^"]*"|“[^”]*”|„[^“”"]*[“”"]|«[^»]*»/gu,
   /(^|[^\p{L}\p{N}])[‘'‚][^‘'’]*[‘'’](?![\p{L}\p{N}])/gu,
-  /\b(?:type|phase|part|class|tier|level|title|stage|section|appendix|paper|volume|chapter|war) I\b/giu,
+  /\b(?:[Tt]ype|[Pp]hase|[Cc]lass|[Tt]ier|[Ll]evel|[Ss]tage|Part|Title|Section|Appendix|Paper|Volume|Chapter|War) I\b(?!['’])/gu,
 ]
 
 // Case-sensitive on purpose: "MIR" (a compiler stage), "ME" and "I/O" are not pronouns, and a
