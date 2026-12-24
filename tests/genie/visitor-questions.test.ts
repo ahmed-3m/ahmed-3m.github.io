@@ -99,6 +99,7 @@ describe('questions visitors ask', () => {
       '¿Qué idiomas habla Ahmed?',
       '¿Habla alemán?',
       '¿Habla aleman?',
+      '¿Ahmed habla alemán?',
       'ما اللغات التي يتحدثها أحمد؟',
       'هل أحمد يتحدث الألمانية؟',
       'هل يتحدث أحمد بالألمانية؟',
@@ -125,6 +126,8 @@ describe('questions visitors ask', () => {
       'Dans quelles langues le site est-il disponible ?',
       'Quelles langues parle la réception IA ?',
       '¿Qué idiomas habla la recepción de IA?',
+      '¿El sitio habla árabe?',
+      '¿La recepción de IA habla alemán?',
       'ما اللغات التي يتحدثها الموقع؟',
       'ما اللغات التي يتحدث بها موظف الاستقبال؟',
     ]) {

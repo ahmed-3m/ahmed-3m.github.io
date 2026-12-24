@@ -629,7 +629,7 @@ const SPOKEN_LANGUAGES_QUESTION = new RegExp(
     String.raw`\bquelles langues (?:parle-t-il|parle ahmed|ahmed parle)\b`,
     String.raw`\b(?:parle-t-il|(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
     String.raw`\bqu[eé] idiomas habla(?: él| ahmed)?\s*(?:[?.!]|$)`,
-    String.raw`\bhabla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
+    String.raw`(?:^|[¿.,]\s*|él |ahmed )habla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
     String.raw`اللغات التي يتحدث(?:ها| بها)?\s*(?:أحمد|[؟?.!]|$)`,
     String.raw`(?:يتحدث أحمد|أحمد يتحدث|يتكلم أحمد|أحمد يتكلم) (?:اللغة )?(?:ب)?(?:الألمانية|الإنجليزية|العربية|التركية)`,
   ].join('|'),
