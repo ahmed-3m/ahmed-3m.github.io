@@ -573,7 +573,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     title: 'Automated Daily AI & Agentic Engineering News Feed',
     facts:
-      'The portfolio News page (/news/, with RSS at /news/feed.xml) publishes curated AI and agentic engineering news updated daily by an automated research-agent pipeline (rolling window, deduplicated across 5 locales, filterable by category, topic tag, source, or keyword, with each item paired with a short editorial take in Ahmed’s voice and primary source links).',
+      'The portfolio News page (/news/, with RSS at /news/feed.xml) publishes AI and agentic engineering news, picked daily by an automated research-agent pipeline that Ahmed built (rolling window, deduplicated across 5 locales, filterable by category, topic tag, source, or keyword, with each item paired with a primary source link and a short AI-generated comment that is not Ahmed’s personal opinion).',
     links: [NEWS_URL, NEWS_FEED_URL],
   },
   {

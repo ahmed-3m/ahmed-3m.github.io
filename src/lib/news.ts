@@ -100,6 +100,56 @@ export function normalizeIncomingTags(tags: readonly string[]): readonly string[
   return normalized
 }
 
+// This module also ships to the browser, so these patterns avoid lookbehind (Safari < 16.4
+// cannot parse it). Removed before the check: quoted words (someone else's) and numerals
+// such as "Type I error".
+const NOT_FIRST_PERSON_RES = [
+  /"[^"]*"|“[^”]*”|„[^“”"]*[“”"]|«[^»]*»/gu,
+  /(^|[^\p{L}\p{N}])[‘'‚][^‘'’]*[‘'’](?![\p{L}\p{N}])/gu,
+  /\b(?:[Tt]ype|[Pp]hase|[Cc]lass|[Tt]ier|[Ll]evel|[Ss]tage|Part|Title|Section|Appendix|Paper|Volume|Chapter|War) I\b(?!['’])/gu,
+]
+
+// Case-sensitive on purpose: "MIR" (a compiler stage), "ME" and "I/O" are not pronouns, and a
+// capitalized "Me" or "Mon" counts only at the start of a sentence, so names such as the
+// benchmark "Make Me a Million-Bench" pass.
+const firstPersonRe = (lowercase: string, sentenceStart: string) =>
+  new RegExp(`(?:^|[^\\p{L}\\p{N}/.-])(${lowercase})|(?:^\\s*|[.!?:;—–([]\\s*)(${sentenceStart})(?!\\p{L})`, 'u')
+
+const FIRST_PERSON_RES: Partial<Record<Language, RegExp>> = {
+  en: firstPersonRe(
+    "I['’](?:m|d|ve|ll)(?!\\p{L})|I(?=,?\\s+\\p{Ll})|(?:me|my|myself|of mine|our (?:own )?experience)(?![\\p{L}\\p{N}])" +
+      "|[Ww]e(?:['’]ve| have) (?:seen|built|run|shipped|learned|used|found)(?!\\p{L})",
+    'Me|My|Myself|Our experience',
+  ),
+  de: firstPersonRe('(?:ich|mich|mir|mein(?:e[mnrs]?)?)(?!\\p{L})', 'Ich|Mich|Mir|Mein(?:e[mnrs]?)?'),
+  fr: firstPersonRe("(?:je|me|moi|mon|ma|mes)(?!\\p{L})|[jm]['’](?=\\p{Ll})", "Je|Me|Moi|Mon|Ma|Mes|[JM]['’]\\p{Ll}+"),
+  es: firstPersonRe('(?:yo|me|mí|mis?|conmigo|creo|he (?:visto|construido|probado))(?!\\p{L})', 'Yo|Me|Mis?|Creo|He (?:visto|construido|probado)'),
+  ar: /(?:^|[^\p{L}\p{M}])([وف]?(?:أنا|أعتقد|أرى|رأيتُ|بنيتُ))(?![\p{L}\p{M}])/u,
+}
+
+const OWNER_NAME_RE = /(?:^|[^\p{L}])(Ahmed|[وف]?أحمد)(?!\p{L})/u
+
+/**
+ * The first language whose news comment uses a first-person pronoun or names the site
+ * owner, or undefined.
+ * The site labels these comments as AI-generated, so none may speak as Ahmed. Not complete:
+ * in Arabic, and for Spanish verbs without a pronoun, only a few common forms are found, and
+ * German and French "we" is not. Those texts translate the English comment, which is checked.
+ */
+export function findFirstPerson(take: NewsTake): { locale: Language; match: string } | undefined {
+  for (const locale of ALL_LOCALES) {
+    const pattern = FIRST_PERSON_RES[locale]
+    const text = take[locale]
+    if (!text) continue
+    const owner = text.match(OWNER_NAME_RE)
+    if (owner) return { locale, match: owner[1] }
+    if (!pattern) continue
+    const match = NOT_FIRST_PERSON_RES.reduce((rest, re) => rest.replace(re, ' '), text).match(pattern)
+    if (match) return { locale, match: match[1] ?? match[2] }
+  }
+  return undefined
+}
+
 export type DroppedNewsDeltaItem = {
   id?: string
   url?: string
@@ -117,6 +167,8 @@ export type SanitizedNewsDeltaResult = {
  * Per-item intake filter for incoming automated news deltas:
  * - Enforces https:, stripped tracking params, normalized tags, and all 5 locales
  *   (`en`, `de`, `fr`, `es`, `ar`) on both `headline` and `take`.
+ * - Drops items whose comment speaks in the first person (see `findFirstPerson`). They count
+ *   as invalid, so a day with only such items fails the run instead of publishing them.
  * - Drops duplicate/malformed items individually instead of discarding valid siblings.
  * - Treats `{ items: [] }` or an all-duplicate batch as a healthy no-op, while failing
  *   loudly if a non-empty delta contains only invalid (non-duplicate) entries.
@@ -175,6 +227,12 @@ export function sanitizeIncomingDelta(
         if (!parsed.take[locale]?.trim()) {
           throw new Error(`news item "${parsed.id}": missing take.${locale}`)
         }
+      }
+      const firstPerson = findFirstPerson(parsed.take)
+      if (firstPerson) {
+        throw new Error(
+          `news item "${parsed.id}": take.${firstPerson.locale} uses first person or names the site owner ("${firstPerson.match}")`,
+        )
       }
 
       const cleanedUrl = stripTrackingParams(parsed.url)

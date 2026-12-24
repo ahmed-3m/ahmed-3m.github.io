@@ -96,7 +96,7 @@ export const CARDS = {
   'og-news.png': {
     eyebrow: 'ahmed-3m.github.io/news',
     title: 'AI & Agentic AI News',
-    sub: 'Curated daily · every item with a take',
+    sub: 'Picked daily · each item with an AI-generated comment',
     stat: 'updated by an automated agent pipeline',
   },
   'og-diffusion-ood.png': {

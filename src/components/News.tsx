@@ -4,17 +4,19 @@ import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
+import { languageLocale } from '@/lib/i18n-config'
+import { newsCommentLabel } from '@/lib/news-comment-label'
 import { getHomepageNews, homepageCategoryLabels } from '@/lib/news-homepage'
 
 const copy = {
   eyebrow: { en: '// News', de: '// News', fr: '// Actualités', es: '// Noticias', ar: '// الأخبار' },
   title: { en: 'Tracking the field.', de: 'Das Feld im Blick.', fr: 'Suivre le domaine.', es: 'Siguiendo el campo.', ar: 'متابعة المجال.' },
   intro: {
-    en: 'Curated AI news with a short take on each — with a bias toward agentic AI, where I spend most of my attention.',
-    de: 'Kuratierte KI-News mit kurzer Einordnung — mit Fokus auf agentische KI.',
-    fr: "Actualités IA sélectionnées avec une courte analyse — avec un accent sur l'IA agentique.",
-    es: 'Noticias de IA seleccionadas con un breve análisis — con énfasis en la IA agéntica.',
-    ar: 'أخبار مختارة عن الذكاء الاصطناعي مع تعليق موجز — مع تركيز على الذكاء الاصطناعي الوكيل.',
+    en: 'An automated AI pipeline I built picks the news, with a focus on agentic AI, and writes a short comment on each item. The comments are AI-generated, not my personal opinions.',
+    de: 'Eine von mir gebaute, automatisierte KI-Pipeline wählt die News aus, mit Fokus auf agentische KI, und schreibt zu jeder einen kurzen Kommentar. Die Kommentare sind KI-generiert und nicht meine persönliche Meinung.',
+    fr: "Un pipeline d'IA automatisé que j'ai construit choisit les actualités, avec un accent sur l'IA agentique, et rédige un court commentaire pour chacune. Les commentaires sont générés par IA et n'expriment pas mon opinion personnelle.",
+    es: 'Un pipeline de IA automatizado que construí elige las noticias, con énfasis en la IA agéntica, y escribe un breve comentario sobre cada una. Los comentarios están generados por IA y no son mi opinión personal.',
+    ar: 'نظام آلي قائم على الذكاء الاصطناعي بنيتُه بنفسي يختار الأخبار، مع تركيز على الذكاء الاصطناعي الوكيل، ويكتب تعليقًا موجزًا على كل خبر. التعليقات مولَّدة بالذكاء الاصطناعي وليست آرائي الشخصية.',
   },
   read: { en: 'Read source', de: 'Quelle lesen', fr: 'Lire la source', es: 'Leer fuente', ar: 'اقرأ المصدر' },
   all: { en: 'View all news', de: 'Alle News ansehen', fr: 'Voir toutes les actualités', es: 'Ver todas las noticias', ar: 'عرض كل الأخبار' },
@@ -33,11 +35,11 @@ const copy = {
     ar: 'الأخبار الأقدم',
   },
   carouselAria: {
-    en: 'Recent curated AI news',
-    de: 'Aktuelle kuratierte KI-News',
-    fr: 'Actualités IA sélectionnées récentes',
-    es: 'Noticias recientes seleccionadas de IA',
-    ar: 'أحدث أخبار الذكاء الاصطناعي المختارة',
+    en: 'Recent AI news',
+    de: 'Aktuelle KI-News',
+    fr: 'Actualités IA récentes',
+    es: 'Noticias recientes de IA',
+    ar: 'أحدث أخبار الذكاء الاصطناعي',
   },
   paginationAria: {
     en: 'News pages',
@@ -212,6 +214,7 @@ export default function News() {
                 </div>
                 <div className="cd-wc-title">{item.headline}</div>
                 <div className="cd-wc-excerpt">
+                  <span className="text-[var(--cd-fg3)]">{t(newsCommentLabel)}</span>{' '}
                   {item.take}
                 </div>
                 {(item.tags?.length ?? 0) > 0 && (
@@ -224,7 +227,14 @@ export default function News() {
                   </div>
                 )}
                 <div className="cd-wc-footer">
-                  <span className="cd-wc-time"><bdi dir="ltr">{item.date}</bdi></span>
+                  <time dateTime={item.date} className="cd-wc-time">
+                    {new Date(item.date).toLocaleDateString(languageLocale[lang], {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                      timeZone: 'UTC',
+                    })}
+                  </time>
                   <span className="cd-proj-link" style={{ fontSize: 12 }}>
                     {t(copy.read)} <span className="inline-block rtl:-scale-x-100" aria-hidden="true">&#8599;</span>
                   </span>
