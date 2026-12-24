@@ -3,11 +3,13 @@ import { describe, it } from 'node:test'
 
 import {
   canonicalNewsUrl,
+  findFirstPerson,
   normalizeIncomingTags,
   sanitizeIncomingDelta,
   stripTrackingParams,
   type NewsItem,
 } from '@/lib/news'
+import newsCatalog from '@/lib/news-items.json' with { type: 'json' }
 
 const BASE_ITEM: NewsItem = {
   id: 'existing-item',
@@ -127,5 +129,47 @@ describe('news intake hardening', () => {
         now,
       ),
     )
+  })
+})
+
+describe('news comments never speak in the first person', () => {
+  it('finds first-person pronouns in English, German, French, and Spanish', () => {
+    const cases: Array<[NewsItem['take'], string]> = [
+      [{ en: "This is the pattern I'd want before letting agents near CI." }, 'en'],
+      [{ en: 'That holds for every pipeline I’ve built.' }, 'en'],
+      [{ en: 'It confirms my view of agent evals.' }, 'en'],
+      [{ en: 'Fine.', de: 'Das behandle ich als Marketing.' }, 'de'],
+      [{ en: 'Fine.', fr: "C'est ce que j'attends d'un labo." }, 'fr'],
+      [{ en: 'Fine.', es: 'Es el patrón que a mí me falta.' }, 'es'],
+    ]
+    for (const [take, locale] of cases) assert.equal(findFirstPerson(take)?.locale, locale, JSON.stringify(take))
+  })
+
+  it('ignores quotes, abbreviations, numerals, and generic plurals', () => {
+    const takes: Array<NewsItem['take']> = [
+      { en: "Shipping the 'how to use me' part with the connector helps." },
+      { en: 'The user wrote "I approve" and the agent carried on.' },
+      { en: 'Disk I/O dominates, and a Type I error is the costly one.' },
+      { en: 'A breach in the US will tell us whether our detection windows hold.' },
+      { en: 'Fine.', de: 'Der Schritt, der Quellcode zu MIR absenkt, wird vertraut.' },
+      { en: 'Fine.', fr: 'Le « comment m’utiliser » voyage enfin avec les mêmes outils.' },
+    ]
+    for (const take of takes) assert.equal(findFirstPerson(take), undefined, JSON.stringify(take))
+  })
+
+  it('drops a first-person item at intake and keeps its valid sibling', () => {
+    const personal = makeCandidate(2)
+    const result = sanitizeIncomingDelta(
+      [BASE_ITEM],
+      { items: [makeCandidate(1), { ...personal, take: { ...personal.take, en: 'I respect this design.' } }] },
+      new Date('2026-11-27T18:00:00Z'),
+    )
+    assert.deepEqual(result.accepted.map((item) => item.id), ['candidate-1'])
+    assert.equal(result.dropped[0].kind, 'invalid')
+    assert.match(result.dropped[0].reason, /take\.en uses first person/)
+  })
+
+  it('holds for every published comment', () => {
+    for (const item of newsCatalog) assert.equal(findFirstPerson(item.take), undefined, item.id)
   })
 })

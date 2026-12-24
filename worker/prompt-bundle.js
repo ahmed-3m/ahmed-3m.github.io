@@ -249,7 +249,7 @@ export default {
     {
       "id": "news-feed",
       "title": "Automated Daily AI & Agentic Engineering News Feed",
-      "facts": "The portfolio News page (/news/, with RSS at /news/feed.xml) publishes curated AI and agentic engineering news updated daily by an automated research-agent pipeline (rolling window, deduplicated across 5 locales, filterable by category, topic tag, source, or keyword, with each item paired with a short editorial take in Ahmed’s voice and primary source links).",
+      "facts": "The portfolio News page (/news/, with RSS at /news/feed.xml) publishes AI and agentic engineering news, picked daily by an automated research-agent pipeline that Ahmed built (rolling window, deduplicated across 5 locales, filterable by category, topic tag, source, or keyword, with each item paired with a primary source link and a short AI-generated comment that is not Ahmed’s personal opinion).",
       "links": [
         "https://ahmed-3m.github.io/news/",
         "https://ahmed-3m.github.io/news/feed.xml"

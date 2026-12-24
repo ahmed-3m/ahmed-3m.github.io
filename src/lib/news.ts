@@ -100,6 +100,40 @@ export function normalizeIncomingTags(tags: readonly string[]): readonly string[
   return normalized
 }
 
+// This module also ships to the browser, so these patterns avoid lookbehind (Safari < 16.4
+// cannot parse it). Removed before the check: quoted words (someone else's) and numerals
+// such as "Type I error".
+const NOT_FIRST_PERSON_RES = [
+  /"[^"]*"|“[^”]*”|„[^“”"]*[“”"]|«[^»]*»/gu,
+  /(^|[^\p{L}\p{N}])[‘'‚][^‘'’]*[‘'’](?![\p{L}\p{N}])/gu,
+  /\b(?:type|phase|part|class|tier|level|title|stage) I\b/giu,
+]
+
+// Case-sensitive on purpose: "MIR" (a compiler stage), "ME" and "I/O" are not pronouns.
+const FIRST_PERSON_RES: Partial<Record<Language, RegExp>> = {
+  en: /(?:^|[^\p{L}\p{N}/.-])(I(?:['’](?:m|d|ve|ll))?(?=,? \p{Ll})|(?:[Mm]e|[Mm]y|[Mm]yself)(?![\p{L}\p{N}]))/u,
+  de: /(?:^|[^\p{L}])([Ii]ch|[Mm]ich|[Mm]ir|[Mm]ein(?:e[mnrs]?)?)(?!\p{L})/u,
+  fr: /(?:^|[^\p{L}])((?:[Jj]e|[Mm]e|[Mm]oi|[Mm]on|[Mm]a|[Mm]es)(?!\p{L})|[JjMm]['’](?=\p{Ll}))/u,
+  es: /(?:^|[^\p{L}])([Yy]o|[Mm]e|[Mm]í|[Mm]is?|[Cc]onmigo)(?!\p{L})/u,
+}
+
+/**
+ * The first language whose news comment uses a first-person pronoun, or undefined.
+ * The site labels these comments as AI-generated, so none may speak as Ahmed. Arabic, and
+ * Spanish verbs without a pronoun, are not detected; those texts are translations of the
+ * English comment, which is checked.
+ */
+export function findFirstPerson(take: NewsTake): { locale: Language; match: string } | undefined {
+  for (const locale of ALL_LOCALES) {
+    const pattern = FIRST_PERSON_RES[locale]
+    const text = take[locale]
+    if (!pattern || !text) continue
+    const match = NOT_FIRST_PERSON_RES.reduce((rest, re) => rest.replace(re, ' '), text).match(pattern)
+    if (match) return { locale, match: match[1] }
+  }
+  return undefined
+}
+
 export type DroppedNewsDeltaItem = {
   id?: string
   url?: string
@@ -117,6 +151,8 @@ export type SanitizedNewsDeltaResult = {
  * Per-item intake filter for incoming automated news deltas:
  * - Enforces https:, stripped tracking params, normalized tags, and all 5 locales
  *   (`en`, `de`, `fr`, `es`, `ar`) on both `headline` and `take`.
+ * - Drops items whose comment speaks in the first person (see `findFirstPerson`). They count
+ *   as invalid, so a day with only such items fails the run instead of publishing them.
  * - Drops duplicate/malformed items individually instead of discarding valid siblings.
  * - Treats `{ items: [] }` or an all-duplicate batch as a healthy no-op, while failing
  *   loudly if a non-empty delta contains only invalid (non-duplicate) entries.
@@ -175,6 +211,12 @@ export function sanitizeIncomingDelta(
         if (!parsed.take[locale]?.trim()) {
           throw new Error(`news item "${parsed.id}": missing take.${locale}`)
         }
+      }
+      const firstPerson = findFirstPerson(parsed.take)
+      if (firstPerson) {
+        throw new Error(
+          `news item "${parsed.id}": take.${firstPerson.locale} uses first person ("${firstPerson.match}")`,
+        )
       }
 
       const cleanedUrl = stripTrackingParams(parsed.url)

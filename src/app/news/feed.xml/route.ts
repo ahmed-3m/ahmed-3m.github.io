@@ -19,7 +19,7 @@ export async function GET() {
         .map((tag) => `<category>${escapeXml(tag)}</category>`)
         .join('\n      ')
       const permalink = `${baseUrl}/news/#${encodeURIComponent(item.id)}`
-      const summary = `[${escapeXml(item.source)} · ${escapeXml(categoryLabel)}] ${escapeXml(item.take)} — <a href="${escapeXml(permalink)}">Take &amp; feed</a>`
+      const summary = `[${escapeXml(item.source)} · ${escapeXml(categoryLabel)}] AI comment: ${escapeXml(item.take)} — <a href="${escapeXml(permalink)}">View on the site</a>`
       return `
     <item>
       <title>${wrapCdata(item.headline)}</title>
@@ -37,7 +37,7 @@ export async function GET() {
   <channel>
     <title>Ahmed Mohammed — AI &amp; Agentic AI News</title>
     <link>${baseUrl}/news/</link>
-    <description>Daily curated AI and agentic-AI engineering news, each paired with a concise editorial take.</description>
+    <description>AI and agentic-AI engineering news, picked daily by an automated AI pipeline. Each item has a short AI-generated comment.</description>
     <language>en-us</language>
     <atom:link href="${baseUrl}/news/feed.xml" rel="self" type="application/rss+xml"/>
     <managingEditor>ahmed.mo.0595@gmail.com (Ahmed Mohammed)</managingEditor>

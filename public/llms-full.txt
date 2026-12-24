@@ -2,7 +2,7 @@
 
 > AI/ML Engineer based in Linz, Austria. M.Sc. in Artificial Intelligence from Johannes Kepler University Linz (Oct 2020 - Sep 2026; Defensio 25 Sep 2026, thesis graded 1, supervised by Prof. Sepp Hochreiter). Specializing in industrial computer vision and print inspection (PROFACTOR Zer0P), diffusion-based out-of-distribution detection, LLM assistants (Sihem), and deterministic agent tooling (mergeproof).
 
-Last updated: 2026-12-04
+Last updated: 2026-12-24
 
 ## Identity
 
@@ -190,7 +190,7 @@ What actually moved the needle: decoupling Stage-1 localization (YOLOv8m) from S
 
 ## News
 
-The portfolio also runs a daily-updated 200-item news archive at https://ahmed-3m.github.io/news/ (RSS feed: https://ahmed-3m.github.io/news/feed.xml) — curated AI and agentic-AI news, each item with a localized personal take and canonical topic tags (`mcp`, `coding-agents`, `multi-agent`, `evaluation`, `guardrails`, `agent-security`, `open-weights`, etc.), filterable via URL query parameters (`?category=agentic|ai`, `?tag=...`, `?source=...`, `?q=...`) and shareable locale links (`?lang=de|en|fr|es|ar`). Collected and published by an automated agent pipeline; consult the page itself for current items.
+The portfolio also runs a daily-updated 200-item news archive at https://ahmed-3m.github.io/news/ (RSS feed: https://ahmed-3m.github.io/news/feed.xml) — AI and agentic-AI news, each item with a localized AI-generated comment (not Ahmed's personal opinion) and canonical topic tags (`mcp`, `coding-agents`, `multi-agent`, `evaluation`, `guardrails`, `agent-security`, `open-weights`, etc.), filterable via URL query parameters (`?category=agentic|ai`, `?tag=...`, `?source=...`, `?q=...`) and shareable locale links (`?lang=de|en|fr|es|ar`). Collected and published by an automated agent pipeline; consult the page itself for current items.
 
 ---
 

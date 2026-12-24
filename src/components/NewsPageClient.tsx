@@ -30,12 +30,13 @@ const COLLAPSED_TAG_COUNT = 14
 const copy = {
   title: { en: 'News', de: 'News', fr: 'Actualités', es: 'Noticias', ar: 'الأخبار' },
   subtitle: {
-    en: 'Curated AI news, each with a short take. Filter by category, topic tag, source, or keyword.',
-    de: 'Kuratierte KI-News mit kurzer Einordnung. Nach Kategorie, Thema-Tag, Quelle oder Stichwort filtern.',
-    fr: 'Actualités IA sélectionnées, chacune avec une analyse courte. Filtrez par catégorie, tag, source ou mot-clé.',
-    es: 'Noticias de IA seleccionadas, cada una con un breve análisis. Filtra por categoría, etiqueta, fuente o palabra clave.',
-    ar: 'أخبار مختارة عن الذكاء الاصطناعي مع تعليق موجز. صفِّ حسب الفئة أو الوسم أو المصدر أو الكلمة المفتاحية.',
+    en: 'An automated AI pipeline I built picks the news and writes a short comment on each item. The comments and translations are AI-generated; the comments are not my personal opinions.',
+    de: 'Eine von mir gebaute, automatisierte KI-Pipeline wählt die News aus und schreibt zu jeder einen kurzen Kommentar. Kommentare und Übersetzungen sind KI-generiert; die Kommentare sind nicht meine persönliche Meinung.',
+    fr: "Un pipeline d'IA automatisé que j'ai construit choisit les actualités et rédige un court commentaire pour chacune. Les commentaires et les traductions sont générés par IA ; les commentaires n'expriment pas mon opinion personnelle.",
+    es: 'Un pipeline de IA automatizado que construí elige las noticias y escribe un breve comentario sobre cada una. Los comentarios y las traducciones están generados por IA; los comentarios no son mi opinión personal.',
+    ar: 'نظام آلي قائم على الذكاء الاصطناعي بنيتُه بنفسي يختار الأخبار ويكتب تعليقًا موجزًا على كل خبر. التعليقات والترجمات مولَّدة بالذكاء الاصطناعي، والتعليقات ليست آرائي الشخصية.',
   },
+  aiComment: { en: 'AI comment:', de: 'KI-Kommentar:', fr: 'Commentaire IA :', es: 'Comentario de IA:', ar: 'تعليق بالذكاء الاصطناعي:' },
   backHome: { en: 'Back to home', de: 'Zur Startseite', fr: "Retour à l'accueil", es: 'Volver al inicio', ar: 'العودة إلى الرئيسية' },
   all: { en: 'All', de: 'Alle', fr: 'Tout', es: 'Todo', ar: 'الكل' },
   filterAria: {
@@ -46,11 +47,11 @@ const copy = {
     ar: 'تصفية الأخبار حسب الفئة',
   },
   searchPlaceholder: {
-    en: 'Search headlines, takes, or tags…',
-    de: 'Schlagzeilen, Einordnungen oder Tags durchsuchen…',
-    fr: 'Rechercher titres, analyses ou tags…',
-    es: 'Buscar titulares, análisis o etiquetas…',
-    ar: 'ابحث في العناوين أو التعليقات أو الوسوم…',
+    en: 'Search news or tags…',
+    de: 'News oder Tags suchen…',
+    fr: 'Rechercher actus ou tags…',
+    es: 'Buscar noticias o etiquetas…',
+    ar: 'ابحث في الأخبار أو الوسوم…',
   },
   searchAria: {
     en: 'Search news items',
@@ -395,7 +396,7 @@ export default function NewsPageClient() {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: 'AI & Agentic AI News',
-      description: 'Curated AI and agentic AI news with editorial commentary.',
+      description: 'AI and agentic AI news selected by an automated AI pipeline, each with a short AI-generated comment.',
       url: 'https://ahmed-3m.github.io/news/',
       hasPart: getAllNews('en').map((item) => ({
         '@type': 'NewsArticle',
@@ -548,8 +549,8 @@ export default function NewsPageClient() {
         <div className="news-status-bar">
           <span aria-live="polite">
             {t(copy.showingCount)
-              .replace('{shown}', String(filteredItems.length))
-              .replace('{total}', String(all.length))}
+              .replace('{shown}', String(visibleItems.length))
+              .replace('{total}', String(filteredItems.length))}
           </span>
 
           {hasActiveFilters && (
@@ -602,7 +603,10 @@ export default function NewsPageClient() {
                     </h2>
                   </a>
 
-                  <p className="mb-4 text-[var(--cd-fg2)]">{item.take}</p>
+                  <p className="mb-4 text-[var(--cd-fg2)]">
+                    <span className="text-sm text-[var(--cd-fg3)]">{t(copy.aiComment)}</span>{' '}
+                    {item.take}
+                  </p>
 
                   <div className="flex items-center justify-between gap-4 max-sm:flex-col max-sm:items-start">
                     <div className="flex flex-wrap gap-2">

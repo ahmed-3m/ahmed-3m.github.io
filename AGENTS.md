@@ -130,7 +130,10 @@ JSON; they do not edit TypeScript.
    - `source` — outlet name (e.g. `'Anthropic'`, `'arXiv'`, `'The Verge'`).
    - `url` — canonical absolute `http(s)` link to the source. Must be unique after
      canonicalization (lowercase host, no hash, no default ports, no trailing slash).
-   - `take.en` — required, a 1–2 sentence editorial take in Ahmed's voice. Other
+   - `take.en` — required, a 1–2 sentence engineering comment. The site labels it as
+     AI-generated, so write it impersonally: no first person in any language and no claims
+     about Ahmed's opinions or experience. Intake drops new items whose comment uses first
+     person (`findFirstPerson` in `src/lib/news.ts`; Arabic is not checked). Other
      languages (`de`/`fr`/`es`/`ar`) fall back to English; the daily pipeline requires
      them — emit translations for every new item.
    - `tags` — optional short chips (`/^[a-z0-9-]+$/`, 1–6 tags, each 1–40 chars).

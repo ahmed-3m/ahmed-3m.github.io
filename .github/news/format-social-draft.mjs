@@ -65,9 +65,9 @@ export function formatSocialDraftMarkdown(items) {
   if (items.length === 1) {
     lines.push(`${leadHeadline} (${lead.source})`)
     lines.push('')
-    lines.push(leadTake)
+    lines.push(`AI comment: ${leadTake}`)
     lines.push('')
-    lines.push(`My take & source link: ${leadPermalink}`)
+    lines.push(`Source and details: ${leadPermalink}`)
   } else {
     lines.push(`Today in AI & agentic engineering (${items.length} picks):`)
     lines.push('')
@@ -76,7 +76,7 @@ export function formatSocialDraftMarkdown(items) {
       const take = getEnglishText(item.take)
       const permalink = `${NEWS_BASE_URL}#${encodeURIComponent(item.id)}`
       lines.push(`${index + 1}. ${headline} (${item.source})`)
-      lines.push(`   ${take}`)
+      lines.push(`   AI comment: ${take}`)
       lines.push(`   ${permalink}`)
       if (index < items.length - 1) lines.push('')
     })
@@ -105,6 +105,8 @@ function runSelfTest() {
   assert.match(single, /Open Agent Eval Harness v2 \(arXiv\)/)
   assert.match(single, /https:\/\/ahmed-3m\.github\.io\/news\/#agent-eval-harness-2026/)
   assert.match(single, /#AI #Evaluation #CodingAgents/)
+  assert.match(single, /^AI comment: Deterministic trace replay/m)
+  assert.doesNotMatch(single, /My take/)
 
   const multi = formatSocialDraftMarkdown([
     {
@@ -126,6 +128,7 @@ function runSelfTest() {
   assert.match(multi, /https:\/\/ahmed-3m\.github\.io\/news\/#first-item/)
   assert.match(multi, /https:\/\/ahmed-3m\.github\.io\/news\/#second-item/)
   assert.match(multi, /#AI #Mcp #Guardrails/)
+  assert.equal(multi.match(/AI comment: /g)?.length, 2)
 
   console.log('self-test OK: format-social-draft')
 }
