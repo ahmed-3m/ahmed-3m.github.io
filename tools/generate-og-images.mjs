@@ -123,6 +123,12 @@ export const CARDS = {
     sub: 'Class-conditional separation loss · binary airplane-vs-rest',
     stat: `${thesisStat} (${formatClaim('thesis.gainPp', 'en', 'value')})`,
   },
+  'og-claim-verification.png': {
+    eyebrow: 'ahmed-3m.github.io/blog/multilingual-claim-verification-and-zero-leak-llm-proxies',
+    title: 'Verified Figures, Closed Proxy',
+    sub: 'How this site checks its numbers and guards its chatbot',
+    stat: 'Every figure checked in five languages',
+  },
   'og-deterministic-guardrails.png': {
     eyebrow: 'ahmed-3m.github.io/blog/deterministic-guardrails-for-llm-and-agent-systems',
     title: 'Deterministic AI Guardrails',
@@ -138,8 +144,8 @@ export const CARDS = {
   'og-computer-vision-yolo-mastery.png': {
     eyebrow: 'ahmed-3m.github.io/blog/computer-vision-yolo-mastery',
     title: 'Industrial Vision with YOLO',
-    sub: 'Print defects, small crops, and lighting variance',
-    stat: 'YOLO + Diffusion · Production Pipelines',
+    sub: 'YOLOv8m detection, small crops, and leakage-free splits',
+    stat: inkjetStat,
   },
 }
 

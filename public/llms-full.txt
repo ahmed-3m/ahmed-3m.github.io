@@ -172,13 +172,13 @@ Industrial dataset: https://zenodo.org/records/11444566 (FTI_Zer0P Dataset 2023,
 ### Blog: YOLOv8m for Industrial Quality Control: Stage-1 Detection & Leakage-Free Splits
 URL: https://ahmed-3m.github.io/blog/computer-vision-yolo-mastery/
 Date: 2024-10-20
-Tags: Computer Vision, YOLOv8, Industrial AI, PyTorch, Production ML
+Tags: Computer Vision, YOLOv8, Industrial AI, PyTorch, Cross-Validation
 
 Engineering notes on using YOLOv8m as a Stage-1 feature detector and 128×128 cropper across 573 source-image groups on FTI_Zer0P, plus why image-level 5-fold CV mattered more than model tweaks. Most YOLO posts stop at "train on a large dataset and report mAP"; industrial quality control has harder constraints: 573 source images, asymmetric class balance, heterogeneous geometries, and zero tolerance for fold leakage.
 
 In the InkjetOOD two-stage pipeline, YOLOv8m acts explicitly as a Stage-1 feature detector and cropper (640×640 YOLO input over 1920×1080 print frames). Erratum note: the thesis text identifies the detector as YOLOv8n, whereas the released trained checkpoint yolo_best.pt is YOLOv8m with 25.86M parameters verified from train_args. Each detected print region (8 feature classes: angle, dist1, dist6, dots, and edge1–4) is cropped and resized via bilinear interpolation to 128×128 RGB; across the 573 processed source-image groups on FTI_Zer0P, that yields 6,408 retained feature crops for Stage-2 generative classification.
 
-Data discipline over tricks: when one frame produces ~11 feature crops on average, random crop-level train/validation splits leak near-identical background context across folds and inflate metrics. Grouping strictly by source image (573 groups) kept every crop from a given physical print inside a single fold, and resizing crops cleanly to 128×128 without synthetic crop augmentation preserved authentic defect textures.
+Data discipline over tricks: when one frame produces ~11 feature crops on average, random crop-level train/validation splits leak near-identical background context across folds and inflate metrics. Grouping strictly by source image (573 groups) kept all crops from the same image inside a single fold, and resizing crops cleanly to 128×128 without synthetic crop augmentation preserved authentic defect textures.
 
 The reproducible pipeline setup: Stage 1 is a YOLOv8m detector (yolo_best.pt, 25.86M params, 640×640 input); Stage 2 classifies 128×128 RGB crops (6,408 crops / 573 source groups) with a multi-head AdaGN Diffusion UNet (NoisePredictorV3), under 5-fold image-level stratified CV with K=100 trials.
 

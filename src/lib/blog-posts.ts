@@ -1,5 +1,6 @@
+import { formatClaim } from '@/lib/claims/format-claim'
 import { type Language } from '@/lib/i18n-config'
-import { getBlogPostMeta, getRawBlogPostsMeta, type LocalizedBlogPostMeta } from './blog-posts-meta'
+import { displayText, getBlogPostMeta, getRawBlogPostsMeta, type LocalizedBlogPostMeta } from './blog-posts-meta'
 
 /** A post's body. Everything else about a post (title, dates, tags, FAQ) is in blog-posts-meta.ts. */
 interface BlogPostBody {
@@ -11,7 +12,7 @@ export interface LocalizedBlogPost extends LocalizedBlogPostMeta {
   content: string
 }
 
-const blogPostBodies: BlogPostBody[] = [
+export const blogPostBodies: BlogPostBody[] = [
   {
     slug: 'multilingual-claim-verification-and-zero-leak-llm-proxies',
     content: {
@@ -23,7 +24,7 @@ When a static portfolio publishes ML benchmarks alongside an interactive LLM ass
 1. **Metric drift across locales and assets:** A thesis result edited in one React component drifts out of sync with German or French translations, Arabic RTL blocks, README SVGs, OpenGraph PNGs, \`llms.txt\`, and chatbot knowledge entries—dropping spreads or qualifiers along the way.
 2. **Client-owned system prompts behind a thin CORS proxy:** If the browser assembles the \`system\` message and selects the model and \`max_tokens\`, any script setting an \`Origin\` header can hijack the Worker as an unauthenticated relay against your provider quota.
 
-Across **Spec 008** (\`claims-registry\`) and **Spec 007** (\`worker-hardening\`), this repository solves both problems with deterministic build gates and strict runtime boundaries.
+The repository behind this site solves both problems in two internal design specs, **Spec 008** (\`claims-registry\`) and **Spec 007** (\`worker-hardening\`), with deterministic build gates and strict runtime boundaries.
 
 ## Spec 008: Deterministic Multilingual Claim Verification
 
@@ -74,7 +75,7 @@ Spec 007 applies the same boundary principle to Genie, the portfolio chatbot: ke
 On the edge (\`worker/lib/handler.js\`), checks run in strict order before any provider API call:
 
 1. **Origin & method check:** Allows the production origin (and localhost only when enabled) and answers \`OPTIONS\` preflight with \`204\`.
-2. **Per-client rate limit:** \`clientKey\` hashes IPv4 addresses verbatim and collapses IPv6 addresses to their \`/64\` prefix (normalizing IPv4-mapped IPv6), enforcing 8 requests per minute per Cloudflare location and failing closed (\`503\`) if the rate-limit binding is missing.
+2. **Per-client rate limit:** \`clientKey\` uses IPv4 addresses as they are and collapses IPv6 addresses to their \`/64\` prefix (normalizing IPv4-mapped IPv6), enforcing 8 requests per minute per Cloudflare location and failing closed (\`503\`) if the rate-limit binding is missing.
 3. **Body & schema validation:** Caps payloads at 64000 bytes, \`user\` turns at 2000 characters, and \`assistant\` turns at 8000 characters. \`request.js\` rejects any \`v2\` body containing a \`system\` turn, while unknown \`lang\`, \`section\`, \`pathname\`, or \`entryIds\` fall back to listed defaults rather than echoing client strings.
 4. **Prompt composition:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or fails schema validation. \`composePrompt\` inserts retrieved facts using function replacement so \`{{slot}}\`-like strings inside entries are never double-expanded, then caps output at 7500 characters.
 
@@ -104,7 +105,7 @@ Wenn ein statisches Portfolio ML-Benchmarks zusammen mit einem interaktiven LLM-
 1. **Zahlen-Drift über Sprachen und Artefakte hinweg:** Eine geänderte Thesis-Kennzahl in einer React-Komponente gerät leicht aus dem Takt mit deutschen oder französischen Übersetzungen, arabischen RTL-Abschnitten, README-SVGs, OpenGraph-PNGs, \`llms.txt\` und Chatbot-Wissenseinträgen – etwa wenn Streuungen oder Qualifier verloren gehen.
 2. **Client-seitige System-Prompts hinter einem dünnen CORS-Proxy:** Wenn der Browser die \`system\`-Nachricht zusammenbaut sowie Modell und \`max_tokens\` wählt, kann jedes Skript mit gesetztem \`Origin\`-Header den Worker als offenes Relay auf eigene Provider-Kontingente missbrauchen.
 
-Mit **Spec 008** (\`claims-registry\`) und **Spec 007** (\`worker-hardening\`) löst dieses Repository beide Probleme durch deterministische Build-Gates und strikte Laufzeitgrenzen.
+Das Repository hinter dieser Website löst beide Probleme in zwei internen Spezifikationen, **Spec 008** (\`claims-registry\`) und **Spec 007** (\`worker-hardening\`), durch deterministische Build-Gates und strikte Laufzeitgrenzen.
 
 ## Spec 008: Deterministische mehrsprachige Claim-Verifikation
 
@@ -185,7 +186,7 @@ Lorsqu'un portfolio statique publie des résultats ML et un assistant LLM intera
 1. **Dérive des métriques selon la langue et le support :** Une valeur modifiée dans un composant React diverge vite des traductions allemande ou française, des blocs RTL arabes, des SVG du README, des images OpenGraph, de \`llms.txt\` et de la base du chatbot — en perdant l'écart-type ou le qualificatif expérimental.
 2. **Prompts système côté client derrière un simple proxy CORS :** Si le navigateur construit le message \`system\`, choisit le modèle et fixe \`max_tokens\`, n'importe quel script envoyant un en-tête \`Origin\` détourne le Worker comme relais ouvert sur vos quotas.
 
-À travers **Spec 008** (\`claims-registry\`) et **Spec 007** (\`worker-hardening\`), ce dépôt traite les deux problèmes par des contrôles déterministes au build et des frontières strictes à l'exécution.
+Le dépôt de ce site traite les deux problèmes dans deux spécifications internes, **Spec 008** (\`claims-registry\`) et **Spec 007** (\`worker-hardening\`), par des contrôles déterministes au build et des frontières strictes à l'exécution.
 
 ## Spec 008 : vérification multilingue déterministe des métriques
 
@@ -266,7 +267,7 @@ Cuando un portafolio estático publica métricas experimentales junto a un asist
 1. **Deriva numérica entre idiomas y artefactos:** Una cifra actualizada en un componente React pierde sincronía con traducciones al alemán o francés, bloques RTL árabes, SVG del README, imágenes OpenGraph, \`llms.txt\` y entradas del chatbot, omitiendo desviaciones o calificadores metodológicos.
 2. **Prompts del sistema en el cliente tras un proxy CORS ligero:** Si el navegador arma el mensaje \`system\`, elige el modelo y fija \`max_tokens\`, cualquier script que falsifique la cabecera \`Origin\` convierte el Worker en un repetidor abierto contra tu cuota.
 
-Con **Spec 008** (\`claims-registry\`) y **Spec 007** (\`worker-hardening\`), este repositorio resuelve ambos problemas mediante puertas deterministas de compilación y fronteras estrictas en ejecución.
+El repositorio de este sitio resuelve ambos problemas en dos especificaciones internas, **Spec 008** (\`claims-registry\`) y **Spec 007** (\`worker-hardening\`), mediante puertas deterministas de compilación y fronteras estrictas en ejecución.
 
 ## Spec 008: verificación multilingüe determinista de cifras
 
@@ -347,7 +348,7 @@ Para impedir que las reglas viajen al cliente, \`eslint.config.mjs\` impone dos 
 1. **انجراف الأرقام عبر اللغات والملفات:** يتغيّر رقم نتيجة في مكون React واحد فيخرج عن التزامن مع الترجمات الألمانية والفرنسية والإسبانية ونصوص العربية من اليمين إلى اليسار، أو ملفات SVG وبطاقات OpenGraph و\`llms.txt\` وقاعدة معرفة المساعد — مع سقوط الانحراف المعياري أو قيد التجربة.
 2. **توليد موجه النظام في المتصفح خلف بروكسي CORS رقيق:** إذا كان المتصفح يبني رسالة \`system\` ويختار النموذج و\`max_tokens\`، فإن أي سكربت يمرر ترويسة \`Origin\` يحوّل العامل إلى مرحّل مفتوح يستهلك حصتك البرمجية.
 
-يعالج هذا المستودع المشكلتين عبر **Spec 008** (\`claims-registry\`) و**Spec 007** (\`worker-hardening\`) باستخدام بوابات بناء حتمية وحدود تنفيذ صارمة.
+يعالج مستودع هذا الموقع المشكلتين في وثيقتي مواصفات داخليتين هما **Spec 008** (\`claims-registry\`) و**Spec 007** (\`worker-hardening\`)، باستخدام بوابات بناء حتمية وحدود تنفيذ صارمة.
 
 ## Spec 008: التحقق الحتمي متعدد اللغات من الادعاءات الرقمية
 
@@ -398,7 +399,7 @@ Para impedir que las reglas viajen al cliente, \`eslint.config.mjs\` impone dos 
 داخل \`worker/lib/handler.js\` تسير الفحوص بالترتيب قبل أي اتصال بالمزود:
 
 1. **فحص الأصل والطريقة:** يسمح بنطاق الإنتاج فقط (وبـ localhost عند التفعيل) ويجيب على \`OPTIONS\` بالحالة \`204\`.
-2. **تحديد معدل العميل:** يحوّل \`clientKey\` عنوان IPv4 كما هو ويختزل IPv6 إلى بادئة \`/64\` (مع توحيد عناوين IPv4 المضمّنة)، ليفرض حد 8 طلبات في الدقيقة لكل نقطة حضور، ويفشل مغلقاً (\`503\`) عند غياب الربط.
+2. **تحديد معدل العميل:** يستخدم \`clientKey\` عنوان IPv4 كما هو ويختزل IPv6 إلى بادئة \`/64\` (مع توحيد عناوين IPv4 المضمّنة)، ليفرض حد 8 طلبات في الدقيقة لكل نقطة حضور، ويفشل مغلقاً (\`503\`) عند غياب الربط.
 3. **التحقق من الحجم والبنية:** يحد الجسم بـ 64000 بايت، ودور \`user\` بـ 2000 محرف، ودور \`assistant\` بـ 8000 محرف. ويرفض \`request.js\` أي رسالة \`system\` في \`v2\` بينما يصحح القيم المجهولة في \`lang\` أو \`section\` أو \`pathname\` أو \`entryIds\` بالعودة للافتراضات المنشورة.
 4. **تأليف الموجه:** يجلب \`prompt-source.js\` ملف \`/genie/prompt.json\` (المولّد ساكنًا عبر \`src/app/genie/prompt.json/route.ts\`) بمهلة 2000 مللي ثانية وذاكرة مؤقتة لمدة 10 دقائق تتحدث في الخلفية عبر \`ctx.waitUntil\`، مع الرجوع إلى الملف المولّد \`worker/prompt-bundle.js\` عند أي عطل. ويملأ \`composePrompt\` القوالب بدالة استبدال تمنع توسعة أي نص يشبه \`{{slot}}\` ثم يقصّ الناتج عند 7500 محرف.
 
@@ -749,9 +750,11 @@ In my master's thesis at JKU Linz, supervised by Prof. Sepp Hochreiter and Claus
 
 ## The Core Idea
 
-The model reconstructs an image under two competing class conditions. If the image is truly in-distribution, the matching condition should reconstruct it better. If the image is unusual, both explanations should struggle and the reconstruction gap becomes the anomaly signal.
+I used CIFAR-10 in a binary setup: **airplane** images are the in-distribution class (\`c = 0\`), and the other nine classes together form a labelled stand-in for "everything else" (\`c = 1\`). Both are seen during training, so this is not a one-class detector.
 
-The baseline already worked, but it had a frustrating weakness: it was highly seed-sensitive. At λ = 0.0, the average AUROC was **92.52% +/- 11.07%**, which means some seeds looked excellent and some collapsed badly.
+At test time the model predicts the noise in an image under both conditions. An airplane should be denoised better under \`c = 0\`, an unusual image better under \`c = 1\`. The score is the difference between the two errors, \`s_OOD(x) = ê_0(x) - ê_1(x)\`: the higher it is, the more likely the image is out-of-distribution.
+
+The baseline already worked, but it had a frustrating weakness: it was highly seed-sensitive. At λ = 0.0, the average AUROC was **${formatClaim('thesis.baseline', 'en')}**, which means some seeds looked excellent and some collapsed badly.
 
 ## My Contribution: Separation Loss
 
@@ -767,24 +770,24 @@ The point is simple: if the two explanations become more distinct, the reconstru
 
 The best setting was **λ = 0.02**. Averaged across three independent seeds, it reached:
 
-- **99.03% +/- 0.07% AUROC** (3-seed mean) on CIFAR-10
+- **${formatClaim('thesis.mean', 'en', 'metric')}** (3-seed mean) on CIFAR-10, airplanes vs. the other nine classes
 - **+6.5 percentage points** over the non-separated baseline
 - much lower cross-seed standard deviation than the baseline
 
 For a concrete reproducible run, seed-42 achieved:
 
-- **98.98% AUROC** (seed 42) on the within-CIFAR split
-- **90.50%-96.97%** zero-shot generalization across CIFAR-100, Places365, FashionMNIST, Textures, and SVHN
+- **${formatClaim('thesis.seed42', 'en', 'value')} AUROC** (seed 42) on the within-CIFAR split
+- **${formatClaim('benchmark.externalMin', 'en', 'value')}–${formatClaim('benchmark.externalMax', 'en', 'value')}** zero-shot generalization across CIFAR-100, Places365, FashionMNIST, Textures, and SVHN
 
 ## Why I Care About This Result
 
-The important part is not only that the score went up. The important part is that the cross-seed standard deviation collapsed. Moving from a fragile 92.52% +/- 11.07% to a stable 99.03% +/- 0.07% (both 3-seed means) is the difference between "interesting research result" and "plausible building block for a real safety system."
+The important part is not only that the score went up. The important part is that the cross-seed standard deviation collapsed. Moving from a fragile ${formatClaim('thesis.baseline', 'en')} to a stable ${formatClaim('thesis.mean', 'en')} (both 3-seed means) is the difference between "interesting research result" and "plausible building block for a real safety system."
 
 ## Cross-Domain Reality Check
 
-I also transferred the same idea to industrial print-quality control on the public FTI_Zer0P benchmark. There, the crop-based YOLO + CDM baseline reached **0.8673 +/- 0.0230 AUROC** under strict 5-fold cross-validation, while separation loss did **not** significantly improve performance after Holm correction.
+I also transferred the same idea to industrial print-quality control on the public FTI_Zer0P benchmark. There, the crop-based YOLO + CDM baseline reached **${formatClaim('inkjet.baseline', 'en', 'metric')}** under strict 5-fold cross-validation, while separation loss did **not** significantly improve performance after Holm correction.
 
-That was a valuable result too. It showed that the mechanism transfers strongly in semantic image space like CIFAR-10, but not automatically to small, texture-heavy manufacturing data. Knowing where a method stops helping is part of doing honest research.
+That was a valuable result too. It showed that the mechanism helps a lot on natural images like CIFAR-10, but does not automatically carry over to small, texture-heavy manufacturing data. Knowing where a method stops helping is part of doing honest research.
 
 ## Stack and Artifacts
 
@@ -808,9 +811,11 @@ In meiner Masterarbeit an der JKU Linz, betreut von Prof. Sepp Hochreiter und Cl
 
 ## Die Grundidee
 
-Das Modell rekonstruiert ein Bild unter zwei konkurrierenden Klassenbedingungen. Wenn das Bild wirklich zur Verteilung gehört, sollte die passende Bedingung besser rekonstruieren. Ist das Bild ungewöhnlich, werden beide Erklärungen schlechter und die Lücke im Rekonstruktionsfehler wird zum Anomaliesignal.
+Ich habe CIFAR-10 als binäre Aufgabe verwendet: Bilder von **Flugzeugen** bilden die In-Distribution-Klasse (\`c = 0\`), die übrigen neun Klassen zusammen stehen als gelabelter Ersatz für "alles andere" (\`c = 1\`). Beide kommen im Training vor, es handelt sich also nicht um einen One-Class-Detektor.
 
-Die Basisvariante funktionierte bereits, hatte aber ein ernstes Problem: starke Seed-Abhängigkeit. Bei λ = 0.0 lag der Mittelwert nur bei **92.52% +/- 11.07% AUROC**. Einige Seeds sahen sehr gut aus, andere brachen deutlich ein.
+Beim Testen sagt das Modell das Rauschen in einem Bild unter beiden Bedingungen vorher. Ein Flugzeug sollte sich unter \`c = 0\` besser entrauschen lassen, ein ungewöhnliches Bild unter \`c = 1\`. Der Score ist die Differenz der beiden Fehler, \`s_OOD(x) = ê_0(x) - ê_1(x)\`: Je höher er ist, desto wahrscheinlicher ist das Bild out-of-distribution.
+
+Die Basisvariante funktionierte bereits, hatte aber ein ernstes Problem: starke Seed-Abhängigkeit. Bei λ = 0,0 lag der Mittelwert nur bei **${formatClaim('thesis.baseline', 'de', 'metric')}**. Einige Seeds sahen sehr gut aus, andere brachen deutlich ein.
 
 ## Mein Beitrag: Separation Loss
 
@@ -824,24 +829,24 @@ Wenn die beiden Erklärungen klarer getrennt sind, wird auch die Rekonstruktions
 
 ## Ergebnisse
 
-Die beste Einstellung war **λ = 0.02**. Über drei unabhängige Seeds ergab sich:
+Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds ergab sich:
 
-- **99.03% +/- 0.07% AUROC** (3-Seed-Mittel) auf CIFAR-10
-- **+6.5 Prozentpunkte** gegenüber der Basis ohne Separation
+- **${formatClaim('thesis.mean', 'de', 'metric')}** (3-Seed-Mittel) auf CIFAR-10, Flugzeuge gegen die übrigen neun Klassen
+- **+6,5 Prozentpunkte** gegenüber der Basis ohne Separation
 - deutlich geringere Standardabweichung über Seeds
 
-Ein reproduzierbarer Seed-42 Lauf erreichte:
+Ein reproduzierbarer Seed-42-Lauf erreichte:
 
-- **98.98% AUROC** (Seed 42) im within-CIFAR Setting
-- **90.50%-96.97%** zero-shot Generalisierung auf CIFAR-100, Places365, FashionMNIST, Textures und SVHN
+- **${formatClaim('thesis.seed42', 'de', 'value')} AUROC** (Seed 42) im within-CIFAR Setting
+- **${formatClaim('benchmark.externalMin', 'de', 'value')}–${formatClaim('benchmark.externalMax', 'de', 'value')}** zero-shot Generalisierung auf CIFAR-100, Places365, FashionMNIST, Textures und SVHN
 
 ## Warum dieses Ergebnis wichtig ist
 
-Entscheidend ist nicht nur der höhere Score. Entscheidend ist der starke Rückgang der Standardabweichung. Der Schritt von 92.52% +/- 11.07% zu 99.03% +/- 0.07% (jeweils 3-Seed-Mittel) trennt eine interessante Idee von einer deutlich glaubwürdigeren Sicherheitskomponente.
+Entscheidend ist nicht nur der höhere Score. Entscheidend ist der starke Rückgang der Standardabweichung. Der Schritt von ${formatClaim('thesis.baseline', 'de')} zu ${formatClaim('thesis.mean', 'de')} (jeweils 3-Seed-Mittel) trennt eine interessante Idee von einer deutlich glaubwürdigeren Sicherheitskomponente.
 
 ## Transfer in die Industrie
 
-Ich habe denselben Ansatz auch auf industrielle Druckqualitätskontrolle mit dem öffentlichen FTI_Zer0P Benchmark übertragen. Dort erreichte die crop-basierte YOLO + CDM Basis **0.8673 +/- 0.0230 AUROC** unter strenger 5-facher Kreuzvalidierung, während die Separation Loss nach Holm-Korrektur **keine** signifikante Verbesserung brachte.
+Ich habe denselben Ansatz auch auf industrielle Druckqualitätskontrolle mit dem öffentlichen FTI_Zer0P-Benchmark übertragen. Dort erreichte die crop-basierte YOLO + CDM Basis **${formatClaim('inkjet.baseline', 'de', 'metric')}** unter strenger 5-facher Kreuzvalidierung, während die Separation Loss nach Holm-Korrektur **keine** signifikante Verbesserung brachte.
 
 Auch das war ein wichtiges Ergebnis. Es zeigt, dass der Mechanismus in semantischen Bildräumen wie CIFAR-10 stark hilft, aber nicht automatisch auf kleine, texturlastige Produktionsdaten übergeht.
 
@@ -867,9 +872,11 @@ Dans mon mémoire de master à JKU Linz, sous la supervision du Prof. Sepp Hochr
 
 ## L'idée centrale
 
-Le modèle reconstruit une image sous deux conditions de classe concurrentes. Si l'image est normale, la bonne condition doit mieux la reconstruire. Si l'image est inhabituelle, les deux explications se dégradent et l'écart entre les erreurs de reconstruction devient le signal d'anomalie.
+J'ai utilisé CIFAR-10 comme un problème binaire : les images d'**avions** forment la classe in-distribution (\`c = 0\`), et les neuf autres classes réunies servent de substitut étiqueté pour « tout le reste » (\`c = 1\`). Les deux sont vues à l'entraînement : ce n'est donc pas un détecteur à une seule classe.
 
-La baseline fonctionnait déjà, mais avec une forte sensibilité au seed. À λ = 0.0, la moyenne n'était que de **92.52% +/- 11.07% AUROC**.
+Au test, le modèle prédit le bruit d'une image sous les deux conditions. Un avion devrait être mieux débruité sous \`c = 0\`, une image inhabituelle sous \`c = 1\`. Le score est la différence entre les deux erreurs, \`s_OOD(x) = ê_0(x) - ê_1(x)\` : plus il est élevé, plus l'image a de chances d'être out-of-distribution.
+
+La baseline fonctionnait déjà, mais avec une forte sensibilité au seed. À λ = 0,0, la moyenne n'était que de **${formatClaim('thesis.baseline', 'fr', 'metric')}**.
 
 ## Ma contribution : la separation loss
 
@@ -883,26 +890,26 @@ Le principe est simple : des explications mieux séparées produisent un écart 
 
 ## Résultats
 
-Le meilleur réglage était **λ = 0.02**. Sur trois seeds indépendants :
+Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants :
 
-- **99.03% +/- 0.07% AUROC** (moyenne 3 seeds) sur CIFAR-10
-- **+6.5 points** face à la baseline sans séparation
+- **${formatClaim('thesis.mean', 'fr', 'metric')}** (moyenne 3 seeds) sur CIFAR-10, avions contre les neuf autres classes
+- **+6,5 points** face à la baseline sans séparation
 - un écart-type très fortement réduit entre seeds
 
 Le seed-42 a atteint :
 
-- **98.98% AUROC** (seed 42) dans le cadre within-CIFAR
-- **90.50%-96.97%** de généralisation zero-shot sur CIFAR-100, Places365, FashionMNIST, Textures et SVHN
+- **${formatClaim('thesis.seed42', 'fr', 'value')} AUROC** (seed 42) dans le cadre within-CIFAR
+- **${formatClaim('benchmark.externalMin', 'fr', 'value')}–${formatClaim('benchmark.externalMax', 'fr', 'value')}** de généralisation zero-shot sur CIFAR-100, Places365, FashionMNIST, Textures et SVHN
 
 ## Pourquoi ce résultat est fort
 
-Le point clé n'est pas seulement l'augmentation du score. C'est surtout l'effondrement de l'écart-type. Passer de 92.52% +/- 11.07% à 99.03% +/- 0.07% (moyennes 3 seeds) signifie passer d'une méthode fragile à une approche bien plus crédible pour une utilisation réelle.
+Le point clé n'est pas seulement l'augmentation du score. C'est surtout l'effondrement de l'écart-type. Passer de ${formatClaim('thesis.baseline', 'fr')} à ${formatClaim('thesis.mean', 'fr')} (moyennes 3 seeds) signifie passer d'une méthode fragile à une approche bien plus crédible pour une utilisation réelle.
 
 ## Transfert vers l'industrie
 
-J'ai ensuite appliqué la même idée à l'inspection de qualité industrielle sur le benchmark public FTI_Zer0P. La baseline YOLO + CDM sur crops a obtenu **0.8673 +/- 0.0230 AUROC** en validation croisée stricte à 5 plis, tandis que la separation loss n'a pas apporté d'amélioration statistiquement significative après correction de Holm.
+J'ai ensuite appliqué la même idée à l'inspection de qualité industrielle sur le benchmark public FTI_Zer0P. La baseline YOLO + CDM sur crops a obtenu **${formatClaim('inkjet.baseline', 'fr', 'metric')}** en validation croisée stricte à 5 plis, tandis que la separation loss n'a pas apporté d'amélioration statistiquement significative après correction de Holm.
 
-Ce résultat est important lui aussi : l'idée transfère très bien dans un espace sémantique comme CIFAR-10, mais pas automatiquement vers des textures industrielles fines et peu abondantes.
+Ce résultat est important lui aussi : l'idée aide beaucoup dans un espace sémantique comme CIFAR-10, mais ne se transfère pas automatiquement à des textures industrielles fines et peu abondantes.
 
 ## Stack et artefacts
 
@@ -926,9 +933,11 @@ En mi tesis de máster en JKU Linz, bajo la supervisión del Prof. Sepp Hochreit
 
 ## La idea central
 
-El modelo reconstruye una imagen bajo dos condiciones de clase rivales. Si la imagen es normal, la condición correcta debe reconstruirla mejor. Si la imagen es rara, ambas explicaciones fallan y la brecha entre errores de reconstrucción se vuelve la señal de anomalía.
+Usé CIFAR-10 como un problema binario: las imágenes de **aviones** son la clase in-distribution (\`c = 0\`) y las otras nueve clases juntas sirven de sustituto etiquetado de "todo lo demás" (\`c = 1\`). Ambas se ven durante el entrenamiento, así que no es un detector de una sola clase.
 
-La versión base ya funcionaba, pero tenía un problema serio: mucha sensibilidad a la semilla. Con λ = 0.0, el promedio fue **92.52% +/- 11.07% AUROC**.
+En la prueba, el modelo predice el ruido de una imagen bajo las dos condiciones. Un avión debería limpiarse mejor con \`c = 0\`, y una imagen inusual con \`c = 1\`. La puntuación es la diferencia entre los dos errores, \`s_OOD(x) = ê_0(x) - ê_1(x)\`: cuanto más alta, más probable es que la imagen sea out-of-distribution.
+
+La versión base ya funcionaba, pero tenía un problema serio: mucha sensibilidad a la semilla. Con λ = 0.0, el promedio fue **${formatClaim('thesis.baseline', 'es', 'metric')}**.
 
 ## Mi contribución: separation loss
 
@@ -944,22 +953,22 @@ Si las dos explicaciones son más distintas, la diferencia de error de reconstru
 
 La mejor configuración fue **λ = 0.02**. En tres semillas independientes:
 
-- **99.03% +/- 0.07% AUROC** (media de 3 seeds) en CIFAR-10
+- **${formatClaim('thesis.mean', 'es', 'metric')}** (media de 3 seeds) en CIFAR-10, aviones frente a las otras nueve clases
 - **+6.5 puntos porcentuales** sobre la base sin separación
 - una desviación estándar mucho menor entre semillas
 
 La seed-42 logró:
 
-- **98.98% AUROC** (semilla 42) en el escenario within-CIFAR
-- **90.50%-96.97%** de generalización zero-shot en CIFAR-100, Places365, FashionMNIST, Textures y SVHN
+- **${formatClaim('thesis.seed42', 'es', 'value')} AUROC** (semilla 42) en el escenario within-CIFAR
+- **${formatClaim('benchmark.externalMin', 'es', 'value')}–${formatClaim('benchmark.externalMax', 'es', 'value')}** de generalización zero-shot en CIFAR-100, Places365, FashionMNIST, Textures y SVHN
 
 ## Por qué este resultado es importante
 
-Lo importante no es solo subir el puntaje. Lo importante es reducir drásticamente la desviación estándar. Pasar de 92.52% +/- 11.07% a 99.03% +/- 0.07% (medias de 3 seeds) significa pasar de una heurística frágil a un componente de seguridad mucho más creíble.
+Lo importante no es solo subir el puntaje. Lo importante es reducir drásticamente la desviación estándar. Pasar de ${formatClaim('thesis.baseline', 'es')} a ${formatClaim('thesis.mean', 'es')} (medias de 3 seeds) significa pasar de una heurística frágil a un componente de seguridad mucho más creíble.
 
 ## Transferencia industrial
 
-También apliqué la misma idea al control de calidad industrial en el benchmark público FTI_Zer0P. Allí, la base YOLO + CDM por crops obtuvo **0.8673 +/- 0.0230 AUROC** con validación cruzada estricta de 5 folds, mientras que la separation loss no mejoró de forma significativa tras la corrección de Holm.
+También apliqué la misma idea al control de calidad industrial en el benchmark público FTI_Zer0P. Allí, la base YOLO + CDM por crops obtuvo **${formatClaim('inkjet.baseline', 'es', 'metric')}** con validación cruzada estricta de 5 folds, mientras que la separation loss no mejoró de forma significativa tras la corrección de Holm.
 
 Ese resultado también fue valioso. Mostró que el mecanismo ayuda mucho en espacios semánticos como CIFAR-10, pero no se transfiere automáticamente a texturas industriales pequeñas y complejas.
 
@@ -973,7 +982,7 @@ Ese resultado también fue valioso. Mostró que el mecanismo ayuda mucho en espa
 Artefactos públicos:
 
 - PDF de tesis: https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
-- Codigo: https://github.com/ahmed-3m/DiffusionOOD
+- Código: https://github.com/ahmed-3m/DiffusionOOD
 - Transferencia industrial: https://github.com/ahmed-3m/InkjetOOD
         `,
       ar: `
@@ -985,9 +994,11 @@ Artefactos públicos:
 
 ## الفكرة الأساسية
 
-يقوم النموذج بإعادة بناء الصورة تحت شرطين مختلفين للفئة. إذا كانت الصورة طبيعية، فيجب أن ينجح الشرط الصحيح أكثر. وإذا كانت غير مألوفة، فإن التفسيرين يضعفان وتصبح فجوة خطأ إعادة البناء هي إشارة الشذوذ.
+استخدمتُ CIFAR-10 كمسألة ثنائية: صور **الطائرات** هي الفئة داخل التوزيع (\`c = 0\`)، والفئات التسع الأخرى مجتمعةً بديلٌ موسوم عن "كل ما عداها" (\`c = 1\`). يرى النموذج الاثنتين أثناء التدريب، فهو إذن ليس كاشفاً أحادي الفئة.
 
-النسخة الأساسية كانت جيدة، لكنها عانت من مشكلة واضحة: حساسية كبيرة للبذرة. عند λ = 0.0 كان المتوسط **92.52% +/- 11.07% AUROC**.
+عند الاختبار يتنبأ النموذج بالضوضاء في الصورة تحت الشرطين. يُفترض أن تُزال الضوضاء من صورة طائرة بشكل أفضل تحت \`c = 0\`، ومن صورة غير مألوفة بشكل أفضل تحت \`c = 1\`. والدرجة هي الفرق بين الخطأين، \`s_OOD(x) = ê_0(x) - ê_1(x)\`: كلما ارتفعت زاد احتمال أن تكون الصورة خارج التوزيع.
+
+النسخة الأساسية كانت جيدة، لكنها عانت من مشكلة واضحة: حساسية كبيرة للبذرة. عند λ = 0.0 كان المتوسط **${formatClaim('thesis.baseline', 'ar', 'metric')}**.
 
 ## مساهمتي: separation loss
 
@@ -1003,22 +1014,22 @@ loss = L_diffusion + lambda * L_separation
 
 أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة وصلنا إلى:
 
-- **99.03% +/- 0.07% AUROC** (متوسط 3 بذور) على CIFAR-10
+- **${formatClaim('thesis.mean', 'ar', 'metric')}** (متوسط 3 بذور) على CIFAR-10، الطائرات مقابل الفئات التسع الأخرى
 - **+6.5 نقطة مئوية** فوق الخط الأساسي بدون فصل
 - انخفاض كبير جداً في الانحراف المعياري بين البذور
 
 أما seed-42 فحقق:
 
-- **98.98% AUROC** (البذرة 42) في within-CIFAR
-- **90.50%-96.97%** تعميماً zero-shot على CIFAR-100 وPlaces365 وFashionMNIST وTextures وSVHN
+- **${formatClaim('thesis.seed42', 'ar', 'value')} AUROC** (البذرة 42) في within-CIFAR
+- **${formatClaim('benchmark.externalMin', 'ar', 'value')}–${formatClaim('benchmark.externalMax', 'ar', 'value')}** تعميماً zero-shot على CIFAR-100 وPlaces365 وFashionMNIST وTextures وSVHN
 
 ## لماذا هذه النتيجة مهمة
 
-الأهم ليس فقط ارتفاع الدرجة، بل انهيار الانحراف المعياري. الانتقال من 92.52% +/- 11.07% إلى 99.03% +/- 0.07% (متوسط 3 بذور) يعني الانتقال من فكرة بحثية هشة إلى مكون أكثر مصداقية كنظام أمان.
+الأهم ليس فقط ارتفاع الدرجة، بل انهيار الانحراف المعياري. الانتقال من ${formatClaim('thesis.baseline', 'ar')} إلى ${formatClaim('thesis.mean', 'ar')} (متوسط 3 بذور) يعني الانتقال من فكرة بحثية هشة إلى مكون أكثر مصداقية كنظام أمان.
 
 ## الاختبار عبر المجال الصناعي
 
-طبقت الفكرة نفسها أيضاً على مراقبة جودة الطباعة الصناعية في benchmark العام FTI_Zer0P. هناك وصل خط YOLO + CDM المعتمد على crops إلى **0.8673 +/- 0.0230 AUROC** مع تحقق تقاطعي صارم من 5 طيات، بينما لم تحقق separation loss تحسناً ذا دلالة إحصائية بعد Holm correction.
+طبقت الفكرة نفسها أيضاً على مراقبة جودة الطباعة الصناعية في benchmark العام FTI_Zer0P. هناك وصل خط YOLO + CDM المعتمد على crops إلى **${formatClaim('inkjet.baseline', 'ar', 'metric')}** مع تحقق تقاطعي صارم من 5 طيات، بينما لم تحقق separation loss تحسناً ذا دلالة إحصائية بعد Holm correction.
 
 وهذه أيضاً نتيجة مهمة، لأنها توضح أن الفكرة تعمل بقوة في فضاءات دلالية مثل CIFAR-10، لكنها لا تنتقل تلقائياً إلى بيانات صناعية صغيرة وغنية بالملمس.
 
@@ -1057,13 +1068,13 @@ The public **InkjetOOD** evaluation uses a **Stage-1 YOLOv8m detector + Stage-2 
 
 - Only **573 source-image groups** (expanded into **6,408** feature crops)
 - Strong heterogeneity and class imbalance across the 8 feature types (e.g. Angle at 9.67:1 GOOD:BAD)
-- Multiple crops originate from the same physical print, requiring strict **image-level** fold grouping to prevent data leakage
+- Multiple crops originate from the same source image, requiring strict **image-level** fold grouping to prevent data leakage
 
 ## Results on Public FTI_Zer0P
 
 Evaluated under strict **5-fold stratified image-level cross-validation** at \`λ = 0.0\` (\`K = 100\`):
 
-- **0.8673 ± 0.0230 AUROC** overall baseline (5-fold CV)
+- **${formatClaim('inkjet.baseline', 'en', 'metric')}** overall baseline (5-fold CV)
 - **0.8094 ± 0.0151 accuracy** and **0.5631 ± 0.1697 FPR@95%TPR**
 - Strongest per-feature AUROC on **Dots (0.9557 ± 0.0353)** and **Distance 6 (0.9362 ± 0.0666)**, with higher spread on sparse features such as **Angle (0.8166 ± 0.1381)** and **Edge 3 (0.7441 ± 0.0757)**
 
@@ -1079,7 +1090,7 @@ The most honest finding was where separation loss stopped helping. On CIFAR-10 a
 
 Artifacts:
 
-- M.Sc. Thesis PDF (source of the 0.8673 ± 0.0230 AUROC 5-fold CV baseline): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
+- M.Sc. Thesis PDF (source of the ${formatClaim('inkjet.baseline', 'en', 'metric')} 5-fold CV baseline): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - Early Technical Report PDF (2024, negative result): https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
 - Code: https://github.com/ahmed-3m/InkjetOOD
 - Weights: https://huggingface.co/ahmed-3m/InkjetOOD
@@ -1105,15 +1116,15 @@ Die öffentliche **InkjetOOD**-Evaluation kombiniert einen **Stufe-1-YOLOv8m-Det
 
 ## Ergebnisse auf FTI_Zer0P
 
-Unter strenger **5-facher stratifizierter bildbasierter Kreuzvalidierung** bei \`λ = 0.0\` (\`K = 100\`):
+Unter strenger **5-facher stratifizierter bildbasierter Kreuzvalidierung** bei \`λ = 0,0\` (\`K = 100\`):
 
-- **0.8673 ± 0.0230 AUROC** Gesamt-Baseline (5-fach-CV)
-- **0.8094 ± 0.0151 Genauigkeit** und **0.5631 ± 0.1697 FPR@95%TPR**
-- Stärkste Einzelwerte bei **Dots (0.9557 ± 0.0353)** und **Distance 6 (0.9362 ± 0.0666)**; größere Streuung bei dünn besetzten Merkmalen wie **Angle (0.8166 ± 0.1381)** und **Edge 3 (0.7441 ± 0.0757)**
+- **${formatClaim('inkjet.baseline', 'de', 'metric')}** Gesamt-Baseline (5-fach-CV)
+- **0,8094 ± 0,0151 Genauigkeit** und **0,5631 ± 0,1697 FPR@95%TPR**
+- Stärkste Einzelwerte bei **Dots (0,9557 ± 0,0353)** und **Distance 6 (0,9362 ± 0,0666)**; größere Streuung bei dünn besetzten Merkmalen wie **Angle (0,8166 ± 0,1381)** und **Edge 3 (0,7441 ± 0,0757)**
 
 ## Was ich über Transfer gelernt habe
 
-Eine zentrale Erkenntnis war, wo die Separation Loss aufhört zu helfen. Auf CIFAR-10 brachte \`λ = 0.02\` +6.5 Prozentpunkte und minimale Seed-Streuung. Auf FTI_Zer0P lagen alle \`λ > 0\`-Läufe (\`0.8628 ± 0.0286\` bei \`λ=0.01\`, \`0.8510 ± 0.0326\` bei \`λ=0.02\`, \`0.8670 ± 0.0256\` bei \`λ=0.05\`) innerhalb der Fold-Streuung und blieben nach Holm-Korrektur nicht signifikant (\`p > 0.05\`).
+Eine zentrale Erkenntnis war, wo die Separation Loss aufhört zu helfen. Auf CIFAR-10 brachte \`λ = 0,02\` +6,5 Prozentpunkte und minimale Seed-Streuung. Auf FTI_Zer0P lagen alle \`λ > 0\`-Läufe (\`0,8628 ± 0,0286\` bei \`λ=0,01\`, \`0,8510 ± 0,0326\` bei \`λ=0,02\`, \`0,8670 ± 0,0256\` bei \`λ=0,05\`) innerhalb der Fold-Streuung und blieben nach Holm-Korrektur nicht signifikant (\`p > 0,05\`).
 
 ## Engineering-Erkenntnisse
 
@@ -1123,7 +1134,7 @@ Eine zentrale Erkenntnis war, wo die Separation Loss aufhört zu helfen. Auf CIF
 
 Artefakte:
 
-- Masterarbeit PDF (Quelle der Baseline 0.8673 ± 0.0230 AUROC, 5-fach-CV): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
+- Masterarbeit PDF (Quelle der Baseline ${formatClaim('inkjet.baseline', 'de', 'metric')}, 5-fach-CV): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - Frühzeitiger Technikbericht PDF (2024, Negativergebnis): https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
 - Code: https://github.com/ahmed-3m/InkjetOOD
 - Weights: https://huggingface.co/ahmed-3m/InkjetOOD
@@ -1149,15 +1160,15 @@ L'évaluation publique **InkjetOOD** combine un **détecteur YOLOv8m (phase 1)**
 
 ## Résultats sur FTI_Zer0P public
 
-En **validation croisée stratifiée par image à 5 plis** avec \`λ = 0.0\` (\`K = 100\`) :
+En **validation croisée stratifiée par image à 5 plis** avec \`λ = 0,0\` (\`K = 100\`) :
 
-- **0.8673 ± 0.0230 AUROC** (baseline globale, VC 5 plis)
-- **0.8094 ± 0.0151 d'exactitude** et **0.5631 ± 0.1697 FPR@95%TPR**
-- Meilleures performances sur **Dots (0.9557 ± 0.0353)** et **Distance 6 (0.9362 ± 0.0666)**, et plus forte variance sur **Angle (0.8166 ± 0.1381)** ou **Edge 3 (0.7441 ± 0.0757)**
+- **${formatClaim('inkjet.baseline', 'fr', 'metric')}** (baseline globale, VC 5 plis)
+- **0,8094 ± 0,0151 d'exactitude** et **0,5631 ± 0,1697 FPR@95%TPR**
+- Meilleures performances sur **Dots (0,9557 ± 0,0353)** et **Distance 6 (0,9362 ± 0,0666)**, et plus forte variance sur **Angle (0,8166 ± 0,1381)** ou **Edge 3 (0,7441 ± 0,0757)**
 
 ## Ce que j'ai appris sur le transfert
 
-Le constat le plus honnête concerne les limites de la separation loss. Sur CIFAR-10, \`λ = 0.02\` gagnait +6.5 points tout en stabilisant les seeds. Sur FTI_Zer0P, les valeurs \`λ > 0\` (\`0.8628 ± 0.0286\` à \`0.01\`, \`0.8510 ± 0.0326\` à \`0.02\`, \`0.8670 ± 0.0256\` à \`0.05\`) restaient dans la dispersion des plis et n'étaient pas significatives après correction de Holm (\`p > 0.05\`).
+Le constat le plus honnête concerne les limites de la separation loss. Sur CIFAR-10, \`λ = 0,02\` gagnait +6,5 points tout en stabilisant les seeds. Sur FTI_Zer0P, les valeurs \`λ > 0\` (\`0,8628 ± 0,0286\` à \`0,01\`, \`0,8510 ± 0,0326\` à \`0,02\`, \`0,8670 ± 0,0256\` à \`0,05\`) restaient dans la dispersion des plis et n'étaient pas significatives après correction de Holm (\`p > 0,05\`).
 
 ## Leçons d'ingénierie
 
@@ -1167,7 +1178,7 @@ Le constat le plus honnête concerne les limites de la separation loss. Sur CIFA
 
 Artefacts :
 
-- PDF du mémoire (source de la baseline 0.8673 ± 0.0230 AUROC, VC 5 plis) : https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
+- PDF du mémoire (source de la baseline ${formatClaim('inkjet.baseline', 'fr', 'metric')}, VC 5 plis) : https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - Rapport technique précoce PDF (2024, résultat négatif) : https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
 - Code : https://github.com/ahmed-3m/InkjetOOD
 - Weights : https://huggingface.co/ahmed-3m/InkjetOOD
@@ -1195,7 +1206,7 @@ La evaluación pública **InkjetOOD** combina un **detector YOLOv8m en etapa 1**
 
 Con **validación cruzada estratificada de 5 folds a nivel de imagen** (\`λ = 0.0\`, \`K = 100\`):
 
-- **0.8673 ± 0.0230 AUROC** de línea base global (CV de 5 pliegues)
+- **${formatClaim('inkjet.baseline', 'es', 'metric')}** de línea base global (CV de 5 pliegues)
 - **0.8094 ± 0.0151 de exactitud** y **0.5631 ± 0.1697 FPR@95%TPR**
 - Mayor separación en **Dots (0.9557 ± 0.0353)** y **Distance 6 (0.9362 ± 0.0666)**, y mayor dispersión en rasgos escasos como **Angle (0.8166 ± 0.1381)** y **Edge 3 (0.7441 ± 0.0757)**
 
@@ -1211,7 +1222,7 @@ La conclusión más honesta fue observar dónde dejaba de ayudar la separation l
 
 Artefactos:
 
-- PDF de la tesis (fuente de la línea base 0.8673 ± 0.0230 AUROC, CV de 5 pliegues): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
+- PDF de la tesis (fuente de la línea base ${formatClaim('inkjet.baseline', 'es', 'metric')}, CV de 5 pliegues): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - PDF del informe técnico temprano (2024, resultado negativo): https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
 - Código: https://github.com/ahmed-3m/InkjetOOD
 - Weights: https://huggingface.co/ahmed-3m/InkjetOOD
@@ -1239,7 +1250,7 @@ Artefactos:
 
 بتحقق تقاطعي طبقي صارم من **5 طيات على مستوى الصورة** عند \`λ = 0.0\` (\`K = 100\`):
 
-- **0.8673 ± 0.0230 AUROC** كخط أساس عام (تحقق متقاطع خماسي)
+- **${formatClaim('inkjet.baseline', 'ar', 'metric')}** كخط أساس عام (تحقق متقاطع خماسي)
 - **0.8094 ± 0.0151 دقة** و**0.5631 ± 0.1697 FPR@95%TPR**
 - أقوى فصل في **Dots (0.9557 ± 0.0353)** و**Distance 6 (0.9362 ± 0.0666)**، مقابل تباين أعلى في الفئات الأقل وفرة مثل **Angle (0.8166 ± 0.1381)** و**Edge 3 (0.7441 ± 0.0757)**
 
@@ -1255,7 +1266,7 @@ Artefactos:
 
 الروابط:
 
-- PDF الرسالة (مصدر خط الأساس 0.8673 ± 0.0230 AUROC، تحقق متقاطع خماسي): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
+- PDF الرسالة (مصدر خط الأساس ${formatClaim('inkjet.baseline', 'ar', 'metric')}، تحقق متقاطع خماسي): https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - PDF التقرير التقني المبكر (2024، نتيجة سلبية): https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
 - الكود: https://github.com/ahmed-3m/InkjetOOD
 - الأوزان: https://huggingface.co/ahmed-3m/InkjetOOD
@@ -1278,7 +1289,7 @@ Each detected print region (8 feature classes: ` + '`angle`' + `, ` + '`dist1`' 
 
 ## Data Discipline Over Tricks
 
-When one frame produces ~11 feature crops on average, random crop-level train/validation splits leak near-identical background context across folds and inflate metrics. Grouping strictly by **source image (` + '`573`' + ` groups)** kept every crop from a given physical print inside a single fold, and resizing crops cleanly to ` + '`128×128`' + ` without synthetic crop augmentation preserved authentic defect textures.
+When one frame produces ~11 feature crops on average, random crop-level train/validation splits leak near-identical background context across folds and inflate metrics. Grouping strictly by **source image (` + '`573`' + ` groups)** kept all crops from the same image inside a single fold, and resizing crops cleanly to ` + '`128×128`' + ` without synthetic crop augmentation preserved authentic defect textures.
 
 ## Reproducible Pipeline Setup
 
@@ -1293,7 +1304,7 @@ pipeline = {
 
 ## Evaluation That Meant Something
 
-Evaluated on public **FTI_Zer0P** under 5-fold image-level CV (` + '`λ = 0.0`' + `), the two-stage baseline achieved **0.8673 ± 0.0230 AUROC** (` + '`0.8094 ± 0.0151`' + ` accuracy). Per-feature AUROC told the real engineering story: dense local patterns like **Dots (0.9557 ± 0.0353)** and **Distance 6 (0.9362 ± 0.0666)** scored reliably, whereas sparse or imbalanced classes like **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** and **Edge 3 (0.7441 ± 0.0757)** carried high cross-fold spread.
+Evaluated on public **FTI_Zer0P** under 5-fold image-level CV (` + '`λ = 0.0`' + `), the two-stage baseline achieved **${formatClaim('inkjet.baseline', 'en', 'metric')}** (` + '`0.8094 ± 0.0151`' + ` accuracy). Per-feature AUROC told the real engineering story: dense local patterns like **Dots (0.9557 ± 0.0353)** and **Distance 6 (0.9362 ± 0.0666)** scored reliably, whereas sparse or imbalanced classes like **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** and **Edge 3 (0.7441 ± 0.0757)** carried high cross-fold spread.
 
 ## What Actually Moved the Needle
 
@@ -1330,7 +1341,7 @@ pipeline = {
 
 ## Aussagekräftige Evaluation
 
-Unter 5-facher bildbasierter Kreuzvalidierung auf dem öffentlichen **FTI_Zer0P**-Datensatz (` + '`λ = 0.0`' + `) erreichte die Baseline **0.8673 ± 0.0230 AUROC** (` + '`0.8094 ± 0.0151`' + ` Genauigkeit). Die Aufschlüsselung pro Merkmal zeigt das reale Bild: **Dots (0.9557 ± 0.0353)** und **Distance 6 (0.9362 ± 0.0666)** trennen sehr stabil, während stark unausgewogene oder dünne Klassen wie **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** und **Edge 3 (0.7441 ± 0.0757)** deutlich stärker streuen.
+Unter 5-facher bildbasierter Kreuzvalidierung auf dem öffentlichen **FTI_Zer0P**-Datensatz (` + '`λ = 0,0`' + `) erreichte die Baseline **${formatClaim('inkjet.baseline', 'de', 'metric')}** (` + '`0,8094 ± 0,0151`' + ` Genauigkeit). Die Aufschlüsselung pro Merkmal zeigt das reale Bild: **Dots (0,9557 ± 0,0353)** und **Distance 6 (0,9362 ± 0,0666)** trennen sehr stabil, während stark unausgewogene oder dünne Klassen wie **Angle (9,67:1 GOOD:BAD, 0,8166 ± 0,1381)** und **Edge 3 (0,7441 ± 0,0757)** deutlich stärker streuen.
 
 ## Was wirklich den Unterschied gemacht hat
 
@@ -1352,7 +1363,7 @@ Chaque motif détecté (8 catégories : ` + '`angle`' + `, ` + '`dist1`' + `, ` 
 
 ## Discipline sur les données
 
-Puisqu'une image fournit en moyenne ~11 crops, un découpage aléatoire par crop introduirait une fuite directe entre apprentissage et validation. Regrouper strictement par **image source (` + '`573`' + ` groupes)** garantit qu'aucune impression ne traverse deux plis, et redimensionner sans augmentation synthétique préserve les textures réelles des défauts.
+Puisqu'une image fournit en moyenne ~11 crops, un découpage aléatoire par crop introduirait une fuite directe entre apprentissage et validation. Regrouper strictement par **image source (` + '`573`' + ` groupes)** garde tous les crops d'une même image dans un seul pli, et redimensionner sans augmentation synthétique préserve les textures réelles des défauts.
 
 ## Configuration reproductible
 
@@ -1367,7 +1378,7 @@ pipeline = {
 
 ## Une évaluation révélatrice
 
-Évaluée sur **FTI_Zer0P** en validation croisée par image à 5 plis (` + '`λ = 0.0`' + `), la baseline atteint **0.8673 ± 0.0230 AUROC** (` + '`0.8094 ± 0.0151`' + ` d'exactitude). Le détail par motif montre la réalité terrain : **Dots (0.9557 ± 0.0353)** et **Distance 6 (0.9362 ± 0.0666)** se séparent nettement, tandis que les classes rares ou déséquilibrées comme **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** et **Edge 3 (0.7441 ± 0.0757)** présentent une dispersion plus élevée.
+Évaluée sur **FTI_Zer0P** en validation croisée par image à 5 plis (` + '`λ = 0,0`' + `), la baseline atteint **${formatClaim('inkjet.baseline', 'fr', 'metric')}** (` + '`0,8094 ± 0,0151`' + ` d'exactitude). Le détail par motif montre la réalité terrain : **Dots (0,9557 ± 0,0353)** et **Distance 6 (0,9362 ± 0,0666)** se séparent nettement, tandis que les classes rares ou déséquilibrées comme **Angle (9,67:1 GOOD:BAD, 0,8166 ± 0,1381)** et **Edge 3 (0,7441 ± 0,0757)** présentent une dispersion plus élevée.
 
 ## Ce qui a vraiment fait la différence
 
@@ -1389,7 +1400,7 @@ Cada región detectada (8 tipos: ` + '`angle`' + `, ` + '`dist1`' + `, ` + '`dis
 
 ## Disciplina de datos antes que trucos
 
-Cuando una imagen genera ~11 recortes de media, dividir aleatoriamente por recorte filtra contexto entre entrenamiento y validación. Agrupar estrictamente por **imagen fuente (` + '`573`' + ` grupos)** mantiene toda la pieza en un único fold, y escalar limpiamente a ` + '`128×128`' + ` sin aumentación sintética conserva la textura real de cada defecto.
+Cuando una imagen genera ~11 recortes de media, dividir aleatoriamente por recorte filtra contexto entre entrenamiento y validación. Agrupar estrictamente por **imagen fuente (` + '`573`' + ` grupos)** mantiene todos los recortes de una misma imagen en un único fold, y escalar limpiamente a ` + '`128×128`' + ` sin aumentación sintética conserva la textura real de cada defecto.
 
 ## Configuración reproducible
 
@@ -1404,7 +1415,7 @@ pipeline = {
 
 ## Evaluación con significado real
 
-Evaluado en **FTI_Zer0P** con 5-fold CV a nivel de imagen (` + '`λ = 0.0`' + `), la línea base obtuvo **0.8673 ± 0.0230 AUROC** (` + '`0.8094 ± 0.0151`' + ` de exactitud). El desglose por rasgo cuenta la historia real: **Dots (0.9557 ± 0.0353)** y **Distance 6 (0.9362 ± 0.0666)** muestran alta separación, mientras que rasgos escasos o desbalanceados como **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** y **Edge 3 (0.7441 ± 0.0757)** presentan mayor dispersión.
+Evaluado en **FTI_Zer0P** con 5-fold CV a nivel de imagen (` + '`λ = 0.0`' + `), la línea base obtuvo **${formatClaim('inkjet.baseline', 'es', 'metric')}** (` + '`0.8094 ± 0.0151`' + ` de exactitud). El desglose por rasgo cuenta la historia real: **Dots (0.9557 ± 0.0353)** y **Distance 6 (0.9362 ± 0.0666)** muestran alta separación, mientras que rasgos escasos o desbalanceados como **Angle (9.67:1 GOOD:BAD, 0.8166 ± 0.1381)** y **Edge 3 (0.7441 ± 0.0757)** presentan mayor dispersión.
 
 ## Qué movió la aguja de verdad
 
@@ -1441,7 +1452,7 @@ pipeline = {
 
 ## تقييم ذو معنى فعلي
 
-على معيار **FTI_Zer0P** العام بتحقق تقاطعي من 5 طيات على مستوى الصورة (` + '`λ = 0.0`' + `)، بلغ خط الأساس **0.8673 ± 0.0230 AUROC** (` + '`0.8094 ± 0.0151`' + ` دقة). وتوضح نتائج كل ميزة الصورة الكاملة: حققت **Dots (0.9557 ± 0.0353)** و**Distance 6 (0.9362 ± 0.0666)** فصلاً قوياً، بينما سجلت الفئات الأقل وفرة مثل **Angle (9.67:1 سليم:معيب، 0.8166 ± 0.1381)** و**Edge 3 (0.7441 ± 0.0757)** تبايناً أكبر عبر الطيات.
+على معيار **FTI_Zer0P** العام بتحقق تقاطعي من 5 طيات على مستوى الصورة (` + '`λ = 0.0`' + `)، بلغ خط الأساس **${formatClaim('inkjet.baseline', 'ar', 'metric')}** (` + '`0.8094 ± 0.0151`' + ` دقة). وتوضح نتائج كل ميزة الصورة الكاملة: حققت **Dots (0.9557 ± 0.0353)** و**Distance 6 (0.9362 ± 0.0666)** فصلاً قوياً، بينما سجلت الفئات الأقل وفرة مثل **Angle (9.67:1 سليم:معيب، 0.8166 ± 0.1381)** و**Edge 3 (0.7441 ± 0.0757)** تبايناً أكبر عبر الطيات.
 
 ## ما الذي أحدث الفرق فعلاً
 
@@ -1457,7 +1468,7 @@ pipeline = {
 export function getBlogPost(slug: string, lang: Language = 'en'): LocalizedBlogPost | undefined {
   const meta = getBlogPostMeta(slug, lang)
   const body = blogPostBodies.find((post) => post.slug === slug)
-  return meta && body ? { ...meta, content: body.content[lang] ?? body.content.en } : undefined
+  return meta && body ? { ...meta, content: displayText(body.content[lang] ?? body.content.en, lang) } : undefined
 }
 
 export function getAllBlogPosts(lang: Language = 'en'): LocalizedBlogPost[] {

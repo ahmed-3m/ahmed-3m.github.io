@@ -23,6 +23,10 @@
     "text": "8ca965f6526fe90ba8d48a4508bd2e19a1173e0ea99c7b7b4d3edbe010986ef6",
     "png": "24e824cf5d1b7c748de5f4d95e345cacf5c6602a0ce39fe170afa9147d7756d8"
   },
+  "og-claim-verification.png": {
+    "text": "96ccb4b7eadce51cfd3b6201d691169987edbf4dcc0b310cb3acab1ef1e00923",
+    "png": "8177f23236d5278c466c325abd2545f34d7d12a455fcb7cdf123bce93cc52e0c"
+  },
   "og-deterministic-guardrails.png": {
     "text": "48ab9247e728cf1574189587a9e314afd447207e6d34fee492ffac45d43ea19a",
     "png": "6fb40d38b91b1aff9c6d5a8b601d1c4f4660fd1fb95341a84d269e377d68fc74"
@@ -32,7 +36,7 @@
     "png": "f9857c66c29aab080d12f4101a211118914384a30c7bdb94d2438c1284d45a35"
   },
   "og-computer-vision-yolo-mastery.png": {
-    "text": "a8dfb8c43f0b0c8e15c103d55d08a9374a4ff624b51a44c1fdf700b3da5fff7a",
-    "png": "cbc88acb7cf408d18994116242863097b006a16b8df9ff5858010b9ee7d3f728"
+    "text": "4db68a0495f437ef27ffdc9b1f69340227e47de98aebe5ef988c115d1b7c2df0",
+    "png": "0a9442dd3844a462c33296c9b7eafc0d3880a555a0e344e45adf6383b7f3bb45"
   }
 }
