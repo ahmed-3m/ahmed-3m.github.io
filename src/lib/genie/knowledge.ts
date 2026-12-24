@@ -751,7 +751,6 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'source code',
       'repository',
       'repositories',
-      'repo',
       'repos',
       'github',
       'other projects',

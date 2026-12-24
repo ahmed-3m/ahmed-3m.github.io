@@ -616,20 +616,25 @@ export function findCuratedTopic(question: string): ReplyId | undefined {
 }
 
 /**
- * Asks which languages Ahmed himself speaks. The subject is required: programming languages,
- * and the languages of the site, Genie or the front desk, are other questions.
+ * Names something other than Ahmed: the site, Genie, the front desk, or programming. A
+ * keyword match on such a question would answer about the wrong subject. "Genie," at the
+ * start is only a form of address.
  */
+const OTHER_SUBJECT =
+  /\b(?:(?:web)?site|(?:web|home)?page|portfolio|blog|newsletter|form|code|demo|app|genie(?!\s*,)|(?:chat)?bot|assistant|ai version|reception|programming|(?:web)?seite|\w*empfang|programmier\w*|accueil|programmation|sitio|p[aá]gina|recepci[oó]n|asistente|programaci[oó]n)\b|موقع|استقبال|تطبيق|روبوت|شات|مساعد|جيني|برمج/i
+
+/** Asks which languages Ahmed himself speaks. Use together with `OTHER_SUBJECT`. */
 const SPOKEN_LANGUAGES_QUESTION = new RegExp(
   [
     String.raw`\blanguages? (?:does|can) (?:he|ahmed) speak\b`,
-    String.raw`\b(?:he|ahmed) speaks? (?:good |fluent )?(?:german|english|arabic|turkish|french|spanish)\b`,
+    String.raw`\b(?:(?:does|can) (?:he|ahmed) speak|(?:he|ahmed) speaks) (?:good |fluent )?(?:german|english|arabic|turkish|french|spanish)\b`,
     String.raw`\bis his (?:german|english|arabic|turkish)\s*(?:good|fluent|enough|level|[?.!]|$)`,
     String.raw`\bwelche sprachen (?:spricht|kann|beherrscht) (?:er|ahmed)\b`,
     String.raw`\b(?:spricht|kann) (?:er|ahmed) (?:(?:sehr )?gut |auch |flie(?:ß|ss)end )?(?:deutsch|englisch|arabisch|türkisch)\b`,
     String.raw`\bquelles langues (?:parle-t-il|parle ahmed|ahmed parle)\b`,
-    String.raw`(?:(?:^|[.,?!]\s*|ahmed )parle-t-il|\b(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
+    String.raw`\b(?:parle-t-il|(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
     String.raw`\bqu[eé] idiomas habla(?: él| ahmed)?\s*(?:[?.!]|$)`,
-    String.raw`(?:^|[¿.,]\s*|él |ahmed )habla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
+    String.raw`\bhabla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
     String.raw`اللغات التي يتحدث(?:ها| بها)?\s*(?:أحمد|[؟?.!]|$)`,
     String.raw`(?:يتحدث أحمد|أحمد يتحدث|يتكلم أحمد|أحمد يتكلم) (?:اللغة )?(?:ب)?(?:الألمانية|الإنجليزية|العربية|التركية)`,
   ].join('|'),
@@ -659,14 +664,20 @@ export function inferReplyId(text: string): ReplyId | undefined {
     return 'cv'
   }
   if (/front[- ]?desk|\bavatar\b|voice (?:call|demo)/i.test(text)) return 'frontdesk'
-  if (SPOKEN_LANGUAGES_QUESTION.test(text)) return 'languages'
   if (/(contact|email|linkedin|reach|talk to|connect|تواصل)/i.test(text)) return 'contact'
+  if (SPOKEN_LANGUAGES_QUESTION.test(text) && !OTHER_SUBJECT.test(text)) return 'languages'
   if (/work experience|where (?:has|did) (?:he|ahmed) work|worked at|berufserfahrung|exp[ée]riences? professionnelles?|experiencia laboral|الخبرة المهنية/i.test(text)) {
     return 'experience'
   }
   if (/\bblog\b|\barticles?\b|has (?:he|ahmed) written|did (?:he|ahmed) write|artikel|art[ií]culos|مقالات/i.test(text)) return 'writing'
   if (/(what roles|roles fit|welche rollen|quels r[oô]les|qu[eé] puestos|الأدوار الأنسب)/i.test(text)) return 'role_fit'
-  if (/(open to work|\b(?:he|ahmed) (?:\w+ )?available\b|^(?!.*\b(?:site|website|homepage|page|portfolio|code|demo|app|genie|chatbot)\b.*\bavailable\b).*\bavailable\b|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
+  if (/open to work|hire|job|role|opportunit|وظائف/i.test(text)) return 'open_to_work'
+  if (
+    /\b(?:is (?:he|ahmed)|(?:he|ahmed) is|he['’]s) (?:(?:still|currently|now|also|already) )?available\b/i.test(text) ||
+    (/\bavailable\b/i.test(text) && !OTHER_SUBJECT.test(text))
+  ) {
+    return 'open_to_work'
+  }
   if (/(tech stack|stack|tools|technolog)/i.test(text)) return 'tech_stack'
   if (/(achievement|accomplishment|highlights|best result|proof points)/i.test(text)) return 'achievements'
   if (/(background|education|mechatronics|ausbildung|parcours|trayectoria|خلفية)/i.test(text)) return 'background'

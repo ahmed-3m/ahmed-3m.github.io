@@ -67,6 +67,13 @@ describe('questions visitors ask', () => {
     }
   }
 
+  it('does not take a question about a report for one about repositories', () => {
+    for (const query of ['Can I read the thesis report?', 'Is there an industrial report?']) {
+      const ids = retrieveKnowledgeChunks({ query, section: 'writing', pathname: '/blog/' }).map((chunk) => chunk.id)
+      assert.ok(!ids.includes('public-code-repositories'), ids.join(', '))
+    }
+  })
+
   it('has the facts those questions ask for', () => {
     assert.match(facts('spoken-languages'), /Arabic \(native\).*English \(B2.*German \(B1.*Turkish/)
     assert.match(facts('spoken-languages'), /website and Genie.*English, German, French, Spanish and Arabic.*front-desk call speaks only English and German/)
@@ -96,6 +103,8 @@ describe('questions visitors ask', () => {
       'Quelles langues parle Ahmed ?',
       'Parle-t-il allemand ?',
       'Ahmed parle-t-il allemand ?',
+      'Et parle-t-il allemand ?',
+      'Genie, does he speak German?',
       'Est-ce qu’Ahmed parle allemand ?',
       '¿Qué idiomas habla Ahmed?',
       '¿Habla alemán?',
@@ -129,6 +138,15 @@ describe('questions visitors ask', () => {
       '¿Qué idiomas habla la recepción de IA?',
       '¿El sitio habla árabe?',
       'Le site parle-t-il arabe ?',
+      'Le site d’Ahmed parle-t-il allemand ?',
+      'Le chatbot, il parle anglais ?',
+      'El sitio, habla árabe?',
+      'Does the AI version of Ahmed speak Arabic?',
+      'What programming language does he speak?',
+      'What language does he speak in the demo?',
+      'Where did he speak German?',
+      'هل موقع أحمد يتحدث العربية؟',
+      'هل استقبال أحمد يتحدث الألمانية؟',
       'L’accueil IA parle-t-il allemand ?',
       '¿La recepción de IA habla alemán?',
       'ما اللغات التي يتحدثها الموقع؟',
@@ -144,7 +162,9 @@ describe('nearby questions', () => {
     assert.equal(inferReplyId('Can I read his English blog?'), 'writing')
     assert.equal(inferReplyId('Show me his German projects'), 'projects')
     assert.equal(inferReplyId('What is his Turkish background?'), 'background')
+    assert.equal(inferReplyId('Can I contact him if he speaks German?'), 'contact')
     assert.equal(inferReplyId('Is he available now?'), 'open_to_work')
+    assert.equal(inferReplyId('I saw his portfolio and Ahmed is still available'), 'open_to_work')
     assert.equal(inferReplyId('Is Ahmed still available?'), 'open_to_work')
     assert.equal(inferReplyId('I saw his portfolio, is he still available?'), 'open_to_work')
   })
@@ -155,6 +175,8 @@ describe('nearby questions', () => {
       'Is the homepage still available?',
       'Is Genie available in Arabic?',
       'Is the demo still available?',
+      'Is the Ahmed chatbot available?',
+      'Is the newsletter available?',
     ]) {
       assert.equal(inferReplyId(question), undefined, question)
     }
