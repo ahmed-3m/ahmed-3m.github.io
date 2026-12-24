@@ -87,14 +87,21 @@ describe('questions visitors ask', () => {
     for (const question of [
       'What languages does he speak?',
       'Can Ahmed speak German?',
+      'Ahmed speaks German?',
+      'What language does he speak?',
+      'How good is his English?',
       'Is his German good enough for a job?',
       'Welche Sprachen spricht Ahmed?',
-      'Spricht er gut Deutsch?',
+      'Spricht er sehr gut Deutsch?',
       'Quelles langues parle Ahmed ?',
       'Parle-t-il allemand ?',
+      'Est-ce qu’Ahmed parle allemand ?',
       '¿Qué idiomas habla Ahmed?',
       '¿Habla alemán?',
+      '¿Habla aleman?',
       'ما اللغات التي يتحدثها أحمد؟',
+      'هل أحمد يتحدث الألمانية؟',
+      'هل يتحدث أحمد بالألمانية؟',
       'هل يتحدث أحمد الألمانية؟',
     ]) {
       assert.equal(inferReplyId(question), 'languages', question)
@@ -122,6 +129,27 @@ describe('questions visitors ask', () => {
       'ما اللغات التي يتحدث بها موظف الاستقبال؟',
     ]) {
       assert.notEqual(inferReplyId(question), 'languages', question)
+    }
+  })
+})
+
+describe('nearby questions', () => {
+  it('keeps the prepared answer they had', () => {
+    assert.equal(inferReplyId('Can I read his English blog?'), 'writing')
+    assert.equal(inferReplyId('Show me his German projects'), 'projects')
+    assert.equal(inferReplyId('What is his Turkish background?'), 'background')
+    assert.equal(inferReplyId('Is he available now?'), 'open_to_work')
+    assert.equal(inferReplyId('Is Ahmed still available?'), 'open_to_work')
+  })
+
+  it('does not answer a question about the site or Genie with his availability', () => {
+    for (const question of [
+      'In which languages is the site available?',
+      'Is the homepage still available?',
+      'Is Genie available in Arabic?',
+      'Is the demo still available?',
+    ]) {
+      assert.equal(inferReplyId(question), undefined, question)
     }
   })
 })
