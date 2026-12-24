@@ -236,7 +236,7 @@ export default {
     {
       "id": "blog-claims-and-worker",
       "title": "Blog: Multilingual Claim Verification & Zero-Leak LLM Proxies",
-      "facts": "Multilingual Claim Verification and Zero-Leak LLM Proxies (2026-12-04): How this site checks every published figure in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
+      "facts": "Multilingual Claim Verification and Zero-Leak LLM Proxies (2026-12-04): How this site checks its result figures in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
       "links": [
         "https://ahmed-3m.github.io/blog/multilingual-claim-verification-and-zero-leak-llm-proxies/",
         "https://ahmed-3m.github.io/blog/"

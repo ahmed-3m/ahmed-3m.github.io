@@ -127,7 +127,7 @@ export const CARDS = {
     eyebrow: 'ahmed-3m.github.io/blog/multilingual-claim-verification-and-zero-leak-llm-proxies',
     title: 'Verified Figures, Closed Proxy',
     sub: 'How this site checks its numbers and guards its chatbot',
-    stat: 'Every figure checked in five languages',
+    stat: 'Result figures checked in five languages',
   },
   'og-deterministic-guardrails.png': {
     eyebrow: 'ahmed-3m.github.io/blog/deterministic-guardrails-for-llm-and-agent-systems',
@@ -144,7 +144,7 @@ export const CARDS = {
   'og-computer-vision-yolo-mastery.png': {
     eyebrow: 'ahmed-3m.github.io/blog/computer-vision-yolo-mastery',
     title: 'Industrial Vision with YOLO',
-    sub: 'YOLOv8m detection, small crops, and leakage-free splits',
+    sub: 'YOLOv8m crops scored by a diffusion model · leakage-free splits',
     stat: inkjetStat,
   },
 }

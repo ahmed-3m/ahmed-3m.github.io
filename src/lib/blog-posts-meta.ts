@@ -51,7 +51,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
     "translations": {
       "en": {
         "title": "Multilingual Claim Verification and Zero-Leak LLM Proxies",
-        "excerpt": "How this site checks every published figure in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
+        "excerpt": "How this site checks its result figures in five languages before it deploys, and how its chatbot keeps the prompt, the model choice and the spending limits on the server instead of in the browser.",
         "tags": [
           "LLM Systems",
           "Verification",
@@ -77,7 +77,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "de": {
         "title": "Mehrsprachige Claim-Verifikation und Zero-Leak-LLM-Proxys",
-        "excerpt": "Wie diese Website jede veröffentlichte Zahl vor dem Deployment in fünf Sprachen prüft und wie ihr Chatbot Prompt, Modellwahl und Ausgabenlimits auf dem Server statt im Browser hält.",
+        "excerpt": "Wie diese Website ihre Ergebniszahlen vor dem Deployment in fünf Sprachen prüft und wie ihr Chatbot Prompt, Modellwahl und Ausgabenlimits auf dem Server statt im Browser hält.",
         "tags": [
           "LLM-Systeme",
           "Verifikation",
@@ -103,7 +103,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "fr": {
         "title": "Vérification multilingue des métriques et proxies LLM sans fuite",
-        "excerpt": "Comment ce site vérifie chaque chiffre publié en cinq langues avant la mise en ligne, et comment son chatbot garde le prompt, le choix du modèle et les plafonds de dépenses côté serveur plutôt que dans le navigateur.",
+        "excerpt": "Comment ce site vérifie ses chiffres de résultats en cinq langues avant la mise en ligne, et comment son chatbot garde le prompt, le choix du modèle et les plafonds de dépenses côté serveur plutôt que dans le navigateur.",
         "tags": [
           "Systèmes LLM",
           "Vérification",
@@ -129,7 +129,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "es": {
         "title": "Verificación multilingüe de métricas y proxies LLM sin fugas",
-        "excerpt": "Cómo este sitio comprueba cada cifra publicada en cinco idiomas antes del despliegue, y cómo su chatbot mantiene el prompt, la elección del modelo y los límites de gasto en el servidor y no en el navegador.",
+        "excerpt": "Cómo este sitio comprueba sus cifras de resultados en cinco idiomas antes del despliegue, y cómo su chatbot mantiene el prompt, la elección del modelo y los límites de gasto en el servidor y no en el navegador.",
         "tags": [
           "Sistemas LLM",
           "Verificación",
@@ -155,7 +155,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "ar": {
         "title": "التحقق متعدد اللغات من الادعاءات الرقمية ووكلاء LLM بلا تسريب",
-        "excerpt": "كيف يفحص هذا الموقع كل رقم منشور بخمس لغات قبل النشر، وكيف يُبقي مساعد المحادثة الموجّه واختيار النموذج وحدود الإنفاق على الخادم بدل المتصفح.",
+        "excerpt": "كيف يفحص هذا الموقع أرقام نتائجه بخمس لغات قبل النشر، وكيف يُبقي مساعد المحادثة الموجّه واختيار النموذج وحدود الإنفاق على الخادم بدل المتصفح.",
         "tags": [
           "أنظمة LLM",
           "التحقق",
