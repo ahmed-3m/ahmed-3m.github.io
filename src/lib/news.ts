@@ -117,8 +117,11 @@ const FIRST_PERSON_RES: Partial<Record<Language, RegExp>> = {
   es: /(?:^|[^\p{L}])([Yy]o|[Mm]e|[Mm]í|[Mm]is?|[Cc]onmigo)(?!\p{L})/u,
 }
 
+const OWNER_NAME_RE = /(Ahmed|أحمد)/u
+
 /**
- * The first language whose news comment uses a first-person pronoun, or undefined.
+ * The first language whose news comment uses a first-person pronoun or names the site
+ * owner, or undefined.
  * The site labels these comments as AI-generated, so none may speak as Ahmed. Arabic, and
  * Spanish verbs without a pronoun, are not detected; those texts are translations of the
  * English comment, which is checked.
@@ -127,7 +130,10 @@ export function findFirstPerson(take: NewsTake): { locale: Language; match: stri
   for (const locale of ALL_LOCALES) {
     const pattern = FIRST_PERSON_RES[locale]
     const text = take[locale]
-    if (!pattern || !text) continue
+    if (!text) continue
+    const owner = text.match(OWNER_NAME_RE)
+    if (owner) return { locale, match: owner[1] }
+    if (!pattern) continue
     const match = NOT_FIRST_PERSON_RES.reduce((rest, re) => rest.replace(re, ' '), text).match(pattern)
     if (match) return { locale, match: match[1] }
   }
@@ -215,7 +221,7 @@ export function sanitizeIncomingDelta(
       const firstPerson = findFirstPerson(parsed.take)
       if (firstPerson) {
         throw new Error(
-          `news item "${parsed.id}": take.${firstPerson.locale} uses first person ("${firstPerson.match}")`,
+          `news item "${parsed.id}": take.${firstPerson.locale} uses first person or names the site owner ("${firstPerson.match}")`,
         )
       }
 

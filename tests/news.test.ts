@@ -133,7 +133,7 @@ describe('news intake hardening', () => {
 })
 
 describe('news comments never speak in the first person', () => {
-  it('finds first-person pronouns in English, German, French, and Spanish', () => {
+  it('finds first-person pronouns and the site owner\'s name', () => {
     const cases: Array<[NewsItem['take'], string]> = [
       [{ en: "This is the pattern I'd want before letting agents near CI." }, 'en'],
       [{ en: 'That holds for every pipeline I’ve built.' }, 'en'],
@@ -141,6 +141,8 @@ describe('news comments never speak in the first person', () => {
       [{ en: 'Fine.', de: 'Das behandle ich als Marketing.' }, 'de'],
       [{ en: 'Fine.', fr: "C'est ce que j'attends d'un labo." }, 'fr'],
       [{ en: 'Fine.', es: 'Es el patrón que a mí me falta.' }, 'es'],
+      [{ en: 'Ahmed has run into this in production.' }, 'en'],
+      [{ en: 'Fine.', ar: 'واجه أحمد هذه المشكلة.' }, 'ar'],
     ]
     for (const [take, locale] of cases) assert.equal(findFirstPerson(take)?.locale, locale, JSON.stringify(take))
   })

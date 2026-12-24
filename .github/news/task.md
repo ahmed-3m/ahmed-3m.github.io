@@ -58,9 +58,10 @@ Read the JSON (and AGENTS.md if needed) before researching. Do not edit TypeScri
    - `date`: the article's publication date, ISO `YYYY-MM-DD`, a real calendar day,
      never in the future (UTC).
    - `take.en`: 1-2 impersonal sentences — an assessment, not a summary. Never use the
-     first person ("I", "me", "my", "I'd", "I've seen") and never mention Ahmed; the same
-     holds for every translation (no "ich", "je", "yo", no Arabic first-person verbs). Items
-     whose comment uses first person are dropped automatically. Tie to
+     first person ("I", "me", "my", "I'd", "I've seen"), never use "we" for experience
+     ("we've seen", "in our experience"), and never mention Ahmed; the same holds for every
+     translation (no "ich", "je", "yo", no Arabic first-person verbs). Items
+     whose comment uses first person or names Ahmed are dropped automatically. Tie to
      reliability/evaluation/production where it fits naturally. State a concrete
      engineering implication, evaluation caveat, or production tradeoff; avoid generic
      hype filler ("exciting milestone", "game-changer", "opens new possibilities",

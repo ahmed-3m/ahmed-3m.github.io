@@ -403,7 +403,6 @@ export default function NewsPageClient() {
         headline: item.headline,
         datePublished: item.date,
         url: item.url,
-        abstract: item.take,
       })),
     }),
     [],
