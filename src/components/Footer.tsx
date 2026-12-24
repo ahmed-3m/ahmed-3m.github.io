@@ -7,11 +7,11 @@ import { useHomeHref } from '@/lib/portfolio-view'
 
 const copy = {
   meta: {
-    en: '© Ahmed Mohammed · AI/ML Engineer · Linz, Austria',
-    de: '© Ahmed Mohammed · KI-/ML-Ingenieur · Linz, Österreich',
-    fr: '© Ahmed Mohammed · Ingénieur IA/ML · Linz, Autriche',
-    es: '© Ahmed Mohammed · Ingeniero de IA/ML · Linz, Austria',
-    ar: '© Ahmed Mohammed · مهندس ذكاء اصطناعي وتعلم آلي · لينتس، النمسا',
+    en: '© Ahmed Mohammed · Linz, Austria',
+    de: '© Ahmed Mohammed · Linz, Österreich',
+    fr: '© Ahmed Mohammed · Linz, Autriche',
+    es: '© Ahmed Mohammed · Linz, Austria',
+    ar: '© Ahmed Mohammed · لينتس، النمسا',
   },
   footerNav: { en: 'Footer links', de: 'Fußzeilen-Links', fr: 'Liens du pied de page', es: 'Enlaces del pie de página', ar: 'روابط التذييل' },
   about: { en: 'About', de: 'Profil', fr: 'Profil', es: 'Perfil', ar: 'نبذة' },
