@@ -57,6 +57,7 @@ export type PromptId =
   | 'profiles'
   | 'frontdesk_demo'
   | 'writing'
+  | 'languages'
 
 export const PROMPT_LIBRARY: Record<PromptId, TranslationMap> = {
   sihem_overview: {
@@ -241,6 +242,13 @@ export const PROMPT_LIBRARY: Record<PromptId, TranslationMap> = {
     es: '¿Qué ha escrito Ahmed?',
     ar: 'ماذا كتب أحمد؟',
   },
+  languages: {
+    en: 'Which languages does he speak?',
+    de: 'Welche Sprachen spricht er?',
+    fr: 'Quelles langues parle-t-il ?',
+    es: '¿Qué idiomas habla?',
+    ar: 'ما اللغات التي يتحدثها؟',
+  },
 }
 
 export const PROMPTS = PROMPT_LIBRARY
@@ -423,11 +431,11 @@ export const LOCAL_REPLIES = {
     ar: `يمكنك مراسلة أحمد على ahmed.mo.0595@gmail.com، أو جدولة اجتماع عبر [Calendly](${CALENDLY_URL})، أو تجربة العرض المباشر لموظف الاستقبال الذكي بالصوت والصورة المتحركة، أو الاطّلاع على ملفاته المهنية في [قسم التواصل](${CONTACT_URL}).`,
   },
   open_to_work: {
-    en: `Ahmed is based in Linz, Austria, and open to full-time AI/ML roles across computer vision, applied ML, and LLM/agent systems. He is eligible for Austria's Rot-Weiß-Rot Karte (Red-White-Red Card); [contact Ahmed](${CONTACT_URL}) to discuss a role or confirm hiring details.`,
-    de: `Ahmed lebt in Linz, Österreich, und ist offen für Vollzeitstellen im Bereich AI/ML — von Computer Vision und angewandtem ML bis zu LLM- und Agentensystemen. Er ist berechtigt für die österreichische Rot-Weiß-Rot-Karte; [kontaktieren Sie Ahmed](${CONTACT_URL}), um eine Stelle oder Einstellungsdetails zu besprechen.`,
-    fr: `Ahmed est basé à Linz, en Autriche, et ouvert aux postes à temps plein en IA/ML (vision par ordinateur, ML appliqué et systèmes LLM/agents). Il est éligible à la Rot-Weiß-Rot Karte autrichienne ; [contactez Ahmed](${CONTACT_URL}) pour échanger sur un poste ou confirmer les modalités.`,
-    es: `Ahmed reside en Linz, Austria, y está abierto a puestos a tiempo completo en IA/ML (visión por computador, ML aplicado y sistemas LLM/agentes). Es elegible para la Rot-Weiß-Rot Karte de Austria; [contacta con Ahmed](${CONTACT_URL}) para hablar de un puesto o confirmar los detalles de contratación.`,
-    ar: `يقيم أحمد في لينتس بالنمسا، وهو متاح لوظائف بدوام كامل في الذكاء الاصطناعي وتعلّم الآلة عبر الرؤية الحاسوبية وتعلّم الآلة التطبيقي وأنظمة LLM والوكلاء. وهو مؤهل لبطاقة Rot-Weiß-Rot Karte في النمسا؛ [تواصل مع أحمد](${CONTACT_URL}) لمناقشة فرصة عمل أو تأكيد تفاصيل التوظيف.`,
+    en: `Ahmed is based in Linz, Austria, and available now for full-time AI/ML roles across computer vision, applied ML, and LLM/agent systems. He is eligible for Austria's Rot-Weiß-Rot Karte (Red-White-Red Card); [contact Ahmed](${CONTACT_URL}) to discuss a role or confirm hiring details.`,
+    de: `Ahmed lebt in Linz, Österreich, und ist ab sofort verfügbar für Vollzeitstellen im Bereich KI/ML — von Computer Vision und angewandtem ML bis zu LLM- und Agentensystemen. Er ist berechtigt für die österreichische Rot-Weiß-Rot-Karte; [kontaktieren Sie Ahmed](${CONTACT_URL}), um eine Stelle oder Einstellungsdetails zu besprechen.`,
+    fr: `Ahmed est basé à Linz, en Autriche, et disponible dès maintenant pour un poste à temps plein en IA/ML (vision par ordinateur, ML appliqué et systèmes LLM/agents). Il est éligible à la Rot-Weiß-Rot Karte autrichienne ; [contactez Ahmed](${CONTACT_URL}) pour échanger sur un poste ou confirmer les modalités.`,
+    es: `Ahmed reside en Linz, Austria, y está disponible de inmediato para puestos a tiempo completo en IA/ML (visión por computador, ML aplicado y sistemas LLM/agentes). Es elegible para la Rot-Weiß-Rot Karte de Austria; [contacta con Ahmed](${CONTACT_URL}) para hablar de un puesto o confirmar los detalles de contratación.`,
+    ar: `يقيم أحمد في لينتس بالنمسا، وهو متاح الآن لوظائف بدوام كامل في الذكاء الاصطناعي وتعلّم الآلة عبر الرؤية الحاسوبية وتعلّم الآلة التطبيقي وأنظمة LLM والوكلاء. وهو مؤهل لبطاقة Rot-Weiß-Rot Karte في النمسا؛ [تواصل مع أحمد](${CONTACT_URL}) لمناقشة فرصة عمل أو تأكيد تفاصيل التوظيف.`,
   },
   role_fit: {
     en: `Ahmed fits roles across two areas: computer vision & industrial ML (YOLOv8m, diffusion models, 5-fold CV evaluation) and LLM/agentic systems (deterministic guardrails, pgvector RAG, multi-provider failover in Sihem and mergeproof). He is eligible for Austria's Rot-Weiß-Rot Karte. [See his background](${BACKGROUND_URL}) or [contact him](${CONTACT_URL}).`,
@@ -451,15 +459,15 @@ export const LOCAL_REPLIES = {
     ar: `لا ينبغي لنماذج اللغة الاحتمالية أن تدير بمفردها الجدولة أو انتقالات الحالة أو بوابات الدمج. في مقال [الضوابط الحتمية لأنظمة LLM والوكلاء](${GUARDRAILS_POST_URL})، يشرح أحمد كيف تفرض حلقة \`generators → arbiter → composer\` في Sihem وفحوصات \`mergeproof\` الخالية من LLM حدودًا حتمية واضحة.`,
   },
   tech_stack: {
-    en: `Ahmed's stack spans AI research and software engineering:\n- ML: PyTorch, Python, Diffusion Models, YOLO, OpenCV, Anomaly Detection\n- Product/Infra: Next.js, React, TypeScript, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Tools: Git, mergeproof, Weights & Biases, Hugging Face, Linux\n[Skills and background](${BACKGROUND_URL}) · [Inkjet inspection](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
-    de: `Ahmeds Stack umfasst KI-Forschung und Softwareentwicklung:\n- ML: PyTorch, Python, Diffusionsmodelle, YOLO, OpenCV, Anomalieerkennung\n- Produkt/Infra: Next.js, React, TypeScript, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Tools: Git, mergeproof, Weights & Biases, Hugging Face, Linux\n[Skills und Hintergrund](${BACKGROUND_URL}) · [Inkjet-Prüfung](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
-    fr: `Le stack d'Ahmed couvre la recherche IA et le développement logiciel :\n- ML : PyTorch, Python, Modèles de diffusion, YOLO, OpenCV, Détection d'anomalies\n- Produit/Infra : Next.js, React, TypeScript, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Outils : Git, mergeproof, Weights & Biases, Hugging Face, Linux\n[Compétences et parcours](${BACKGROUND_URL}) · [Inspection jet d’encre](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
-    es: `El stack de Ahmed abarca investigación en IA e ingeniería de software:\n- ML: PyTorch, Python, Modelos de difusión, YOLO, OpenCV, Detección de anomalías\n- Producto/Infra: Next.js, React, TypeScript, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Herramientas: Git, mergeproof, Weights & Biases, Hugging Face, Linux\n[Habilidades y trayectoria](${BACKGROUND_URL}) · [Inspección inkjet](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
-    ar: `يشمل الـ stack الخاص بأحمد أبحاث الذكاء الاصطناعي وهندسة البرمجيات:\n- تعلم الآلة: PyTorch وPython ونماذج الانتشار وYOLO وOpenCV وكشف الشذوذ\n- المنتج والبنية: Next.js وReact وTypeScript وSupabase وDeno وDocker وPostgreSQL وpgvector وCloudflare\n- الأدوات: Git وmergeproof وWeights & Biases وHugging Face وLinux\n[المهارات والخلفية](${BACKGROUND_URL}) · [فحص الطباعة](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
+    en: `Ahmed's stack spans AI research and software engineering:\n- ML: PyTorch, PyTorch Lightning, scikit-learn, diffusion models, YOLOv8, OpenCV, anomaly detection\n- Languages: Python, TypeScript, C/C++, SQL\n- Product/Infra: Next.js, React, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Tools: Git, GitHub Actions, Weights & Biases, Hugging Face, Linux, Claude Code, GitHub Copilot\n[Skills and background](${BACKGROUND_URL}) · [Inkjet inspection](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
+    de: `Ahmeds Stack umfasst KI-Forschung und Softwareentwicklung:\n- ML: PyTorch, PyTorch Lightning, scikit-learn, Diffusionsmodelle, YOLOv8, OpenCV, Anomalieerkennung\n- Programmiersprachen: Python, TypeScript, C/C++, SQL\n- Produkt/Infra: Next.js, React, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Tools: Git, GitHub Actions, Weights & Biases, Hugging Face, Linux, Claude Code, GitHub Copilot\n[Skills und Hintergrund](${BACKGROUND_URL}) · [Inkjet-Prüfung](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
+    fr: `Le stack d'Ahmed couvre la recherche IA et le développement logiciel :\n- ML : PyTorch, PyTorch Lightning, scikit-learn, modèles de diffusion, YOLOv8, OpenCV, détection d'anomalies\n- Langages : Python, TypeScript, C/C++, SQL\n- Produit/Infra : Next.js, React, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Outils : Git, GitHub Actions, Weights & Biases, Hugging Face, Linux, Claude Code, GitHub Copilot\n[Compétences et parcours](${BACKGROUND_URL}) · [Inspection jet d’encre](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
+    es: `El stack de Ahmed abarca investigación en IA e ingeniería de software:\n- ML: PyTorch, PyTorch Lightning, scikit-learn, modelos de difusión, YOLOv8, OpenCV, detección de anomalías\n- Lenguajes: Python, TypeScript, C/C++, SQL\n- Producto/Infra: Next.js, React, Supabase, Deno, Docker, PostgreSQL, pgvector, Cloudflare\n- Herramientas: Git, GitHub Actions, Weights & Biases, Hugging Face, Linux, Claude Code, GitHub Copilot\n[Habilidades y trayectoria](${BACKGROUND_URL}) · [Inspección inkjet](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
+    ar: `يشمل الـ stack الخاص بأحمد أبحاث الذكاء الاصطناعي وهندسة البرمجيات:\n- تعلم الآلة: PyTorch وPyTorch Lightning وscikit-learn ونماذج الانتشار وYOLOv8 وOpenCV وكشف الشذوذ\n- لغات البرمجة: Python وTypeScript وC/C++ وSQL\n- المنتج والبنية: Next.js وReact وSupabase وDeno وDocker وPostgreSQL وpgvector وCloudflare\n- الأدوات: Git وGitHub Actions وWeights & Biases وHugging Face وLinux وClaude Code وGitHub Copilot\n[المهارات والخلفية](${BACKGROUND_URL}) · [فحص الطباعة](${INDUSTRIAL_URL}) · [Sihem](${SIHEM_URL})`,
   },
   achievements: {
-    en: `Key proof points:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparation} AUROC (3-seed mean) on within-CIFAR airplane-vs-rest binary OOD split with novel class-conditional separation loss (+${cifarGain}pp over ${cifarBaseline} baseline; M.Sc. thesis under Prof. Sepp Hochreiter, graded 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): ${inkjetBaseline} AUROC baseline under strict 5-fold CV on the public FTI_Zer0P industrial dataset from PROFACTOR GmbH\n- [Sihem](${SIHEM_URL}): spare-time project (tech2b incubator Linz, invitation-only beta personal-mentor assistant)\n- [mergeproof](${MERGEPROOF_URL}): checks AI-written pull requests against configured deterministic merge requirements with 0 LLM calls (passing checks does not guarantee defect-free code)`,
-    de: `Wichtige Meilensteine:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparationDe} AUROC (3-Seed-Mittel) auf dem binären Within-CIFAR-Split Flugzeuge gegen den Rest mit neuartiger class-conditional separation loss (+${cifarGainDe} Prozentpunkte gegenüber ${cifarBaselineDe} Baseline; Masterarbeit bei Prof. Sepp Hochreiter, Note 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): ${inkjetBaselineDe} AUROC-Baseline auf dem öffentlichen Datensatz FTI_Zer0P unter strenger 5-facher Kreuzvalidierung (Daten der PROFACTOR GmbH)\n- [Sihem](${SIHEM_URL}): Freizeitprojekt (tech2b Inkubator Linz, KI-Mentor-Assistent in Beta mit Einladung)\n- [mergeproof](${MERGEPROOF_URL}): prüft KI-generierte PRs anhand konfigurierter deterministischer Merge-Anforderungen mit 0 LLM-Aufrufen (bestandene Prüfungen garantieren keine Fehlerfreiheit)`,
+    en: `Key proof points:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparation} AUROC (3-seed mean) on within-CIFAR airplane-vs-rest binary OOD split with class-conditional separation loss (+${cifarGain}pp over ${cifarBaseline} baseline; M.Sc. thesis under Prof. Sepp Hochreiter, graded 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): ${inkjetBaseline} AUROC baseline under strict 5-fold CV on the public FTI_Zer0P industrial dataset from PROFACTOR GmbH\n- [Sihem](${SIHEM_URL}): spare-time project (tech2b incubator Linz, invitation-only beta personal-mentor assistant)\n- [mergeproof](${MERGEPROOF_URL}): checks AI-written pull requests against configured deterministic merge requirements with 0 LLM calls (passing checks does not guarantee defect-free code)`,
+    de: `Wichtige Meilensteine:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparationDe} AUROC (3-Seed-Mittel) auf dem binären Within-CIFAR-Split Flugzeuge gegen den Rest mit klassenkonditionaler Separation Loss (+${cifarGainDe} Prozentpunkte gegenüber ${cifarBaselineDe} Baseline; Masterarbeit bei Prof. Sepp Hochreiter, Note 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): ${inkjetBaselineDe} AUROC-Baseline auf dem öffentlichen Datensatz FTI_Zer0P unter strenger 5-facher Kreuzvalidierung (Daten der PROFACTOR GmbH)\n- [Sihem](${SIHEM_URL}): Freizeitprojekt (tech2b Inkubator Linz, KI-Mentor-Assistent in Beta mit Einladung)\n- [mergeproof](${MERGEPROOF_URL}): prüft KI-generierte PRs anhand konfigurierter deterministischer Merge-Anforderungen mit 0 LLM-Aufrufen (bestandene Prüfungen garantieren keine Fehlerfreiheit)`,
     fr: `Principaux résultats :\n- [DiffusionOOD](${DIFFUSION_URL}) : ${cifarSeparationFr} AUROC (moyenne sur 3 seeds) sur le split binaire within-CIFAR avions contre le reste avec separation loss conditionnelle (+${cifarGainFr} points par rapport à la référence de ${cifarBaselineFr} ; mémoire dirigé par Prof. Sepp Hochreiter, note 1)\n- [InkjetOOD](${INDUSTRIAL_URL}) : référence à ${inkjetBaselineFr} AUROC sur le jeu public FTI_Zer0P en validation croisée 5 plis (données de PROFACTOR GmbH)\n- [Sihem](${SIHEM_URL}) : projet personnel (incubateur tech2b Linz, assistant mentor IA en bêta sur invitation)\n- [mergeproof](${MERGEPROOF_URL}) : vérifie les PR générées par IA selon des exigences déterministes configurées avec 0 appel LLM (la réussite des contrôles ne garantit pas un code sans défaut)`,
     es: `Logros destacados:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparation} AUROC (media de 3 seeds) en el split binario within-CIFAR aviones contra el resto con separation loss condicional (+${cifarGain} puntos porcentuales frente al ${cifarBaseline} de referencia; tesis con Prof. Sepp Hochreiter, nota 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): referencia de ${inkjetBaseline} AUROC en el dataset público FTI_Zer0P con validación cruzada 5-fold (datos de PROFACTOR GmbH)\n- [Sihem](${SIHEM_URL}): proyecto personal (incubadora tech2b Linz, asistente mentor IA en beta por invitación)\n- [mergeproof](${MERGEPROOF_URL}): verifica PRs generadas por IA según requisitos deterministas configurados con 0 llamadas a un LLM (superar las comprobaciones no garantiza que el código esté libre de errores)`,
     ar: `أبرز الإنجازات:\n- [DiffusionOOD](${DIFFUSION_URL}): ${cifarSeparation} AUROC (متوسط 3 بذور) على تقسيم within-CIFAR الثنائي للطائرات مقابل البقية مع separation loss الشرطية (+${cifarGain} نقطة مئوية مقارنةً بالأساس ${cifarBaseline}؛ رسالة الماجستير بإشراف Prof. Sepp Hochreiter، تقدير 1)\n- [InkjetOOD](${INDUSTRIAL_URL}): خط أساس ${inkjetBaseline} AUROC على مجموعة FTI_Zer0P العامة بتحقق تقاطعي 5-fold (بيانات PROFACTOR GmbH)\n- [Sihem](${SIHEM_URL}): مشروع في وقت الفراغ (حاضنة tech2b لينتس، مساعد موجه بالذكاء الاصطناعي في نسخة تجريبية بدعوة)\n- [mergeproof](${MERGEPROOF_URL}): يتحقق من طلبات الدمج المكتوبة بالذكاء الاصطناعي وفق متطلبات حتمية محددة بـ 0 استدعاءات LLM (اجتياز الفحوص لا يضمن خلو الشيفرة من الأخطاء)`,
@@ -487,10 +495,10 @@ export const LOCAL_REPLIES = {
   },
   experience: {
     en: `Ahmed’s work, newest first:\n- Since May 2026: [Sihem](${SIHEM_URL}), a spare-time project in the tech2b incubator, Linz, alongside freelance work as an AI consultant (LLM applications, AI integration, workflow automation)\n- Apr–Nov 2024: Master’s thesis researcher at PROFACTOR GmbH on [industrial print inspection](${INDUSTRIAL_URL}), continued at JKU Linz\n- Aug–Oct 2023: Research intern in brain-computer interfaces at Karunya Institute (EEG motor-imagery models)\n- Sep 2018–Oct 2020: Electronics technician at Ledzone, Istanbul\n[Full background](${BACKGROUND_URL})`,
-    de: `Ahmeds Stationen, die neueste zuerst:\n- Seit Mai 2026: [Sihem](${SIHEM_URL}), ein Freizeitprojekt im tech2b-Inkubator in Linz, dazu freiberufliche KI-Entwicklung und -Beratung (LLM-Anwendungen, KI-Integration, Workflow-Automatisierung)\n- Apr.–Nov. 2024: Masterarbeits-Forscher bei der PROFACTOR GmbH zur [industriellen Druckprüfung](${INDUSTRIAL_URL}), fortgesetzt an der JKU Linz\n- Aug.–Okt. 2023: Forschungspraktikant für Brain-Computer Interfaces am Karunya Institute (EEG-Motor-Imagery-Modelle)\n- Sep. 2018–Okt. 2020: Elektroniktechniker bei Ledzone in Istanbul\n[Gesamter Hintergrund](${BACKGROUND_URL})`,
-    fr: `Le parcours d’Ahmed, du plus récent au plus ancien :\n- Depuis mai 2026 : [Sihem](${SIHEM_URL}), un projet personnel mené sur son temps libre dans l’incubateur tech2b à Linz, en parallèle de missions de développement et de conseil IA en freelance (applications LLM, intégration de l’IA, automatisation des processus)\n- Avr.–nov. 2024 : chercheur en mémoire de master chez PROFACTOR GmbH sur l’[inspection industrielle des impressions](${INDUSTRIAL_URL}), poursuivi à la JKU Linz\n- Août–oct. 2023 : stagiaire de recherche en interfaces cerveau-ordinateur au Karunya Institute (modèles EEG d’imagerie motrice)\n- Sept. 2018–oct. 2020 : technicien en électronique chez Ledzone à Istanbul\n[Parcours complet](${BACKGROUND_URL})`,
-    es: `La experiencia de Ahmed, de la más reciente a la más antigua:\n- Desde mayo de 2026: [Sihem](${SIHEM_URL}), un proyecto personal en la incubadora tech2b de Linz, junto con desarrollo y consultoría de IA por cuenta propia (aplicaciones LLM, integración de IA, automatización de flujos de trabajo)\n- Abr.–nov. 2024: investigador de tesis de máster en PROFACTOR GmbH sobre [inspección industrial de impresión](${INDUSTRIAL_URL}), continuada en la JKU Linz\n- Ago.–oct. 2023: becario de investigación en interfaces cerebro-computadora en el Karunya Institute (modelos EEG de imaginería motora)\n- Sep. 2018–oct. 2020: técnico de electrónica en Ledzone, Estambul\n[Trayectoria completa](${BACKGROUND_URL})`,
-    ar: `خبرات أحمد من الأحدث إلى الأقدم:\n- منذ مايو 2026: [Sihem](${SIHEM_URL})، وهو مشروع في وقت الفراغ في حاضنة tech2b في لينتس، إلى جانب عمل حر في تطوير الذكاء الاصطناعي وتقديم الاستشارات (تطبيقات النماذج اللغوية الكبيرة ودمج الذكاء الاصطناعي وأتمتة سير العمل)\n- أبريل–نوفمبر 2024: باحث رسالة ماجستير في PROFACTOR GmbH حول [فحص جودة الطباعة الصناعي](${INDUSTRIAL_URL})، واستُكمل العمل في JKU Linz\n- أغسطس–أكتوبر 2023: متدرب بحثي في واجهات الدماغ والحاسوب في Karunya Institute (نماذج EEG للتخيل الحركي)\n- سبتمبر 2018–أكتوبر 2020: فني إلكترونيات في Ledzone بإسطنبول\n[الخلفية الكاملة](${BACKGROUND_URL})`,
+    de: `Ahmeds Stationen, die neueste zuerst:\n- Seit Mai 2026: [Sihem](${SIHEM_URL}), ein Freizeitprojekt im tech2b-Inkubator in Linz, dazu freiberufliche KI-Beratung (LLM-Anwendungen, KI-Integration, Workflow-Automatisierung)\n- Apr.–Nov. 2024: Masterarbeits-Forscher bei der PROFACTOR GmbH zur [industriellen Druckprüfung](${INDUSTRIAL_URL}), fortgesetzt an der JKU Linz\n- Aug.–Okt. 2023: Forschungspraktikant für Brain-Computer Interfaces am Karunya Institute (EEG-Motor-Imagery-Modelle)\n- Sep. 2018–Okt. 2020: Elektroniktechniker bei Ledzone in Istanbul\n[Gesamter Hintergrund](${BACKGROUND_URL})`,
+    fr: `Le parcours d’Ahmed, du plus récent au plus ancien :\n- Depuis mai 2026 : [Sihem](${SIHEM_URL}), un projet personnel mené sur son temps libre dans l’incubateur tech2b à Linz, en parallèle de missions de conseil IA en freelance (applications LLM, intégration de l’IA, automatisation des processus)\n- Avr.–nov. 2024 : chercheur en mémoire de master chez PROFACTOR GmbH sur l’[inspection industrielle des impressions](${INDUSTRIAL_URL}), poursuivi à la JKU Linz\n- Août–oct. 2023 : stagiaire de recherche en interfaces cerveau-ordinateur au Karunya Institute (modèles EEG d’imagerie motrice)\n- Sept. 2018–oct. 2020 : technicien en électronique chez Ledzone à Istanbul\n[Parcours complet](${BACKGROUND_URL})`,
+    es: `La experiencia de Ahmed, de la más reciente a la más antigua:\n- Desde mayo de 2026: [Sihem](${SIHEM_URL}), un proyecto personal en la incubadora tech2b de Linz, junto con consultoría de IA por cuenta propia (aplicaciones LLM, integración de IA, automatización de flujos de trabajo)\n- Abr.–nov. 2024: investigador de tesis de máster en PROFACTOR GmbH sobre [inspección industrial de impresión](${INDUSTRIAL_URL}), continuada en la JKU Linz\n- Ago.–oct. 2023: becario de investigación en interfaces cerebro-computadora en el Karunya Institute (modelos EEG de imaginería motora)\n- Sep. 2018–oct. 2020: técnico de electrónica en Ledzone, Estambul\n[Trayectoria completa](${BACKGROUND_URL})`,
+    ar: `خبرات أحمد من الأحدث إلى الأقدم:\n- منذ مايو 2026: [Sihem](${SIHEM_URL})، وهو مشروع في وقت الفراغ في حاضنة tech2b في لينتس، إلى جانب عمل حر في استشارات الذكاء الاصطناعي (تطبيقات النماذج اللغوية الكبيرة ودمج الذكاء الاصطناعي وأتمتة سير العمل)\n- أبريل–نوفمبر 2024: باحث رسالة ماجستير في PROFACTOR GmbH حول [فحص جودة الطباعة الصناعي](${INDUSTRIAL_URL})، واستُكمل العمل في JKU Linz\n- أغسطس–أكتوبر 2023: متدرب بحثي في واجهات الدماغ والحاسوب في Karunya Institute (نماذج EEG للتخيل الحركي)\n- سبتمبر 2018–أكتوبر 2020: فني إلكترونيات في Ledzone بإسطنبول\n[الخلفية الكاملة](${BACKGROUND_URL})`,
   },
   profiles: {
     en: `Ahmed’s public profiles: [GitHub](${GITHUB_URL}), [LinkedIn](${LINKEDIN_URL}), [Hugging Face](${HF_URL}), [Weights & Biases](${WANDB_URL}) and [ORCID](${ORCID_URL}). His thesis is also listed in the [JKU library](${JKU_THESIS_RECORD_URL}).`,
@@ -512,6 +520,13 @@ export const LOCAL_REPLIES = {
     fr: `Le [blog](${BLOG_URL}) d’Ahmed compte cinq articles :\n- [Vérification multilingue des affirmations et proxys LLM sans fuite](${CLAIMS_PROXY_POST_URL})\n- [Garde-fous déterministes pour systèmes LLM et agents](${GUARDRAILS_POST_URL})\n- [Le mémoire sur la détection OOD par diffusion](${THESIS_POST_URL})\n- [Modèles de diffusion pour la détection de défauts industriels](${INDUSTRIAL_POST_URL})\n- [YOLOv8m pour le contrôle qualité industriel](${YOLO_POST_URL})\nLa [page Actualités](${NEWS_URL}) propose aussi des nouvelles sur l’IA et l’ingénierie agentique, mises à jour chaque jour par un pipeline automatisé ; les commentaires y sont générés par IA et n’expriment pas l’opinion d’Ahmed.`,
     es: `El [blog](${BLOG_URL}) de Ahmed tiene cinco artículos:\n- [Verificación multilingüe de afirmaciones y proxies LLM sin fugas](${CLAIMS_PROXY_POST_URL})\n- [Controles deterministas para sistemas LLM y agentes](${GUARDRAILS_POST_URL})\n- [La tesis sobre detección OOD con difusión](${THESIS_POST_URL})\n- [Modelos de difusión para detectar defectos industriales](${INDUSTRIAL_POST_URL})\n- [YOLOv8m para el control de calidad industrial](${YOLO_POST_URL})\nLa [página de Noticias](${NEWS_URL}) añade noticias de IA e ingeniería agéntica, actualizadas a diario por un pipeline automatizado; los comentarios están generados por IA y no son la opinión de Ahmed.`,
     ar: `تضم [مدونة](${BLOG_URL}) أحمد خمسة مقالات:\n- [التحقق متعدد اللغات من الادعاءات ووسطاء LLM بلا تسريب](${CLAIMS_PROXY_POST_URL})\n- [الضوابط الحتمية لأنظمة LLM والوكلاء](${GUARDRAILS_POST_URL})\n- [رسالة الماجستير عن كشف OOD بنماذج الانتشار](${THESIS_POST_URL})\n- [نماذج الانتشار لكشف العيوب الصناعية](${INDUSTRIAL_POST_URL})\n- [YOLOv8m لضبط الجودة الصناعي](${YOLO_POST_URL})\nوتضيف [صفحة الأخبار](${NEWS_URL}) أخبار الذكاء الاصطناعي وهندسة الوكلاء، وتُحدَّث يوميًا عبر مسار آلي؛ والتعليقات فيها مولَّدة بالذكاء الاصطناعي وليست آراء أحمد.`,
+  },
+  languages: {
+    en: `Ahmed speaks four languages:\n- Arabic: native\n- English: B2 (CEFR)\n- German: B1 (CEFR, ÖIF certified), and he is actively improving it\n- Turkish: professional working proficiency\n[See his background](${BACKGROUND_URL})`,
+    de: `Ahmed spricht vier Sprachen:\n- Arabisch: Muttersprache\n- Englisch: B2 (GER)\n- Deutsch: B1 (GER, ÖIF-zertifiziert), er baut es aktiv aus\n- Türkisch: fließend im beruflichen Umfeld\n[Zum Hintergrund](${BACKGROUND_URL})`,
+    fr: `Ahmed parle quatre langues :\n- Arabe : langue maternelle\n- Anglais : B2 (CECR)\n- Allemand : B1 (CECR, certifié ÖIF), en progression active\n- Turc : maîtrise professionnelle\n[Voir son parcours](${BACKGROUND_URL})`,
+    es: `Ahmed habla cuatro idiomas:\n- Árabe: nativo\n- Inglés: B2 (MCER)\n- Alemán: B1 (MCER, certificado ÖIF), en mejora continua\n- Turco: competencia profesional\n[Ver su trayectoria](${BACKGROUND_URL})`,
+    ar: `يتحدث أحمد أربع لغات:\n- العربية: اللغة الأم\n- الإنجليزية: B2 (CEFR)\n- الألمانية: B1 (CEFR، بشهادة ÖIF)، ويعمل على تطويرها باستمرار\n- التركية: إتقان مهني\n[اطّلع على خلفيته](${BACKGROUND_URL})`,
   },
 } satisfies Record<string, TranslationMap>
 
@@ -544,6 +559,7 @@ export const REPLY_FOR_PROMPT = {
   profiles: 'profiles',
   frontdesk_demo: 'frontdesk',
   writing: 'writing',
+  languages: 'languages',
 } satisfies Record<PromptId, ReplyId>
 
 export function findPromptId(question: string): PromptId | undefined {
@@ -599,6 +615,32 @@ export function findCuratedTopic(question: string): ReplyId | undefined {
   return undefined
 }
 
+/**
+ * Names something other than Ahmed: the site, Genie, the front desk, or programming. A
+ * keyword match on such a question would answer about the wrong subject. "Genie," at the
+ * start is only a form of address.
+ */
+const OTHER_SUBJECT =
+  /\b(?:(?:web)?site|(?:web|home)?page|portfolio|blog|newsletter|form|code|demo|app|genie(?!\s*,)|(?:chat)?bot|assistant|ai version|reception|programming|(?:web)?seite|\w*empfang|programmier\w*|accueil|programmation|sitio|p[aá]gina|recepci[oó]n|asistente|programaci[oó]n)\b|موقع|استقبال|تطبيق|روبوت|شات|مساعد|جيني|برمج/i
+
+/** Asks which languages Ahmed himself speaks. Use together with `OTHER_SUBJECT`. */
+const SPOKEN_LANGUAGES_QUESTION = new RegExp(
+  [
+    String.raw`\blanguages? (?:does|can) (?:he|ahmed) speak\b`,
+    String.raw`\b(?:(?:does|can) (?:he|ahmed) speak|(?:he|ahmed) speaks) (?:good |fluent )?(?:german|english|arabic|turkish|french|spanish)\b`,
+    String.raw`\bis his (?:german|english|arabic|turkish)\s*(?:good|fluent|enough|level|[?.!]|$)`,
+    String.raw`\bwelche sprachen (?:spricht|kann|beherrscht) (?:er|ahmed)\b`,
+    String.raw`\b(?:spricht|kann) (?:er|ahmed) (?:(?:sehr )?gut |auch |flie(?:ß|ss)end )?(?:deutsch|englisch|arabisch|türkisch)\b`,
+    String.raw`\bquelles langues (?:parle-t-il|parle ahmed|ahmed parle)\b`,
+    String.raw`\b(?:parle-t-il|(?:il|ahmed) parle) (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
+    String.raw`\bqu[eé] idiomas habla(?: él| ahmed)?\s*(?:[?.!]|$)`,
+    String.raw`\bhabla (?:él |ahmed )?(?:bien )?(?:alem[aá]n|ingl[eé]s|[aá]rabe|turco)\s*(?:[?.!]|$)`,
+    String.raw`اللغات التي يتحدث(?:ها| بها)?\s*(?:أحمد|[؟?.!]|$)`,
+    String.raw`(?:يتحدث أحمد|أحمد يتحدث|يتكلم أحمد|أحمد يتكلم) (?:اللغة )?(?:ب)?(?:الألمانية|الإنجليزية|العربية|التركية)`,
+  ].join('|'),
+  'i'
+)
+
 export function inferReplyId(text: string): ReplyId | undefined {
   if (/industrial|industriell|industriel|inkjet|profactor|fti[_-]?zer0p|الصناعي/i.test(text)) return 'industrial'
   if (/guardrail|arbiter loop|deterministic guardrails|الضوابط الحتمية/i.test(text)) return 'guardrails_post'
@@ -623,12 +665,19 @@ export function inferReplyId(text: string): ReplyId | undefined {
   }
   if (/front[- ]?desk|\bavatar\b|voice (?:call|demo)/i.test(text)) return 'frontdesk'
   if (/(contact|email|linkedin|reach|talk to|connect|تواصل)/i.test(text)) return 'contact'
+  if (SPOKEN_LANGUAGES_QUESTION.test(text) && !OTHER_SUBJECT.test(text)) return 'languages'
   if (/work experience|where (?:has|did) (?:he|ahmed) work|worked at|berufserfahrung|exp[ée]riences? professionnelles?|experiencia laboral|الخبرة المهنية/i.test(text)) {
     return 'experience'
   }
   if (/\bblog\b|\barticles?\b|has (?:he|ahmed) written|did (?:he|ahmed) write|artikel|art[ií]culos|مقالات/i.test(text)) return 'writing'
   if (/(what roles|roles fit|welche rollen|quels r[oô]les|qu[eé] puestos|الأدوار الأنسب)/i.test(text)) return 'role_fit'
-  if (/(open to work|available|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
+  if (/open to work|hire|job|role|opportunit|وظائف/i.test(text)) return 'open_to_work'
+  if (
+    /\b(?:is (?:he|ahmed)|(?:he|ahmed) is|he['’]s) (?:(?:still|currently|now|also|already) )?available\b/i.test(text) ||
+    (/\bavailable\b/i.test(text) && !OTHER_SUBJECT.test(text))
+  ) {
+    return 'open_to_work'
+  }
   if (/(tech stack|stack|tools|technolog)/i.test(text)) return 'tech_stack'
   if (/(achievement|accomplishment|highlights|best result|proof points)/i.test(text)) return 'achievements'
   if (/(background|education|mechatronics|ausbildung|parcours|trayectoria|خلفية)/i.test(text)) return 'background'
@@ -668,7 +717,7 @@ export const FOLLOWUP_PROMPTS: Partial<Record<ReplyId, PromptId[]>> = {
   guardrails_post: ['mergeproof_overview', 'sihem_tech', 'writing'],
   writing: ['guardrails_post', 'thesis_read', 'profiles'],
   cv: ['experience', 'open_to_work', 'contact'],
-  background: ['experience', 'projects_best', 'cv'],
+  background: ['experience', 'languages', 'cv'],
   experience: ['background', 'hire_fit', 'cv'],
   open_to_work: ['hire_fit', 'cv', 'contact'],
   role_fit: ['experience', 'open_to_work', 'contact'],
@@ -677,6 +726,7 @@ export const FOLLOWUP_PROMPTS: Partial<Record<ReplyId, PromptId[]>> = {
   frontdesk: ['contact', 'profiles', 'projects_best'],
   tech_stack: ['projects_best', 'sihem_tech', 'profiles'],
   achievements: ['thesis_results', 'industrial_result', 'experience'],
+  languages: ['experience', 'open_to_work', 'contact'],
 }
 
 export function getStarterPrompts(sectionOrPath: string): PromptId[] {

@@ -66,6 +66,9 @@ const HIGH_SIGNAL_TERMS = [
   'calendly',
 ] as const
 
+/** Keywords that only count as a whole word, because they are part of others ("report"). */
+const WHOLE_WORD_TERMS: ReadonlySet<string> = new Set(['repo'])
+
 const CORE_FALLBACK_IDS = [
   'profile-experience',
   'diffusion-headline',
@@ -133,7 +136,7 @@ export function retrieveKnowledgeChunks({
         else if (normHistory.includes(normKw)) lexicalScore += 2
       } else if (queryTokens.includes(normKw)) {
         lexicalScore += HIGH_SIGNAL_TERMS.includes(normKw as (typeof HIGH_SIGNAL_TERMS)[number]) ? 6 : 4
-      } else if (normKw.length >= 4 && normQuery.includes(normKw)) {
+      } else if (normKw.length >= 4 && !WHOLE_WORD_TERMS.has(normKw) && normQuery.includes(normKw)) {
         lexicalScore += 3
       } else if (historyTokens.includes(normKw)) {
         lexicalScore += HIGH_SIGNAL_TERMS.includes(normKw as (typeof HIGH_SIGNAL_TERMS)[number]) ? 3 : 1.5
