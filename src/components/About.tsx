@@ -97,6 +97,7 @@ const skillCategories: { title: TranslationMap; skills: (string | TranslationMap
       { en: 'OOD detection', de: 'OOD-Erkennung', fr: 'Détection OOD', es: 'Detección OOD', ar: 'كشف OOD' },
       { en: 'Object detection (YOLOv8)', de: 'Objekterkennung (YOLOv8)', fr: 'Détection d’objets (YOLOv8)', es: 'Detección de objetos (YOLOv8)', ar: 'كشف الأجسام (YOLOv8)' },
       { en: 'Defect inspection', de: 'Fehlerprüfung', fr: 'Inspection des défauts', es: 'Inspección de defectos', ar: 'فحص العيوب' },
+      { en: 'Image classification', de: 'Bildklassifikation', fr: 'Classification d’images', es: 'Clasificación de imágenes', ar: 'تصنيف الصور' },
       'Roboflow',
     ],
   },

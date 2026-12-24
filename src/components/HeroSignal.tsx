@@ -54,7 +54,7 @@ const copy = {
   caption: {
     en: 'CIFAR-10, λ = 0.02 · K = 100 scoring samples per image · 1,000 ID vs 9,000 OOD test images',
     de: 'CIFAR-10, λ = 0,02 · K = 100 Stichproben pro Bild · 1.000 ID- vs. 9.000 OOD-Testbilder',
-    fr: 'CIFAR-10, λ = 0,02 · K = 100 échantillons par image · 1 000 images ID vs 9 000 OOD',
+    fr: 'CIFAR-10, λ = 0,02 · K = 100 échantillons par image · 1 000 images ID vs 9 000 OOD',
     es: 'CIFAR-10, λ = 0,02 · K = 100 muestras por imagen · 1.000 imágenes ID vs 9.000 OOD',
     ar: '⁦CIFAR-10, λ = 0.02⁩ · ⁦K = 100⁩ عينة لحساب درجة كل صورة · 1,000 صورة داخلية مقابل 9,000 خارجية',
   },
