@@ -133,7 +133,7 @@ describe('news intake hardening', () => {
 })
 
 describe('news comments never speak in the first person', () => {
-  it('finds first-person pronouns and the site owner\'s name', () => {
+  it('finds first-person wording and the site owner\'s name', () => {
     const cases: Array<[NewsItem['take'], string]> = [
       [{ en: "This is the pattern I'd want before letting agents near CI." }, 'en'],
       [{ en: 'That holds for every pipeline I’ve built.' }, 'en'],
@@ -141,6 +141,14 @@ describe('news comments never speak in the first person', () => {
       [{ en: 'Fine.', de: 'Das behandle ich als Marketing.' }, 'de'],
       [{ en: 'Fine.', fr: "C'est ce que j'attends d'un labo." }, 'fr'],
       [{ en: 'Fine.', es: 'Es el patrón que a mí me falta.' }, 'es'],
+      [{ en: "I'm Microsoft's customer." }, 'en'],
+      [{ en: 'The result holds. My reading is different.' }, 'en'],
+      [{ en: 'Fine.', de: 'Gut so. Ich warte ab.' }, 'de'],
+      [{ en: 'Fine.', fr: "J'attends les chiffres." }, 'fr'],
+      [{ en: "We've seen this fail in production." }, 'en'],
+      [{ en: 'In our experience the eval does not hold.' }, 'en'],
+      [{ en: 'Fine.', es: 'Creo que la medición es incompleta.' }, 'es'],
+      [{ en: 'Fine.', ar: 'وأعتقد أن القياس ناقص.' }, 'ar'],
       [{ en: 'Ahmed has run into this in production.' }, 'en'],
       [{ en: 'Fine.', ar: 'واجه أحمد هذه المشكلة.' }, 'ar'],
     ]
@@ -152,6 +160,8 @@ describe('news comments never speak in the first person', () => {
       { en: "Shipping the 'how to use me' part with the connector helps." },
       { en: 'The user wrote "I approve" and the agent carried on.' },
       { en: 'Disk I/O dominates, and a Type I error is the costly one.' },
+      { en: 'Make Me a Million-Bench is a harder test than most.', fr: 'Le banc Make Me a Million-Bench est exigeant.' },
+      { en: 'Section I covers the method; the summit is in Ahmedabad.' },
       { en: 'A breach in the US will tell us whether our detection windows hold.' },
       { en: 'Fine.', de: 'Der Schritt, der Quellcode zu MIR absenkt, wird vertraut.' },
       { en: 'Fine.', fr: 'Le « comment m’utiliser » voyage enfin avec les mêmes outils.' },

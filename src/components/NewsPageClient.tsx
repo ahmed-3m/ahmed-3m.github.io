@@ -18,6 +18,7 @@ import {
   parseNewsHashTarget,
   requiredVisibleCountForHash,
 } from '@/lib/news-permalink'
+import { newsCommentLabel } from '@/lib/news-comment-label'
 import { getAllNews, newsCategoryLabels } from '@/lib/news-items'
 import { useHomeHref } from '@/lib/portfolio-view'
 import { serializeJsonLd } from '@/lib/serialize-json-ld'
@@ -36,7 +37,6 @@ const copy = {
     es: 'Un pipeline de IA automatizado que construí elige las noticias y escribe un breve comentario sobre cada una. Los comentarios y las traducciones están generados por IA; los comentarios no son mi opinión personal.',
     ar: 'نظام آلي قائم على الذكاء الاصطناعي بنيتُه بنفسي يختار الأخبار ويكتب تعليقًا موجزًا على كل خبر. التعليقات والترجمات مولَّدة بالذكاء الاصطناعي، والتعليقات ليست آرائي الشخصية.',
   },
-  aiComment: { en: 'AI comment:', de: 'KI-Kommentar:', fr: 'Commentaire IA :', es: 'Comentario de IA:', ar: 'تعليق بالذكاء الاصطناعي:' },
   backHome: { en: 'Back to home', de: 'Zur Startseite', fr: "Retour à l'accueil", es: 'Volver al inicio', ar: 'العودة إلى الرئيسية' },
   all: { en: 'All', de: 'Alle', fr: 'Tout', es: 'Todo', ar: 'الكل' },
   filterAria: {
@@ -603,7 +603,7 @@ export default function NewsPageClient() {
                   </a>
 
                   <p className="mb-4 text-[var(--cd-fg2)]">
-                    <span className="text-sm text-[var(--cd-fg3)]">{t(copy.aiComment)}</span>{' '}
+                    <span className="text-sm text-[var(--cd-fg3)]">{t(newsCommentLabel)}</span>{' '}
                     {item.take}
                   </p>
 

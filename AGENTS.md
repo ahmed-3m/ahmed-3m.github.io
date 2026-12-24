@@ -133,7 +133,7 @@ JSON; they do not edit TypeScript.
    - `take.en` — required, a 1–2 sentence engineering comment. The site labels it as
      AI-generated, so write it impersonally: no first person in any language and no claims
      about Ahmed's opinions or experience. Intake drops new items whose comment uses first
-     person (`findFirstPerson` in `src/lib/news.ts`; Arabic is not checked). Other
+     person (`findFirstPerson` in `src/lib/news.ts`; for Arabic it knows only a few common verbs). Other
      languages (`de`/`fr`/`es`/`ar`) fall back to English; the daily pipeline requires
      them — emit translations for every new item.
    - `tags` — optional short chips (`/^[a-z0-9-]+$/`, 1–6 tags, each 1–40 chars).

@@ -106,25 +106,35 @@ export function normalizeIncomingTags(tags: readonly string[]): readonly string[
 const NOT_FIRST_PERSON_RES = [
   /"[^"]*"|“[^”]*”|„[^“”"]*[“”"]|«[^»]*»/gu,
   /(^|[^\p{L}\p{N}])[‘'‚][^‘'’]*[‘'’](?![\p{L}\p{N}])/gu,
-  /\b(?:type|phase|part|class|tier|level|title|stage) I\b/giu,
+  /\b(?:type|phase|part|class|tier|level|title|stage|section|appendix|paper|volume|chapter|war) I\b/giu,
 ]
 
-// Case-sensitive on purpose: "MIR" (a compiler stage), "ME" and "I/O" are not pronouns.
+// Case-sensitive on purpose: "MIR" (a compiler stage), "ME" and "I/O" are not pronouns, and a
+// capitalized "Me" or "Mon" counts only at the start of a sentence, so names such as the
+// benchmark "Make Me a Million-Bench" pass.
+const firstPersonRe = (lowercase: string, sentenceStart: string) =>
+  new RegExp(`(?:^|[^\\p{L}\\p{N}/.-])(${lowercase})|(?:^|[.!?:;—–]\\s*)(${sentenceStart})(?!\\p{L})`, 'u')
+
 const FIRST_PERSON_RES: Partial<Record<Language, RegExp>> = {
-  en: /(?:^|[^\p{L}\p{N}/.-])(I(?:['’](?:m|d|ve|ll))?(?=,? \p{Ll})|(?:[Mm]e|[Mm]y|[Mm]yself)(?![\p{L}\p{N}]))/u,
-  de: /(?:^|[^\p{L}])([Ii]ch|[Mm]ich|[Mm]ir|[Mm]ein(?:e[mnrs]?)?)(?!\p{L})/u,
-  fr: /(?:^|[^\p{L}])((?:[Jj]e|[Mm]e|[Mm]oi|[Mm]on|[Mm]a|[Mm]es)(?!\p{L})|[JjMm]['’](?=\p{Ll}))/u,
-  es: /(?:^|[^\p{L}])([Yy]o|[Mm]e|[Mm]í|[Mm]is?|[Cc]onmigo)(?!\p{L})/u,
+  en: firstPersonRe(
+    "I['’](?:m|d|ve|ll)(?!\\p{L})|I(?=,?\\s+\\p{Ll})|(?:me|my|myself|of mine|our (?:own )?experience)(?![\\p{L}\\p{N}])" +
+      "|[Ww]e(?:['’]ve| have) (?:seen|built|run|shipped|learned|used|found)(?!\\p{L})",
+    'My|Our experience',
+  ),
+  de: firstPersonRe('(?:ich|mich|mir|mein(?:e[mnrs]?)?)(?!\\p{L})', 'Ich|Mich|Mir|Mein(?:e[mnrs]?)?'),
+  fr: firstPersonRe("(?:je|me|moi|mon|ma|mes)(?!\\p{L})|[jm]['’](?=\\p{Ll})", "Je|Moi|Mon|Ma|Mes|J['’]\\p{Ll}+"),
+  es: firstPersonRe('(?:yo|me|mí|mis?|conmigo|creo|he (?:visto|construido|probado))(?!\\p{L})', 'Yo|Me|Mis?|Creo|He (?:visto|construido|probado)'),
+  ar: /(?:^|[^\p{L}\p{M}])(و?(?:أنا|أعتقد|أرى|رأيتُ|بنيتُ))(?![\p{L}\p{M}])/u,
 }
 
-const OWNER_NAME_RE = /(Ahmed|أحمد)/u
+const OWNER_NAME_RE = /(?:^|[^\p{L}])(Ahmed|[وف]?أحمد)(?!\p{L})/u
 
 /**
  * The first language whose news comment uses a first-person pronoun or names the site
  * owner, or undefined.
- * The site labels these comments as AI-generated, so none may speak as Ahmed. Arabic, and
- * Spanish verbs without a pronoun, are not detected; those texts are translations of the
- * English comment, which is checked.
+ * The site labels these comments as AI-generated, so none may speak as Ahmed. Not complete:
+ * in Arabic, and for Spanish verbs without a pronoun, only a few common forms are found, and
+ * German and French "we" is not. Those texts translate the English comment, which is checked.
  */
 export function findFirstPerson(take: NewsTake): { locale: Language; match: string } | undefined {
   for (const locale of ALL_LOCALES) {
@@ -135,7 +145,7 @@ export function findFirstPerson(take: NewsTake): { locale: Language; match: stri
     if (owner) return { locale, match: owner[1] }
     if (!pattern) continue
     const match = NOT_FIRST_PERSON_RES.reduce((rest, re) => rest.replace(re, ' '), text).match(pattern)
-    if (match) return { locale, match: match[1] }
+    if (match) return { locale, match: match[1] ?? match[2] }
   }
   return undefined
 }

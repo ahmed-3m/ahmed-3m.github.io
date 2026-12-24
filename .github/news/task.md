@@ -61,7 +61,8 @@ Read the JSON (and AGENTS.md if needed) before researching. Do not edit TypeScri
      first person ("I", "me", "my", "I'd", "I've seen"), never use "we" for experience
      ("we've seen", "in our experience"), and never mention Ahmed; the same holds for every
      translation (no "ich", "je", "yo", no Arabic first-person verbs). Items
-     whose comment uses first person or names Ahmed are dropped automatically. Tie to
+     whose comment uses first person or names Ahmed are dropped automatically, but the
+     filter misses some forms (most Arabic verbs, for example), so check each one. Tie to
      reliability/evaluation/production where it fits naturally. State a concrete
      engineering implication, evaluation caveat, or production tradeoff; avoid generic
      hype filler ("exciting milestone", "game-changer", "opens new possibilities",

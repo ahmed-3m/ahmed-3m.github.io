@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { languageLocale } from '@/lib/i18n-config'
+import { newsCommentLabel } from '@/lib/news-comment-label'
 import { getHomepageNews, homepageCategoryLabels } from '@/lib/news-homepage'
 
 const copy = {
@@ -34,11 +35,11 @@ const copy = {
     ar: 'الأخبار الأقدم',
   },
   carouselAria: {
-    en: 'Recent curated AI news',
-    de: 'Aktuelle kuratierte KI-News',
-    fr: 'Actualités IA sélectionnées récentes',
-    es: 'Noticias recientes seleccionadas de IA',
-    ar: 'أحدث أخبار الذكاء الاصطناعي المختارة',
+    en: 'Recent AI news',
+    de: 'Aktuelle KI-News',
+    fr: 'Actualités IA récentes',
+    es: 'Noticias recientes de IA',
+    ar: 'أحدث أخبار الذكاء الاصطناعي',
   },
   paginationAria: {
     en: 'News pages',
@@ -213,6 +214,7 @@ export default function News() {
                 </div>
                 <div className="cd-wc-title">{item.headline}</div>
                 <div className="cd-wc-excerpt">
+                  <span className="text-[var(--cd-fg3)]">{t(newsCommentLabel)}</span>{' '}
                   {item.take}
                 </div>
                 {(item.tags?.length ?? 0) > 0 && (
