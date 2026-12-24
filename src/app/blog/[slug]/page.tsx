@@ -4,19 +4,20 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import BlogPostClient from '@/components/BlogPostClient'
 import { getRelatedCaseStudies } from '@/lib/related-content'
-import { getAllBlogPosts, getBlogPost, getRawBlogPost } from '@/lib/blog-posts'
+import { getBlogPost } from '@/lib/blog-posts'
+import { getAllBlogPostsMeta, getBlogPostMeta } from '@/lib/blog-posts-meta'
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
-  return getAllBlogPosts('en').map((post) => ({ slug: post.slug }))
+  return getAllBlogPostsMeta('en').map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getBlogPost(slug, 'en')
+  const post = getBlogPostMeta(slug, 'en')
 
   if (!post) {
     return { title: 'Post Not Found' }
@@ -68,10 +69,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
-  const post = getBlogPost(slug, 'en')
-  const rawPost = getRawBlogPost(slug)
-
-  if (!post || !rawPost) {
+  if (!getBlogPost(slug, 'en')) {
     notFound()
   }
 

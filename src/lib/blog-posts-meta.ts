@@ -15,13 +15,14 @@ export interface BlogPostMetaTranslation {
   title: string
   excerpt: string
   tags: string[]
-  readingTime: string
   faq: BlogFaqItem[]
 }
 
 export interface BlogPostMeta {
   slug: string
   date: string
+  /** Computed from the English text; tests/blog-posts.test.ts fails when it no longer matches. */
+  readingMinutes: number
   ogImage?: string
   lastModified?: string
   citation?: BlogCitation
@@ -31,6 +32,8 @@ export interface BlogPostMeta {
 export interface LocalizedBlogPostMeta extends BlogPostMetaTranslation {
   slug: string
   date: string
+  /** Reading time as shown to readers, such as `3 min read`. */
+  readingTime: string
   ogImage?: string
   lastModified?: string
   citation?: BlogCitation
@@ -40,6 +43,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "multilingual-claim-verification-and-zero-leak-llm-proxies",
     "date": "2026-12-04",
+    "readingMinutes": 0,
     "lastModified": "2026-12-04",
     "translations": {
       "en": {
@@ -53,7 +57,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Static Export",
           "i18n"
         ],
-        "readingTime": "10 min read",
         "faq": [
           {
             "question": "How does Spec 008 verify numbers across five languages on a single-locale static export?",
@@ -80,7 +83,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Static Export",
           "i18n"
         ],
-        "readingTime": "10 Min. Lesezeit",
         "faq": [
           {
             "question": "Wie prüft Spec 008 Zahlen über fünf Sprachen hinweg bei einem einsprachigen Static Export?",
@@ -107,7 +109,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Export statique",
           "i18n"
         ],
-        "readingTime": "10 min de lecture",
         "faq": [
           {
             "question": "Comment Spec 008 vérifie-t-il cinq langues sur un export statique généré en anglais ?",
@@ -134,7 +135,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "Exportación estática",
           "i18n"
         ],
-        "readingTime": "10 min de lectura",
         "faq": [
           {
             "question": "¿Cómo verifica Spec 008 cinco idiomas en una exportación estática generada en inglés?",
@@ -161,7 +161,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "التصدير الساكن",
           "i18n"
         ],
-        "readingTime": "10 دقائق قراءة",
         "faq": [
           {
             "question": "كيف يتحقق Spec 008 من الأرقام بخمس لغات في تصدير ساكن يُبنى بالإنجليزية؟",
@@ -182,6 +181,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "deterministic-guardrails-for-llm-and-agent-systems",
     "date": "2026-11-25",
+    "readingMinutes": 0,
     "ogImage": "/og-deterministic-guardrails.png",
     "lastModified": "2026-11-25",
     "translations": {
@@ -196,7 +196,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min read",
         "faq": [
           {
             "question": "How does Sihem separate deterministic decisions from LLM generation?",
@@ -223,7 +222,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 Min. Lesezeit",
         "faq": [
           {
             "question": "Wie trennt Sihem deterministische Entscheidungen von der LLM-Generierung?",
@@ -250,7 +248,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min de lecture",
         "faq": [
           {
             "question": "Comment Sihem sépare-t-il les décisions déterministes de la génération LLM ?",
@@ -277,7 +274,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 min de lectura",
         "faq": [
           {
             "question": "¿Cómo separa Sihem las decisiones deterministas de la generación con LLM?",
@@ -304,7 +300,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "mergeproof",
           "Supabase"
         ],
-        "readingTime": "9 دقائق قراءة",
         "faq": [
           {
             "question": "كيف يفصل Sihem القرارات الحتمية عن التوليد اللغوي؟",
@@ -325,6 +320,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "ood-diffusion-thesis",
     "date": "2026-07-12",
+    "readingMinutes": 0,
     "ogImage": "/og-ood-diffusion-thesis.png",
     "lastModified": "2026-11-13",
     "citation": {
@@ -344,7 +340,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Generative Models"
         ],
-        "readingTime": "14 min read",
         "faq": [
           {
             "question": "What result did the thesis achieve on CIFAR-10?",
@@ -371,7 +366,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Generative Modelle"
         ],
-        "readingTime": "14 Min. Lesezeit",
         "faq": [
           {
             "question": "Welches Ergebnis wurde auf CIFAR-10 erreicht?",
@@ -398,7 +392,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Modèles génératifs"
         ],
-        "readingTime": "14 min de lecture",
         "faq": [
           {
             "question": "Quel résultat a été obtenu sur CIFAR-10 ?",
@@ -425,7 +418,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "Modelos generativos"
         ],
-        "readingTime": "14 min de lectura",
         "faq": [
           {
             "question": "¿Qué resultado se logró en CIFAR-10?",
@@ -452,7 +444,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "CIFAR-10",
           "نماذج توليدية"
         ],
-        "readingTime": "14 دقيقة قراءة",
         "faq": [
           {
             "question": "ما النتيجة التي حققتها الرسالة على CIFAR-10؟",
@@ -473,6 +464,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "diffusion-models-anomaly-detection",
     "date": "2024-11-20",
+    "readingMinutes": 0,
     "ogImage": "/og-diffusion-models-anomaly-detection.png",
     "lastModified": "2026-11-22",
     "translations": {
@@ -486,7 +478,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Quality Control"
         ],
-        "readingTime": "11 min read",
         "faq": [
           {
             "question": "What result did the industrial system achieve?",
@@ -512,7 +503,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Qualitätskontrolle"
         ],
-        "readingTime": "11 Min. Lesezeit",
         "faq": [
           {
             "question": "Welches Ergebnis erreichte das industrielle System?",
@@ -538,7 +528,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Contrôle qualité"
         ],
-        "readingTime": "11 min de lecture",
         "faq": [
           {
             "question": "Quel résultat le système industriel a-t-il obtenu ?",
@@ -564,7 +553,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "Control de calidad"
         ],
-        "readingTime": "11 min de lectura",
         "faq": [
           {
             "question": "¿Qué resultado logró el sistema industrial?",
@@ -590,7 +578,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "YOLOv8",
           "ضبط الجودة"
         ],
-        "readingTime": "11 دقيقة قراءة",
         "faq": [
           {
             "question": "ما النتيجة التي حققها النظام الصناعي؟",
@@ -611,6 +598,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
   {
     "slug": "computer-vision-yolo-mastery",
     "date": "2024-10-20",
+    "readingMinutes": 0,
     "ogImage": "/og-computer-vision-yolo-mastery.png",
     "lastModified": "2026-11-22",
     "translations": {
@@ -624,7 +612,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "PyTorch",
           "Production ML"
         ],
-        "readingTime": "10 min read",
         "faq": [
           {
             "question": "Why use YOLOv8m as a Stage-1 feature detector and cropper?",
@@ -650,7 +637,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "PyTorch",
           "Production ML"
         ],
-        "readingTime": "10 Min. Lesezeit",
         "faq": [
           {
             "question": "Warum YOLOv8m als Stufe-1-Merkmalsdetektor und Cropper einsetzen?",
@@ -676,7 +662,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "PyTorch",
           "Production ML"
         ],
-        "readingTime": "10 min de lecture",
         "faq": [
           {
             "question": "Pourquoi utiliser YOLOv8m comme détecteur et recadreur en phase 1 ?",
@@ -702,7 +687,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "PyTorch",
           "Production ML"
         ],
-        "readingTime": "10 min de lectura",
         "faq": [
           {
             "question": "¿Por qué usar YOLOv8m como detector y recortador en la etapa 1?",
@@ -728,7 +712,6 @@ export const blogPostsMeta: BlogPostMeta[] = [
           "PyTorch",
           "Production ML"
         ],
-        "readingTime": "10 دقائق قراءة",
         "faq": [
           {
             "question": "لماذا استُخدم YOLOv8m ككاشف ومقتطع في المرحلة الأولى؟",
@@ -748,6 +731,24 @@ export const blogPostsMeta: BlogPostMeta[] = [
   }
 ]
 
+/** `3 min read` in one language. */
+export function readingTimeLabel(minutes: number, lang: Language): string {
+  switch (lang) {
+    case 'de':
+      return `${minutes} Min. Lesezeit`
+    case 'fr':
+      return `${minutes} min de lecture`
+    case 'es':
+      return `${minutes} min de lectura`
+    case 'ar':
+      if (minutes === 1) return 'دقيقة قراءة'
+      if (minutes === 2) return 'دقيقتا قراءة'
+      return `${minutes} ${minutes <= 10 ? 'دقائق' : 'دقيقة'} قراءة`
+    default:
+      return `${minutes} min read`
+  }
+}
+
 function localizePostMeta(post: BlogPostMeta, lang: Language = 'en'): LocalizedBlogPostMeta {
   const translation = post.translations[lang] ?? post.translations.en
   return {
@@ -759,7 +760,7 @@ function localizePostMeta(post: BlogPostMeta, lang: Language = 'en'): LocalizedB
     title: translation.title,
     excerpt: translation.excerpt,
     tags: translation.tags,
-    readingTime: translation.readingTime,
+    readingTime: readingTimeLabel(post.readingMinutes, lang),
     faq: translation.faq,
   }
 }
