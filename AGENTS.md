@@ -233,7 +233,7 @@ sanctioned exception to the "agents never merge their own PRs" rule.
 ### Claim integrity (numbers on the site)
 
 - Never invent or round up a metric. Thesis figures come from
-  `src/lib/ood-explorer-data.ts`; the claim rules live in `specs/001-*`, and the claims
+  `src/lib/ood-explorer-data.ts`, the EEG internship result from `src/lib/eeg-results.ts`; the claim rules live in `specs/001-*`, and the claims
   matrix and ground truth in `specs/002-*` remain the reference (the remaining tasks
   there wait for the owner's answers).
 - Keep qualifiers next to headline numbers. Example: the hero's **99.03% ± 0.07 AUROC

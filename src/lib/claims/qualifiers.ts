@@ -4,7 +4,7 @@
 
 import type { Language } from '@/lib/i18n-config'
 
-export type QualifierId = 'threeSeeds' | 'seed42' | 'fiveFoldCv' | 'airplaneVsRest'
+export type QualifierId = 'threeSeeds' | 'seed42' | 'fiveFoldCv' | 'testSet' | 'airplaneVsRest'
 
 export interface Qualifier {
   id: QualifierId
@@ -48,6 +48,12 @@ export const QUALIFIERS: Readonly<Record<QualifierId, Qualifier>> = {
       es: /cinco pliegues|5 pliegues|5-fold|5[- ]folds/i,
       ar: /خمسة أجزاء|خماسي|5-fold|5 طيات|خمس طيات/,
     },
+  },
+  // EEG internship result: its training accuracy was once shown as the result.
+  testSet: {
+    id: 'testSet',
+    text: { en: 'test set', de: 'Testdaten', fr: 'données de test', es: 'datos de prueba', ar: 'بيانات الاختبار' },
+    accepts: { en: /\btest\b/i, de: /Test/, fr: /\btest\b/i, es: /prueba|\btest\b/i, ar: /الاختبار/ },
   },
   // Candidate only (research R7): measured in PR A, not enforced until a spec amendment.
   airplaneVsRest: {
