@@ -193,8 +193,29 @@
   color: var(--cd-fg2);
 }
 
+.work .result {
+  margin-block: 0 0.2rem;
+  font-size: 0.875rem;
+}
+
+.result strong {
+  color: var(--cd-fg1);
+  font-weight: 650;
+}
+
 .workMeta :is(a, button) {
   font-size: 0.8125rem;
+}
+
+.experience > ul > li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience li > .meta {
+  flex-shrink: 0;
 }
 
 .experience li + li {

@@ -31,6 +31,13 @@ const secondaryLinks = [
   { id: 'news', href: '/news/', label: copy.news },
 ]
 
+// Newest first; years as shown on /about/ (graduations and the end of the PROFACTOR contract).
+const background = [
+  { label: copy.degreeBadge, year: '2026' },
+  { label: editorial.vision, year: '2024' },
+  { label: educationDegrees.bachelors, year: '2018' },
+]
+
 export default function PortfolioAbstract({ showFull }: { showFull: (hash?: string) => void }) {
   const { lang, setLanguage, t } = useI18n()
   const { theme, toggleTheme } = useTheme()
@@ -100,6 +107,11 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
               <li key={project.slug}>
                 <h3><Link href={project.href}>{t(project.title)}</Link></h3>
                 <p>{t(outcomes[project.slug])}</p>
+                {project.slug !== 'sihem' && (
+                  <p className={styles.result}>
+                    <strong><bdi>{t(project.metricValue)}</bdi></strong> {t(project.metricLabel)}
+                  </p>
+                )}
                 <div className={styles.workMeta}>
                   <Tags tags={project.tags.map((tag) => typeof tag === 'string' ? tag : t(tag))} />
                   {project.slug !== 'sihem' && (
@@ -131,9 +143,9 @@ export default function PortfolioAbstract({ showFull }: { showFull: (hash?: stri
         <section id="about" className={`${styles.section} ${styles.experience}`} aria-labelledby="portfolio-experience-title">
           <h2 id="portfolio-experience-title">{t(editorial.focus)}</h2>
           <ul role="list">
-            <li>{t(editorial.vision)}</li>
-            <li>{t(copy.degreeBadge)}</li>
-            <li>{t(educationDegrees.bachelors)}</li>
+            {background.map(({ label, year }) => (
+              <li key={year}><span>{t(label)}</span><span className={styles.meta}>{year}</span></li>
+            ))}
           </ul>
 
           <div className={styles.moreLinks}>
