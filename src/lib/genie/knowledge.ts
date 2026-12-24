@@ -737,9 +737,9 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'العربية',
       'التركية',
     ],
-    title: 'Languages Ahmed Speaks',
+    title: 'Languages: Ahmed, This Site, Front Desk',
     facts:
-      'Arabic (native), English (B2, CEFR), German (B1, CEFR; ÖIF certified, actively improving) and Turkish (professional working proficiency).',
+      'Ahmed speaks Arabic (native), English (B2, CEFR), German (B1, CEFR; ÖIF certified, actively improving) and Turkish (professional working proficiency). This website and Genie are available in English, German, French, Spanish and Arabic. The AI front-desk call speaks only English and German.',
     links: [BACKGROUND_URL, CV_URL],
   },
   {

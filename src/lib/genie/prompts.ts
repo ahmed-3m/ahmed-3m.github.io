@@ -615,6 +615,27 @@ export function findCuratedTopic(question: string): ReplyId | undefined {
   return undefined
 }
 
+/**
+ * Asks which languages Ahmed himself speaks. The subject is required: programming languages,
+ * and the languages of the site, Genie or the front desk, are other questions.
+ */
+const SPOKEN_LANGUAGES_QUESTION = new RegExp(
+  [
+    String.raw`\blanguages (?:does|can) (?:he|ahmed) speak\b`,
+    String.raw`\b(?:does|can) (?:he|ahmed) speak (?:good |fluent )?(?:german|english|arabic|turkish|french|spanish)\b`,
+    String.raw`\bhis (?:german|english|arabic|turkish)\b`,
+    String.raw`\bwelche sprachen (?:spricht|kann|beherrscht) (?:er|ahmed)\b`,
+    String.raw`\b(?:spricht|kann) (?:er|ahmed) (?:gut |auch |fließend )?(?:deutsch|englisch|arabisch|türkisch)\b`,
+    String.raw`\bquelles langues (?:parle-t-il|parle ahmed|ahmed parle)\b`,
+    String.raw`\bparle-t-il (?:bien )?(?:l['’])?(?:allemand|anglais|arabe|turc)\b`,
+    String.raw`\bqu[eé] idiomas habla(?: él| ahmed)?\s*(?:[?.!]|$)`,
+    String.raw`\bhabla (?:él |ahmed )?(?:bien )?(?:alemán|inglés|árabe|turco)\s*(?:[?.!]|$)`,
+    String.raw`اللغات التي يتحدث(?:ها| بها)?\s*(?:أحمد|[؟?.!]|$)`,
+    String.raw`يتحدث أحمد (?:اللغة )?(?:الألمانية|الإنجليزية|العربية|التركية)`,
+  ].join('|'),
+  'i'
+)
+
 export function inferReplyId(text: string): ReplyId | undefined {
   if (/industrial|industriell|industriel|inkjet|profactor|fti[_-]?zer0p|الصناعي/i.test(text)) return 'industrial'
   if (/guardrail|arbiter loop|deterministic guardrails|الضوابط الحتمية/i.test(text)) return 'guardrails_post'
@@ -638,16 +659,14 @@ export function inferReplyId(text: string): ReplyId | undefined {
     return 'cv'
   }
   if (/front[- ]?desk|\bavatar\b|voice (?:call|demo)/i.test(text)) return 'frontdesk'
-  if (/\b(?:what|which|how many) (?:spoken )?languages (?:does|can|do)\b(?!.*\b(?:code|coding|program))|\bspeaks? (?:german|english|arabic|turkish)\b|welche sprachen spricht|spricht (?:er|ahmed) (?:deutsch|englisch|arabisch|türkisch)|quelles langues|qu[eé] idiomas|اللغات التي يتحدث|يتحدث (?:أحمد )?(?:الألمانية|الإنجليزية|العربية|التركية)/i.test(text)) {
-    return 'languages'
-  }
+  if (SPOKEN_LANGUAGES_QUESTION.test(text)) return 'languages'
   if (/(contact|email|linkedin|reach|talk to|connect|تواصل)/i.test(text)) return 'contact'
   if (/work experience|where (?:has|did) (?:he|ahmed) work|worked at|berufserfahrung|exp[ée]riences? professionnelles?|experiencia laboral|الخبرة المهنية/i.test(text)) {
     return 'experience'
   }
   if (/\bblog\b|\barticles?\b|has (?:he|ahmed) written|did (?:he|ahmed) write|artikel|art[ií]culos|مقالات/i.test(text)) return 'writing'
   if (/(what roles|roles fit|welche rollen|quels r[oô]les|qu[eé] puestos|الأدوار الأنسب)/i.test(text)) return 'role_fit'
-  if (/(open to work|available|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
+  if (/(open to work|(?<!\b(?:site|website|page|portfolio|code|demo|app) )available|hire|job|role|opportunit|وظائف)/i.test(text)) return 'open_to_work'
   if (/(tech stack|stack|tools|technolog)/i.test(text)) return 'tech_stack'
   if (/(achievement|accomplishment|highlights|best result|proof points)/i.test(text)) return 'achievements'
   if (/(background|education|mechatronics|ausbildung|parcours|trayectoria|خلفية)/i.test(text)) return 'background'

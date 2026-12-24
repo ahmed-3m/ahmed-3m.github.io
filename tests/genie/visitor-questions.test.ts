@@ -6,6 +6,8 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { KNOWLEDGE_CHUNKS } from '@/lib/genie/knowledge'
+import { linkKey, publicLinks } from '@/lib/genie/links'
+import { COMPACT_PUBLIC_LINKS } from '@/lib/genie/prompt-rules'
 import { buildPromptFile } from '@/lib/genie/prompt-file'
 import { inferReplyId, LOCAL_REPLIES } from '@/lib/genie/prompts'
 import { retrieveKnowledgeChunks } from '@/lib/genie/retriever'
@@ -22,6 +24,13 @@ const QUESTIONS: Record<string, string[]> = {
     '¿Qué idiomas habla?',
     'ما اللغات التي يتحدثها أحمد؟',
     'هل يتحدث أحمد الألمانية؟',
+    // The same entry says which languages the site, Genie and the front desk speak.
+    'Which languages does the site support?',
+    'Does Genie speak Arabic?',
+    'Welche Sprachen spricht der KI-Empfang?',
+    'Quelles langues parle l’accueil ?',
+    '¿Qué idiomas habla la recepción?',
+    'ما اللغات التي يتحدث بها موظف الاستقبال؟',
   ],
   'work-authorization': [
     'When can he start?',
@@ -60,6 +69,7 @@ describe('questions visitors ask', () => {
 
   it('has the facts those questions ask for', () => {
     assert.match(facts('spoken-languages'), /Arabic \(native\).*English \(B2.*German \(B1.*Turkish/)
+    assert.match(facts('spoken-languages'), /website and Genie.*English, German, French, Spanish and Arabic.*front-desk call speaks only English and German/)
     assert.match(facts('work-authorization'), /available now/)
     assert.match(facts('tech-stack-tools'), /Claude Code, GitHub Copilot/)
     assert.match(facts('public-code-repositories'), /Elbostan.*brainstorm2idea.*idea2prototype/)
@@ -72,12 +82,47 @@ describe('questions visitors ask', () => {
     assert.match(thesis, /^, as M\.Sc\. thesis at JKU Linz: a two-stage/)
   })
 
-  it('has a prepared answer about his languages, and does not mistake other questions for it', () => {
+  it('has a prepared answer about the languages he speaks', () => {
     for (const text of Object.values(LOCAL_REPLIES.languages)) assert.match(text, /B2[\s\S]*B1/)
-    assert.equal(inferReplyId('What languages does he speak?'), 'languages')
-    assert.equal(inferReplyId('Spricht er Deutsch?'), 'languages')
-    assert.notEqual(inferReplyId('What languages does he code in?'), 'languages')
-    assert.equal(inferReplyId('Which languages does the front desk speak?'), 'frontdesk')
+    for (const question of [
+      'What languages does he speak?',
+      'Can Ahmed speak German?',
+      'Is his German good enough for a job?',
+      'Welche Sprachen spricht Ahmed?',
+      'Spricht er gut Deutsch?',
+      'Quelles langues parle Ahmed ?',
+      'Parle-t-il allemand ?',
+      '¿Qué idiomas habla Ahmed?',
+      '¿Habla alemán?',
+      'ما اللغات التي يتحدثها أحمد؟',
+      'هل يتحدث أحمد الألمانية؟',
+    ]) {
+      assert.equal(inferReplyId(question), 'languages', question)
+    }
+  })
+
+  it('does not take programming, site, Genie or front-desk languages for his', () => {
+    for (const question of [
+      'What languages does he use?',
+      'What languages does he know?',
+      'What languages does he code in?',
+      'Which languages does the site support?',
+      'What languages does Genie speak?',
+      'Which languages does the front desk speak?',
+      'Welche Programmiersprachen kann er?',
+      'Quelles langues de programmation connaît-il ?',
+      '¿Qué idiomas de programación conoce?',
+      'Do you speak German?',
+      'In which languages is the site available?',
+      'Welche Sprachen spricht der KI-Empfang?',
+      'Dans quelles langues le site est-il disponible ?',
+      'Quelles langues parle la réception IA ?',
+      '¿Qué idiomas habla la recepción de IA?',
+      'ما اللغات التي يتحدثها الموقع؟',
+      'ما اللغات التي يتحدث بها موظف الاستقبال؟',
+    ]) {
+      assert.notEqual(inferReplyId(question), 'languages', question)
+    }
   })
 })
 
@@ -91,5 +136,16 @@ describe('prompt size', () => {
       const prompt = composePrompt(file, { entryIds, lang, section: longest(file.sections), pathname: longest(file.paths) })
       assert.ok(prompt.length < file.maxChars && !prompt.endsWith('…'), `${lang}: ${prompt.length}`)
     }
+  })
+})
+
+describe('public links', () => {
+  it('gives the model every allowlisted link, in the shared list or in an entry', () => {
+    const home = 'https://ahmed-3m.github.io'
+    const key = (href: string) => linkKey(new URL(href, home))
+    const shared = COMPACT_PUBLIC_LINKS.split(' · ').map((item) => item.match(/\]\((.+)\)$/)?.[1] ?? item.split(' ').at(-1)!)
+    const given = new Set([...shared, ...KNOWLEDGE_CHUNKS.flatMap((chunk) => chunk.links)].map(key))
+    const missing = [...publicLinks.keys()].filter((link) => link !== key('/') && !given.has(link))
+    assert.deepEqual(missing, [])
   })
 })
