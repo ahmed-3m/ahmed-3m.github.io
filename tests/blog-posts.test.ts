@@ -67,7 +67,7 @@ test('the percent sign stays with its number in German and French posts', () => 
     for (const lang of ['de', 'fr'] as const) {
       const post = getBlogPost(slug, lang)
       assert.ok(post, slug)
-      assert.doesNotMatch(`${post.title} ${post.excerpt} ${post.content}`.replace(/`[^`]*`/g, ''), /\d %/, `${slug} ${lang}`)
+      assert.doesNotMatch(`${post.title} ${post.excerpt} ${post.content} ${JSON.stringify(post.faq)}`.replace(/`[^`]*`/g, ''), /\d %/, `${slug} ${lang}`)
     }
   }
 })

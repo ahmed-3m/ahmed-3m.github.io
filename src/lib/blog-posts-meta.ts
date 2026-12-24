@@ -346,7 +346,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "What result did the thesis achieve on CIFAR-10?",
-            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds. Seed-42 reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
+            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, with K = 50 scoring samples per image. In a separate evaluation with K = 100, the seed-42 model reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
           },
           {
             "question": "What is the separation loss?",
@@ -372,7 +372,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "Welches Ergebnis wurde auf CIFAR-10 erreicht?",
-            "answer": `Der beste Mittelwert über drei Seeds lag bei ${formatClaim('thesis.mean', 'de', 'metric')}. Seed-42 erreichte ${formatClaim('thesis.seed42', 'de', 'value')} innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks.`
+            "answer": `Der beste Mittelwert über drei Seeds lag bei ${formatClaim('thesis.mean', 'de', 'metric')}, mit K = 50 Stichproben pro Bild. In einer eigenen Auswertung mit K = 100 erreichte das Seed-42-Modell ${formatClaim('thesis.seed42', 'de', 'value')} innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks.`
           },
           {
             "question": "Was ist die Separation Loss?",
@@ -380,13 +380,13 @@ export const blogPostsMeta: BlogPostMeta[] = [
           },
           {
             "question": "Warum ist das wichtig?",
-            "answer": "Weil aus einem seed-sensitiven OOD-Detektor ein deutlich verlässlicherer wird. Genau diese Stabilität entscheidet, ob eine Methode später produktionsnah nutzbar ist."
+            "answer": "Weil aus einem seed-sensitiven OOD-Detektor ein deutlich verlässlicherer wird. Das zählt, wenn die Methode eine echte Sicherheitsschicht werden soll und kein einmaliges Experiment."
           }
         ]
       },
       "fr": {
         "title": `Comment j'ai atteint ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds) pour la détection OOD avec des modèles de diffusion conditionnels`,
-        "excerpt": `Mon mémoire de master à JKU Linz a introduit une class-conditional separation loss dans des modèles de diffusion conditionnels utilisés comme classificateurs génératifs, atteignant ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds) sur CIFAR-10 (avions contre les neuf autres classes), soit +6,5 points face à la baseline sans cette loss.`,
+        "excerpt": `Mon mémoire de master à JKU Linz a introduit une class-conditional separation loss dans des modèles de diffusion conditionnels utilisés comme classificateurs génératifs, atteignant ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds) sur CIFAR-10 (avions contre les neuf autres classes), soit +6,5 points de pourcentage face à la baseline sans cette loss.`,
         "tags": [
           "Modèles de diffusion",
           "Détection OOD",
@@ -398,7 +398,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "Quel résultat a été obtenu sur CIFAR-10 ?",
-            "answer": `Le meilleur résultat moyen est de ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds). Le seed-42 a atteint ${formatClaim('thesis.seed42', 'fr', 'value')} dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes.`
+            "answer": `Le meilleur résultat moyen est de ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds, K = 50 échantillons par image). Dans une évaluation distincte avec K = 100, le modèle seed-42 a atteint ${formatClaim('thesis.seed42', 'fr', 'value')} dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes.`
           },
           {
             "question": "Qu'est-ce que la separation loss ?",
@@ -412,7 +412,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
       },
       "es": {
         "title": `Cómo alcancé ${formatClaim('thesis.mean', 'es', 'metric')} (media de 3 seeds) en detección OOD con modelos de difusión condicional`,
-        "excerpt": `Mi tesis de máster en JKU Linz introdujo una class-conditional separation loss en modelos de difusión condicional usados como clasificadores generativos, alcanzando ${formatClaim('thesis.mean', 'es', 'metric')} (media de 3 seeds) en CIFAR-10 (aviones frente a las otras nueve clases), +6.5 puntos sobre la base sin esa loss.`,
+        "excerpt": `Mi tesis de máster en JKU Linz introdujo una class-conditional separation loss en modelos de difusión condicional usados como clasificadores generativos, alcanzando ${formatClaim('thesis.mean', 'es', 'metric')} (media de 3 seeds) en CIFAR-10 (aviones frente a las otras nueve clases), +6.5 puntos porcentuales sobre la base sin esa loss.`,
         "tags": [
           "Modelos de difusión",
           "Detección OOD",
@@ -424,7 +424,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "¿Qué resultado se logró en CIFAR-10?",
-            "answer": `El mejor promedio sobre tres semillas fue ${formatClaim('thesis.mean', 'es', 'metric')}. La seed-42 logró ${formatClaim('thesis.seed42', 'es', 'value')} dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos.`
+            "answer": `El mejor promedio sobre tres semillas fue ${formatClaim('thesis.mean', 'es', 'metric')}, con K = 50 muestras por imagen. En una evaluación aparte con K = 100, el modelo seed-42 logró ${formatClaim('thesis.seed42', 'es', 'value')} dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos.`
           },
           {
             "question": "¿Qué es la separation loss?",
@@ -437,8 +437,8 @@ export const blogPostsMeta: BlogPostMeta[] = [
         ]
       },
       "ar": {
-        "title": "كيف وصلت إلى \u206699.03%\u00a0±\u00a00.07% AUROC\u2069 (متوسط 3 بذور) في كشف OOD باستخدام نماذج الانتشار الشرطية",
-        "excerpt": "قدمت رسالتي في JKU Linz خسارة فصل شرطية داخل نماذج الانتشار الشرطية المستخدمة كمصنفات توليدية، وحققت \u206699.03%\u00a0±\u00a00.07% AUROC\u2069 (متوسط 3 بذور) على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، أي بزيادة +6.5 نقطة مئوية على الخط الأساسي من دون هذه الخسارة.",
+        "title": `كيف وصلت إلى ${formatClaim('thesis.mean', 'ar', 'metric')} (متوسط 3 بذور) في كشف OOD باستخدام نماذج الانتشار الشرطية`,
+        "excerpt": `قدمت رسالتي في JKU Linz خسارة فصل شرطية داخل نماذج الانتشار الشرطية المستخدمة كمصنفات توليدية، وحققت ${formatClaim('thesis.mean', 'ar', 'metric')} (متوسط 3 بذور) على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، أي بزيادة +6.5 نقطة مئوية على الخط الأساسي من دون هذه الخسارة.`,
         "tags": [
           "نماذج الانتشار",
           "كشف OOD",
@@ -450,7 +450,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "ما النتيجة التي حققتها الرسالة على CIFAR-10؟",
-            "answer": `أفضل متوسط عبر ثلاث بذور كان ${formatClaim('thesis.mean', 'ar', 'metric')}. أما seed-42 فحقق ${formatClaim('thesis.seed42', 'ar', 'value')} داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية.`
+            "answer": `أفضل متوسط عبر ثلاث بذور كان ${formatClaim('thesis.mean', 'ar', 'metric')} بعدد K = 50 عينة لكل صورة. وفي تقييم منفصل عند K = 100 حقق نموذج seed-42 ${formatClaim('thesis.seed42', 'ar', 'value')} داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية.`
           },
           {
             "question": "ما هي separation loss؟",

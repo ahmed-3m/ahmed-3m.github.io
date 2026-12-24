@@ -76,8 +76,10 @@ On the edge (\`worker/lib/handler.js\`), checks run in strict order before any p
 
 1. **Origin & method check:** Allows the production origin (and localhost only when enabled) and answers \`OPTIONS\` preflight with \`204\`.
 2. **Per-client rate limit:** \`clientKey\` uses IPv4 addresses as they are and collapses IPv6 addresses to their \`/64\` prefix (normalizing IPv4-mapped IPv6), enforcing 8 requests per minute per Cloudflare location and failing closed (\`503\`) if the rate-limit binding is missing.
-3. **Body & schema validation:** Caps payloads at 64000 bytes, \`user\` turns at 2000 characters, and \`assistant\` turns at 8000 characters. \`request.js\` rejects any \`v2\` body containing a \`system\` turn, while unknown \`lang\`, \`section\`, \`pathname\`, or \`entryIds\` fall back to listed defaults rather than echoing client strings.
-4. **Prompt composition:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or fails schema validation. \`composePrompt\` inserts retrieved facts using function replacement so \`{{slot}}\`-like strings inside entries are never double-expanded, then caps output at 7500 characters.
+3. **Body size:** Anything above 64000 bytes, or that is not JSON, is rejected.
+4. **Prompt file:** \`prompt-source.js\` fetches \`/genie/prompt.json\` (emitted statically by \`src/app/genie/prompt.json/route.ts\`) with a 2000 ms timeout and 10-minute isolate cache refreshed asynchronously via \`ctx.waitUntil\`, falling back to the generated \`worker/prompt-bundle.js\` if the fetch fails or fails schema validation. The file also lists the known languages, sections, paths, and entries.
+5. **Schema validation:** \`request.js\` caps \`user\` turns at 2000 characters and \`assistant\` turns at 8000, and rejects any body containing a \`system\` turn or more than 4 \`entryIds\`. An unknown \`lang\`, \`section\`, or \`pathname\` falls back to its default, and unknown \`entryIds\` are dropped, so no client string enters the prompt through these fields.
+6. **Prompt composition:** \`composePrompt\` inserts retrieved facts using function replacement so \`{{slot}}\`-like strings inside entries are never double-expanded, then caps output at 7500 characters.
 
 ### 2. ESLint + Export Bundle Leak Verification
 
@@ -157,8 +159,10 @@ Im Worker (\`worker/lib/handler.js\`) greift vor jedem Upstream-Aufruf eine fest
 
 1. **Origin- und Methodenprüfung:** Erlaubt nur die Produktions-Origin (sowie optional Localhost) und beantwortet \`OPTIONS\` mit \`204\`.
 2. **Client-Rate-Limit:** \`clientKey\` übernimmt IPv4 direkt und fasst IPv6 auf das \`/64\`-Präfix zusammen (inklusive IPv4-mapped IPv6), begrenzt auf 8 Anfragen pro Minute und Standort und schaltet bei fehlendem Binding mit HTTP 503 ab.
-3. **Body- und Schema-Validierung:** Begrenzt Bodies auf 64000 Bytes, \`user\`-Turns auf 2000 Zeichen und \`assistant\`-Turns auf 8000 Zeichen. \`request.js\` weist jede \`v2\`-Anfrage mit \`system\`-Rolle zurück; unbekannte Werte für \`lang\`, \`section\`, \`pathname\` oder \`entryIds\` fallen sicher auf bekannte Defaults zurück.
-4. **Prompt-Aufbau:** \`prompt-source.js\` lädt \`/genie/prompt.json\` (statisch erzeugt durch \`src/app/genie/prompt.json/route.ts\`) mit einem 2000-ms-Timeout und 10-Minuten-Cache samt Hintergrund-Refresh über \`ctx.waitUntil\`. Bei Fehlern greift das generierte \`worker/prompt-bundle.js\`. \`composePrompt\` setzt Einträge per Ersetzungsfunktion ein (damit \`{{slot}}\`-Muster in Texten nie expandiert werden) und kappt bei 7500 Zeichen.
+3. **Body-Größe:** Alles über 64000 Bytes und alles, was kein JSON ist, wird abgewiesen.
+4. **Prompt-Datei:** \`prompt-source.js\` lädt \`/genie/prompt.json\` (statisch erzeugt durch \`src/app/genie/prompt.json/route.ts\`) mit einem 2000-ms-Timeout und 10-Minuten-Cache samt Hintergrund-Refresh über \`ctx.waitUntil\`. Schlägt der Abruf oder die Schema-Prüfung der Datei fehl, greift das generierte \`worker/prompt-bundle.js\`. Die Datei listet auch die bekannten Sprachen, Abschnitte, Pfade und Einträge.
+5. **Schema-Validierung:** \`request.js\` begrenzt \`user\`-Turns auf 2000 und \`assistant\`-Turns auf 8000 Zeichen und weist jede Anfrage mit \`system\`-Rolle oder mehr als 4 \`entryIds\` zurück. Unbekannte Werte für \`lang\`, \`section\` oder \`pathname\` fallen auf den Standardwert zurück, unbekannte \`entryIds\` werden verworfen. So gelangt über diese Felder kein Client-String in den Prompt.
+6. **Prompt-Aufbau:** \`composePrompt\` setzt Einträge per Ersetzungsfunktion ein (damit \`{{slot}}\`-Muster in Texten nie expandiert werden) und kappt bei 7500 Zeichen.
 
 ### 2. ESLint- und Bundle-Leak-Prüfung
 
@@ -238,8 +242,10 @@ Dans \`worker/lib/handler.js\`, les contrôles s'enchaînent dans un ordre stric
 
 1. **Origine et méthode :** N'accepte que l'origine de production (et localhost uniquement si activé), avec réponse \`204\` aux requêtes \`OPTIONS\`.
 2. **Limitation par client :** \`clientKey\` conserve les adresses IPv4 et regroupe IPv6 par préfixe \`/64\` (en normalisant IPv4-mapped IPv6), limitant à 8 requêtes par minute et par point de présence Cloudflare, et échouant fermé (\`503\`) si le binding manque.
-3. **Validation taille et schéma :** Plafonne le corps à 64000 octets, les tours \`user\` à 2000 caractères et \`assistant\` à 8000. \`request.js\` rejette tout tour \`system\` en \`v2\` et ramène \`lang\`, \`section\`, \`pathname\` ou \`entryIds\` inconnus vers les valeurs publiées par défaut.
-4. **Composition du prompt :** \`prompt-source.js\` récupère \`/genie/prompt.json\` (produit statiquement par \`src/app/genie/prompt.json/route.ts\`) avec un timeout de 2000 ms et un cache de 10 minutes rafraîchi en arrière-plan via \`ctx.waitUntil\`, en repliant sur le fichier généré \`worker/prompt-bundle.js\` en cas d'échec. \`composePrompt\` remplit chaque emplacement via fonction de rappel (sans jamais ré-interpréter un \`{{slot}}\` présent dans un texte) et tronque à 7500 caractères.
+3. **Taille du corps :** Tout ce qui dépasse 64000 octets, ou n'est pas du JSON, est rejeté.
+4. **Fichier de prompt :** \`prompt-source.js\` récupère \`/genie/prompt.json\` (produit statiquement par \`src/app/genie/prompt.json/route.ts\`) avec un timeout de 2000 ms et un cache de 10 minutes rafraîchi en arrière-plan via \`ctx.waitUntil\`, en repliant sur le fichier généré \`worker/prompt-bundle.js\` si la récupération ou la validation du fichier échoue. Ce fichier liste aussi les langues, sections, chemins et entrées connus.
+5. **Validation du schéma :** \`request.js\` plafonne les tours \`user\` à 2000 caractères et \`assistant\` à 8000, et rejette toute requête contenant un tour \`system\` ou plus de 4 \`entryIds\`. Les valeurs inconnues de \`lang\`, \`section\` ou \`pathname\` reviennent à leur valeur par défaut, et les \`entryIds\` inconnus sont écartés : aucune chaîne du client n'entre dans le prompt par ces champs.
+6. **Composition du prompt :** \`composePrompt\` remplit chaque emplacement via fonction de rappel (sans jamais ré-interpréter un \`{{slot}}\` présent dans un texte) et tronque à 7500 caractères.
 
 ### 2. ESLint et détection de fuites dans le bundle exporté
 
@@ -319,8 +325,10 @@ En \`worker/lib/handler.js\`, la secuencia de validación precede a cualquier ll
 
 1. **Origen y método:** Solo admite el origen de producción (y localhost únicamente cuando se habilita), respondiendo \`204\` a \`OPTIONS\`.
 2. **Límite por cliente:** \`clientKey\` conserva direcciones IPv4 y agrupa IPv6 por prefijo \`/64\` (normalizando IPv4 mapeado), imponiendo 8 peticiones por minuto por ubicación de Cloudflare y fallando cerrado (\`503\`) si falta el binding.
-3. **Tamaño y esquema:** Limita el cuerpo a 64000 bytes, turnos \`user\` a 2000 caracteres y \`assistant\` a 8000. \`request.js\` rechaza cualquier turno \`system\` en \`v2\` y corrige valores desconocidos de \`lang\`, \`section\`, \`pathname\` o \`entryIds\` usando los valores publicados por defecto.
-4. **Composición del prompt:** \`prompt-source.js\` descarga \`/genie/prompt.json\` (generado estáticamente en \`src/app/genie/prompt.json/route.ts\`) con timeout de 2000 ms y caché en memoria de 10 minutos refrescada con \`ctx.waitUntil\`, recurriendo al archivo generado \`worker/prompt-bundle.js\` si falla. \`composePrompt\` inserta entradas mediante función de reemplazo para no expandir textos tipo \`{{slot}}\` y recorta a 7500 caracteres.
+3. **Tamaño del cuerpo:** Todo lo que supere 64000 bytes, o no sea JSON, se rechaza.
+4. **Archivo de prompt:** \`prompt-source.js\` descarga \`/genie/prompt.json\` (generado estáticamente en \`src/app/genie/prompt.json/route.ts\`) con timeout de 2000 ms y caché en memoria de 10 minutos refrescada con \`ctx.waitUntil\`, recurriendo al archivo generado \`worker/prompt-bundle.js\` si falla la descarga o la validación del archivo. Ese archivo también lista los idiomas, secciones, rutas y entradas conocidos.
+5. **Validación del esquema:** \`request.js\` limita los turnos \`user\` a 2000 caracteres y \`assistant\` a 8000, y rechaza cualquier petición con un turno \`system\` o más de 4 \`entryIds\`. Los valores desconocidos de \`lang\`, \`section\` o \`pathname\` vuelven a su valor por defecto, y los \`entryIds\` desconocidos se descartan: ninguna cadena del cliente entra en el prompt por esos campos.
+6. **Composición del prompt:** \`composePrompt\` inserta entradas mediante función de reemplazo para no expandir textos tipo \`{{slot}}\` y recorta a 7500 caracteres.
 
 ### 2. ESLint y verificación de fugas en bundles
 
@@ -400,8 +408,10 @@ Para impedir que las reglas viajen al cliente, \`eslint.config.mjs\` impone dos 
 
 1. **فحص الأصل والطريقة:** يسمح بنطاق الإنتاج فقط (وبـ localhost عند التفعيل) ويجيب على \`OPTIONS\` بالحالة \`204\`.
 2. **تحديد معدل العميل:** يستخدم \`clientKey\` عنوان IPv4 كما هو ويختزل IPv6 إلى بادئة \`/64\` (مع توحيد عناوين IPv4 المضمّنة)، ليفرض حد 8 طلبات في الدقيقة لكل نقطة حضور، ويفشل مغلقاً (\`503\`) عند غياب الربط.
-3. **التحقق من الحجم والبنية:** يحد الجسم بـ 64000 بايت، ودور \`user\` بـ 2000 محرف، ودور \`assistant\` بـ 8000 محرف. ويرفض \`request.js\` أي رسالة \`system\` في \`v2\` بينما يصحح القيم المجهولة في \`lang\` أو \`section\` أو \`pathname\` أو \`entryIds\` بالعودة للافتراضات المنشورة.
-4. **تأليف الموجه:** يجلب \`prompt-source.js\` ملف \`/genie/prompt.json\` (المولّد ساكنًا عبر \`src/app/genie/prompt.json/route.ts\`) بمهلة 2000 مللي ثانية وذاكرة مؤقتة لمدة 10 دقائق تتحدث في الخلفية عبر \`ctx.waitUntil\`، مع الرجوع إلى الملف المولّد \`worker/prompt-bundle.js\` عند أي عطل. ويملأ \`composePrompt\` القوالب بدالة استبدال تمنع توسعة أي نص يشبه \`{{slot}}\` ثم يقصّ الناتج عند 7500 محرف.
+3. **حجم الجسم:** يُرفض كل ما يتجاوز 64000 بايت أو ليس بصيغة JSON.
+4. **ملف الموجه:** يجلب \`prompt-source.js\` ملف \`/genie/prompt.json\` (المولّد ساكنًا عبر \`src/app/genie/prompt.json/route.ts\`) بمهلة 2000 مللي ثانية وذاكرة مؤقتة لمدة 10 دقائق تتحدث في الخلفية عبر \`ctx.waitUntil\`، مع الرجوع إلى الملف المولّد \`worker/prompt-bundle.js\` إذا فشل الجلب أو التحقق من الملف. ويسرد هذا الملف أيضاً اللغات والأقسام والمسارات والمدخلات المعروفة.
+5. **التحقق من البنية:** يحد \`request.js\` دور \`user\` بـ 2000 محرف ودور \`assistant\` بـ 8000 محرف، ويرفض أي طلب فيه رسالة \`system\` أو أكثر من 4 معرفات \`entryIds\`. وتعود القيم المجهولة في \`lang\` أو \`section\` أو \`pathname\` إلى قيمتها الافتراضية، بينما تُحذف معرفات \`entryIds\` المجهولة، فلا يدخل أي نص من العميل إلى الموجه عبر هذه الحقول.
+6. **تأليف الموجه:** يملأ \`composePrompt\` القوالب بدالة استبدال تمنع توسعة أي نص يشبه \`{{slot}}\` ثم يقصّ الناتج عند 7500 محرف.
 
 ### 2. حدود ESLint وفحص تسرب الحزم
 
@@ -768,13 +778,13 @@ The point is simple: if the two explanations become more distinct, the reconstru
 
 ## Results
 
-The best setting was **λ = 0.02**. Averaged across three independent seeds, it reached:
+The best setting was **λ = 0.02**. Averaged across three independent seeds, with K = 50 scoring samples per image, it reached:
 
 - **${formatClaim('thesis.mean', 'en', 'metric')}** (3-seed mean) on CIFAR-10, airplanes vs. the other nine classes
 - **+6.5 percentage points** over the non-separated baseline
 - much lower cross-seed standard deviation than the baseline
 
-For a concrete reproducible run, seed-42 achieved:
+The reproducible run is a separate evaluation, not one of those three values. The seed-42 model, scored with K = 100 samples per image, achieved:
 
 - **${formatClaim('thesis.seed42', 'en', 'value')} AUROC** (seed 42) on the within-CIFAR split
 - **${formatClaim('benchmark.externalMin', 'en', 'value')}–${formatClaim('benchmark.externalMax', 'en', 'value')}** zero-shot generalization across CIFAR-100, Places365, FashionMNIST, Textures, and SVHN
@@ -829,13 +839,13 @@ Wenn die beiden Erklärungen klarer getrennt sind, wird auch die Rekonstruktions
 
 ## Ergebnisse
 
-Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds ergab sich:
+Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds, mit K = 50 Stichproben pro Bild, ergab sich:
 
 - **${formatClaim('thesis.mean', 'de', 'metric')}** (3-Seed-Mittel) auf CIFAR-10, Flugzeuge gegen die übrigen neun Klassen
 - **+6,5 Prozentpunkte** gegenüber der Basis ohne Separation
 - deutlich geringere Standardabweichung über Seeds
 
-Ein reproduzierbarer Seed-42-Lauf erreichte:
+Der reproduzierbare Lauf ist eine eigene Auswertung und keiner dieser drei Werte. Das Seed-42-Modell erreichte mit K = 100 Stichproben pro Bild:
 
 - **${formatClaim('thesis.seed42', 'de', 'value')} AUROC** (Seed 42) im within-CIFAR Setting
 - **${formatClaim('benchmark.externalMin', 'de', 'value')}–${formatClaim('benchmark.externalMax', 'de', 'value')}** zero-shot Generalisierung auf CIFAR-100, Places365, FashionMNIST, Textures und SVHN
@@ -876,7 +886,7 @@ J'ai utilisé CIFAR-10 comme un problème binaire : les images d'**avions** form
 
 Au test, le modèle prédit le bruit d'une image sous les deux conditions. Un avion devrait être mieux débruité sous \`c = 0\`, une image inhabituelle sous \`c = 1\`. Le score est la différence entre les deux erreurs, \`s_OOD(x) = ê_0(x) - ê_1(x)\` : plus il est élevé, plus l'image a de chances d'être out-of-distribution.
 
-La baseline fonctionnait déjà, mais avec une forte sensibilité au seed. À λ = 0,0, la moyenne n'était que de **${formatClaim('thesis.baseline', 'fr', 'metric')}**.
+La baseline fonctionnait déjà, mais avec une forte sensibilité au seed. À λ = 0,0, la moyenne n'était que de **${formatClaim('thesis.baseline', 'fr', 'metric')}** : certains seeds semblaient excellents, d'autres s'effondraient.
 
 ## Ma contribution : la separation loss
 
@@ -890,13 +900,13 @@ Le principe est simple : des explications mieux séparées produisent un écart 
 
 ## Résultats
 
-Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants :
+Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants, avec K = 50 échantillons par image :
 
 - **${formatClaim('thesis.mean', 'fr', 'metric')}** (moyenne 3 seeds) sur CIFAR-10, avions contre les neuf autres classes
-- **+6,5 points** face à la baseline sans séparation
+- **+6,5 points de pourcentage** face à la baseline sans séparation
 - un écart-type très fortement réduit entre seeds
 
-Le seed-42 a atteint :
+L'essai reproductible est une évaluation distincte, et non l'une de ces trois valeurs. Le modèle seed-42, évalué avec K = 100 échantillons par image, a atteint :
 
 - **${formatClaim('thesis.seed42', 'fr', 'value')} AUROC** (seed 42) dans le cadre within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'fr', 'value')}–${formatClaim('benchmark.externalMax', 'fr', 'value')}** de généralisation zero-shot sur CIFAR-100, Places365, FashionMNIST, Textures et SVHN
@@ -909,7 +919,7 @@ Le point clé n'est pas seulement l'augmentation du score. C'est surtout l'effon
 
 J'ai ensuite appliqué la même idée à l'inspection de qualité industrielle sur le benchmark public FTI_Zer0P. La baseline YOLO + CDM sur crops a obtenu **${formatClaim('inkjet.baseline', 'fr', 'metric')}** en validation croisée stricte à 5 plis, tandis que la separation loss n'a pas apporté d'amélioration statistiquement significative après correction de Holm.
 
-Ce résultat est important lui aussi : l'idée aide beaucoup dans un espace sémantique comme CIFAR-10, mais ne se transfère pas automatiquement à des textures industrielles fines et peu abondantes.
+Ce résultat est important lui aussi : l'idée aide beaucoup dans un espace sémantique comme CIFAR-10, mais ne se transfère pas automatiquement à de petits jeux de données industrielles riches en textures.
 
 ## Stack et artefacts
 
@@ -937,7 +947,7 @@ Usé CIFAR-10 como un problema binario: las imágenes de **aviones** son la clas
 
 En la prueba, el modelo predice el ruido de una imagen bajo las dos condiciones. Un avión debería limpiarse mejor con \`c = 0\`, y una imagen inusual con \`c = 1\`. La puntuación es la diferencia entre los dos errores, \`s_OOD(x) = ê_0(x) - ê_1(x)\`: cuanto más alta, más probable es que la imagen sea out-of-distribution.
 
-La versión base ya funcionaba, pero tenía un problema serio: mucha sensibilidad a la semilla. Con λ = 0.0, el promedio fue **${formatClaim('thesis.baseline', 'es', 'metric')}**.
+La versión base ya funcionaba, pero tenía un problema serio: mucha sensibilidad a la semilla. Con λ = 0.0, el promedio fue **${formatClaim('thesis.baseline', 'es', 'metric')}**: algunas semillas parecían excelentes y otras se desplomaban.
 
 ## Mi contribución: separation loss
 
@@ -951,13 +961,13 @@ Si las dos explicaciones son más distintas, la diferencia de error de reconstru
 
 ## Resultados
 
-La mejor configuración fue **λ = 0.02**. En tres semillas independientes:
+La mejor configuración fue **λ = 0.02**. En tres semillas independientes, con K = 50 muestras por imagen:
 
 - **${formatClaim('thesis.mean', 'es', 'metric')}** (media de 3 seeds) en CIFAR-10, aviones frente a las otras nueve clases
 - **+6.5 puntos porcentuales** sobre la base sin separación
 - una desviación estándar mucho menor entre semillas
 
-La seed-42 logró:
+La prueba reproducible es una evaluación aparte, no uno de esos tres valores. El modelo seed-42, evaluado con K = 100 muestras por imagen, logró:
 
 - **${formatClaim('thesis.seed42', 'es', 'value')} AUROC** (semilla 42) en el escenario within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'es', 'value')}–${formatClaim('benchmark.externalMax', 'es', 'value')}** de generalización zero-shot en CIFAR-100, Places365, FashionMNIST, Textures y SVHN
@@ -970,7 +980,7 @@ Lo importante no es solo subir el puntaje. Lo importante es reducir drásticamen
 
 También apliqué la misma idea al control de calidad industrial en el benchmark público FTI_Zer0P. Allí, la base YOLO + CDM por crops obtuvo **${formatClaim('inkjet.baseline', 'es', 'metric')}** con validación cruzada estricta de 5 folds, mientras que la separation loss no mejoró de forma significativa tras la corrección de Holm.
 
-Ese resultado también fue valioso. Mostró que el mecanismo ayuda mucho en espacios semánticos como CIFAR-10, pero no se transfiere automáticamente a texturas industriales pequeñas y complejas.
+Ese resultado también fue valioso. Mostró que el mecanismo ayuda mucho en espacios semánticos como CIFAR-10, pero no se transfiere automáticamente a datos industriales pequeños y con mucha textura.
 
 ## Stack y artefactos
 
@@ -998,7 +1008,7 @@ Artefactos públicos:
 
 عند الاختبار يتنبأ النموذج بالضوضاء في الصورة تحت الشرطين. يُفترض أن تُزال الضوضاء من صورة طائرة بشكل أفضل تحت \`c = 0\`، ومن صورة غير مألوفة بشكل أفضل تحت \`c = 1\`. والدرجة هي الفرق بين الخطأين، \`s_OOD(x) = ê_0(x) - ê_1(x)\`: كلما ارتفعت زاد احتمال أن تكون الصورة خارج التوزيع.
 
-النسخة الأساسية كانت جيدة، لكنها عانت من مشكلة واضحة: حساسية كبيرة للبذرة. عند λ = 0.0 كان المتوسط **${formatClaim('thesis.baseline', 'ar', 'metric')}**.
+النسخة الأساسية كانت جيدة، لكنها عانت من مشكلة واضحة: حساسية كبيرة للبذرة. عند λ = 0.0 كان المتوسط **${formatClaim('thesis.baseline', 'ar', 'metric')}**: بدت بعض البذور ممتازة وانهار بعضها الآخر.
 
 ## مساهمتي: separation loss
 
@@ -1012,13 +1022,13 @@ loss = L_diffusion + lambda * L_separation
 
 ## النتائج
 
-أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة وصلنا إلى:
+أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة، وبعدد K = 50 عينة لكل صورة، وصلنا إلى:
 
 - **${formatClaim('thesis.mean', 'ar', 'metric')}** (متوسط 3 بذور) على CIFAR-10، الطائرات مقابل الفئات التسع الأخرى
 - **+6.5 نقطة مئوية** فوق الخط الأساسي بدون فصل
 - انخفاض كبير جداً في الانحراف المعياري بين البذور
 
-أما seed-42 فحقق:
+أما التجربة القابلة لإعادة الإنتاج فهي تقييم منفصل وليست إحدى تلك القيم الثلاث. حقق نموذج seed-42، بعدد K = 100 عينة لكل صورة:
 
 - **${formatClaim('thesis.seed42', 'ar', 'value')} AUROC** (البذرة 42) في within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'ar', 'value')}–${formatClaim('benchmark.externalMax', 'ar', 'value')}** تعميماً zero-shot على CIFAR-100 وPlaces365 وFashionMNIST وTextures وSVHN
@@ -1168,7 +1178,7 @@ En **validation croisée stratifiée par image à 5 plis** avec \`λ = 0,0\` (\`
 
 ## Ce que j'ai appris sur le transfert
 
-Le constat le plus honnête concerne les limites de la separation loss. Sur CIFAR-10, \`λ = 0,02\` gagnait +6,5 points tout en stabilisant les seeds. Sur FTI_Zer0P, les valeurs \`λ > 0\` (\`0,8628 ± 0,0286\` à \`0,01\`, \`0,8510 ± 0,0326\` à \`0,02\`, \`0,8670 ± 0,0256\` à \`0,05\`) restaient dans la dispersion des plis et n'étaient pas significatives après correction de Holm (\`p > 0,05\`).
+Le constat le plus honnête concerne les limites de la separation loss. Sur CIFAR-10, \`λ = 0,02\` gagnait +6,5 points de pourcentage tout en stabilisant les seeds. Sur FTI_Zer0P, les valeurs \`λ > 0\` (\`0,8628 ± 0,0286\` à \`0,01\`, \`0,8510 ± 0,0326\` à \`0,02\`, \`0,8670 ± 0,0256\` à \`0,05\`) restaient dans la dispersion des plis et n'étaient pas significatives après correction de Holm (\`p > 0,05\`).
 
 ## Leçons d'ingénierie
 
@@ -1212,7 +1222,7 @@ Con **validación cruzada estratificada de 5 folds a nivel de imagen** (\`λ = 0
 
 ## Lo que aprendí sobre transferencia
 
-La conclusión más honesta fue observar dónde dejaba de ayudar la separation loss. En CIFAR-10, \`λ = 0.02\` aportó +6.5 puntos y estabilidad entre semillas. En FTI_Zer0P, los ajustes \`λ > 0\` (\`0.8628 ± 0.0286\` en \`0.01\`, \`0.8510 ± 0.0326\` en \`0.02\`, \`0.8670 ± 0.0256\` en \`0.05\`) no superaron la variación entre folds ni la corrección de Holm (\`p > 0.05\`).
+La conclusión más honesta fue observar dónde dejaba de ayudar la separation loss. En CIFAR-10, \`λ = 0.02\` aportó +6.5 puntos porcentuales y estabilidad entre semillas. En FTI_Zer0P, los ajustes \`λ > 0\` (\`0.8628 ± 0.0286\` en \`0.01\`, \`0.8510 ± 0.0326\` en \`0.02\`, \`0.8670 ± 0.0256\` en \`0.05\`) no superaron la variación entre folds ni la corrección de Holm (\`p > 0.05\`).
 
 ## Lecciones de ingeniería
 
