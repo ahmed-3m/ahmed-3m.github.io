@@ -100,7 +100,7 @@ export default {
     {
       "id": "diffusion-k-ablation",
       "title": "Monte Carlo Trials (K) Ablation & Latency",
-      "facts": "Monte Carlo timestep-trial ablation (K_ABLATION_TABLE, seed 42, lambda=0.01): K=1: AUROC 91.00%, FPR95 40.8%, 9.8 ms/sample (Fast triage (un-retimed)); K=5: AUROC 97.24%, FPR95 14.3%, 48.6 ms/sample (~34.3x ResNet-18); K=10: AUROC 98.19%, FPR95 9.4%, 97.3 ms/sample (68.6x ResNet-18 (5x speedup)); K=25: AUROC 98.52%, FPR95 7.3%, 243.2 ms/sample (~246x ResNet-18); K=50: AUROC 98.64%, FPR95 6.6%, 486.1 ms/sample (492.4x ResNet-18 (Default)); K=100: AUROC 98.69%, FPR95 6.6%, 972.4 ms/sample (~985x ResNet-18 (Core Eval)). Recommended operating point is K=10 (98.19% AUROC, 9.4% FPR95, 97.3 ms/sample — a 5x speedup over default K=50 at 486.1 ms/sample).",
+      "facts": "Monte Carlo timestep-trial ablation (K_ABLATION_TABLE, seed 42, lambda=0.01): K=1: AUROC 91.00%, FPR95 40.8%, 9.8 ms/sample (Fast triage; not timed against ResNet-18); K=5: AUROC 97.24%, FPR95 14.3%, 48.6 ms/sample (~34x ResNet-18, estimated from K=10); K=10: AUROC 98.19%, FPR95 9.4%, 97.3 ms/sample (68.6x ResNet-18, measured in a separate run); K=25: AUROC 98.52%, FPR95 7.3%, 243.2 ms/sample (~246x ResNet-18, estimated from K=50); K=50: AUROC 98.64%, FPR95 6.6%, 486.1 ms/sample (492.4x ResNet-18, measured in a separate run); K=100: AUROC 98.69%, FPR95 6.6%, 972.4 ms/sample (~985x ResNet-18, estimated from K=50). Recommended operating point is K=10 (98.19% AUROC, 9.4% FPR95, 97.3 ms/sample — a 5x speedup over default K=50 at 486.1 ms/sample).",
       "links": [
         "https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer",
         "https://ahmed-3m.github.io/case-studies/diffusion-ood/",

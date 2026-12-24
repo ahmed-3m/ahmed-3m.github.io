@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: { en: '2. Separation Objective', de: '2. Separation-Loss Zielfunktion', fr: '2. Objectif de séparation', es: '2. Objetivo de separación', ar: '2. هدف خسارة الفصل' },
-        desc: { en: 'Explicitly penalize similarity between competing noise predictions with calibrated weight lambda=0.02.', de: 'Ähnlichkeit zwischen konkurrierenden Rauschvorhersagen mit kalibriertem Gewicht lambda=0.02 bestrafen.', fr: 'Pénaliser explicitement la similarité entre prédictions de bruit concurrentes avec un poids lambda=0.02.', es: 'Penalizar la similitud entre predicciones de ruido rivales con peso calibrado lambda=0.02.', ar: 'معاقبة التشابه صراحة بين توقعات الضوضاء المتنافسة بوزن معاير lambda=0.02.' },
+        desc: { en: 'Explicitly penalize similarity between competing noise predictions with calibrated weight λ = 0.02.', de: 'Ähnlichkeit zwischen konkurrierenden Rauschvorhersagen mit kalibriertem Gewicht λ = 0,02 bestrafen.', fr: 'Pénaliser explicitement la similarité entre prédictions de bruit concurrentes avec un poids λ = 0,02.', es: 'Penalizar la similitud entre predicciones de ruido rivales con peso calibrado λ = 0.02.', ar: 'معاقبة التشابه صراحة بين توقعات الضوضاء المتنافسة بوزن معاير \u2066λ = 0.02\u2069.' },
       },
       {
         title: { en: '3. Statistical Anomaly Scoring', de: '3. Statistische Anomaliebewertung', fr: "3. Score statistique d'anomalie", es: '3. Puntuación estadística de anomalía', ar: '3. قياس الشذوذ الإحصائي' },
@@ -65,8 +65,8 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         en: 'Seed-42 generalized zero-shot to CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%), and SVHN (90.50%).',
-        de: 'Seed-42 generalisierte Zero-Shot auf CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%) und SVHN (90.50%).',
-        fr: 'Seed-42 a généralisé en zero-shot sur CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%) et SVHN (90.50%).',
+        de: 'Seed-42 generalisierte Zero-Shot auf CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) und SVHN (90,50 %).',
+        fr: 'Seed-42 a généralisé en zero-shot sur CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) et SVHN (90,50 %).',
         es: 'Seed-42 generalizó zero-shot a CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%) y SVHN (90.50%).',
         ar: 'عممت البذرة 42 بنمط zero-shot على CIFAR-100 (96.97%)، وPlaces365 (96.50%)، وFashionMNIST (94.03%)، وTextures (92.84%)، وSVHN (90.50%).',
       },

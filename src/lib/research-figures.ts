@@ -13,11 +13,11 @@ export const cifarCharts: ResearchFigureData[] = [
       ar: 'مسح وزن خسارة الفصل',
     },
     caption: {
-      en: 'Separation weight sweep: best stability at lambda=0.02',
-      de: 'Separation-Weight-Sweep: beste Stabilität bei lambda=0.02',
-      fr: 'Balayage du poids de séparation : meilleure stabilité à lambda=0.02',
-      es: 'Barrido de peso de separación: mejor estabilidad en lambda=0.02',
-      ar: 'مسح وزن الفصل: أفضل ثبات عند lambda=0.02',
+      en: 'Separation weight sweep: best stability at λ = 0.02',
+      de: 'Separation-Weight-Sweep: beste Stabilität bei λ = 0,02',
+      fr: 'Balayage du poids de séparation : meilleure stabilité à λ = 0,02',
+      es: 'Barrido de peso de separación: mejor estabilidad en λ = 0.02',
+      ar: 'مسح وزن الفصل: أفضل ثبات عند \u2066λ = 0.02\u2069',
     },
   },
   {
@@ -51,11 +51,11 @@ export const cifarCharts: ResearchFigureData[] = [
       ar: 'خطأ إعادة البناء لكل خطوة زمنية',
     },
     caption: {
-      en: 'Reconstruction error gap peaks at intermediate noise',
-      de: 'Rekonstruktionsfehler-Lücke hat ihren Peak bei mittlerem Rauschen',
-      fr: "L'écart d'erreur de reconstruction culmine au bruit intermédiaire",
-      es: 'La brecha de error de reconstrucción tiene su pico en ruido intermedio',
-      ar: 'فجوة خطأ إعادة البناء تبلغ ذروتها عند الضوضاء المتوسطة',
+      en: 'OOD images have a higher reconstruction error than ID images, most of all at low noise',
+      de: 'OOD-Bilder haben einen höheren Rekonstruktionsfehler als ID-Bilder, vor allem bei geringem Rauschen',
+      fr: 'Les images OOD ont une erreur de reconstruction plus élevée que les images ID, surtout à faible bruit',
+      es: 'Las imágenes OOD tienen un error de reconstrucción mayor que las ID, sobre todo con poco ruido',
+      ar: 'خطأ إعادة البناء لصور OOD أعلى منه لصور ID، وخصوصًا عند الضوضاء المنخفضة',
     },
   },
 ]

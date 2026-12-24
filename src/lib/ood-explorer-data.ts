@@ -200,7 +200,6 @@ export const BENCHMARK_DATASETS: Record<OodDatasetKey, BenchmarkDatasetMeta> = {
 // Thesis Figure 6.7 / timestep_strategy_results.json (per_timestep block)
 export interface TimestepErrorPoint {
   t: number
-  alphaBar: number
   idC0Mean: number
   idC0Std: number
   idC1Mean: number
@@ -212,28 +211,44 @@ export interface TimestepErrorPoint {
 }
 
 export const PER_TIMESTEP_ERRORS: readonly TimestepErrorPoint[] = [
-  { t: 50,  alphaBar: 0.9698, idC0Mean: 0.16123, idC0Std: 0.05786, idC1Mean: 0.16164, idC1Std: 0.05788, oodC0Mean: 0.22906, oodC0Std: 0.06500, oodC1Mean: 0.22520, oodC1Std: 0.06433 },
-  { t: 100, alphaBar: 0.9301, idC0Mean: 0.10443, idC0Std: 0.03873, idC1Mean: 0.10665, idC1Std: 0.03953, oodC0Mean: 0.15223, oodC0Std: 0.04274, oodC1Mean: 0.15000, oodC1Std: 0.04188 },
-  { t: 150, alphaBar: 0.8795, idC0Mean: 0.07751, idC0Std: 0.02979, idC1Mean: 0.07938, idC1Std: 0.03032, oodC0Mean: 0.11632, oodC0Std: 0.03304, oodC1Mean: 0.11322, oodC1Std: 0.03250 },
-  { t: 200, alphaBar: 0.8192, idC0Mean: 0.06271, idC0Std: 0.02426, idC1Mean: 0.06441, idC1Std: 0.02475, oodC0Mean: 0.09287, oodC0Std: 0.02636, oodC1Mean: 0.08937, oodC1Std: 0.02512 },
-  { t: 250, alphaBar: 0.7506, idC0Mean: 0.05240, idC0Std: 0.02019, idC1Mean: 0.05425, idC1Std: 0.02067, oodC0Mean: 0.07722, oodC0Std: 0.02263, oodC1Mean: 0.07323, oodC1Std: 0.02184 },
-  { t: 300, alphaBar: 0.6755, idC0Mean: 0.04459, idC0Std: 0.01662, idC1Mean: 0.04684, idC1Std: 0.01770, oodC0Mean: 0.06502, oodC0Std: 0.01952, oodC1Mean: 0.06205, oodC1Std: 0.01827 },
-  { t: 350, alphaBar: 0.5957, idC0Mean: 0.03880, idC0Std: 0.01450, idC1Mean: 0.04029, idC1Std: 0.01479, oodC0Mean: 0.05568, oodC0Std: 0.01651, oodC1Mean: 0.05242, oodC1Std: 0.01607 },
-  { t: 400, alphaBar: 0.5132, idC0Mean: 0.03374, idC0Std: 0.01321, idC1Mean: 0.03526, idC1Std: 0.01342, oodC0Mean: 0.04731, oodC0Std: 0.01377, oodC1Mean: 0.04498, oodC1Std: 0.01482 },
-  { t: 450, alphaBar: 0.4301, idC0Mean: 0.02908, idC0Std: 0.01096, idC1Mean: 0.03097, idC1Std: 0.01146, oodC0Mean: 0.04149, oodC0Std: 0.01285, oodC1Mean: 0.03946, oodC1Std: 0.01282 },
-  { t: 500, alphaBar: 0.3484, idC0Mean: 0.02625, idC0Std: 0.00972, idC1Mean: 0.02735, idC1Std: 0.01012, oodC0Mean: 0.03469, oodC0Std: 0.01057, oodC1Mean: 0.03323, oodC1Std: 0.01006 },
-  { t: 550, alphaBar: 0.2703, idC0Mean: 0.02242, idC0Std: 0.00826, idC1Mean: 0.02350, idC1Std: 0.00851, oodC0Mean: 0.03003, oodC0Std: 0.00945, oodC1Mean: 0.02763, oodC1Std: 0.00924 },
-  { t: 600, alphaBar: 0.1977, idC0Mean: 0.01921, idC0Std: 0.00684, idC1Mean: 0.01996, idC1Std: 0.00704, oodC0Mean: 0.02520, oodC0Std: 0.00757, oodC1Mean: 0.02335, oodC1Std: 0.00742 },
-  { t: 650, alphaBar: 0.1325, idC0Mean: 0.01615, idC0Std: 0.00620, idC1Mean: 0.01686, idC1Std: 0.00642, oodC0Mean: 0.02071, oodC0Std: 0.00704, oodC1Mean: 0.01983, oodC1Std: 0.00665 },
-  { t: 700, alphaBar: 0.0764, idC0Mean: 0.01318, idC0Std: 0.00462, idC1Mean: 0.01390, idC1Std: 0.00478, oodC0Mean: 0.01673, oodC0Std: 0.00529, oodC1Mean: 0.01560, oodC1Std: 0.00492 },
-  { t: 750, alphaBar: 0.0310, idC0Mean: 0.01048, idC0Std: 0.00368, idC1Mean: 0.01089, idC1Std: 0.00381, oodC0Mean: 0.01303, oodC0Std: 0.00411, oodC1Mean: 0.01250, oodC1Std: 0.00425 },
-  { t: 800, alphaBar: 0.0095, idC0Mean: 0.00802, idC0Std: 0.00285, idC1Mean: 0.00841, idC1Std: 0.00297, oodC0Mean: 0.00945, oodC0Std: 0.00306, oodC1Mean: 0.00966, oodC1Std: 0.00328 },
-  { t: 850, alphaBar: 0.0055, idC0Mean: 0.00572, idC0Std: 0.00221, idC1Mean: 0.00598, idC1Std: 0.00232, oodC0Mean: 0.00629, oodC0Std: 0.00218, oodC1Mean: 0.00629, oodC1Std: 0.00205 },
-  { t: 900, alphaBar: 0.0024, idC0Mean: 0.00349, idC0Std: 0.00134, idC1Mean: 0.00359, idC1Std: 0.00140, oodC0Mean: 0.00360, oodC0Std: 0.00125, oodC1Mean: 0.00346, oodC1Std: 0.00127 },
-  { t: 950, alphaBar: 0.0006, idC0Mean: 0.00142, idC0Std: 0.00046, idC1Mean: 0.00146, idC1Std: 0.00045, oodC0Mean: 0.00140, oodC0Std: 0.00049, oodC1Mean: 0.00147, oodC1Std: 0.00054 },
+  { t: 50,   idC0Mean: 0.16123, idC0Std: 0.05786, idC1Mean: 0.16066, idC1Std: 0.05568, oodC0Mean: 0.22906, oodC0Std: 0.06500, oodC1Mean: 0.22520, oodC1Std: 0.06433 },
+  { t: 100,  idC0Mean: 0.10443, idC0Std: 0.03873, idC1Mean: 0.10686, idC1Std: 0.03888, oodC0Mean: 0.15223, oodC0Std: 0.04274, oodC1Mean: 0.15000, oodC1Std: 0.04188 },
+  { t: 150,  idC0Mean: 0.07751, idC0Std: 0.02979, idC1Mean: 0.07943, idC1Std: 0.02917, oodC0Mean: 0.11632, oodC0Std: 0.03304, oodC1Mean: 0.11322, oodC1Std: 0.03250 },
+  { t: 200,  idC0Mean: 0.06271, idC0Std: 0.02426, idC1Mean: 0.06454, idC1Std: 0.02345, oodC0Mean: 0.09287, oodC0Std: 0.02636, oodC1Mean: 0.08937, oodC1Std: 0.02512 },
+  { t: 250,  idC0Mean: 0.05240, idC0Std: 0.02019, idC1Mean: 0.05438, idC1Std: 0.01982, oodC0Mean: 0.07722, oodC0Std: 0.02263, oodC1Mean: 0.07323, oodC1Std: 0.02184 },
+  { t: 300,  idC0Mean: 0.04459, idC0Std: 0.01662, idC1Mean: 0.04663, idC1Std: 0.01748, oodC0Mean: 0.06502, oodC0Std: 0.01952, oodC1Mean: 0.06205, oodC1Std: 0.01827 },
+  { t: 350,  idC0Mean: 0.03880, idC0Std: 0.01450, idC1Mean: 0.04004, idC1Std: 0.01431, oodC0Mean: 0.05568, oodC0Std: 0.01651, oodC1Mean: 0.05242, oodC1Std: 0.01607 },
+  { t: 400,  idC0Mean: 0.03374, idC0Std: 0.01321, idC1Mean: 0.03462, idC1Std: 0.01274, oodC0Mean: 0.04731, oodC0Std: 0.01377, oodC1Mean: 0.04498, oodC1Std: 0.01482 },
+  { t: 450,  idC0Mean: 0.02908, idC0Std: 0.01096, idC1Mean: 0.03093, idC1Std: 0.01218, oodC0Mean: 0.04149, oodC0Std: 0.01285, oodC1Mean: 0.03946, oodC1Std: 0.01282 },
+  { t: 500,  idC0Mean: 0.02625, idC0Std: 0.00972, idC1Mean: 0.02623, idC1Std: 0.00925, oodC0Mean: 0.03469, oodC0Std: 0.01057, oodC1Mean: 0.03323, oodC1Std: 0.01006 },
+  { t: 550,  idC0Mean: 0.02242, idC0Std: 0.00826, idC1Mean: 0.02287, idC1Std: 0.00860, oodC0Mean: 0.03003, oodC0Std: 0.00945, oodC1Mean: 0.02763, oodC1Std: 0.00924 },
+  { t: 600,  idC0Mean: 0.01921, idC0Std: 0.00684, idC1Mean: 0.01996, idC1Std: 0.00776, oodC0Mean: 0.02520, oodC0Std: 0.00757, oodC1Mean: 0.02335, oodC1Std: 0.00742 },
+  { t: 650,  idC0Mean: 0.01615, idC0Std: 0.00620, idC1Mean: 0.01702, idC1Std: 0.00625, oodC0Mean: 0.02071, oodC0Std: 0.00704, oodC1Mean: 0.01983, oodC1Std: 0.00665 },
+  { t: 700,  idC0Mean: 0.01331, idC0Std: 0.00510, idC1Mean: 0.01385, idC1Std: 0.00513, oodC0Mean: 0.01673, oodC0Std: 0.00529, oodC1Mean: 0.01560, oodC1Std: 0.00492 },
+  { t: 750,  idC0Mean: 0.01047, idC0Std: 0.00372, idC1Mean: 0.01092, idC1Std: 0.00400, oodC0Mean: 0.01303, oodC0Std: 0.00411, oodC1Mean: 0.01250, oodC1Std: 0.00425 },
+  { t: 800,  idC0Mean: 0.00838, idC0Std: 0.00319, idC1Mean: 0.00829, idC1Std: 0.00297, oodC0Mean: 0.00945, oodC0Std: 0.00306, oodC1Mean: 0.00966, oodC1Std: 0.00328 },
+  { t: 850,  idC0Mean: 0.00565, idC0Std: 0.00222, idC1Mean: 0.00596, idC1Std: 0.00232, oodC0Mean: 0.00629, oodC0Std: 0.00218, oodC1Mean: 0.00629, oodC1Std: 0.00205 },
+  { t: 900,  idC0Mean: 0.00328, idC0Std: 0.00131, idC1Mean: 0.00359, idC1Std: 0.00140, oodC0Mean: 0.00360, oodC0Std: 0.00125, oodC1Mean: 0.00346, oodC1Std: 0.00127 },
+  { t: 950,  idC0Mean: 0.00135, idC0Std: 0.00055, idC1Mean: 0.00146, idC1Std: 0.00045, oodC0Mean: 0.00140, oodC0Std: 0.00049, oodC1Mean: 0.00147, oodC1Std: 0.00054 },
 ] as const
 
 // Thesis Table 6.5 & D.3 — OOD Scoring Method Ablation (seed 42, lambda=0.01, K=50)
+/**
+ * Signal level of the cosine noise schedule at timestep t: thesis Eq. 3.25 as printed, with
+ * T = 1000 and s = 0.008. The training code (diffusers `squaredcos_cap_v2`) counts steps from
+ * 0, so its stored value at index t is this one at t + 1; the two differ by less than 0.002.
+ */
+export function cosineAlphaBar(t: number): number {
+  const s = 0.008
+  return Math.cos(((t / 1000 + s) / (1 + s)) * (Math.PI / 2)) ** 2
+}
+
+/** Timestep at which the score (e0 - e1) separates OOD from ID images the most. */
+export function peakScoreGapTimestep(points: readonly TimestepErrorPoint[] = PER_TIMESTEP_ERRORS): number {
+  const gap = (p: TimestepErrorPoint) => p.oodC0Mean - p.oodC1Mean - (p.idC0Mean - p.idC1Mean)
+  return points.reduce((best, p) => (gap(p) > gap(best) ? p : best)).t
+}
+
 export type ScoringRuleKey = 'difference' | 'ratio' | 'id_error'
 
 export interface ScoringMethodEntry {
@@ -297,6 +312,9 @@ export const TIMESTEP_STRATEGIES: readonly TimestepStrategyEntry[] = [
 ] as const
 
 // Thesis Table 6.3 & D.2 — Monte Carlo Trials K Ablation (seed 42, lambda=0.01)
+// Two timing runs, both on an RTX 2080 Ti: the seconds are Table 6.3 (k_ablation_results.json);
+// the measured ResNet-18 multiples are Table D.2 (runtime_comparison.json, 2,000 images). Seconds
+// from one run cannot be divided by the other. The "~" multiples were never measured.
 export interface KAblationEntry {
   k: 1 | 5 | 10 | 25 | 50 | 100
   auroc: number
@@ -309,12 +327,12 @@ export interface KAblationEntry {
 }
 
 export const K_ABLATION_TABLE: readonly KAblationEntry[] = [
-  { k: 1,   auroc: 91.00, fpr95: 40.8, aupr: 98.77, timeSeconds10k: 97.9,   msPerSample: 9.8,   resnetMultiple: 'Fast triage (un-retimed)' },
-  { k: 5,   auroc: 97.24, fpr95: 14.3, aupr: 99.66, timeSeconds10k: 486.3,  msPerSample: 48.6,  resnetMultiple: '~34.3x ResNet-18' },
-  { k: 10,  auroc: 98.19, fpr95: 9.4,  aupr: 99.78, timeSeconds10k: 972.9,  msPerSample: 97.3,  resnetMultiple: '68.6x ResNet-18 (5x speedup)', recommended: true },
-  { k: 25,  auroc: 98.52, fpr95: 7.3,  aupr: 99.82, timeSeconds10k: 2431.8, msPerSample: 243.2, resnetMultiple: '~246x ResNet-18' },
-  { k: 50,  auroc: 98.64, fpr95: 6.6,  aupr: 99.84, timeSeconds10k: 4861.1, msPerSample: 486.1, resnetMultiple: '492.4x ResNet-18 (Default)' },
-  { k: 100, auroc: 98.69, fpr95: 6.6,  aupr: 99.84, timeSeconds10k: 9723.6, msPerSample: 972.4, resnetMultiple: '~985x ResNet-18 (Core Eval)' },
+  { k: 1,   auroc: 91.00, fpr95: 40.8, aupr: 98.77, timeSeconds10k: 97.9,   msPerSample: 9.8,   resnetMultiple: 'Fast triage; not timed against ResNet-18' },
+  { k: 5,   auroc: 97.24, fpr95: 14.3, aupr: 99.66, timeSeconds10k: 486.3,  msPerSample: 48.6,  resnetMultiple: '~34x ResNet-18, estimated from K=10' },
+  { k: 10,  auroc: 98.19, fpr95: 9.4,  aupr: 99.78, timeSeconds10k: 972.9,  msPerSample: 97.3,  resnetMultiple: '68.6x ResNet-18, measured in a separate run', recommended: true },
+  { k: 25,  auroc: 98.52, fpr95: 7.3,  aupr: 99.82, timeSeconds10k: 2431.8, msPerSample: 243.2, resnetMultiple: '~246x ResNet-18, estimated from K=50' },
+  { k: 50,  auroc: 98.64, fpr95: 6.6,  aupr: 99.84, timeSeconds10k: 4861.1, msPerSample: 486.1, resnetMultiple: '492.4x ResNet-18, measured in a separate run' },
+  { k: 100, auroc: 98.69, fpr95: 6.6,  aupr: 99.84, timeSeconds10k: 9723.6, msPerSample: 972.4, resnetMultiple: '~985x ResNet-18, estimated from K=50' },
 ] as const
 
 // Thesis Table 6.6 & D.1 — Within-CIFAR Lambda Sweep

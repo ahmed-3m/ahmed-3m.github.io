@@ -213,8 +213,8 @@ export const portfolioCopy = {
   },
   telemetrySeed42: {
     en: 'Seed 42 · λ = 0.02',
-    de: 'Seed 42 · λ = 0.02',
-    fr: 'Seed 42 · λ = 0.02',
+    de: 'Seed 42 · λ = 0,02',
+    fr: 'Seed 42 · λ = 0,02',
     es: 'Seed 42 · λ = 0.02',
     ar: '\u2066seed 42 · λ = 0.02\u2069',
   },
