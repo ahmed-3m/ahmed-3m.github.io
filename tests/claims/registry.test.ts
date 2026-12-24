@@ -7,6 +7,7 @@ import { describe, it } from 'node:test'
 import { claimParts, CLAIMS, DERIVED, formatClaim, isBackedValue, QUALIFIERS, type Claim, type ClaimId } from '@/lib/claims'
 import { checkUnit, compileNonResults, formatFindings } from '@/lib/claims/check'
 import { retiredFigures } from '@/lib/claims/retired'
+import { EEG_BEST_TEST_ACCURACY } from '@/lib/eeg-results'
 import * as DATA from '@/lib/ood-explorer-data'
 
 const LOCALES = ['en', 'de', 'fr', 'es', 'ar'] as const
@@ -25,6 +26,19 @@ describe('claims registry', () => {
     assert.equal(CLAIMS['thesis.seed42'].value, DATA.BENCHMARK_DATASETS.within_cifar.auroc)
     assert.equal(CLAIMS['inkjet.baseline'].value, inkjetBaseline.aurocMean)
     assert.equal(CLAIMS['inkjet.baseline'].spread, inkjetBaseline.aurocStd)
+    assert.equal(CLAIMS['eeg.testAccuracy'].value, EEG_BEST_TEST_ACCURACY)
+  })
+
+  it('shows the EEG accuracy only as a test result, and not the training accuracy', () => {
+    const none = compileNonResults([])
+    const rulesFor = (text: string, lang: (typeof LOCALES)[number] = 'en') =>
+      checkUnit({ file: 'x.ts', lang, scope: 'source', text }, none).map((f) => f.rule)
+    assert.deepEqual(rulesFor('The best test accuracy was 83.5%.'), [])
+    assert.deepEqual(rulesFor('A Bi-LSTM reached 83.5% accuracy.'), ['missing-qualifier'])
+    assert.deepEqual(rulesFor('A Bi-LSTM reached 91.45% accuracy.'), ['unregistered'])
+    // Words that only contain "test" are not the qualifier.
+    assert.deepEqual(rulesFor('Le Bi-LSTM testé atteint 83,5 % d’exactitude.', 'fr'), ['missing-qualifier'])
+    assert.deepEqual(rulesFor('Se comprueba una exactitud del 83.5%.', 'es'), ['missing-qualifier'])
   })
 
   it('computes the separation gain from the optimal and baseline means, to 1 decimal', () => {

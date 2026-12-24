@@ -35,7 +35,7 @@ I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to i
 | May 2026 – present | **AI consultant (LLMs & AI agents)**, freelance, for small and medium-sized businesses, covering AI integration, workflow automation, and LLM applications | Remote |
 | Jul 2026 | **M.Sc. thesis submitted** on diffusion-based OOD detection for inkjet print quality control | Johannes Kepler University Linz |
 | Apr – Nov 2024 | **Machine vision research contract** on the Zer0P project. Built a YOLOv8 visual inspection model for experimental inkjet prints; the diffusion classifier followed in the M.Sc. thesis at JKU. | PROFACTOR GmbH, Steyr (home office) |
-| Aug – Oct 2023 | **Research intern, brain-computer interfaces**: EEG motor-imagery classification on PhysioNet (LSTM, Bi-LSTM, CNN+GRU, CNN-LSTM; best Bi-LSTM at 91% accuracy) | Karunya Institute of Technology and Sciences, India |
+| Aug – Oct 2023 | **Research intern, brain-computer interfaces**: EEG motor-imagery classification on PhysioNet (LSTM, Bi-LSTM, CNN+GRU, CNN-LSTM; best test accuracy 83.5%, Bi-LSTM on real (not imagined) left- vs right-fist movements) | Karunya Institute of Technology and Sciences, India |
 | Sep 2018 – Oct 2020 | **Electronics technician**: PCB assembly, circuit build-up, fault finding and test | Ledzone, Istanbul |
 
 <sub><code>// Projects</code></sub>

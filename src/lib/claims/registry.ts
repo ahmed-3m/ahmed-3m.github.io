@@ -1,8 +1,10 @@
 // The claims registry (spec 008): every headline figure the site states, read from
-// src/lib/ood-explorer-data.ts, never typed in. Client-safe: no node: imports, no file
+// src/lib/ood-explorer-data.ts (thesis) or src/lib/eeg-results.ts (EEG internship), never
+// typed in. Client-safe: no node: imports, no file
 // access. Retired figures are not here; they live in ./retired.ts, which only the check
 // imports, so they never reach the client bundle.
 
+import { EEG_BEST_TEST_ACCURACY } from '@/lib/eeg-results'
 import * as DATA from '@/lib/ood-explorer-data'
 import type { QualifierId } from './qualifiers'
 
@@ -147,6 +149,17 @@ const CLAIM_LIST = [
     qualifiers: ['fiveFoldCv'],
     candidateQualifiers: [],
     evidence: 'Thesis Tables 6.7 and 6.8 (FTI_Zer0P, 5-fold stratified image-level CV, K = 100)',
+  },
+  {
+    id: 'eeg.testAccuracy',
+    value: EEG_BEST_TEST_ACCURACY,
+    decimals: 1,
+    unit: '%',
+    metric: 'accuracy',
+    source: 'EEG_BEST_TEST_ACCURACY',
+    qualifiers: ['testSet'],
+    candidateQualifiers: [],
+    evidence: 'Table 1 (Task 1, Bi-LSTM, test), public/Motor Imagery classification Based Brain Computer.pdf',
   },
 ] as const satisfies readonly (Omit<Claim, 'id'> & { id: string })[]
 

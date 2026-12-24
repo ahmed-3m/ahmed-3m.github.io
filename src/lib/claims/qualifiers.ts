@@ -4,7 +4,7 @@
 
 import type { Language } from '@/lib/i18n-config'
 
-export type QualifierId = 'threeSeeds' | 'seed42' | 'fiveFoldCv' | 'airplaneVsRest'
+export type QualifierId = 'threeSeeds' | 'seed42' | 'fiveFoldCv' | 'testSet' | 'airplaneVsRest'
 
 export interface Qualifier {
   id: QualifierId
@@ -47,6 +47,19 @@ export const QUALIFIERS: Readonly<Record<QualifierId, Qualifier>> = {
       fr: /cinq plis|5[- ]plis|5-fold/i,
       es: /cinco pliegues|5 pliegues|5-fold|5[- ]folds/i,
       ar: /خمسة أجزاء|خماسي|5-fold|5 طيات|خمس طيات/,
+    },
+  },
+  // EEG internship result: its training accuracy was once shown as the result.
+  testSet: {
+    id: 'testSet',
+    text: { en: 'test set', de: 'Testdaten', fr: 'données de test', es: 'datos de prueba', ar: 'بيانات الاختبار' },
+    // Whole words in any script: `\b` is ASCII-only, so it would accept French "testé".
+    accepts: {
+      en: /(?<!\p{L})test(?!\p{L})/iu,
+      de: /(?<!\p{L})Test(?:daten|genauigkeit|set)?(?!\p{L})/iu,
+      fr: /(?<!\p{L})test(?!\p{L})/iu,
+      es: /(?<!\p{L})(?:prueba|test)(?!\p{L})/iu,
+      ar: /(?<!\p{L})الاختبار(?!\p{L})/u,
     },
   },
   // Candidate only (research R7): measured in PR A, not enforced until a spec amendment.
