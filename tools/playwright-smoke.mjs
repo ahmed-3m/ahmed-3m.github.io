@@ -372,6 +372,9 @@ async function runDesktopFooterChecks(browser, origin, failures) {
         continue
       }
 
+      // The export starts in the concise view and switches to the full one after hydration.
+      // A footer that never appears is reported below.
+      await page.waitForSelector('.cd-footer-meta', { state: 'attached', timeout: 10_000 }).catch(() => {})
       await waitForSettledLayout(page)
 
       if (errors.pageErrors.length > 0) {
