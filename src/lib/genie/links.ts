@@ -19,11 +19,18 @@ export const NEWS_FEED_URL = `${PORTFOLIO}/news/feed.xml`
 export const INDUSTRIAL_URL = `${PORTFOLIO}/case-studies/inkjet-ood/`
 export const DIFFUSION_URL = `${PORTFOLIO}/case-studies/diffusion-ood/`
 export const SIHEM_URL = `${PORTFOLIO}/case-studies/sihem/`
+export const PROJECTS_URL = `${PORTFOLIO}/?view=full#projects`
 export const MERGEPROOF_PLAYGROUND_URL = `${PORTFOLIO}/?view=full#mergeproof-playground`
 export const THESIS_URL = `${PORTFOLIO}/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf`
 export const EXPLORER_URL = `${PORTFOLIO}${diffusionExplorerHref}`
 export const GITHUB_URL = 'https://github.com/ahmed-3m'
 export const MERGEPROOF_URL = `${GITHUB_URL}/mergeproof`
+export const DIFFUSION_REPO_URL = `${GITHUB_URL}/DiffusionOOD`
+export const INKJET_REPO_URL = `${GITHUB_URL}/InkjetOOD`
+export const EEG_REPO_URL = `${GITHUB_URL}/Motor-Imagery-classification`
+export const ELBOSTAN_REPO_URL = `${GITHUB_URL}/Elbostan-Pazar-bot`
+export const BRAINSTORM2IDEA_URL = `${GITHUB_URL}/brainstorm2idea`
+export const IDEA2PROTOTYPE_URL = `${GITHUB_URL}/idea2prototype`
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/ahmed-3m/'
 export const HF_URL = 'https://huggingface.co/ahmed-3m'
 export const WANDB_URL = 'https://wandb.ai/ahmed-mu-0593'
@@ -64,11 +71,18 @@ export const publicLinks = new Map<string, URL>(
     INDUSTRIAL_URL,
     DIFFUSION_URL,
     SIHEM_URL,
+    PROJECTS_URL,
     MERGEPROOF_PLAYGROUND_URL,
     THESIS_URL,
     EXPLORER_URL,
     GITHUB_URL,
     MERGEPROOF_URL,
+    DIFFUSION_REPO_URL,
+    INKJET_REPO_URL,
+    EEG_REPO_URL,
+    ELBOSTAN_REPO_URL,
+    BRAINSTORM2IDEA_URL,
+    IDEA2PROTOTYPE_URL,
     LINKEDIN_URL,
     HF_URL,
     WANDB_URL,
