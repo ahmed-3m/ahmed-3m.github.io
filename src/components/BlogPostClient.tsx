@@ -43,7 +43,9 @@ function formatContent(content: string | undefined) {
     const codeSpans: string[] = []
     let s = text.replace(/\0/g, '').replace(/`([^`]+)`/g, (_, code) => {
       const idx = codeSpans.length
-      codeSpans.push(`<code dir="ltr" class="px-1.5 py-0.5 rounded bg-[var(--cd-elev)] text-[var(--cd-fg1)] font-mono text-sm">${escapeHtml(code)}</code>`)
+      // Short code such as `c = 1` stays on one line; longer code may still wrap.
+      const nowrap = code.length <= 14 ? 'whitespace-nowrap ' : ''
+      codeSpans.push(`<code dir="ltr" class="${nowrap}px-1.5 py-0.5 rounded bg-[var(--cd-elev)] text-[var(--cd-fg1)] font-mono text-sm">${escapeHtml(code)}</code>`)
       return `\0CODE_${idx}\0`
     })
 
