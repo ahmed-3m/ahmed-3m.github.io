@@ -113,18 +113,18 @@ const NOT_FIRST_PERSON_RES = [
 // capitalized "Me" or "Mon" counts only at the start of a sentence, so names such as the
 // benchmark "Make Me a Million-Bench" pass.
 const firstPersonRe = (lowercase: string, sentenceStart: string) =>
-  new RegExp(`(?:^|[^\\p{L}\\p{N}/.-])(${lowercase})|(?:^|[.!?:;—–]\\s*)(${sentenceStart})(?!\\p{L})`, 'u')
+  new RegExp(`(?:^|[^\\p{L}\\p{N}/.-])(${lowercase})|(?:^\\s*|[.!?:;—–([]\\s*)(${sentenceStart})(?!\\p{L})`, 'u')
 
 const FIRST_PERSON_RES: Partial<Record<Language, RegExp>> = {
   en: firstPersonRe(
     "I['’](?:m|d|ve|ll)(?!\\p{L})|I(?=,?\\s+\\p{Ll})|(?:me|my|myself|of mine|our (?:own )?experience)(?![\\p{L}\\p{N}])" +
       "|[Ww]e(?:['’]ve| have) (?:seen|built|run|shipped|learned|used|found)(?!\\p{L})",
-    'My|Our experience',
+    'Me|My|Myself|Our experience',
   ),
   de: firstPersonRe('(?:ich|mich|mir|mein(?:e[mnrs]?)?)(?!\\p{L})', 'Ich|Mich|Mir|Mein(?:e[mnrs]?)?'),
-  fr: firstPersonRe("(?:je|me|moi|mon|ma|mes)(?!\\p{L})|[jm]['’](?=\\p{Ll})", "Je|Moi|Mon|Ma|Mes|J['’]\\p{Ll}+"),
+  fr: firstPersonRe("(?:je|me|moi|mon|ma|mes)(?!\\p{L})|[jm]['’](?=\\p{Ll})", "Je|Me|Moi|Mon|Ma|Mes|[JM]['’]\\p{Ll}+"),
   es: firstPersonRe('(?:yo|me|mí|mis?|conmigo|creo|he (?:visto|construido|probado))(?!\\p{L})', 'Yo|Me|Mis?|Creo|He (?:visto|construido|probado)'),
-  ar: /(?:^|[^\p{L}\p{M}])(و?(?:أنا|أعتقد|أرى|رأيتُ|بنيتُ))(?![\p{L}\p{M}])/u,
+  ar: /(?:^|[^\p{L}\p{M}])([وف]?(?:أنا|أعتقد|أرى|رأيتُ|بنيتُ))(?![\p{L}\p{M}])/u,
 }
 
 const OWNER_NAME_RE = /(?:^|[^\p{L}])(Ahmed|[وف]?أحمد)(?!\p{L})/u
