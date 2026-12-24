@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.lastModified ?? post.date,
       authors: ['Ahmed Mohammed'],
       tags: post.tags,
       url: `https://ahmed-3m.github.io/blog/${post.slug}/`,

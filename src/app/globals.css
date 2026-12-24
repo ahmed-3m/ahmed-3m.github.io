@@ -672,6 +672,8 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
   letter-spacing: -0.03em; color: var(--cd-fg1); margin-bottom: 16px;
   min-width: 0; overflow-wrap: break-word;
 }
+/* Arabic letters reach further below the line than Latin ones. */
+[dir="rtl"] .cd-section-title { line-height: 1.45; }
 
 /* ── ABOUT ── */
 .cd-about-bio-row {
@@ -1707,8 +1709,11 @@ body:has(.editorial-page) .cd-skip-link { box-shadow: none; }
   font-size: 15px; font-weight: 600; color: var(--cd-fg1);
   line-height: 1.4;
 }
+.cd-wc-tag + .cd-wc-tag::before { content: '·'; margin-inline-end: 8px; color: var(--cd-fg3); }
 .cd-wc-excerpt {
-  font-size: 13px; color: var(--cd-fg2); line-height: 1.65; flex: 1;
+  font-size: 13px; color: var(--cd-fg2); line-height: 1.65; flex: 0 0 auto;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4;
+  overflow: hidden;
 }
 .cd-wc-footer {
   display: flex; justify-content: space-between; align-items: center;

@@ -1,9 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react'
 import { useI18n } from '@/lib/i18n'
-import { languageLocale } from '@/lib/i18n-config'
+import PostDates from '@/components/PostDates'
 import { getAllBlogPostsMeta } from '@/lib/blog-posts-meta'
 import { useHomeHref } from '@/lib/portfolio-view'
 import { serializeJsonLd } from '@/lib/serialize-json-ld'
@@ -11,11 +11,11 @@ import { serializeJsonLd } from '@/lib/serialize-json-ld'
 const copy = {
   title: { en: 'Blog', de: 'Blog', fr: 'Blog', es: 'Blog', ar: 'المدونة' },
   subtitle: {
-    en: 'Research notes, product lessons, and field-tested AI writing.',
-    de: 'Forschungsnotizen, Produktlektionen und AI-Erfahrungen aus der Praxis.',
-    fr: "Notes de recherche, leçons produit et retour d'expérience IA.",
-    es: 'Notas de investigación, lecciones de producto y experiencia real con IA.',
-    ar: 'ملاحظات بحثية ودروس منتج وكتابة عملية عن الذكاء الاصطناعي.',
+    en: 'Research notes, product lessons, and writing on applied AI.',
+    de: 'Forschungsnotizen, Produktlektionen und Texte über angewandte KI.',
+    fr: "Notes de recherche, leçons produit et articles sur l'IA appliquée.",
+    es: 'Notas de investigación, lecciones de producto y textos sobre IA aplicada.',
+    ar: 'ملاحظات بحثية ودروس من المنتجات ومقالات عن الذكاء الاصطناعي التطبيقي.',
   },
   backHome: {
     en: 'Back to home',
@@ -37,7 +37,6 @@ export default function BlogPageClient() {
   const { lang, t } = useI18n()
   const homeHref = useHomeHref()
   const posts = getAllBlogPostsMeta(lang)
-  const locale = languageLocale[lang]
 
   // JSON-LD is built client-side (the post data already ships in this chunk)
   // so the schema is not duplicated into the RSC flight payload. English is
@@ -57,6 +56,7 @@ export default function BlogPageClient() {
       headline: post.title,
       description: post.excerpt,
       datePublished: post.date,
+      dateModified: post.lastModified ?? post.date,
       url: `https://ahmed-3m.github.io/blog/${post.slug}/`,
     })),
   }
@@ -83,15 +83,7 @@ export default function BlogPageClient() {
               className="portfolio-feed-card"
             >
               <div className="mb-3 flex flex-wrap items-center gap-4 text-sm text-[var(--cd-fg3)]">
-                <time dateTime={post.date} className="flex items-center gap-1">
-                  <Calendar size={14} />
-                  {new Date(post.date).toLocaleDateString(locale, {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}
-                </time>
+                <PostDates date={post.date} lastModified={post.lastModified} lang={lang} month="short" iconSize={14} />
                 <span className="flex items-center gap-1">
                   <Clock size={14} />
                   {post.readingTime}
