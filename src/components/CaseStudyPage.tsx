@@ -69,8 +69,8 @@ const labels = {
   limitations: { en: 'Design choices and limitations', de: 'Entscheidungen und Grenzen', fr: 'Choix et limites', es: 'Decisiones y límites', ar: 'القرارات والحدود' },
   cifarSetup: {
     en: 'Mean ± standard deviation across three seeds on CIFAR-10 (airplanes versus the other nine classes), with λ = 0.02 and K = 50 scoring samples per image.',
-    de: 'Mittelwert ± Standardabweichung über drei Seeds auf CIFAR-10 (Flugzeuge gegen die übrigen neun Klassen), mit λ = 0.02 und K = 50 Stichproben pro Bild.',
-    fr: 'Moyenne ± écart type sur trois graines sur CIFAR-10 (avions contre les neuf autres classes), avec λ = 0.02 et K = 50 échantillons par image.',
+    de: 'Mittelwert ± Standardabweichung über drei Seeds auf CIFAR-10 (Flugzeuge gegen die übrigen neun Klassen), mit λ = 0,02 und K = 50 Stichproben pro Bild.',
+    fr: 'Moyenne ± écart type sur trois graines sur CIFAR-10 (avions contre les neuf autres classes), avec λ = 0,02 et K = 50 échantillons par image.',
     es: 'Media ± desviación estándar de tres semillas en CIFAR-10 (aviones frente a las otras nueve clases), con λ = 0.02 y K = 50 muestras por imagen.',
     ar: 'المتوسط ± الانحراف المعياري عبر ثلاث بذور على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، عند λ = 0.02 وK = 50 عينة لحساب درجة كل صورة.',
   },

@@ -15,6 +15,8 @@ import {
   CIFAR_LAMBDA_SWEEP,
   INKJET_OVERALL_SWEEP,
   INKJET_PER_FEATURE,
+  cosineAlphaBar,
+  peakScoreGapTimestep,
   type OodDatasetKey,
   type ScoringRuleKey,
   type InkjetLambdaKey,
@@ -34,6 +36,9 @@ const baselineSeed42 = (lang: Language) => formatLocaleNumber(`${LAMBDA0_SEED42_
 /** Uniform timestep sampling's AUROC (thesis timestep-strategy table), as the table gives it. */
 const uniformAuroc = (key: 'cifarAuroc' | 'svhnAuroc', lang: Language) =>
   formatLocaleNumber(`${(TIMESTEP_STRATEGIES.find((s) => s.key === 'uniform')?.[key] ?? NaN).toFixed(2)}%`, lang)
+
+/** Where the score gap peaks, from the per-timestep data. */
+const PEAK_T = peakScoreGapTimestep()
 
 type LabTab = 'calibration' | 'timesteps' | 'ablations'
 
@@ -109,48 +114,49 @@ const STRATEGY_LABELS: Record<TimestepStrategyEntry['key'], { name: TranslationM
   },
 }
 
+// Measured only at K = 10 and K = 50 (thesis Table D.2); the others are scaled from those two.
 const RESNET_MULTIPLE_COPY: Record<KAblationEntry['k'], TranslationMap> = {
   1: {
-    en: 'Fast triage (un-retimed)',
-    de: 'Schnelle Triage (nicht neu vermessen)',
-    fr: 'Tri rapide (non rechronométré)',
-    es: 'Triaje rápido (sin re-cronometrar)',
-    ar: 'فرز سريع (دون إعادة قياس الزمن)',
+    en: 'Not measured',
+    de: 'Nicht gemessen',
+    fr: 'Non mesuré',
+    es: 'No medido',
+    ar: 'غير مقيس',
   },
   5: {
-    en: '~34.3× ResNet-18',
-    de: '~34,3× ResNet-18',
-    fr: '~34,3× ResNet-18',
-    es: '~34.3× ResNet-18',
-    ar: '~34.3× ResNet-18',
+    en: '≈ 34× ResNet-18 (estimate)',
+    de: '≈ 34× ResNet-18 (Schätzung)',
+    fr: '≈ 34× ResNet-18 (estimation)',
+    es: '≈ 34× ResNet-18 (estimación)',
+    ar: '\u2066≈ 34× ResNet-18\u2069 (تقدير)',
   },
   10: {
-    en: '68.6× ResNet-18 (5× speedup)',
-    de: '68,6× ResNet-18 (5× schneller)',
-    fr: '68,6× ResNet-18 (accélération ×5)',
-    es: '68.6× ResNet-18 (aceleración 5×)',
-    ar: '68.6× ResNet-18 (تسريع 5×)',
+    en: '68.6× ResNet-18 (measured)',
+    de: '68,6× ResNet-18 (gemessen)',
+    fr: '68,6× ResNet-18 (mesuré)',
+    es: '68.6× ResNet-18 (medido)',
+    ar: '\u206668.6× ResNet-18\u2069 (مقيس)',
   },
   25: {
-    en: '~246× ResNet-18',
-    de: '~246× ResNet-18',
-    fr: '~246× ResNet-18',
-    es: '~246× ResNet-18',
-    ar: '~246× ResNet-18',
+    en: '≈ 246× ResNet-18 (estimate)',
+    de: '≈ 246× ResNet-18 (Schätzung)',
+    fr: '≈ 246× ResNet-18 (estimation)',
+    es: '≈ 246× ResNet-18 (estimación)',
+    ar: '\u2066≈ 246× ResNet-18\u2069 (تقدير)',
   },
   50: {
-    en: '492.4× ResNet-18 (Default)',
-    de: '492,4× ResNet-18 (Standard)',
-    fr: '492,4× ResNet-18 (Par défaut)',
-    es: '492.4× ResNet-18 (Predeterminado)',
-    ar: '492.4× ResNet-18 (الافتراضي)',
+    en: '492.4× ResNet-18 (measured, default K)',
+    de: '492,4× ResNet-18 (gemessen, Standard-K)',
+    fr: '492,4× ResNet-18 (mesuré, K par défaut)',
+    es: '492.4× ResNet-18 (medido, K por defecto)',
+    ar: '\u2066492.4× ResNet-18\u2069 (مقيس، قيمة K الافتراضية)',
   },
   100: {
-    en: '~985× ResNet-18 (Core Eval)',
-    de: '~985× ResNet-18 (Hauptauswertung)',
-    fr: '~985× ResNet-18 (Éval. principale)',
-    es: '~985× ResNet-18 (Eval. principal)',
-    ar: '~985× ResNet-18 (التقييم الأساسي)',
+    en: '≈ 985× ResNet-18 (estimate, K of the main evaluation)',
+    de: '≈ 985× ResNet-18 (Schätzung, K der Hauptauswertung)',
+    fr: '≈ 985× ResNet-18 (estimation, K de l’évaluation principale)',
+    es: '≈ 985× ResNet-18 (estimación, K de la evaluación principal)',
+    ar: '\u2066≈ 985× ResNet-18\u2069 (تقدير، قيمة K في التقييم الأساسي)',
   },
 }
 
@@ -188,11 +194,11 @@ const copy = {
     ar: 'متوسط فرق الخطأ',
   },
   eyebrow: {
-    en: '// INTERACTIVE THESIS LAB · JKU LINZ (GRADE 1.0)',
-    de: '// INTERAKTIVES THESIS-LABOR · JKU LINZ (NOTE 1,0)',
-    fr: '// LABORATOIRE INTERACTIF DE THÈSE · JKU LINZ (NOTE 1,0)',
-    es: '// LABORATORIO INTERACTIVO DE TESIS · JKU LINZ (NOTA 1.0)',
-    ar: '// مختبر الأطروحة التفاعلي · جامعة JKU لينتس (الدرجة 1.0)',
+    en: '// INTERACTIVE THESIS LAB · JKU LINZ (GRADE 1)',
+    de: '// INTERAKTIVES THESIS-LABOR · JKU LINZ (NOTE 1)',
+    fr: '// LABORATOIRE INTERACTIF DE THÈSE · JKU LINZ (NOTE 1)',
+    es: '// LABORATORIO INTERACTIVO DE TESIS · JKU LINZ (NOTA 1)',
+    ar: '// مختبر الأطروحة التفاعلي · جامعة JKU لينتس (الدرجة 1)',
   },
   title: {
     en: 'Conditional Diffusion as a Generative Classifier: Interactive Evidence Explorer',
@@ -206,7 +212,7 @@ const copy = {
     de: 'Aus Histogrammen mit 48 Bins der veröffentlichten PyTorch-Score-Tensoren (seed42_*.pt) und Ablations-Artefakten auf Hugging Face (ahmed-3m/DiffusionOOD) erstellt. Erkunden Sie Separation Loss (Gl. 3.23), kontrastives Scoring (Gl. 3.3), Monte-Carlo-Budget K und den Industrietransfer.',
     fr: 'Construit à partir d’histogrammes à 48 bins des tenseurs de scores PyTorch publiés (seed42_*.pt) et des artefacts JSON sur Hugging Face (ahmed-3m/DiffusionOOD). Explorez la perte de séparation (Éq. 3.23), le score contrastif (Éq. 3.3), le budget Monte Carlo K et le transfert industriel.',
     es: 'Construido a partir de histogramas de 48 intervalos de los tensores de puntuación de PyTorch publicados (seed42_*.pt) y artefactos JSON en Hugging Face (ahmed-3m/DiffusionOOD). Explore la pérdida de separación (Ec. 3.23), el puntaje contrastivo (Ec. 3.3), el presupuesto Monte Carlo K y la transferencia industrial.',
-    ar: 'مبني من مدرجات تكرارية ذات 48 فئة لموتورات النتائج المنشورة (seed42_*.pt) وملفات JSON لدراسات الاستئصال على Hugging Face (ahmed-3m/DiffusionOOD). استكشف دالة الفصل الشرطية (معادلة 3.23)، التقييم التبايني (معادلة 3.3)، ميزانية مونت كارلو K، والنقل الصناعي.',
+    ar: 'مبني من مدرجات تكرارية ذات 48 فئة لموترات النتائج المنشورة (\u2066seed42_*.pt\u2069) وملفات JSON لدراسات الاستئصال على Hugging Face (\u2066ahmed-3m/DiffusionOOD\u2069). استكشف دالة الفصل الشرطية (معادلة 3.23)، التقييم التبايني (معادلة 3.3)، ميزانية مونت كارلو K، والنقل الصناعي.',
   },
   tabCalibration: {
     en: '1. Score Distributions & Threshold (τ)',
@@ -245,15 +251,15 @@ const copy = {
   },
   regimeSep: {
     en: `λ = 0.02 · With Separation Loss (${formatClaim('thesis.mean', 'en')} 3-seed · ${formatClaim('thesis.seed42', 'en', 'value')} seed-42)`,
-    de: `λ = 0.02 · Mit Separation Loss (${formatClaim('thesis.mean', 'de')} 3-Seeds · ${formatClaim('thesis.seed42', 'de', 'value')} Seed-42)`,
-    fr: `λ = 0.02 · Avec Separation Loss (${formatClaim('thesis.mean', 'fr')} 3 graines · ${formatClaim('thesis.seed42', 'fr', 'value')} seed-42)`,
+    de: `λ = 0,02 · Mit Separation Loss (${formatClaim('thesis.mean', 'de')} 3-Seeds · ${formatClaim('thesis.seed42', 'de', 'value')} Seed-42)`,
+    fr: `λ = 0,02 · Avec Separation Loss (${formatClaim('thesis.mean', 'fr')} 3 graines · ${formatClaim('thesis.seed42', 'fr', 'value')} seed-42)`,
     es: `λ = 0.02 · Con Separation Loss (${formatClaim('thesis.mean', 'es')} 3 semillas · ${formatClaim('thesis.seed42', 'es', 'value')} seed-42)`,
     ar: `λ = 0.02 · مع خسارة الفصل (${formatClaim('thesis.mean', 'ar')} لـ 3 بذور · ${formatClaim('thesis.seed42', 'ar', 'value')} لبذرة 42)`,
   },
   regimeBase: {
     en: `λ = 0.00 · Baseline No Sep. Loss (${formatClaim('thesis.baseline', 'en')} 3-seed · ${baselineSeed42('en')} seed-42)`,
-    de: `λ = 0.00 · Baseline ohne Sep. Loss (${formatClaim('thesis.baseline', 'de')} 3-Seeds · ${baselineSeed42('de')} Seed-42)`,
-    fr: `λ = 0.00 · Baseline sans Sep. Loss (${formatClaim('thesis.baseline', 'fr')} 3 graines · ${baselineSeed42('fr')} seed-42)`,
+    de: `λ = 0,00 · Baseline ohne Sep. Loss (${formatClaim('thesis.baseline', 'de')} 3-Seeds · ${baselineSeed42('de')} Seed-42)`,
+    fr: `λ = 0,00 · Baseline sans Sep. Loss (${formatClaim('thesis.baseline', 'fr')} 3 graines · ${baselineSeed42('fr')} seed-42)`,
     es: `λ = 0.00 · Baseline sin Sep. Loss (${formatClaim('thesis.baseline', 'es')} 3 semillas · ${baselineSeed42('es')} seed-42)`,
     ar: `λ = 0.00 · خط الأساس بدون فصل (${formatClaim('thesis.baseline', 'ar')} لـ 3 بذور · \u2066${baselineSeed42('ar')}\u2069 لبذرة 42)`,
   },
@@ -262,7 +268,7 @@ const copy = {
     de: 'Evaluations-Benchmark (Tabelle 6.1 · Seed-42 Raw-Score-Tensoren, K = 100)',
     fr: "Benchmark d'évaluation (Tableau 6.1 · Tenseurs bruts Seed 42, K = 100)",
     es: 'Benchmark de evaluación (Tabla 6.1 · Tensores crudos Seed 42, K = 100)',
-    ar: 'معيار التقييم (جدول 6.1 · موتورات النتائج الخام للبذرة 42، K = 100)',
+    ar: 'معيار التقييم (جدول 6.1 · موترات النتائج الخام للبذرة 42، K = 100)',
   },
   thresholdHeading: {
     en: 'Decision Threshold τ on s_OOD(x) = ê₀(x) − ê₁(x)',
@@ -273,8 +279,8 @@ const copy = {
   },
   presetTpr95: {
     en: 'Calibrate @ TPR = 95% (Fig. 6.8)',
-    de: 'Kalibrieren @ TPR = 95% (Abb. 6.8)',
-    fr: 'Calibrer @ TPR = 95% (Fig. 6.8)',
+    de: 'Kalibrieren @ TPR = 95 % (Abb. 6.8)',
+    fr: 'Calibrer @ TPR = 95 % (Fig. 6.8)',
     es: 'Calibrar @ TPR = 95% (Fig. 6.8)',
     ar: 'معايرة عند TPR = 95% (شكل 6.8)',
   },
@@ -337,8 +343,8 @@ const copy = {
   kpiBalAcc: {
     en: 'Balanced Acc',
     de: 'Ausgewogene Genauigkeit',
-    fr: 'Précision équilibrée',
-    es: 'Precisión balanceada',
+    fr: 'Exactitude équilibrée',
+    es: 'Exactitud balanceada',
     ar: 'الدقة المتوازنة',
   },
   histTitle: {
@@ -451,21 +457,28 @@ const copy = {
     de: 't = 50 (Geringes Rauschen)',
     fr: 't = 50 (Faible bruit)',
     es: 't = 50 (Ruido bajo)',
-    ar: 't = 50 (ضوضاء منخفضة)',
+    ar: '\u2066t = 50\u2069 (ضوضاء منخفضة)',
   },
   timestepAxisMid: {
-    en: 't = 500 (Mid noise · Peak OOD signal)',
-    de: 't = 500 (Mittleres Rauschen · Peak-OOD-Signal)',
-    fr: 't = 500 (Bruit moyen · Pic du signal OOD)',
-    es: 't = 500 (Ruido medio · Pico de señal OOD)',
-    ar: 't = 500 (ضوضاء متوسطة · ذروة إشارة OOD)',
+    en: 't = 500 (Mid noise)',
+    de: 't = 500 (Mittleres Rauschen)',
+    fr: 't = 500 (Bruit moyen)',
+    es: 't = 500 (Ruido medio)',
+    ar: '\u2066t = 500\u2069 (ضوضاء متوسطة)',
   },
   timestepAxisHigh: {
     en: 't = 950 (Near-pure Gaussian)',
     de: 't = 950 (Nahezu reines Gauß-Rauschen)',
     fr: 't = 950 (Bruit gaussien quasi pur)',
     es: 't = 950 (Ruido gaussiano casi puro)',
-    ar: 't = 950 (ضوضاء غاوسية شبه خالصة)',
+    ar: '\u2066t = 950\u2069 (ضوضاء غاوسية شبه خالصة)',
+  },
+  timestepPeakNote: {
+    en: `The score ê₀ − ê₁ separates OOD from ID images most at t = ${PEAK_T}. The raw error gap is widest at t = ${PER_TIMESTEP_ERRORS[0].t}.`,
+    de: `Der Score ê₀ − ê₁ trennt OOD- und ID-Bilder am stärksten bei t = ${PEAK_T}. Der reine Fehlerabstand ist bei t = ${PER_TIMESTEP_ERRORS[0].t} am größten.`,
+    fr: `Le score ê₀ − ê₁ sépare le mieux les images OOD et ID à t = ${PEAK_T}. L’écart d’erreur brut est le plus grand à t = ${PER_TIMESTEP_ERRORS[0].t}.`,
+    es: `La puntuación ê₀ − ê₁ separa mejor las imágenes OOD e ID en t = ${PEAK_T}. La diferencia de error bruta es mayor en t = ${PER_TIMESTEP_ERRORS[0].t}.`,
+    ar: `أكبر فصل بين صور OOD وصور ID بالدرجة \u2066ê₀ − ê₁\u2069 يكون عند \u2066t = ${PEAK_T}\u2069، أما أكبر فارق في الخطأ الخام فعند \u2066t = ${PER_TIMESTEP_ERRORS[0].t}\u2069.`,
   },
   idMseLabel: {
     en: 'ID (Airplane) MSE',
@@ -497,8 +510,8 @@ const copy = {
   },
   scoringHeading: {
     en: 'Why Contrastive Scoring Is Essential (Table 6.5 & D.3 · Seed 42, λ = 0.01, K = 50)',
-    de: 'Warum kontrastives Scoring essenziell ist (Tabelle 6.5 & D.3 · Seed 42, λ = 0.01, K = 50)',
-    fr: 'Pourquoi le score contrastif est essentiel (Tableau 6.5 & D.3 · Seed 42, λ = 0.01, K = 50)',
+    de: 'Warum kontrastives Scoring essenziell ist (Tabelle 6.5 & D.3 · Seed 42, λ = 0,01, K = 50)',
+    fr: 'Pourquoi le score contrastif est essentiel (Tableau 6.5 & D.3 · Seed 42, λ = 0,01, K = 50)',
     es: 'Por qué el puntaje contrastivo es esencial (Tabla 6.5 y D.3 · Seed 42, λ = 0.01, K = 50)',
     ar: 'لماذا يعد التقييم التبايني ضرورياً (جدول 6.5 و D.3 · بذرة 42، λ = 0.01، K = 50)',
   },
@@ -539,8 +552,8 @@ const copy = {
   },
   collapseAlertText: {
     en: 'Collapse alert (Table D.3): Using ID reconstruction error ê₀(x) alone collapses to 20.23% AUROC on SVHN (worse than random) because smooth SVHN digits have lower raw reconstruction error than textured airplanes.',
-    de: 'Kollaps-Warnung (Tabelle D.3): Die Nutzung des reinen ID-Rekonstruktionsfehlers ê₀(x) bricht auf SVHN auf 20,23% AUROC ein (schlechter als Zufall), da glatte SVHN-Ziffern geringere Rohfehler als texturierte Flugzeuge haben.',
-    fr: "Alerte d'effondrement (Tableau D.3) : utiliser l'erreur de reconstruction ID ê₀(x) seule chute à 20,23% d'AUROC sur SVHN (pire que le hasard), car les chiffres lisses de SVHN ont une erreur brute plus faible que les avions texturés.",
+    de: 'Kollaps-Warnung (Tabelle D.3): Die Nutzung des reinen ID-Rekonstruktionsfehlers ê₀(x) bricht auf SVHN auf 20,23 % AUROC ein (schlechter als Zufall), da glatte SVHN-Ziffern geringere Rohfehler als texturierte Flugzeuge haben.',
+    fr: "Alerte d'effondrement (Tableau D.3) : utiliser l'erreur de reconstruction ID ê₀(x) seule chute à 20,23 % d'AUROC sur SVHN (pire que le hasard), car les chiffres lisses de SVHN ont une erreur brute plus faible que les avions texturés.",
     es: 'Alerta de colapso (Tabla D.3): usar solo el error de reconstrucción ID ê₀(x) cae al 20.23% de AUROC en SVHN (peor que el azar) porque los dígitos lisos de SVHN tienen menor error bruto que los aviones con textura.',
     ar: 'تحذير الانهيار (جدول D.3): استخدام خطأ إعادة بناء الفئة الداخلية ê₀(x) وحده ينهار إلى 20.23% AUROC على SVHN (أسوأ من العشوائي) لأن أرقام SVHN الملساء لها خطأ خام أقل من صور الطائرات ذات التفاصيل.',
   },
@@ -553,15 +566,15 @@ const copy = {
   },
   samplingHeading: {
     en: 'Timestep Sampling Strategy Ablation (Table 6.4 · K = 50, λ = 0.01)',
-    de: 'Ablation der Zeitschritt-Sampling-Strategie (Tabelle 6.4 · K = 50, λ = 0.01)',
-    fr: "Ablation de la stratégie d'échantillonnage des pas (Tableau 6.4 · K = 50, λ = 0.01)",
+    de: 'Ablation der Zeitschritt-Sampling-Strategie (Tabelle 6.4 · K = 50, λ = 0,01)',
+    fr: "Ablation de la stratégie d'échantillonnage des pas (Tableau 6.4 · K = 50, λ = 0,01)",
     es: 'Ablación de la estrategia de muestreo de pasos (Tabla 6.4 · K = 50, λ = 0.01)',
     ar: 'دراسة استبدال استراتيجية اختيار الخطوات الزمنية (جدول 6.4 · K = 50، λ = 0.01)',
   },
   lambdaSweepHeading: {
     en: 'Separation Loss Weight Sweep λ ∈ {0.0 … 0.1} (Table 6.6 & Fig. 6.6)',
-    de: 'Separation-Loss-Gewichts-Sweep λ ∈ {0.0 … 0.1} (Tabelle 6.6 & Abb. 6.6)',
-    fr: 'Balayage du poids λ ∈ {0.0 … 0.1} (Tableau 6.6 & Fig. 6.6)',
+    de: 'Separation-Loss-Gewichts-Sweep λ ∈ {0,0 … 0,1} (Tabelle 6.6 & Abb. 6.6)',
+    fr: 'Balayage du poids λ ∈ {0,0 … 0,1} (Tableau 6.6 & Fig. 6.6)',
     es: 'Barrido del peso λ ∈ {0.0 … 0.1} (Tabla 6.6 y Fig. 6.6)',
     ar: 'مسح معامل خسارة الفصل λ ∈ {0.0 … 0.1} (جدول 6.6 وشكل 6.6)',
   },
@@ -641,6 +654,20 @@ const copy = {
     fr: 'Coût vs passage avant ResNet-18 :',
     es: 'Costo frente a pasada directa ResNet-18:',
     ar: 'التكلفة مقارنة بتمريرة ResNet-18:',
+  },
+  kSpeedup: {
+    en: '5× faster than K = 50',
+    de: '5× schneller als K = 50',
+    fr: '5× plus rapide que K = 50',
+    es: '5× más rápido que K = 50',
+    ar: 'أسرع 5 مرات من \u2066K = 50\u2069',
+  },
+  timingNote: {
+    en: 'The ResNet-18 comparison was timed in a separate run on 2,000 images (K = 10 and K = 50 only), so it does not follow from the seconds above.',
+    de: 'Der ResNet-18-Vergleich stammt aus einer eigenen Messung mit 2.000 Bildern (nur K = 10 und K = 50) und lässt sich nicht aus den Sekunden oben ableiten.',
+    fr: 'La comparaison avec ResNet-18 vient d’une mesure séparée sur 2 000 images (K = 10 et K = 50 seulement) ; elle ne se déduit pas des secondes ci-dessus.',
+    es: 'La comparación con ResNet-18 procede de otra medición con 2.000 imágenes (solo K = 10 y K = 50), así que no se deduce de los segundos de arriba.',
+    ar: 'جاءت المقارنة مع ResNet-18 من قياس منفصل على 2,000 صورة (عند \u2066K = 10\u2069 و\u2066K = 50\u2069 فقط)، لذلك لا تُستنتج من الثواني أعلاه.',
   },
   inkjetHeading: {
     en: 'Cross-Domain Boundary Condition: Inkjet Print QC (Tables 6.7–6.9 · 5-Fold Stratified CV)',
@@ -1387,7 +1414,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                 <strong>FPR = {num(`${liveDiagnostics.fpr.toFixed(1)}%`)}</strong>, <strong>TPR = {num(`${liveDiagnostics.tpr.toFixed(1)}%`)}</strong>
               </bdi>{' '}
               ({t(copy.benchmarkFprLabel)} ={' '}
-              <bdi dir="ltr">{`${regime === 'base' ? LAMBDA0_SEED42_META.fpr95 : activeMeta.fpr95}%`}</bdi>)
+              <bdi dir="ltr">{num(`${(regime === 'base' ? LAMBDA0_SEED42_META.fpr95 : activeMeta.fpr95).toFixed(1)}%`)}</bdi>)
             </div>
           </div>
         </div>
@@ -1410,7 +1437,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
               {t(copy.timestepHeading)}:{' '}
               <span style={{ color: 'var(--cd-accent)' }}>
                 <bdi dir="ltr">t = {activeTimestep.t} / 1000</bdi> ({t(copy.timestepSignalLabel)}{' '}
-                <bdi dir="ltr">ᾱ_t = {num(activeTimestep.alphaBar.toFixed(4))}</bdi>)
+                <bdi dir="ltr">ᾱ_t = {num(cosineAlphaBar(activeTimestep.t).toFixed(3))}</bdi>)
               </span>
             </label>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--cd-fg3)' }}>
@@ -1433,7 +1460,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
 
           {/* Per-Timestep SVG Curve (Thesis Figure 6.7) */}
           <div dir="ltr">
-            <svg viewBox="0 0 600 220" style={{ width: '100%', height: 'auto', overflow: 'visible' }} role="img" aria-label={t(copy.timestepAriaLabel)}>
+            <svg viewBox="0 0 600 200" style={{ width: '100%', height: 'auto', overflow: 'visible' }} role="img" aria-label={t(copy.timestepAriaLabel)}>
               <line x1="45" y1="190" x2="575" y2="190" stroke="var(--cd-border)" strokeWidth="1" />
               <line x1="45" y1="15" x2="45" y2="190" stroke="var(--cd-border)" strokeWidth="1" />
 
@@ -1489,12 +1516,15 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                 const cx = 45 + (timestepIdx / (PER_TIMESTEP_ERRORS.length - 1)) * 530
                 return <line x1={cx} y1="15" x2={cx} y2="190" stroke="var(--cd-accent)" strokeWidth="2" strokeDasharray="4 3" />
               })()}
-
-              <text x="45" y="208" fill="var(--cd-fg3)" fontSize="10" fontFamily="monospace">{t(copy.timestepAxisLow)}</text>
-              <text x="310" y="208" textAnchor="middle" fill="var(--cd-fg2)" fontSize="10" fontFamily="monospace">{t(copy.timestepAxisMid)}</text>
-              <text x="575" y="208" textAnchor="end" fill="var(--cd-fg3)" fontSize="10" fontFamily="monospace">{t(copy.timestepAxisHigh)}</text>
             </svg>
+            {/* HTML, not SVG text: it keeps its size on a phone and wraps instead of overlapping. */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, paddingInlineStart: '7.5%', paddingInlineEnd: '4%', fontFamily: 'var(--font-mono)', fontSize: 11, lineHeight: 1.4, color: 'var(--cd-fg3)' }}>
+              {([[copy.timestepAxisLow, 'start'], [copy.timestepAxisMid, 'center'], [copy.timestepAxisHigh, 'end']] as const).map(([label, align]) => (
+                <span key={align} dir="auto" style={{ flex: '1 1 0', minWidth: 0, textAlign: align === 'start' ? 'left' : align === 'end' ? 'right' : 'center' }}>{t(label)}</span>
+              ))}
+            </div>
           </div>
+          <p style={{ fontSize: 12, lineHeight: 1.55, color: 'var(--cd-fg2)', margin: '10px 0 0 0' }}>{t(copy.timestepPeakNote)}</p>
 
           {/* Live Timestep Metrics */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 10, marginTop: 12 }}>
@@ -1682,7 +1712,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                     cursor: 'pointer',
                   }}
                 >
-                  <bdi dir="ltr">λ={row.lambda}{row.isOptimal ? ' ★' : ''}</bdi>
+                  <bdi dir="ltr">λ={num(row.lambda)}{row.isOptimal ? ' ★' : ''}</bdi>
                 </button>
               ))}
             </div>
@@ -1750,19 +1780,20 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                 <strong style={{ color: 'var(--cd-accent)' }}><bdi dir="ltr">{num(`${activeK.auroc.toFixed(2)}%`)}</bdi></strong>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11.5, marginTop: 6, color: 'var(--cd-fg2)' }}>
-                <span><bdi dir="ltr">FPR@95%TPR:</bdi></span>
+                <span><bdi dir="ltr">FPR@95%TPR</bdi>{lang === 'fr' ? '\u00A0:' : ':'}</span>
                 <span><bdi dir="ltr">{num(`${activeK.fpr95.toFixed(1)}%`)}</bdi></span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11.5, marginTop: 6, color: 'var(--cd-fg2)' }}>
                 <span>{t(copy.rtxTimeLabel)}</span>
                 <span>
-                  <bdi dir="ltr">{num(activeK.timeSeconds10k.toFixed(1))} s ({num(activeK.msPerSample.toFixed(1))}</bdi> {t(copy.msPerImg)})
+                  <bdi dir="ltr">{num(activeK.timeSeconds10k.toFixed(1))} s</bdi> (<bdi dir="ltr">{num(activeK.msPerSample.toFixed(1))}</bdi> {t(copy.msPerImg)}{activeK.recommended ? ` · ${t(copy.kSpeedup)}` : ''})
                 </span>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11.5, marginTop: 6, color: 'var(--cd-fg2)' }}>
                 <span>{t(copy.costVsResnetLabel)}</span>
                 <span>{t(RESNET_MULTIPLE_COPY[activeK.k])}</span>
               </div>
+              <p style={{ fontSize: 11, lineHeight: 1.5, color: 'var(--cd-fg3)', margin: '8px 0 0 0' }}>{t(copy.timingNote)}</p>
             </div>
           </div>
         </div>
@@ -1796,7 +1827,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                     cursor: 'pointer',
                   }}
                 >
-                  {t(copy.inkjetLambdaPrefix)} <bdi dir="ltr">λ={lKey}</bdi>
+                  {t(copy.inkjetLambdaPrefix)} <bdi dir="ltr">λ={num(lKey)}</bdi>
                 </button>
               ))}
             </div>
@@ -1863,7 +1894,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                     />
                   </div>
                   <div style={{ fontSize: 10.5, color: 'var(--cd-fg3)', marginTop: 4, fontFamily: 'var(--font-mono)' }}>
-                    <bdi dir="ltr">GOOD:BAD = {feat.goodBadRatio}</bdi>
+                    <bdi dir="ltr">GOOD:BAD = {num(feat.goodBadRatio)}</bdi>
                     {feat.unreliableNote ? ` ${t(copy.inkjetBadPerFold)}` : ''}
                   </div>
                 </div>

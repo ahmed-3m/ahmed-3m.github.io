@@ -260,7 +260,7 @@ describe('figure check: scanners', () => {
 
   it('backs a percentage only for 0-1 metric fields, not for other fractions', () => {
     assert.ok(isBackedValue(80.94)) // accMean 0.8094
-    assert.ok(!isBackedValue(96.98)) // alphaBar 0.9698, a noise schedule
+    assert.ok(!isBackedValue(16.123)) // idC0Mean 0.16123, a reconstruction error
     assert.ok(!isBackedValue(37.1)) // rawPValue 0.371
   })
 })

@@ -149,10 +149,10 @@ export default function SeparationLoss() {
             <span className="cd-rfc-example">{t(copy.example)}</span>
             <div className="cd-rfc-score">
               <span>{t(copy.score)}</span>
-              <bdi dir="ltr">0.7 − 0.5 = +0.2</bdi>
+              <bdi dir="ltr">{formatLocaleNumber('0.7 − 0.5 = +0.2', lang)}</bdi>
             </div>
             <div className="cd-rfc-check">
-              <bdi dir="ltr">+0.2 &lt; +0.3</bdi>
+              <bdi dir="ltr">{formatLocaleNumber('+0.2 < +0.3', lang)}</bdi>
               <span>{t(copy.belowThreshold)}</span>
             </div>
             <div className="cd-rfc-threshold-track" dir="ltr" aria-hidden="true" />
