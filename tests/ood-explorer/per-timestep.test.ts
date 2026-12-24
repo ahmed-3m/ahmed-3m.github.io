@@ -6,7 +6,7 @@ import {
   PER_TIMESTEP_ERRORS,
   cosineAlphaBar,
   peakScoreGapTimestep,
-} from '../../src/lib/ood-explorer-data'
+} from '@/lib/ood-explorer-data'
 
 // The fixture is the per_timestep block of the published timestep_strategy_results.json.
 type Stat = { mean: number; std: number }

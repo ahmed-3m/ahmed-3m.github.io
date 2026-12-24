@@ -16,7 +16,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'diffusion-ood',
-    lastModified: '2026-11-26',
+    lastModified: '2026-12-24',
     stack: ['PyTorch', 'PyTorch Lightning', 'Hydra', 'DDPM / UNet', 'W&B', 'CIFAR-10'],
     pipelineStages: [
       {

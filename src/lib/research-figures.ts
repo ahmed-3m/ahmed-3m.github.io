@@ -51,11 +51,11 @@ export const cifarCharts: ResearchFigureData[] = [
       ar: 'خطأ إعادة البناء لكل خطوة زمنية',
     },
     caption: {
-      en: 'OOD images have a higher reconstruction error than ID images, most of all at low noise',
-      de: 'OOD-Bilder haben einen höheren Rekonstruktionsfehler als ID-Bilder, vor allem bei geringem Rauschen',
-      fr: 'Les images OOD ont une erreur de reconstruction plus élevée que les images ID, surtout à faible bruit',
-      es: 'Las imágenes OOD tienen un error de reconstrucción mayor que las ID, sobre todo con poco ruido',
-      ar: 'خطأ إعادة البناء لصور OOD أعلى منه لصور ID، وخصوصًا عند الضوضاء المنخفضة',
+      en: 'OOD images usually have a higher reconstruction error than ID images, most of all at low noise',
+      de: 'OOD-Bilder haben meist einen höheren Rekonstruktionsfehler als ID-Bilder, vor allem bei geringem Rauschen',
+      fr: 'Les images OOD ont généralement une erreur de reconstruction plus élevée que les images ID, surtout à faible bruit',
+      es: 'Las imágenes OOD suelen tener un error de reconstrucción mayor que las ID, sobre todo con poco ruido',
+      ar: 'خطأ إعادة البناء لصور OOD أعلى عادةً منه لصور ID، وخصوصًا عند الضوضاء المنخفضة',
     },
   },
 ]
