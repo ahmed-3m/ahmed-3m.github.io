@@ -68,11 +68,11 @@ const labels = {
   evaluation: { en: 'Evaluation', de: 'Evaluation', fr: 'Évaluation', es: 'Evaluación', ar: 'التقييم' },
   limitations: { en: 'Design choices and limitations', de: 'Entscheidungen und Grenzen', fr: 'Choix et limites', es: 'Decisiones y límites', ar: 'القرارات والحدود' },
   cifarSetup: {
-    en: 'Mean ± standard deviation across three seeds on CIFAR-10 (airplanes versus the other nine classes), with λ = 0.02 and K = 50 scoring samples per image.',
-    de: 'Mittelwert ± Standardabweichung über drei Seeds auf CIFAR-10 (Flugzeuge gegen die übrigen neun Klassen), mit λ = 0,02 und K = 50 Stichproben pro Bild.',
-    fr: 'Moyenne ± écart type sur trois graines sur CIFAR-10 (avions contre les neuf autres classes), avec λ = 0,02 et K = 50 échantillons par image.',
-    es: 'Media ± desviación estándar de tres semillas en CIFAR-10 (aviones frente a las otras nueve clases), con λ = 0.02 y K = 50 muestras por imagen.',
-    ar: 'المتوسط ± الانحراف المعياري عبر ثلاث بذور على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، عند λ = 0.02 وK = 50 عينة لحساب درجة كل صورة.',
+    en: 'Mean ± standard deviation across three seeds on CIFAR-10 (airplanes versus the other nine classes), with λ = 0.02. These are the best validation scores recorded during training (K = 15 scoring samples per image, on images resampled from the CIFAR-10 test set), not a separate final test.',
+    de: 'Mittelwert ± Standardabweichung über drei Seeds auf CIFAR-10 (Flugzeuge gegen die übrigen neun Klassen), mit λ = 0,02. Es sind die besten Validierungswerte aus dem Training (K = 15 Stichproben pro Bild, auf neu gezogenen Bildern aus den CIFAR-10-Testdaten), kein separater Abschlusstest.',
+    fr: 'Moyenne ± écart type sur trois graines sur CIFAR-10 (avions contre les neuf autres classes), avec λ = 0,02. Ce sont les meilleurs scores de validation relevés pendant l’entraînement (K = 15 échantillons par image, sur des images rééchantillonnées du jeu de test CIFAR-10), et non un test final séparé.',
+    es: 'Media ± desviación estándar de tres semillas en CIFAR-10 (aviones frente a las otras nueve clases), con λ = 0.02. Son las mejores puntuaciones de validación registradas durante el entrenamiento (K = 15 muestras por imagen, con imágenes remuestreadas del conjunto de prueba de CIFAR-10), no una prueba final aparte.',
+    ar: 'المتوسط ± الانحراف المعياري عبر ثلاث بذور على CIFAR-10 (الطائرات مقابل الفئات التسع الأخرى)، عند λ = 0.02. هذه أفضل درجات التحقق المسجلة أثناء التدريب (K = 15 عينة لكل صورة، على صور أُعيد سحبها من مجموعة اختبار CIFAR-10)، وليست اختبارًا نهائيًا منفصلًا.',
   },
   inkjetSetup: {
     en: 'Mean ± standard deviation over 5-fold CV on the FTI_Zer0P print dataset (stratified folds split by source image), with λ = 0 (baseline) and K = 100 scoring samples per crop.',

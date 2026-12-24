@@ -46,11 +46,11 @@ const copy = {
   contact: { en: 'Get in touch', de: 'Kontakt', fr: 'Contact', es: 'Contacto', ar: 'تواصل' },
   or: { en: 'or', de: 'oder', fr: 'ou', es: 'o', ar: 'أو' },
   benchmark: {
-    en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD across three runs (K = 50)',
-    de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen (K = 50)',
-    fr: 'AUROC · CIFAR-10, avions contre les autres classes · moyenne ± écart-type sur trois essais (K = 50)',
-    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres pruebas (K = 50)',
-    ar: 'AUROC · ‏CIFAR-10، الطائرات مقابل بقية الفئات · المتوسط ± الانحراف المعياري عبر ثلاث تجارب (⁦K = 50⁩)',
+    en: 'AUROC · CIFAR-10 airplane vs. rest · mean ± SD of three runs, best validation score in training',
+    de: 'AUROC · CIFAR-10, Flugzeuge gegen übrige Klassen · Mittelwert ± Standardabweichung aus drei Läufen, bester Validierungswert im Training',
+    fr: 'AUROC · CIFAR-10, avions contre les autres classes · moyenne ± écart-type sur trois essais, meilleur score de validation à l’entraînement',
+    es: 'AUROC · CIFAR-10, aviones frente al resto · media ± desviación estándar de tres pruebas, mejor puntuación de validación durante el entrenamiento',
+    ar: 'AUROC · ‏CIFAR-10، الطائرات مقابل بقية الفئات · المتوسط ± الانحراف المعياري عبر ثلاث تجارب، أفضل نتيجة تحقق أثناء التدريب',
   },
   gain: {
     en: 'Mean gain over the baseline without separation loss',

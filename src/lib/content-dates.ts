@@ -45,9 +45,9 @@ export function getLatestNewsDate(): string | undefined {
  * entry when the page, or a section it renders, changes in a way readers would notice.
  */
 export const PAGE_LAST_MODIFIED = {
-  home: '2026-12-24',
+  home: '2026-12-25',
   about: '2026-11-25',
-  research: '2026-12-24',
+  research: '2026-12-25',
   // Keep in sync with `UPDATED` in `src/components/LegalContent.tsx`.
   legal: '2026-11-27',
 } as const

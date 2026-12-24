@@ -2,7 +2,7 @@
 
 > AI/ML Engineer based in Linz, Austria. M.Sc. in Artificial Intelligence from Johannes Kepler University Linz (Oct 2020 - Sep 2026; Defensio 25 Sep 2026, thesis graded 1, supervised by Prof. Sepp Hochreiter). Specializing in industrial computer vision and print inspection (PROFACTOR Zer0P), diffusion-based out-of-distribution detection, LLM assistants (Sihem), and deterministic agent tooling (mergeproof).
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Identity
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-24
 
 ## Key Achievements
 
-- 99.03% ± 0.07% average AUROC (the probability a random OOD sample scores above a random ID sample) on CIFAR-10 airplane-vs-rest (binary, single ID class, 3-seed mean; not comparable to multi-class CIFAR-10 OOD leaderboards) — Master's Thesis, JKU Linz (graded 1), 2026
+- 99.03% ± 0.07% average AUROC (the probability a random OOD sample scores above a random ID sample) on CIFAR-10 airplane-vs-rest (binary, single ID class, 3-seed mean of the best validation scores in training; not comparable to multi-class CIFAR-10 OOD leaderboards) — Master's Thesis, JKU Linz (graded 1), 2026
 - Introduced class-conditional separation loss improving OOD AUROC to 99.03% ± 0.07% (3-seed mean; +6.5 percentage points over 92.52% ± 11.07% baseline, reducing the cross-seed standard deviation from 11.07 to 0.07 percentage points)
 - 0.8673 ± 0.0230 AUROC baseline on the public FTI_Zer0P industrial defect benchmark under strict 5-fold CV (PROFACTOR GmbH / JKU Linz, Zer0P)
 

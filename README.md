@@ -97,19 +97,19 @@ The model scores an image by how well a class-conditional diffusion model recons
 
 <div align="center">
 
-| Test set | AUROC | Setting |
+| Dataset | AUROC | Setting |
 | :--- | ---: | :--- |
-| **CIFAR-10 airplane vs. rest** | **99.03% ± 0.07%** | 3-seed mean, λ = 0.02 (headline) |
+| **CIFAR-10 airplane vs. rest** | **99.03% ± 0.07%** | 3-seed mean, λ = 0.02, best validation score in training (headline) |
 | CIFAR-10 airplane vs. rest | 92.52% ± 11.07% | 3-seed mean, λ = 0 baseline |
-| CIFAR-100 | 96.97% | seed 42, K = 100 (thesis Table 6.1) |
-| Places365 | 96.50% | seed 42, K = 100 (thesis Table 6.1) |
-| FashionMNIST | 94.03% | seed 42, K = 100 (thesis Table 6.1) |
-| Textures | 92.84% | seed 42, K = 100 (thesis Table 6.1) |
-| SVHN | 90.50% | seed 42, K = 100 (thesis Table 6.1) |
+| CIFAR-100 | 96.97% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
+| Places365 | 96.50% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
+| FashionMNIST | 94.03% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
+| Textures | 92.84% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
+| SVHN | 90.50% | seed 42, λ = 0.01, K = 50 (thesis Table 6.1) |
 
 </div>
 
-<sub>These are binary detection scores with CIFAR-10 airplanes as the in-distribution class. The external datasets supply out-of-distribution images for the single-seed runs. All figures come from the <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">thesis</a> and are mirrored in <a href="src/lib/ood-explorer-data.ts"><code>src/lib/ood-explorer-data.ts</code></a>. See the <a href="https://ahmed-3m.github.io/research/">research overview</a>, the <a href="https://epub.jku.at/obvulihs/content/titleinfo/14374221">official JKU library record</a>, or drag the threshold yourself in the <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer">interactive explorer</a>.</sub>
+<sub>These are binary detection scores with CIFAR-10 airplanes as the in-distribution class. The external datasets supply out-of-distribution images for the single-seed runs. Table 6.1 in the thesis prints λ = 0.02 and K = 100 for those runs; the evaluation files show λ = 0.01 and K = 50. All figures come from the <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">thesis</a> and are mirrored in <a href="src/lib/ood-explorer-data.ts"><code>src/lib/ood-explorer-data.ts</code></a>. See the <a href="https://ahmed-3m.github.io/research/">research overview</a>, the <a href="https://epub.jku.at/obvulihs/content/titleinfo/14374221">official JKU library record</a>, or drag the threshold yourself in the <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer">interactive explorer</a>.</sub>
 
 <sub><code>// Writing</code></sub>
 

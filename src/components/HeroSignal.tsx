@@ -4,12 +4,13 @@ import { claimParts, formatClaim, formatLocaleNumber } from '@/lib/claims'
 import { useI18n, type TranslationMap } from '@/lib/i18n'
 import { BENCHMARK_DATASETS } from '@/lib/ood-explorer-data'
 
-// The hero's 99.03% is the 3-seed mean at K = 50 (shown beside this panel); the histogram
-// below is the seed-42 model scored with K = 100 (98.98%). Each label names its K.
+// The hero's 99.03% (shown beside this panel) is the 3-seed mean of the best validation AUROC
+// recorded while training at λ = 0.02 (K = 15). The histogram below is another model, seed 42
+// at λ = 0.01, scored after training with K = 50 (98.98%). Each label says which one it is.
 
 /**
  * Hero "signal panel": the real seed-42 anomaly-score histogram from the thesis
- * (CIFAR-10 airplane = ID vs. the other nine classes = OOD, lambda = 0.02, K = 100),
+ * (CIFAR-10 airplane = ID vs. the other nine classes = OOD, lambda = 0.01, K = 50),
  * drawn as two step areas with the TPR@95 operating threshold. Numbers come straight
  * from src/lib/ood-explorer-data.ts — nothing here is invented or smoothed.
  */
@@ -52,18 +53,18 @@ const copy = {
     ar: 'درجة الشذوذ →',
   },
   caption: {
-    en: 'CIFAR-10, λ = 0.02 · K = 100 scoring samples per image · 1,000 ID vs 9,000 OOD test images',
-    de: 'CIFAR-10, λ = 0,02 · K = 100 Stichproben pro Bild · 1.000 ID- vs. 9.000 OOD-Testbilder',
-    fr: 'CIFAR-10, λ = 0,02 · K = 100 échantillons par image · 1 000 images ID vs 9 000 OOD',
-    es: 'CIFAR-10, λ = 0,02 · K = 100 muestras por imagen · 1.000 imágenes ID vs 9.000 OOD',
-    ar: '⁦CIFAR-10, λ = 0.02⁩ · ⁦K = 100⁩ عينة لحساب درجة كل صورة · 1,000 صورة داخلية مقابل 9,000 خارجية',
+    en: 'CIFAR-10, λ = 0.01 · K = 50 scoring samples per image · 1,000 ID vs 9,000 OOD test images',
+    de: 'CIFAR-10, λ = 0,01 · K = 50 Stichproben pro Bild · 1.000 ID- vs. 9.000 OOD-Testbilder',
+    fr: 'CIFAR-10, λ = 0,01 · K = 50 échantillons par image · 1 000 images ID vs 9 000 OOD',
+    es: 'CIFAR-10, λ = 0.01 · K = 50 muestras por imagen · 1.000 imágenes ID vs 9.000 OOD',
+    ar: '⁦CIFAR-10, λ = 0.01⁩ · ⁦K = 50⁩ عينة لحساب درجة كل صورة · 1,000 صورة داخلية مقابل 9,000 خارجية',
   },
   runLabel: {
-    en: 'Seed-42 model · scored with K = 100',
-    de: 'Modell mit Seed 42 · bewertet mit K = 100',
-    fr: 'Modèle seed 42 · évalué avec K = 100',
-    es: 'Modelo con seed 42 · evaluado con K = 100',
-    ar: 'نموذج ⁦seed 42⁩ · التقييم عند ⁦K = 100⁩',
+    en: 'Seed-42 model · separate evaluation',
+    de: 'Modell mit Seed 42 · separate Auswertung',
+    fr: 'Modèle seed 42 · évaluation séparée',
+    es: 'Modelo con seed 42 · evaluación aparte',
+    ar: 'نموذج ⁦seed 42⁩ · تقييم منفصل',
   },
   explore: {
     en: 'Explore the interactive lab',
