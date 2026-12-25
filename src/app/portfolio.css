@@ -1184,6 +1184,13 @@ body {
   font-size: 0.88rem;
 }
 
+.front-desk-dialog .front-desk-privacy {
+  color: var(--cd-accent);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .front-desk-actions {
   display: flex;
   flex-wrap: wrap;

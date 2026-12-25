@@ -12,7 +12,7 @@ Last updated: 2026-12-25
 - **Portfolio:** https://ahmed-3m.github.io (shareable locale links via `?lang=de|en|fr|es|ar`)
 - **Current work:** Sihem (independent project in the tech2b incubator in Linz, running in invitation-only beta on Telegram and the web; native Android client in private testing) alongside freelance AI consulting on integrations, workflow automation, and LLM applications.
 - **Availability:** Available now; eligible for the Rot-Weiß-Rot Karte (Austria's Red-White-Red Card)
-- **Open to:** AI/ML engineering roles · Research collaborations · Enterprise partnerships
+- **Open to:** AI/ML engineering roles · Research collaborations · Product partnerships
 
 ## Key Achievements
 
@@ -36,7 +36,7 @@ Last updated: 2026-12-25
 
 - **Master's Thesis (2026):** "Conditional Diffusion Models as Generative Classifiers for Out-of-Distribution Detection in Inkjet Print Quality Control" — Johannes Kepler University Linz, supervised by Prof. Sepp Hochreiter, with Claus Hofmann, MSc as assistant thesis supervisor. [PDF](https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf)
 - **Industrial Technical Report (2024):** "Diffusion-Based Multi-class Defect Detection: A Generative Approach to Industrial QC" — PROFACTOR GmbH, Zer0P project. An early negative-result report that motivated the later thesis approach. [PDF](https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf)
-- **Conference Paper (2023):** "Motor Imagery Classification Based Brain-Computer Interface for Rehabilitation" — Karunya Institute of Technology and Sciences. [PDF](https://ahmed-3m.github.io/Motor%20Imagery%20classification%20Based%20Brain%20Computer.pdf)
+- **Research paper (2023):** "Motor Imagery Classification Based Brain-Computer Interface for Rehabilitation" — Karunya Institute of Technology and Sciences. [PDF](https://ahmed-3m.github.io/Motor%20Imagery%20classification%20Based%20Brain%20Computer.pdf)
 - **Project Report (2023):** "Reading Thoughts Using GANs" — JKU Linz. [PDF](https://ahmed-3m.github.io/Reading%20Thoughts%20Using%20GANs.pdf)
 
 ## Education
@@ -201,7 +201,6 @@ The portfolio also runs a daily-updated 200-item news archive at https://ahmed-3
 - Research & thesis details: https://ahmed-3m.github.io/research/
 - Thesis PDF: https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf
 - Industrial report PDF: https://ahmed-3m.github.io/Diffusion-Based%20Multi-class%20Defect%20Detection.pdf
-- Research poster PDF: https://ahmed-3m.github.io/research-poster.pdf
 - DiffusionOOD case study (the thesis's CIFAR-10 OOD detection part): https://ahmed-3m.github.io/case-studies/diffusion-ood/
 - InkjetOOD case study (the thesis's inkjet print-quality part): https://ahmed-3m.github.io/case-studies/inkjet-ood/
 - Sihem case study (includes interactive 3-scenario illustrative beta walkthrough): https://ahmed-3m.github.io/case-studies/sihem/

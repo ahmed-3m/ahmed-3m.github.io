@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useId, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n, type Language, type TranslationMap } from '@/lib/i18n'
@@ -42,11 +43,11 @@ const copy = {
     ar: 'تجيبك نسخة مني بالذكاء الاصطناعي بصوتي المستنسخ ووجه متحرك. يمكنها أن تحدثك عن عملي وتساعدك على حجز موعد. وهي تتحدث الإنجليزية والألمانية فقط. هذا عرض تجريبي مباشر: تستمر المكالمة 3 دقائق كحد أقصى، وقد يخطئ الذكاء الاصطناعي، وقد يكون مشغولاً أو غير متاح.',
   },
   data: {
-    en: 'Your browser will ask for the microphone. Your voice goes to Google (Gemini) so the AI can understand and answer you; on the current plan, Google may use it to improve its services. The answer text goes to ElevenLabs to speak in my voice, and that audio goes to Anam to animate the face. I do not record or store your call. Please do not share sensitive personal details.',
-    de: 'Dein Browser fragt nach dem Mikrofon. Deine Stimme geht an Google (Gemini), damit die KI dich versteht und antwortet; im aktuellen Tarif kann Google sie zur Verbesserung seiner Dienste nutzen. Der Antworttext geht an ElevenLabs, das ihn mit meiner Stimme spricht, und dieses Audio geht an Anam, das das Gesicht animiert. Ich zeichne dein Gespräch nicht auf und speichere es nicht. Bitte teile keine sensiblen persönlichen Daten.',
-    fr: "Votre navigateur demandera l'accès au micro. Votre voix est envoyée à Google (Gemini) pour que l'IA vous comprenne et vous réponde ; avec l'offre actuelle, Google peut l'utiliser pour améliorer ses services. Le texte de la réponse est envoyé à ElevenLabs pour être dit avec ma voix, puis cet audio est envoyé à Anam pour animer le visage. Je n'enregistre ni ne conserve votre appel. Merci de ne pas partager de données personnelles sensibles.",
-    es: 'Tu navegador pedirá acceso al micrófono. Tu voz va a Google (Gemini) para que la IA te entienda y te responda; con el plan actual, Google puede usarla para mejorar sus servicios. El texto de la respuesta va a ElevenLabs para decirlo con mi voz, y ese audio va a Anam para animar la cara. No grabo ni guardo tu llamada. Por favor, no compartas datos personales sensibles.',
-    ar: 'سيطلب متصفحك إذن الميكروفون. يُرسَل صوتك إلى Google ‏(Gemini) ليفهمك الذكاء الاصطناعي ويجيبك، وفي الخطة الحالية قد تستخدمه Google لتحسين خدماتها. يُرسَل نص الإجابة إلى ElevenLabs لنطقه بصوتي، ثم يُرسَل هذا الصوت إلى Anam لتحريك الوجه. لا أسجّل مكالمتك ولا أحفظها. يُرجى عدم مشاركة بيانات شخصية حساسة.',
+    en: 'Your browser will ask for the microphone. Your voice goes to Google (Gemini) so the AI can understand and answer you; on the current plan, Google may use it to improve its services. The answer text goes to ElevenLabs to speak in my voice, and that audio goes to Anam to animate the face. Some of these providers process data outside the EU, including in the USA. I do not record or store your call. Please do not share sensitive personal details.',
+    de: 'Dein Browser fragt nach dem Mikrofon. Deine Stimme geht an Google (Gemini), damit die KI dich versteht und antwortet; im aktuellen Tarif kann Google sie zur Verbesserung seiner Dienste nutzen. Der Antworttext geht an ElevenLabs, das ihn mit meiner Stimme spricht, und dieses Audio geht an Anam, das das Gesicht animiert. Einige dieser Anbieter verarbeiten Daten außerhalb der EU, auch in den USA. Ich zeichne dein Gespräch nicht auf und speichere es nicht. Bitte teile keine sensiblen persönlichen Daten.',
+    fr: "Votre navigateur demandera l'accès au micro. Votre voix est envoyée à Google (Gemini) pour que l'IA vous comprenne et vous réponde ; avec l'offre actuelle, Google peut l'utiliser pour améliorer ses services. Le texte de la réponse est envoyé à ElevenLabs pour être dit avec ma voix, puis cet audio est envoyé à Anam pour animer le visage. Certains de ces fournisseurs traitent des données hors de l'UE, notamment aux États-Unis. Je n'enregistre ni ne conserve votre appel. Merci de ne pas partager de données personnelles sensibles.",
+    es: 'Tu navegador pedirá acceso al micrófono. Tu voz va a Google (Gemini) para que la IA te entienda y te responda; con el plan actual, Google puede usarla para mejorar sus servicios. El texto de la respuesta va a ElevenLabs para decirlo con mi voz, y ese audio va a Anam para animar la cara. Algunos de estos proveedores tratan datos fuera de la UE, también en EE. UU. No grabo ni guardo tu llamada. Por favor, no compartas datos personales sensibles.',
+    ar: 'سيطلب متصفحك إذن الميكروفون. يُرسَل صوتك إلى Google ‏(Gemini) ليفهمك الذكاء الاصطناعي ويجيبك، وفي الخطة الحالية قد تستخدمه Google لتحسين خدماتها. يُرسَل نص الإجابة إلى ElevenLabs لنطقه بصوتي، ثم يُرسَل هذا الصوت إلى Anam لتحريك الوجه. يعالج بعض هؤلاء المزوّدين البيانات خارج الاتحاد الأوروبي، بما في ذلك في الولايات المتحدة. لا أسجّل مكالمتك ولا أحفظها. يُرجى عدم مشاركة بيانات شخصية حساسة.',
   },
   reach: {
     en: 'I do not receive what you say in the call. If you need an answer from me, book a meeting or email me.',
@@ -61,6 +62,13 @@ const copy = {
     fr: "L'appel s'ouvre dans un nouvel onglet. En le lançant, vous acceptez ces conditions.",
     es: 'La llamada se abre en una pestaña nueva. Al iniciarla, aceptas esto.',
     ar: 'تُفتح المكالمة في علامة تبويب جديدة. ببدئها، فإنك توافق على ما سبق.',
+  },
+  privacy: {
+    en: 'Read the full privacy notice',
+    de: 'Zur vollständigen Datenschutzerklärung',
+    fr: 'Lire la politique de confidentialité complète',
+    es: 'Leer el aviso de privacidad completo',
+    ar: 'اقرأ إشعار الخصوصية الكامل',
   },
   start: {
     en: 'Start the call',
@@ -148,6 +156,10 @@ export default function FrontDeskButton({
               <p>{t(copy.data)}</p>
               <p className="front-desk-consent">{t(copy.consent)}</p>
             </div>
+            {/* A new tab keeps this window open while the visitor reads the notice. */}
+            <Link href={`/privacy/?lang=${lang}`} target="_blank" rel="noopener" className="front-desk-privacy">
+              {t(copy.privacy)}
+            </Link>
             <div className="front-desk-actions">
               <a
                 href={frontDeskUrl(theme, lang)}
