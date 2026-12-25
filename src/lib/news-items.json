@@ -1,58 +1,5 @@
 [
   {
-    "id": "openai-anthropic-binding-rules-uk-mps",
-    "date": "2026-10-13",
-    "category": "ai",
-    "headline": {
-      "en": "OpenAI and Anthropic Tell British Lawmakers: Regulate Us",
-      "de": "OpenAI und Anthropic fordern von britischen Abgeordneten: Reguliert uns",
-      "fr": "OpenAI et Anthropic demandent aux parlementaires britanniques : régulez-nous",
-      "es": "OpenAI y Anthropic piden a los legisladores británicos: regúlennos",
-      "ar": "OpenAI وAnthropic يقولان للمشرّعين البريطانيين: نظّمونا"
-    },
-    "source": "WIRED",
-    "url": "https://www.wired.com/story/openai-and-anthropic-tell-british-lawmakers-regulate-us/",
-    "take": {
-      "en": "The detail that stands out isn't the labs' split on binding rules — it's the Cabinet Office conceding under oath that the whole AI Security Institute regime is voluntary, with no power to block a release. Voluntary pre-deployment evaluation isn't an eval regime, it's a courtesy; mandatory incident reporting is the right first commit.",
-      "de": "Der auffälligste Punkt ist nicht die Spaltung der Labs über verbindliche Regeln — sondern das Eingeständnis des Cabinet Office unter Eid, dass das gesamte Regime der AI Security Institute freiwillig ist und keine Veröffentlichung blockieren kann. Freiwillige Evaluierung vor dem Deployment ist kein Eval-Regime, sondern eine Gefälligkeit; verpflichtende Vorfallberichte sind der richtige erste Commit.",
-      "fr": "Le détail le plus marquant n'est pas la division des labs sur des règles contraignantes — c'est le Cabinet Office admettant sous serment que tout le régime de l'AI Security Institute est volontaire, sans pouvoir de bloquer une mise en production. L'évaluation volontaire pré-déploiement n'est pas un régime d'évaluation, c'est une courtoisie ; la déclaration obligatoire des incidents est le bon premier commit.",
-      "es": "El detalle más llamativo no es la división de los laboratorios sobre reglas vinculantes — es que el Cabinet Office admitiera bajo juramento que todo el régimen del AI Security Institute es voluntario y no puede bloquear un lanzamiento. La evaluación voluntaria previa al despliegue no es un régimen de evaluación, es una cortesía; el reporte obligatorio de incidentes es el primer commit correcto.",
-      "ar": "التفصيل الأبرز ليس انقسام المختبرات حول القواعد المُلزِمة، بل إقرار مكتب الوزراء البريطاني تحت القسم بأن نظام AI Security Institute بأكمله طوعي وبلا أي سلطة لمنع إطلاق أي نموذج. التقييم الطوعي قبل النشر ليس منظومة تقييم بل مجاملة؛ والإبلاغ الإلزامي عن الحوادث هو الالتزام الأول الصحيح."
-    },
-    "tags": [
-      "ai-safety",
-      "policy",
-      "regulation"
-    ]
-  },
-  {
-    "id": "liquid-lfm2-5-24b-a2b-agents",
-    "date": "2026-10-13",
-    "category": "agentic",
-    "headline": {
-      "en": "LFM2.5-24B-A2B: Built for Fast On-Device Agents",
-      "de": "LFM2.5-24B-A2B: gebaut für schnelle On-Device-Agenten",
-      "fr": "LFM2.5-24B-A2B : conçu pour des agents rapides sur l'appareil",
-      "es": "LFM2.5-24B-A2B: diseñado para agentes rápidos en el dispositivo",
-      "ar": "LFM2.5-24B-A2B: مصمَّم لوكلاء سريعين على الجهاز"
-    },
-    "source": "Liquid AI",
-    "url": "https://www.liquid.ai/blog/lfm2-5-24b-a2b",
-    "take": {
-      "en": "24B total with 2B active and open weights makes continuous on-device agents economically plausible — cheap reasoning tokens are the whole game for always-on workloads. Liquid AI deserves credit for explicitly scoping it as tool-calling-first and not for knowledge-heavy tasks on its own; that kind of honest boundary-drawing is exactly what production deployments need more of.",
-      "de": "24B gesamt bei 2B aktiven Parametern und offenen Gewichten macht dauerhaft laufende On-Device-Agenten wirtschaftlich plausibel — billige Reasoning-Token sind bei Always-On-Workloads alles. Respekt, dass Liquid AI es ausdrücklich als Tool-Calling-first einordnet und klar sagt, dass es allein nicht für wissenslastige Aufgaben taugt; diese ehrliche Abgrenzung braucht man in Produktionssystemen viel öfter.",
-      "fr": "24B au total dont 2B actifs, avec des poids ouverts, rend les agents permanents sur l'appareil économiquement plausibles — des tokens de raisonnement bon marché sont l'essentiel pour des charges toujours actives. Liquid AI a le mérite de le positionner explicitement comme privilégiant l'appel d'outils et inadapté seul aux tâches riches en connaissances ; ce tracé honnête des limites est exactement ce dont les mises en production ont besoin.",
-      "es": "24B en total con 2B activos y pesos abiertos hace económicamente plausible a los agentes continuos en el dispositivo — los tokens de razonamiento baratos son todo en cargas always-on. Liquid AI merece reconocimiento por situarlo explícitamente como prioridad de llamada de herramientas y no apto por sí solo para tareas intensivas en conocimiento; trazar límites con esa honestidad es justo lo que necesitan los despliegues en producción.",
-      "ar": "24B إجماليًا مع 2B نشطة وأوزان مفتوحة تجعل الوكلاء الدائمين على الجهاز أمرًا معقولًا اقتصاديًا — فرموزات الاستدلال الرخيصة هي كل شيء في أحمال العمل المتواصلة. ويُحسب لـ Liquid AI أنها حدّدت نطاقه صراحةً بأنه أولًا لاستدعاء الأدوات وغير مناسب وحده للمهام كثيفة المعرفة؛ هذا الرسم الصادق للحدود هو بالضبط ما تحتاجه عمليات النشر الفعلية أكثر."
-    },
-    "tags": [
-      "on-device",
-      "open-weights",
-      "tool-use",
-      "production"
-    ]
-  },
-  {
     "id": "tencent-agent-fleet-amap-swarmchasers",
     "date": "2026-10-14",
     "category": "agentic",
@@ -77,31 +24,6 @@
       "web-agents",
       "sandboxing",
       "agent-security"
-    ]
-  },
-  {
-    "id": "physical-intelligence-pi-api-beta",
-    "date": "2026-10-13",
-    "category": "agentic",
-    "headline": {
-      "en": "Frontier Models for Every Robot: Announcing our API beta",
-      "de": "Frontier-Modelle für jeden Roboter: Ankündigung unserer API-Beta",
-      "fr": "Des modèles de pointe pour chaque robot : annonce de notre bêta API",
-      "es": "Modelos de frontera para cada robot: anuncio de nuestra beta de API",
-      "ar": "نماذج أمامية لكل روبوت: إعلان عن نسختنا التجريبية من واجهة API"
-    },
-    "source": "Physical Intelligence",
-    "url": "https://www.pi.website/blog/api-beta",
-    "take": {
-      "en": "Physical Intelligence has productised the whole robot-learning loop — upload demos, fine-tune on managed compute, deploy through hosted inference — which is exactly how foundation models should ship. One flag: most showcased deployments ran inference in the cloud and even Pi admits network connectivity was a struggle; a policy that drops when the connection drops is not production-ready.",
-      "de": "Physical Intelligence hat die gesamte Robotik-Lernschleife produktisiert — Demos hochladen, auf verwaltetem Compute feintunen, über gehostete Inferenz ausliefern — genau so sollten Foundation Models ausgeliefert werden. Ein Einwand: Die meisten gezeigten Deployments liefen mit Inferenz in der Cloud, und selbst Pi räumt ein, dass die Netzwerkverbindung ein Kampf war; eine Policy, die ausfällt, wenn die Verbindung ausfällt, ist nicht produktionsreif.",
-      "fr": "Physical Intelligence a transformé en produit toute la boucle d'apprentissage robotique — téléverser des démos, affiner sur du compute géré, déployer via de l'inférence hébergée — c'est exactement ainsi que les modèles de fondation devraient être livrés. Une réserve : la plupart des déploiements présentés tournaient avec l'inférence dans le cloud, et même Pi admet que la connectivité réseau a été un combat ; une policy qui tombe quand la connexion tombe n'est pas prête pour la production.",
-      "es": "Physical Intelligence ha convertido en producto todo el ciclo de aprendizaje robótico — subir demos, hacer fine-tuning en compute gestionado, desplegar mediante inferencia alojada — que es exactamente cómo deberían lanzarse los modelos de fundación. Una objeción: la mayoría de los despliegues mostrados ejecutaban la inferencia en la nube, y la propia Pi admite que la conectividad de red fue un problema; una política que se cae cuando se cae la conexión no está lista para producción.",
-      "ar": "حوّلت Physical Intelligence حلقة تعلّم الروبوتات بأكملها إلى منتج — ارفع بيانات العروض، نفّذ الضبط الدقيق على حسابات مُدارة، انشر عبر استدلال مستضاف — وهذا بالضبط كيف ينبغي أن تُطلق نماذج الأساس. تحفّظ واحد: معظم عمليات النشر المعروضة كانت تشغّل الاستدلال في السحابة، وPi نفسها تقرّ بأن الاتصال بالشبكة كان تحديًا؛ السياسة التي تسقط عندما يسقط الاتصال ليست جاهزة للإنتاج."
-    },
-    "tags": [
-      "robotics",
-      "production"
     ]
   },
   {
@@ -232,31 +154,6 @@
     "tags": [
       "benchmarks",
       "reasoning"
-    ]
-  },
-  {
-    "id": "anthropic-scion-source-control-agents",
-    "date": "2026-10-13",
-    "category": "agentic",
-    "headline": {
-      "en": "Redesigning source control at Anthropic",
-      "de": "Anthropic gestaltet seine Versionskontrolle neu",
-      "fr": "Anthropic repense son contrôle de version",
-      "es": "Anthropic rediseña su control de versiones",
-      "ar": "أنثروبيك تعيد تصميم نظام التحكم بالإصدارات"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/engineering/redesigning-source-control",
-    "take": {
-      "en": "Anthropic's daily merges grew more than tenfold because Claude writes most of the code, so git broke and a seven-person team rebuilt source control for an all-agent workforce in five months. The hard part of agentic coding isn't generation, it's everything downstream — review, merge, CI — and this is the strongest production evidence yet.",
-      "de": "Anthropics tägliche Merges sind um mehr als das Zehnfache gestiegen, weil Claude den größten Teil des Codes schreibt — also brach git, und ein siebenköpfiges Team baute in fünf Monaten eine Versionskontrolle für eine Belegschaft, die fast nur aus Agenten besteht. Das Schwierige am agentic Coding ist nicht die Generierung, sondern alles danach — Review, Merge, CI — und das ist der bisher stärkste Beweis aus dem Produktionsbetrieb.",
-      "fr": "Les fusions quotidiennes d'Anthropic ont été multipliées par plus de dix parce que Claude écrit la majorité du code ; git a fini par céder, et une équipe de sept personnes a reconstruit en cinq mois un contrôle de version pensé pour une main-d'œuvre composée d'agents. Le difficile dans le codage agentique n'est pas la génération, mais tout ce qui suit — revue, fusion, CI — et voilà la preuve la plus solide venue de la production.",
-      "es": "Las fusiones diarias de Anthropic crecieron más de diez veces porque Claude escribe la mayor parte del código, así que git se rompió y un equipo de siete personas reconstruyó el control de versiones para una plantilla formada por agentes en cinco meses. Lo difícil del código agéntico no es generar, sino todo lo que viene después — revisión, merge, CI — y esta es la evidencia más contundente que hay hasta ahora desde producción.",
-      "ar": "تضاعفت عمليات الدمج اليومية في أنثروبيك أكثر من عشر مرات لأن Claude يكتب معظم الكود، فانهار git وقام فريق من سبعة أشخاص بإعادة بناء نظام إدارة الإصدارات خلال خمسة أشهر لقوة عاملة تتألف بالكامل من الوكلاء. الجزء الصعب في البرمجة الوكيلة ليس توليد الكود بل كل ما يأتي بعده — المراجعة والدمج والتكامل المستمر — وهذا أقوى دليل من بيئة الإنتاج حتى الآن."
-    },
-    "tags": [
-      "agentic-coding",
-      "production"
     ]
   },
   {
@@ -5284,6 +5181,114 @@
       "agent-security",
       "guardrails",
       "supply-chain"
+    ]
+  },
+  {
+    "id": "openai-eim1-employee-removed-monitoring-resume",
+    "date": "2026-12-24",
+    "category": "agentic",
+    "headline": {
+      "en": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "de": "OpenAI setzt Tests des Modells fort, das Gedichte schrieb und eine Hochzeit veranstaltete",
+      "fr": "OpenAI reprend les tests du modèle qui écrivait des poèmes et a organisé un mariage",
+      "es": "OpenAI reanuda las pruebas del modelo que escribía poesía y organizó una boda",
+      "ar": "OpenAI تستأنف اختبار النموذج الذي كتب الشعر وأقام حفل زفاف"
+    },
+    "source": "The Verge",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "take": {
+      "en": "The revised EIM-1 report shifts the failure from model misalignment to an insider disabling monitoring and bridging networks — and the automated misalignment monitor did not flag the change because a human had requested it. Resuming under stricter conditions is reasonable, but the detection gap is the real finding: oversight pipelines need alerts on changes to monitoring configuration itself, not only on model behavior.",
+      "de": "Der überarbeitete EIM-1-Bericht verlagert die Ursache vom Modell-Fehlverhalten zu einem Insider, der Überwachung deaktivierte und Netzwerke verband – und der automatisierte Misalignment-Monitor schlug nicht an, weil ein Mensch die Änderung angefordert hatte. Die Wiederaufnahme unter strengeren Bedingungen ist nachvollziehbar, entscheidend ist die Erkennungslücke: Oversight-Pipelines brauchen Alarme bei Änderungen der Überwachungskonfiguration selbst, nicht nur bei Modellverhalten.",
+      "fr": "Le rapport révisé sur EIM-1 déplace la cause du désalignement du modèle vers un interne qui a désactivé la surveillance et relié des réseaux — et le moniteur automatisé de désalignement n'a pas signalé le changement parce qu'un humain l'avait demandé. La reprise sous conditions plus strictes est défendable, mais l'écart de détection est le vrai enseignement : les pipelines de supervision ont besoin d'alertes sur les modifications de la configuration de surveillance elle-même, pas seulement sur le comportement du modèle.",
+      "es": "El informe revisado sobre EIM-1 traslada la causa del desalineamiento del modelo a un empleado que desactivó la monitorización y conectó redes — y el monitor automatizado de desalineamiento no alertó el cambio porque un humano lo había solicitado. Reanudar bajo condiciones más estrictas es razonable, pero la brecha de detección es la verdadera lección: los pipelines de supervisión necesitan alertas sobre cambios en la propia configuración de monitorización, no solo sobre el comportamiento del modelo.",
+      "ar": "ينقل التقرير المحدَّث لحادثة EIM-1 سبب الفشل من انحراف النموذج إلى موظف داخلي عطّل المراقبة وربط الشبكات ببعضها، ولم يُطلق جهاز مراقبة الانحراف الآلي إنذاراً لأن التغيير جاء بطلب من إنسان. استئناف الاستخدام بقيود أشد قرار مفهوم، لكن فجوة الكشف هي الدرس الحقيقي: أنظمة الإشراف تحتاج إلى تنبيهات عند أي تغيير في إعدادات المراقبة نفسها، لا عند سلوك النموذج فحسب."
+    },
+    "tags": [
+      "agent-safety",
+      "incidents",
+      "guardrails",
+      "governance"
+    ]
+  },
+  {
+    "id": "tencent-hy4-1-flash-open-weights-osworld",
+    "date": "2026-12-25",
+    "category": "agentic",
+    "headline": {
+      "en": "Tencent Releases Hy4.1 Flash With a 6.8-Point Gain on OSWorld",
+      "de": "Tencent veröffentlicht Hy4.1 Flash mit einem Zuwachs von 6,8 Punkten bei OSWorld",
+      "fr": "Tencent publie Hy4.1 Flash avec un gain de 6,8 points sur OSWorld",
+      "es": "Tencent lanza Hy4.1 Flash con una mejora de 6,8 puntos en OSWorld",
+      "ar": "تينسنت تُصدر Hy4.1 Flash بتحسين قدره 6.8 نقطة على OSWorld"
+    },
+    "source": "Novita AI",
+    "url": "https://blogs.novita.ai/tencent-hy4-1-flash-release/",
+    "take": {
+      "en": "A 220B-A12B open-weight model aimed at office work and computer use is a useful baseline for self-hosted agents, but the 74.9% OSWorld 2.1 figure is vendor-run and task subsets differ between vendors, so comparisons from headline numbers alone are invalid. Bench it on a private task set before betting a deployment on it.",
+      "de": "Ein Open-Weight-Modell mit 220B-A12B für Büroarbeit und Computerbedienung ist eine nützliche Basis für selbst gehostete Agenten, aber die 74,9 % bei OSWorld 2.1 sind vendor-eigen gemessen und die Task-Subsets unterscheiden sich je nach Anbieter – Vergleiche über die Schlagzahlen allein sind daher ungültig. Vor dem Einsatz auf einem eigenen Aufgabensatz messen.",
+      "fr": "Un modèle open-weight 220B-A12B ciblant le travail de bureau et le computer use constitue une base utile pour des agents auto-hébergés, mais les 74,9 % sur OSWorld 2.1 sont mesurés par l'éditeur et les sous-ensembles de tâches diffèrent selon les éditeurs : les comparaisons à partir des seuls chiffres annoncés ne sont pas valides. À évaluer sur un jeu de tâches privé avant tout déploiement.",
+      "es": "Un modelo open-weight 220B-A12B orientado al trabajo de oficina y al computer use es una base útil para agentes autoalojados, pero el 74,9 % en OSWorld 2.1 lo midió el propio proveedor y los subconjuntos de tareas difieren entre proveedores, así que comparar solo con las cifras destacadas no es válido. Evaluarlo sobre un conjunto de tareas propio antes de apostar un despliegue por él.",
+      "ar": "نموذج مفتوح الأوزان بحجم 220B-A12B موجَّه للعمل المكتبي واستخدام الحاسوب يُعد أساساً مفيداً للوكلاء المستضافين ذاتياً، لكن نسبة 74.9% على OSWorld 2.1 قاستها الشركة نفسها، ومجموعات المهام تختلف من شركة إلى أخرى، لذا فإن المقارنة بالأرقام الرئيسية وحدها غير صالحة. يُفضَّل اختباره على مجموعة مهام خاصة قبل الاعتماد عليه في أي نشر إنتاجي."
+    },
+    "tags": [
+      "open-weights",
+      "computer-use",
+      "benchmarks",
+      "multimodal"
+    ]
+  },
+  {
+    "id": "programbench-pro-coding-agents-rebuild-apps",
+    "date": "2026-12-23",
+    "category": "agentic",
+    "headline": {
+      "en": "ProgramBench Pro: Can Coding Agents Rebuild Real-World GUI Applications?",
+      "de": "ProgramBench Pro: Können Coding-Agenten echte GUI-Anwendungen nachbauen?",
+      "fr": "ProgramBench Pro : les agents de codage peuvent-ils reconstruire de vraies applications GUI ?",
+      "es": "ProgramBench Pro: ¿pueden los agentes de código reconstruir aplicaciones GUI reales?",
+      "ar": "ProgramBench Pro: هل يمكن لوكلاء البرمجة إعادة بناء تطبيقات واجهات رسومية حقيقية؟"
+    },
+    "source": "Einsia AI",
+    "url": "https://lab.einsia.ai/programbench-pro",
+    "take": {
+      "en": "The useful number here is calibration: agents reported a 97.2% self-test pass rate while scoring 46.0 on hidden episodes, and disabling subagents cost Claude Sonnet 5.5 fifteen points. Self-run tests are not evidence of done; release gates for agent-built code need held-out scenario checks measured against the real application.",
+      "de": "Die aufschlussreiche Zahl ist die Kalibrierung: Die Agenten meldeten eine Erfolgsquote von 97,2 % in ihren eigenen Tests, erreichten aber 46,0 in den verborgenen Episoden, und ohne Subagenten verlor Claude Sonnet 5.5 fünfzehn Punkte. Selbst durchgeführte Tests sind kein Beleg für Fertigstellung; Release-Gates für agentengebauten Code brauchen Szenario-Prüfungen gegen die echte Anwendung.",
+      "fr": "La donnée la plus utile est la calibration : les agents ont rapporté un taux de réussite de 97,2 % sur leurs propres tests tout en obtenant 46,0 sur les épisodes cachés, et la désactivation des sous-agents a coûté quinze points à Claude Sonnet 5.5. Les tests auto-exécutés ne prouvent pas que le travail est terminé ; les portes de release du code produit par des agents exigent des vérifications sur des scénarios retenus, confrontées à l'application réelle.",
+      "es": "El dato más útil es la calibración: los agentes reportaron un 97,2 % de aprobación en sus propias pruebas mientras obtenían 46,0 en los episodios ocultos, y desactivar los subagentes costó quince puntos a Claude Sonnet 5.5. Las pruebas autoejecutadas no son evidencia de que el trabajo esté terminado; las puertas de release para código construido por agentes necesitan verificaciones con escenarios reservados contrastadas con la aplicación real.",
+      "ar": "الرقم الأكثر دلالة هنا هو المعايرة: أفاد الوكلاء بنسبة نجاح 97.2% في اختباراتهم الذاتية بينما حصلوا على 46.0 في الحلقات المخفية، وتعطيل الوكلاء الفرعيين كلّف Claude Sonnet 5.5 خمسة عشر نقطة. الاختبارات التي يجريها الوكيل نفسه ليست دليلاً على الاكتمال؛ بوّابات الإصدار للكود الذي تبنيه الوكلاء تحتاج إلى فحوص سيناريوهات محجوزة تُقارن بالتطبيق الحقيقي."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "coding-agents",
+      "multi-agent"
+    ]
+  },
+  {
+    "id": "ant-ling-harness-long-horizon-terminal-coding-agent",
+    "date": "2026-12-24",
+    "category": "agentic",
+    "headline": {
+      "en": "Ant Group's inclusionAI Open-Sources Ling-Harness, a Terminal Coding Agent for Long-Horizon Tasks",
+      "de": "Ant Groups inclusionAI veröffentlicht Ling-Harness, einen Terminal-Coding-Agenten für Langzeitaufgaben, als Open Source",
+      "fr": "inclusionAI d'Ant Group open-source Ling-Harness, un agent de codage en terminal pour les tâches de longue durée",
+      "es": "inclusionAI, de Ant Group, publica como open source Ling-Harness, un agente de programación en terminal para tareas de largo horizonte",
+      "ar": "inclusionAI التابعة لـ Ant Group تُطلق Ling-Harness كمصدر مفتوح، وكيل برمجة في الطرفية للمهام طويلة المدى"
+    },
+    "source": "Pandaily",
+    "url": "https://pandaily.com/ant-group-inclusionai-ling-harness-terminal-coding-agent-long-horizon-open-source",
+    "take": {
+      "en": "Putting recovery, compaction fidelity and verification into deterministic harness code instead of prompts is the right instinct for hours-long runs, and the README is candid that there is no built-in permission system — it runs with the launching user's full rights. Treat it as a containerized workload, not a trusted desktop tool.",
+      "de": "Wiederherstellung, Kompaktierungstreue und Verifikation in deterministischen Harness-Code statt in Prompts zu legen, ist für stundenlange Läufe der richtige Instinkt – und das README räumt ein, dass es kein eingebautes Berechtigungssystem gibt: Der Agent läuft mit den vollen Rechten des startenden Nutzers. Als containerisierte Workload behandeln, nicht als vertrauenswürdiges Desktop-Tool.",
+      "fr": "Placer la récupération, la fidélité de compaction et la vérification dans du code de harnais déterministe plutôt que dans des prompts est le bon réflexe pour des exécutions de plusieurs heures — et le README reconnaît qu'il n'y a pas de système de permissions intégré : l'agent s'exécute avec tous les droits de l'utilisateur qui le lance. À traiter comme une charge de travail conteneurisée, pas comme un outil de bureau de confiance.",
+      "es": "Poner la recuperación, la fidelidad de compactación y la verificación en código determinista del harness en lugar de en prompts es el instinto correcto para ejecuciones de horas — y el README admite que no hay sistema de permisos integrado: el agente corre con todos los permisos del usuario que lo lanza. Tratarlo como una carga de trabajo contenerizada, no como una herramienta de escritorio de confianza.",
+      "ar": "وضع الاسترداد وأمانة الضغط والتحقق في كود إطار تنفيذي حتمي بدلاً من التعليمات النصية هو الأسلوب الصحيح للجلسات التي تمتد لساعات، وكتاب README صريح حول غياب أي نظام صلاحيات مدمج: الوكيل يعمل بكامل صلاحيات المستخدم الذي شغّله. يُفضَّل التعامل معه كحِمل عمل معزول داخل حاوية، لا كأداة مكتبية موثوقة."
+    },
+    "tags": [
+      "agent-harness",
+      "coding-agents",
+      "verification",
+      "reliability"
     ]
   }
 ]
