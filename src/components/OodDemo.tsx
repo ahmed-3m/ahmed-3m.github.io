@@ -152,11 +152,11 @@ const RESNET_MULTIPLE_COPY: Record<KAblationEntry['k'], TranslationMap> = {
     ar: '\u2066492.4× ResNet-18\u2069 (مقيس، قيمة K الافتراضية)',
   },
   100: {
-    en: '≈ 985× ResNet-18 (estimate, K of the main evaluation)',
-    de: '≈ 985× ResNet-18 (Schätzung, K der Hauptauswertung)',
-    fr: '≈ 985× ResNet-18 (estimation, K de l’évaluation principale)',
-    es: '≈ 985× ResNet-18 (estimación, K de la evaluación principal)',
-    ar: '\u2066≈ 985× ResNet-18\u2069 (تقدير، قيمة K في التقييم الأساسي)',
+    en: '≈ 985× ResNet-18 (estimate)',
+    de: '≈ 985× ResNet-18 (Schätzung)',
+    fr: '≈ 985× ResNet-18 (estimation)',
+    es: '≈ 985× ResNet-18 (estimación)',
+    ar: '\u2066≈ 985× ResNet-18\u2069 (تقدير)',
   },
 }
 
@@ -250,11 +250,11 @@ const copy = {
     ar: 'نظام هدف التدريب (معادلة 3.24: L = L_diffusion + λ · L_sep)',
   },
   regimeSep: {
-    en: `λ = 0.01 · With Separation Loss (${formatClaim('thesis.seed42', 'en', 'value')} seed-42, plotted here) · best mean at λ = 0.02: ${formatClaim('thesis.mean', 'en')} 3-seed`,
-    de: `λ = 0,01 · Mit Separation Loss (${formatClaim('thesis.seed42', 'de', 'value')} Seed-42, hier gezeigt) · bestes Mittel bei λ = 0,02: ${formatClaim('thesis.mean', 'de')} 3-Seeds`,
-    fr: `λ = 0,01 · Avec Separation Loss (${formatClaim('thesis.seed42', 'fr', 'value')} seed-42, affiché ici) · meilleure moyenne à λ = 0,02 : ${formatClaim('thesis.mean', 'fr')} 3 graines`,
-    es: `λ = 0.01 · Con Separation Loss (${formatClaim('thesis.seed42', 'es', 'value')} seed-42, en el gráfico) · mejor media con λ = 0.02: ${formatClaim('thesis.mean', 'es')} 3 semillas`,
-    ar: `λ = 0.01 · مع خسارة الفصل (${formatClaim('thesis.seed42', 'ar', 'value')} لبذرة 42، المعروضة هنا) · أفضل متوسط عند λ = 0.02: ${formatClaim('thesis.mean', 'ar')} لـ 3 بذور`,
+    en: `λ = 0.01 · With Separation Loss (${formatClaim('thesis.seed42', 'en', 'value')} seed-42 within-CIFAR) · best mean at λ = 0.02: ${formatClaim('thesis.mean', 'en')} 3-seed`,
+    de: `λ = 0,01 · Mit Separation Loss (${formatClaim('thesis.seed42', 'de', 'value')} Seed-42 within-CIFAR) · bestes Mittel bei λ = 0,02: ${formatClaim('thesis.mean', 'de')} 3-Seeds`,
+    fr: `λ = 0,01 · Avec Separation Loss (${formatClaim('thesis.seed42', 'fr', 'value')} seed-42 within-CIFAR) · meilleure moyenne à λ = 0,02 : ${formatClaim('thesis.mean', 'fr')} 3 graines`,
+    es: `λ = 0.01 · Con Separation Loss (${formatClaim('thesis.seed42', 'es', 'value')} seed-42 within-CIFAR) · mejor media con λ = 0.02: ${formatClaim('thesis.mean', 'es')} 3 semillas`,
+    ar: `λ = 0.01 · مع خسارة الفصل (${formatClaim('thesis.seed42', 'ar', 'value')} لبذرة 42 داخل CIFAR) · أفضل متوسط عند λ = 0.02: ${formatClaim('thesis.mean', 'ar')} لـ 3 بذور`,
   },
   regimeBase: {
     en: `λ = 0.00 · Baseline No Sep. Loss (${formatClaim('thesis.baseline', 'en')} 3-seed · ${baselineSeed42('en')} seed-42)`,

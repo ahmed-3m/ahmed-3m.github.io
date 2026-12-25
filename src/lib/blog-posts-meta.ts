@@ -346,7 +346,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "What result did the thesis achieve on CIFAR-10?",
-            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, taking each run's best validation score during training. In a separate evaluation after training, the seed-42 model trained with λ = 0.01 reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
+            "answer": `The best averaged result was ${formatClaim('thesis.mean', 'en', 'metric')} across three seeds, taking each run's best validation score during training (K = 15). In a separate evaluation after training, the seed-42 model trained with λ = 0.01 and scored with K = 50 reached ${formatClaim('thesis.seed42', 'en', 'value')} within-CIFAR and generalized zero-shot to five external OOD benchmarks.`
           },
           {
             "question": "What is the separation loss?",
@@ -372,7 +372,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "Welches Ergebnis wurde auf CIFAR-10 erreicht?",
-            "answer": `Der beste Mittelwert über drei Seeds lag bei ${formatClaim('thesis.mean', 'de', 'metric')}, jeweils mit dem besten Validierungswert aus dem Training. In einer eigenen Auswertung nach dem Training erreichte das mit λ = 0,01 trainierte Seed-42-Modell ${formatClaim('thesis.seed42', 'de', 'value')} innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks.`
+            "answer": `Der beste Mittelwert über drei Seeds lag bei ${formatClaim('thesis.mean', 'de', 'metric')}, jeweils mit dem besten Validierungswert aus dem Training (K = 15). In einer eigenen Auswertung nach dem Training erreichte das mit λ = 0,01 trainierte Seed-42-Modell bei K = 50 ${formatClaim('thesis.seed42', 'de', 'value')} innerhalb von CIFAR und generalisierte zero-shot auf fünf externe OOD-Benchmarks.`
           },
           {
             "question": "Was ist die Separation Loss?",
@@ -398,7 +398,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "Quel résultat a été obtenu sur CIFAR-10 ?",
-            "answer": `Le meilleur résultat moyen est de ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds, avec le meilleur score de validation de chaque essai pendant l'entraînement). Dans une évaluation distincte après l'entraînement, le modèle seed-42 entraîné avec λ = 0,01 a atteint ${formatClaim('thesis.seed42', 'fr', 'value')} dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes.`
+            "answer": `Le meilleur résultat moyen est de ${formatClaim('thesis.mean', 'fr', 'metric')} (moyenne 3 seeds, avec le meilleur score de validation de chaque essai pendant l'entraînement, K = 15). Dans une évaluation distincte après l'entraînement, le modèle seed-42 entraîné avec λ = 0,01 et évalué avec K = 50 a atteint ${formatClaim('thesis.seed42', 'fr', 'value')} dans le split CIFAR et a généralisé zero-shot à cinq benchmarks externes.`
           },
           {
             "question": "Qu'est-ce que la separation loss ?",
@@ -424,7 +424,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "¿Qué resultado se logró en CIFAR-10?",
-            "answer": `El mejor promedio sobre tres semillas fue ${formatClaim('thesis.mean', 'es', 'metric')}, con la mejor puntuación de validación de cada ejecución durante el entrenamiento. En una evaluación aparte después del entrenamiento, el modelo seed-42 entrenado con λ = 0.01 logró ${formatClaim('thesis.seed42', 'es', 'value')} dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos.`
+            "answer": `El mejor promedio sobre tres semillas fue ${formatClaim('thesis.mean', 'es', 'metric')}, con la mejor puntuación de validación de cada ejecución durante el entrenamiento (K = 15). En una evaluación aparte después del entrenamiento, el modelo seed-42 entrenado con λ = 0.01 y evaluado con K = 50 logró ${formatClaim('thesis.seed42', 'es', 'value')} dentro de CIFAR y generalizó zero-shot a cinco benchmarks externos.`
           },
           {
             "question": "¿Qué es la separation loss?",
@@ -450,7 +450,7 @@ export const blogPostsMeta: BlogPostMeta[] = [
         "faq": [
           {
             "question": "ما النتيجة التي حققتها الرسالة على CIFAR-10؟",
-            "answer": `أفضل متوسط عبر ثلاث بذور كان ${formatClaim('thesis.mean', 'ar', 'metric')} باحتساب أفضل نتيجة تحقق لكل تجربة أثناء التدريب. وفي تقييم منفصل بعد التدريب حقق نموذج seed-42 المدرَّب عند λ = 0.01 ${formatClaim('thesis.seed42', 'ar', 'value')} داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية.`
+            "answer": `أفضل متوسط عبر ثلاث بذور كان ${formatClaim('thesis.mean', 'ar', 'metric')} باحتساب أفضل نتيجة تحقق لكل تجربة أثناء التدريب (K = 15). وفي تقييم منفصل بعد التدريب حقق نموذج seed-42 المدرَّب عند λ = 0.01 والمقيَّم عند K = 50 نتيجة ${formatClaim('thesis.seed42', 'ar', 'value')} داخل CIFAR وعمم zero-shot على خمسة benchmarks خارجية.`
           },
           {
             "question": "ما هي separation loss؟",

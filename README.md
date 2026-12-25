@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, AI Assistants. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
+    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, AI Assistants. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean of the best validation scores in training)." src=".github/readme/hero-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -60,7 +60,7 @@ I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to i
       <h3>DiffusionOOD</h3>
       Trains an image model to flag pictures from outside a familiar category. A class-conditional separation loss made results stable across random seeds.<br><br>
       <b>99.03% ± 0.07% AUROC</b><br>
-      <sub>CIFAR-10 airplane vs. the other 9 classes (binary) · 3-seed mean · +6.5 pp over 92.52% ± 11.07% · <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">Thesis PDF</a></sub><br><br>
+      <sub>CIFAR-10 airplane vs. the other 9 classes (binary) · 3-seed mean of the best validation scores in training · +6.5 pp over 92.52% ± 11.07% · <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">Thesis PDF</a></sub><br><br>
       <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/">Case study</a> ·
       <a href="https://github.com/ahmed-3m/DiffusionOOD">Code</a> ·
       <a href="https://huggingface.co/ahmed-3m/DiffusionOOD">Weights and raw scores</a>

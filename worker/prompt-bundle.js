@@ -84,7 +84,7 @@ export default {
     {
       "id": "diffusion-lambda-sweep",
       "title": "DiffusionOOD Separation-Loss Lambda Sweep",
-      "facts": "Within-CIFAR & SVHN lambda sweep (CIFAR_LAMBDA_SWEEP, Table 6.6 & D.1): lambda=0.0: within-CIFAR 92.52% ± 11.07%, SVHN 100.00% (svhn artefact); lambda=0.001: within-CIFAR 97.32%, SVHN 92.00%; lambda=0.01: within-CIFAR 98.82% ± 0.06%, SVHN 90.50%; lambda=0.02: within-CIFAR 99.03% ± 0.07%, SVHN 96.60%; lambda=0.05: within-CIFAR 98.51%, SVHN 97.30%; lambda=0.1: within-CIFAR 96.67%, SVHN 86.90% (svhn artefact). Optimal lambda=0.02 (best epoch 29 on seed 42, 3 seeds [99.11, 98.95, 99.04], SVHN 96.60%). Baseline lambda=0.0 has high seed variance [79.73, 98.81, 99.01] and an SVHN collapse artefact at 100.00%.",
+      "facts": "Within-CIFAR & SVHN lambda sweep (CIFAR_LAMBDA_SWEEP, Table 6.6 & D.1): lambda=0.0: within-CIFAR 92.52% ± 11.07%, SVHN 100.00% (svhn artefact); lambda=0.001: within-CIFAR 97.32%, SVHN 92.00%; lambda=0.01: within-CIFAR 98.82% ± 0.06%, SVHN 90.50%; lambda=0.02: within-CIFAR 99.03% ± 0.07%, SVHN 96.60%; lambda=0.05: within-CIFAR 98.51%, SVHN 97.30%; lambda=0.1: within-CIFAR 96.67%, SVHN 86.90% (svhn artefact). Optimal lambda=0.02 (best epoch 29 on seed 42, 3 seeds [99.11, 98.95, 99.04], SVHN 96.60%). Baseline lambda=0.0 has high seed variance [79.73, 98.81, 99.01] and an SVHN collapse artefact at 100.00%. Within-CIFAR values for lambda > 0 are best validation scores in training (K=15); the lambda=0.0 runs were scored after training.",
       "links": [
         "https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer",
         "https://ahmed-3m.github.io/research/#separation-loss",
@@ -207,7 +207,7 @@ export default {
     {
       "id": "blog-diffusion-thesis",
       "title": "Blog: How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models",
-      "facts": "How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models (2026-07-12): My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching 99.03% ± 0.07% AUROC (3-seed mean) on CIFAR-10 (airplanes vs. the other nine classes), +6.5 pp over the baseline without that loss. Qualifier: the headline 99.03% ± 0.07% AUROC is the 3-seed mean at lambda=0.02 on the binary CIFAR-10 airplane-vs-rest split.",
+      "facts": "How I Reached 99.03% ± 0.07% AUROC (3-seed mean) on OOD Detection with Conditional Diffusion Models (2026-07-12): My master's thesis at JKU Linz introduced class-conditional separation loss into conditional diffusion models used as generative classifiers, reaching 99.03% ± 0.07% AUROC (3-seed mean) on CIFAR-10 (airplanes vs. the other nine classes), +6.5 pp over the baseline without that loss. Qualifier: the headline 99.03% ± 0.07% AUROC is the 3-seed mean of each run's best validation score in training (K=15) at lambda=0.02 on the binary CIFAR-10 airplane-vs-rest split.",
       "links": [
         "https://ahmed-3m.github.io/blog/ood-diffusion-thesis/",
         "https://ahmed-3m.github.io/blog/"

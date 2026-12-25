@@ -311,7 +311,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'epoch',
     ],
     title: 'DiffusionOOD Separation-Loss Lambda Sweep',
-    facts: `Within-CIFAR & SVHN lambda sweep (CIFAR_LAMBDA_SWEEP, Table 6.6 & D.1): ${lambdaSweepLines}. Optimal lambda=${cifarOptimal.lambda} (best epoch 29 on seed 42, 3 seeds [${seedList(cifarOptimal.seeds)}], SVHN ${cifarOptimal.svhnAuroc.toFixed(2)}%). Baseline lambda=0.0 has high seed variance [${seedList(cifarBase.seeds)}] and an SVHN collapse artefact at 100.00%.`,
+    facts: `Within-CIFAR & SVHN lambda sweep (CIFAR_LAMBDA_SWEEP, Table 6.6 & D.1): ${lambdaSweepLines}. Optimal lambda=${cifarOptimal.lambda} (best epoch 29 on seed 42, 3 seeds [${seedList(cifarOptimal.seeds)}], SVHN ${cifarOptimal.svhnAuroc.toFixed(2)}%). Baseline lambda=0.0 has high seed variance [${seedList(cifarBase.seeds)}] and an SVHN collapse artefact at 100.00%. Within-CIFAR values for lambda > 0 are best validation scores in training (K=15); the lambda=0.0 runs were scored after training.`,
     links: [EXPLORER_URL, METHOD_URL, DIFFUSION_URL],
   },
   {
@@ -533,7 +533,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
     ],
     // The post's own title, so the chunk follows it when the title changes (T040).
     title: `Blog: ${blogPostsMeta.find((entry) => entry.slug === 'ood-diffusion-thesis')?.translations.en.title ?? 'OOD detection thesis'}`,
-    facts: `${blogFact('ood-diffusion-thesis')} Qualifier: the headline ${cifarHeadline} AUROC is the 3-seed mean at lambda=${cifarOptimal.lambda} on the binary CIFAR-10 airplane-vs-rest split.`,
+    facts: `${blogFact('ood-diffusion-thesis')} Qualifier: the headline ${cifarHeadline} AUROC is the 3-seed mean of each run's best validation score in training (K=15) at lambda=${cifarOptimal.lambda} on the binary CIFAR-10 airplane-vs-rest split.`,
     links: [THESIS_POST_URL, BLOG_URL],
   },
   {

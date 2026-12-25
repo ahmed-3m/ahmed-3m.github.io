@@ -778,7 +778,7 @@ The point is simple: if the two explanations become more distinct, the reconstru
 
 ## Results
 
-The best setting was **λ = 0.02**. Across three independent seeds, the average of each run's best validation score during training (K = 15 samples per image, on images resampled from the CIFAR-10 test set) was:
+The best setting was **λ = 0.02**. Across three independent seeds, the average of each run's best validation score during training (K = 15 samples per image at mostly middle timesteps, on class-balanced images resampled from the CIFAR-10 test set) was:
 
 - **${formatClaim('thesis.mean', 'en', 'metric')}** (3-seed mean) on CIFAR-10, airplanes vs. the other nine classes
 - **+6.5 percentage points** over the non-separated baseline
@@ -839,7 +839,7 @@ Wenn die beiden Erklärungen klarer getrennt sind, wird auch die Rekonstruktions
 
 ## Ergebnisse
 
-Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds ergab das Mittel der jeweils besten Validierungswerte aus dem Training (K = 15 Stichproben pro Bild, auf neu gezogenen Bildern aus den CIFAR-10-Testdaten):
+Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds ergab das Mittel der jeweils besten Validierungswerte aus dem Training (K = 15 Stichproben pro Bild bei überwiegend mittleren Zeitschritten, auf klassenbalancierten, neu gezogenen Bildern aus den CIFAR-10-Testdaten):
 
 - **${formatClaim('thesis.mean', 'de', 'metric')}** (3-Seed-Mittel) auf CIFAR-10, Flugzeuge gegen die übrigen neun Klassen
 - **+6,5 Prozentpunkte** gegenüber der Basis ohne Separation
@@ -900,7 +900,7 @@ Le principe est simple : des explications mieux séparées produisent un écart 
 
 ## Résultats
 
-Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants, la moyenne des meilleurs scores de validation de chaque essai pendant l'entraînement (K = 15 échantillons par image, sur des images rééchantillonnées du jeu de test CIFAR-10) était :
+Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants, la moyenne des meilleurs scores de validation de chaque essai pendant l'entraînement (K = 15 échantillons par image, surtout à des pas de temps intermédiaires, sur des images rééchantillonnées du jeu de test CIFAR-10, à classes équilibrées) était :
 
 - **${formatClaim('thesis.mean', 'fr', 'metric')}** (moyenne 3 seeds) sur CIFAR-10, avions contre les neuf autres classes
 - **+6,5 points de pourcentage** face à la baseline sans séparation
@@ -961,7 +961,7 @@ Si las dos explicaciones son más distintas, la diferencia de error de reconstru
 
 ## Resultados
 
-La mejor configuración fue **λ = 0.02**. En tres semillas independientes, la media de la mejor puntuación de validación de cada ejecución durante el entrenamiento (K = 15 muestras por imagen, con imágenes remuestreadas del conjunto de prueba de CIFAR-10) fue:
+La mejor configuración fue **λ = 0.02**. En tres semillas independientes, la media de la mejor puntuación de validación de cada ejecución durante el entrenamiento (K = 15 muestras por imagen, sobre todo en pasos temporales intermedios, con imágenes remuestreadas del conjunto de prueba de CIFAR-10 y clases equilibradas) fue:
 
 - **${formatClaim('thesis.mean', 'es', 'metric')}** (media de 3 seeds) en CIFAR-10, aviones frente a las otras nueve clases
 - **+6.5 puntos porcentuales** sobre la base sin separación
@@ -1022,7 +1022,7 @@ loss = L_diffusion + lambda * L_separation
 
 ## النتائج
 
-أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة، كان متوسط أفضل نتيجة تحقق لكل تجربة أثناء التدريب (K = 15 عينة لكل صورة، على صور أُعيد سحبها من مجموعة اختبار CIFAR-10):
+أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة، كان متوسط أفضل نتيجة تحقق لكل تجربة أثناء التدريب (K = 15 عينة لكل صورة، معظمها عند خطوات زمنية متوسطة، على صور متوازنة بين الفئتين أُعيد سحبها من مجموعة اختبار CIFAR-10):
 
 - **${formatClaim('thesis.mean', 'ar', 'metric')}** (متوسط 3 بذور) على CIFAR-10، الطائرات مقابل الفئات التسع الأخرى
 - **+6.5 نقطة مئوية** فوق الخط الأساسي بدون فصل
