@@ -288,7 +288,7 @@ export const KNOWLEDGE_CHUNKS: readonly KnowledgeChunk[] = [
       'معايير',
     ],
     title: 'Seed-42 OOD Benchmarks Across All 6 Datasets',
-    facts: `Seed-42 zero-shot OOD evaluation (CIFAR-10 airplanes ID vs 5 external OOD benchmarks, plus within-CIFAR; raw score files, lambda=0.01 model, K=50; Table 6.1 misprints lambda=0.02, K=100): ${benchmarkLines}. Across the five external OOD sets, AUROC spans 90.50%–96.97% (mean 94.17%). SVHN AUROC at optimal lambda=0.02 is ${cifarOptimal.svhnAuroc.toFixed(2)}% (Table 6.6).`,
+    facts: `Seed-42 zero-shot OOD evaluation (CIFAR-10 airplanes ID vs 5 external OOD benchmarks, plus within-CIFAR; raw score files of Table 6.1, lambda=0.01 model, K=50): ${benchmarkLines}. Across the five external OOD sets, AUROC spans 90.50%–96.97% (mean 94.17%). SVHN AUROC at optimal lambda=0.02 is ${cifarOptimal.svhnAuroc.toFixed(2)}% (Table 6.6).`,
     links: [EXPLORER_URL, DIFFUSION_URL, RESEARCH_URL],
   },
   {

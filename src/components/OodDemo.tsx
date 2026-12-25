@@ -264,11 +264,11 @@ const copy = {
     ar: `λ = 0.00 · خط الأساس بدون فصل (${formatClaim('thesis.baseline', 'ar')} لـ 3 بذور · \u2066${baselineSeed42('ar')}\u2069 لبذرة 42)`,
   },
   datasetHeading: {
-    en: 'Evaluation Benchmark (Seed 42 Raw Score Tensors, λ = 0.01, K = 50 · Table 6.1 prints λ = 0.02, K = 100)',
-    de: 'Evaluations-Benchmark (Seed-42 Raw-Score-Tensoren, λ = 0,01, K = 50 · Tabelle 6.1 nennt λ = 0,02, K = 100)',
-    fr: "Benchmark d'évaluation (Tenseurs bruts Seed 42, λ = 0,01, K = 50 · le tableau 6.1 indique λ = 0,02, K = 100)",
-    es: 'Benchmark de evaluación (Tensores crudos Seed 42, λ = 0.01, K = 50 · la Tabla 6.1 indica λ = 0.02, K = 100)',
-    ar: 'معيار التقييم (موترات النتائج الخام للبذرة 42، \u2066λ = 0.01\u2069، \u2066K = 50\u2069 · يذكر الجدول 6.1 القيمتين \u2066λ = 0.02\u2069 و\u2066K = 100\u2069)',
+    en: 'Evaluation Benchmark (Seed 42 Raw Score Tensors, λ = 0.01, K = 50 · Table 6.1)',
+    de: 'Evaluations-Benchmark (Seed-42 Raw-Score-Tensoren, λ = 0,01, K = 50 · Tabelle 6.1)',
+    fr: "Benchmark d'évaluation (Tenseurs bruts Seed 42, λ = 0,01, K = 50 · tableau 6.1)",
+    es: 'Benchmark de evaluación (Tensores crudos Seed 42, λ = 0.01, K = 50 · Tabla 6.1)',
+    ar: 'معيار التقييم (موترات النتائج الخام للبذرة 42، \u2066λ = 0.01\u2069، \u2066K = 50\u2069 · الجدول 6.1)',
   },
   thresholdHeading: {
     en: 'Decision Threshold τ on s_OOD(x) = ê₀(x) − ê₁(x)',

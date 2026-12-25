@@ -45,8 +45,9 @@ export const DERIVED = {
 
 // Provenance as recorded in the data file's comments.
 // `thesis.mean` averages each run's best validation AUROC during training (K = 15), not a test run
-// after training. The seed-42 evaluation used the λ = 0.01 model with K = 50; the thesis prints
-// λ = 0.02, K = 100 for it. Details: src/lib/ood-explorer-data.ts.
+// after training. The seed-42 evaluation used the λ = 0.01 model with K = 50; the submitted
+// thesis printed λ = 0.02, K = 100 for it (fixed in the corrected PDF, December 2026).
+// Details: src/lib/ood-explorer-data.ts.
 const THESIS = 'Thesis Table 6.6 and D.1 (within-CIFAR λ sweep), public/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf'
 const BENCHMARK = 'Seed-42 score tensors (λ = 0.01, K = 50), https://huggingface.co/ahmed-3m/DiffusionOOD'
 

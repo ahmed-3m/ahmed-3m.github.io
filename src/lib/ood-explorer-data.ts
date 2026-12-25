@@ -63,7 +63,7 @@ export const LAMBDA0_SEED42_HISTOGRAM: EmpiricalHistogram = {
 }
 
 /**
- * Thesis Table 6.1, one evaluation run (2026-02-26). The thesis labels it lambda = 0.02, K = 100;
+ * Thesis Table 6.1, one evaluation run (2026-02-26). The submitted thesis labelled it lambda = 0.02, K = 100 (fixed in the corrected PDF);
  * the evaluation log names the lambda = 0.01 seed-42 checkpoint (last.ckpt), and the lab notes and
  * the noise in the saved scores give K = 50, with mid-focus timesteps.
  */
