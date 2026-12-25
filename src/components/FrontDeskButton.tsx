@@ -157,7 +157,7 @@ export default function FrontDeskButton({
               <p className="front-desk-consent">{t(copy.consent)}</p>
             </div>
             {/* A new tab keeps this window open while the visitor reads the notice. */}
-            <Link href="/privacy/" target="_blank" rel="noopener" className="front-desk-privacy">
+            <Link href={`/privacy/?lang=${lang}`} target="_blank" rel="noopener" className="front-desk-privacy">
               {t(copy.privacy)}
             </Link>
             <div className="front-desk-actions">
