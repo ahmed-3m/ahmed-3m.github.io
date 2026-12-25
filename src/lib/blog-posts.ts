@@ -778,13 +778,13 @@ The point is simple: if the two explanations become more distinct, the reconstru
 
 ## Results
 
-The best setting was **λ = 0.02**. Averaged across three independent seeds, with K = 50 samples per image, it reached:
+The best setting was **λ = 0.02**. Across three independent seeds, the average of each run's best validation score during training (K = 15 samples per image at mostly middle timesteps, on class-balanced images resampled from the CIFAR-10 test set) was:
 
 - **${formatClaim('thesis.mean', 'en', 'metric')}** (3-seed mean) on CIFAR-10, airplanes vs. the other nine classes
 - **+6.5 percentage points** over the non-separated baseline
-- much lower cross-seed standard deviation than the baseline
+- much lower cross-seed standard deviation than the baseline, whose three runs were scored separately after training
 
-The reproducible run is a separate evaluation, not one of those three values. The seed-42 model, scored with K = 100 samples per image, achieved:
+The reproducible run is a separate evaluation, not one of those three values. It uses the seed-42 model trained with λ = 0.01, scored after training with K = 50 samples per image (Table 6.1 in the thesis prints λ = 0.02 and K = 100; the evaluation files show λ = 0.01 and K = 50). It achieved:
 
 - **${formatClaim('thesis.seed42', 'en', 'value')} AUROC** (seed 42) on the within-CIFAR split
 - **${formatClaim('benchmark.externalMin', 'en', 'value')}–${formatClaim('benchmark.externalMax', 'en', 'value')}** zero-shot generalization across CIFAR-100, Places365, FashionMNIST, Textures, and SVHN
@@ -839,13 +839,13 @@ Wenn die beiden Erklärungen klarer getrennt sind, wird auch die Rekonstruktions
 
 ## Ergebnisse
 
-Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds, mit K = 50 Stichproben pro Bild, ergab sich:
+Die beste Einstellung war **λ = 0,02**. Über drei unabhängige Seeds ergab das Mittel der jeweils besten Validierungswerte aus dem Training (K = 15 Stichproben pro Bild bei überwiegend mittleren Zeitschritten, auf klassenbalancierten, neu gezogenen Bildern aus den CIFAR-10-Testdaten):
 
 - **${formatClaim('thesis.mean', 'de', 'metric')}** (3-Seed-Mittel) auf CIFAR-10, Flugzeuge gegen die übrigen neun Klassen
 - **+6,5 Prozentpunkte** gegenüber der Basis ohne Separation
-- deutlich geringere Standardabweichung über Seeds
+- deutlich geringere Standardabweichung über Seeds als bei der Basis, deren drei Läufe nach dem Training separat ausgewertet wurden
 
-Der reproduzierbare Lauf ist eine eigene Auswertung und keiner dieser drei Werte. Das Seed-42-Modell erreichte mit K = 100 Stichproben pro Bild:
+Der reproduzierbare Lauf ist eine eigene Auswertung und keiner dieser drei Werte. Er nutzt das mit λ = 0,01 trainierte Seed-42-Modell, nach dem Training mit K = 50 Stichproben pro Bild ausgewertet (Tabelle 6.1 der Arbeit nennt λ = 0,02 und K = 100; die Auswertungsdateien zeigen λ = 0,01 und K = 50). Das Ergebnis:
 
 - **${formatClaim('thesis.seed42', 'de', 'value')} AUROC** (Seed 42) im within-CIFAR Setting
 - **${formatClaim('benchmark.externalMin', 'de', 'value')}–${formatClaim('benchmark.externalMax', 'de', 'value')}** zero-shot Generalisierung auf CIFAR-100, Places365, FashionMNIST, Textures und SVHN
@@ -900,13 +900,13 @@ Le principe est simple : des explications mieux séparées produisent un écart 
 
 ## Résultats
 
-Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants, avec K = 50 échantillons par image :
+Le meilleur réglage était **λ = 0,02**. Sur trois seeds indépendants, la moyenne des meilleurs scores de validation de chaque essai pendant l'entraînement (K = 15 échantillons par image, surtout à des pas de temps intermédiaires, sur des images rééchantillonnées du jeu de test CIFAR-10, à classes équilibrées) était :
 
 - **${formatClaim('thesis.mean', 'fr', 'metric')}** (moyenne 3 seeds) sur CIFAR-10, avions contre les neuf autres classes
 - **+6,5 points de pourcentage** face à la baseline sans séparation
-- un écart-type très fortement réduit entre seeds
+- un écart-type très fortement réduit entre seeds face à la baseline, dont les trois essais ont été évalués séparément après l'entraînement
 
-L'essai reproductible est une évaluation distincte, et non l'une de ces trois valeurs. Le modèle seed-42, évalué avec K = 100 échantillons par image, a atteint :
+L'essai reproductible est une évaluation distincte, et non l'une de ces trois valeurs. Il utilise le modèle seed-42 entraîné avec λ = 0,01, évalué après l'entraînement avec K = 50 échantillons par image (le tableau 6.1 du mémoire indique λ = 0,02 et K = 100 ; les fichiers d'évaluation montrent λ = 0,01 et K = 50). Il a atteint :
 
 - **${formatClaim('thesis.seed42', 'fr', 'value')} AUROC** (seed 42) dans le cadre within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'fr', 'value')}–${formatClaim('benchmark.externalMax', 'fr', 'value')}** de généralisation zero-shot sur CIFAR-100, Places365, FashionMNIST, Textures et SVHN
@@ -961,13 +961,13 @@ Si las dos explicaciones son más distintas, la diferencia de error de reconstru
 
 ## Resultados
 
-La mejor configuración fue **λ = 0.02**. En tres semillas independientes, con K = 50 muestras por imagen:
+La mejor configuración fue **λ = 0.02**. En tres semillas independientes, la media de la mejor puntuación de validación de cada ejecución durante el entrenamiento (K = 15 muestras por imagen, sobre todo en pasos temporales intermedios, con imágenes remuestreadas del conjunto de prueba de CIFAR-10 y clases equilibradas) fue:
 
 - **${formatClaim('thesis.mean', 'es', 'metric')}** (media de 3 seeds) en CIFAR-10, aviones frente a las otras nueve clases
 - **+6.5 puntos porcentuales** sobre la base sin separación
-- una desviación estándar mucho menor entre semillas
+- una desviación estándar mucho menor entre semillas que la base, cuyas tres ejecuciones se evaluaron aparte después del entrenamiento
 
-La prueba reproducible es una evaluación aparte, no uno de esos tres valores. El modelo seed-42, evaluado con K = 100 muestras por imagen, logró:
+La prueba reproducible es una evaluación aparte, no uno de esos tres valores. Usa el modelo seed-42 entrenado con λ = 0.01, evaluado después del entrenamiento con K = 50 muestras por imagen (la Tabla 6.1 de la tesis indica λ = 0.02 y K = 100; los archivos de evaluación muestran λ = 0.01 y K = 50). Logró:
 
 - **${formatClaim('thesis.seed42', 'es', 'value')} AUROC** (semilla 42) en el escenario within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'es', 'value')}–${formatClaim('benchmark.externalMax', 'es', 'value')}** de generalización zero-shot en CIFAR-100, Places365, FashionMNIST, Textures y SVHN
@@ -1022,13 +1022,13 @@ loss = L_diffusion + lambda * L_separation
 
 ## النتائج
 
-أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة، وبعدد K = 50 عينة لكل صورة، وصلنا إلى:
+أفضل إعداد كان **λ = 0.02**. عبر ثلاث بذور مستقلة، كان متوسط أفضل نتيجة تحقق لكل تجربة أثناء التدريب (K = 15 عينة لكل صورة، معظمها عند خطوات زمنية متوسطة، على صور متوازنة بين الفئتين أُعيد سحبها من مجموعة اختبار CIFAR-10):
 
 - **${formatClaim('thesis.mean', 'ar', 'metric')}** (متوسط 3 بذور) على CIFAR-10، الطائرات مقابل الفئات التسع الأخرى
 - **+6.5 نقطة مئوية** فوق الخط الأساسي بدون فصل
-- انخفاض كبير جداً في الانحراف المعياري بين البذور
+- انخفاض كبير جداً في الانحراف المعياري بين البذور مقارنة بالخط الأساسي، الذي قُيّمت تجاربه الثلاث على حدة بعد التدريب
 
-أما التجربة القابلة لإعادة الإنتاج فهي تقييم منفصل وليست إحدى تلك القيم الثلاث. حقق نموذج seed-42، بعدد K = 100 عينة لكل صورة:
+أما التجربة القابلة لإعادة الإنتاج فهي تقييم منفصل وليست إحدى تلك القيم الثلاث. تستخدم نموذج seed-42 المدرَّب عند λ = 0.01، وقد قُيّم بعد التدريب بعدد K = 50 عينة لكل صورة (يذكر الجدول 6.1 في الرسالة λ = 0.02 وK = 100، بينما تُظهر ملفات التقييم λ = 0.01 وK = 50). وحقق:
 
 - **${formatClaim('thesis.seed42', 'ar', 'value')} AUROC** (البذرة 42) في within-CIFAR
 - **${formatClaim('benchmark.externalMin', 'ar', 'value')}–${formatClaim('benchmark.externalMax', 'ar', 'value')}** تعميماً zero-shot على CIFAR-100 وPlaces365 وFashionMNIST وTextures وSVHN

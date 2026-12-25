@@ -39,7 +39,7 @@ export interface BenchmarkDatasetMeta {
 
 /**
  * Shared 48-bin empirical percentage histogram for the 1,000 CIFAR-10 airplane ID test samples
- * (seed 42, lambda = 0.02, K = 100, bins spanning [-0.0080, +0.0100]).
+ * (seed 42, lambda = 0.01, K = 50, bins spanning [-0.0080, +0.0100]).
  */
 export const SEED42_ID_PCT: readonly number[] = [0.3, 0.0, 0.3, 0.2, 0.5, 0.5, 0.6, 0.6, 0.7, 1.8, 1.8, 2.4, 2.3, 3.2, 4.8, 7.6, 9.8, 12.0, 12.8, 11.6, 9.7, 6.9, 4.9, 2.2, 1.0, 1.2, 0.1, 0.0, 0.1, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 
@@ -62,6 +62,11 @@ export const LAMBDA0_SEED42_HISTOGRAM: EmpiricalHistogram = {
   roc: [[0.0, 0.0], [0.0, 0.0001], [0.002, 0.0277], [0.006, 0.055], [0.009, 0.0824], [0.012, 0.1099], [0.018, 0.137], [0.027, 0.1638], [0.031, 0.1911], [0.041, 0.2178], [0.052, 0.2443], [0.062, 0.271], [0.074, 0.2974], [0.084, 0.3241], [0.093, 0.3509], [0.096, 0.3783], [0.116, 0.4039], [0.124, 0.4308], [0.135, 0.4573], [0.147, 0.4838], [0.157, 0.5104], [0.176, 0.5361], [0.182, 0.5632], [0.201, 0.5889], [0.212, 0.6154], [0.223, 0.642], [0.234, 0.6686], [0.256, 0.6939], [0.271, 0.72], [0.283, 0.7464], [0.313, 0.7709], [0.338, 0.7959], [0.368, 0.8203], [0.396, 0.845], [0.428, 0.8692], [0.467, 0.8927], [0.519, 0.9147], [0.565, 0.9373], [0.623, 0.9587], [0.681, 0.98], [0.803, 0.9942], [1.0, 1.0]],
 }
 
+/**
+ * Thesis Table 6.1, one evaluation run (2026-02-26). The thesis labels it lambda = 0.02, K = 100;
+ * the evaluation log names the lambda = 0.01 seed-42 checkpoint (last.ckpt), and the lab notes and
+ * the noise in the saved scores give K = 50, with mid-focus timesteps.
+ */
 export const BENCHMARK_DATASETS: Record<OodDatasetKey, BenchmarkDatasetMeta> = {
   within_cifar: {
     key: 'within_cifar',
@@ -336,6 +341,9 @@ export const K_ABLATION_TABLE: readonly KAblationEntry[] = [
 ] as const
 
 // Thesis Table 6.6 & D.1 — Within-CIFAR Lambda Sweep
+// For lambda > 0 the AUROCs are the best validation scores recorded during training (K = 15,
+// mid-focus timesteps, class-balanced images resampled from the CIFAR-10 test set), not a test run
+// after training. The lambda = 0 seeds were scored separately after training.
 export interface LambdaSweepEntry {
   lambda: string
   withinCifarMean: number

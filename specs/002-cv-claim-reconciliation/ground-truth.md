@@ -6,6 +6,11 @@
 
 Anything not found in the PDF is marked **`UNVERIFIED`**.
 
+**Correction (2026-12-25):** this file records what the PDF prints. The original checkpoints, logs and lab
+notes show two wrong labels. The 99.03% ± 0.07% figure is the mean of each run's best validation score during training
+(K = 15), not a K = 50 test. The seed-42 98.98% and the external 90.50–96.97% come from the λ = 0.01 model with
+K = 50, not λ = 0.02 and K = 100. The figures are unchanged, and the site uses the corrected labels.
+
 ---
 
 ## 1. Protocol (what the headline number *is*)
@@ -164,11 +169,12 @@ Existence and contents of those remote artefacts were **not verified** in this i
 
 ```
 Protocol:  within-CIFAR airplane-vs-rest binary (single ID class)
-Headline:  99.03% ± 0.07% AUROC  (λ=0.02, 3 seeds, K=50)
+Headline:  99.03% ± 0.07% AUROC  (λ=0.02, 3 seeds, best validation score in training, K=15; thesis text says K=50)
 Baseline:  92.52% ± 11.07% AUROC (λ=0,   3 seeds)
 Gain:      +6.5 pp  (appendix +6.51)
-Seed-42:   98.98% AUROC, 4.7% FPR95  (λ=0.02, K=100 raw scores)
-External:  SVHN 90.50 / Textures 92.84 / FMNIST 94.03 / Places365 96.50 / CIFAR-100 96.97
+Seed-42:   98.98% AUROC, 4.7% FPR95  (λ=0.01, K=50, separate evaluation; Table 6.1 prints λ=0.02, K=100)
+External:  same seed-42 evaluation (λ=0.01, K=50)
+           SVHN 90.50 / Textures 92.84 / FMNIST 94.03 / Places365 96.50 / CIFAR-100 96.97
            range 90.50–96.97%, mean 94.17%
 Inkjet:    0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold, λ=0)
 Date on PDF: May 2026   (superseded 2026-09-20: the PDF on the site reads June 2026; see the note in section 9)

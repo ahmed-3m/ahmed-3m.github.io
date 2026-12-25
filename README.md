@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset=".github/readme/hero-light.svg">
-    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, AI Assistants. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean)." src=".github/readme/hero-dark.svg" width="100%">
+    <img alt="Ahmed Mohammed — AI/ML Engineer in Linz. Industrial CV, Diffusion OOD, AI Assistants. Inspecting inkjet prints at PROFACTOR with two approaches: a YOLO-only inspection system and, in the master's thesis, YOLO plus a conditional diffusion model, 0.8673 ± 0.0230 AUROC (FTI_Zer0P, 5-fold CV). Thesis OOD benchmark: 99.03% ± 0.07% AUROC (binary CIFAR-10 airplane-vs-rest, 3-seed mean of the best validation scores in training)." src=".github/readme/hero-dark.svg" width="100%">
   </picture>
 </a>
 
@@ -60,7 +60,7 @@ I'm an AI/ML engineer in **Linz, Austria**. I build computer vision systems to i
       <h3>DiffusionOOD</h3>
       Trains an image model to flag pictures from outside a familiar category. A class-conditional separation loss made results stable across random seeds.<br><br>
       <b>99.03% ± 0.07% AUROC</b><br>
-      <sub>CIFAR-10 airplane vs. the other 9 classes (binary) · 3-seed mean · +6.5 pp over 92.52% ± 11.07% · <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">Thesis PDF</a></sub><br><br>
+      <sub>CIFAR-10 airplane vs. the other 9 classes (binary) · 3-seed mean of the best validation scores in training · +6.5 pp over 92.52% ± 11.07% · <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">Thesis PDF</a></sub><br><br>
       <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/">Case study</a> ·
       <a href="https://github.com/ahmed-3m/DiffusionOOD">Code</a> ·
       <a href="https://huggingface.co/ahmed-3m/DiffusionOOD">Weights and raw scores</a>
@@ -97,19 +97,19 @@ The model scores an image by how well a class-conditional diffusion model recons
 
 <div align="center">
 
-| Test set | AUROC | Setting |
+| Dataset | AUROC | Setting |
 | :--- | ---: | :--- |
-| **CIFAR-10 airplane vs. rest** | **99.03% ± 0.07%** | 3-seed mean, λ = 0.02 (headline) |
+| **CIFAR-10 airplane vs. rest** | **99.03% ± 0.07%** | 3-seed mean, λ = 0.02, best validation score in training (headline) |
 | CIFAR-10 airplane vs. rest | 92.52% ± 11.07% | 3-seed mean, λ = 0 baseline |
-| CIFAR-100 | 96.97% | seed 42, K = 100 (thesis Table 6.1) |
-| Places365 | 96.50% | seed 42, K = 100 (thesis Table 6.1) |
-| FashionMNIST | 94.03% | seed 42, K = 100 (thesis Table 6.1) |
-| Textures | 92.84% | seed 42, K = 100 (thesis Table 6.1) |
-| SVHN | 90.50% | seed 42, K = 100 (thesis Table 6.1) |
+| CIFAR-100 | 96.97% | seed 42, λ = 0.01, K = 50 |
+| Places365 | 96.50% | seed 42, λ = 0.01, K = 50 |
+| FashionMNIST | 94.03% | seed 42, λ = 0.01, K = 50 |
+| Textures | 92.84% | seed 42, λ = 0.01, K = 50 |
+| SVHN | 90.50% | seed 42, λ = 0.01, K = 50 |
 
 </div>
 
-<sub>These are binary detection scores with CIFAR-10 airplanes as the in-distribution class. The external datasets supply out-of-distribution images for the single-seed runs. All figures come from the <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">thesis</a> and are mirrored in <a href="src/lib/ood-explorer-data.ts"><code>src/lib/ood-explorer-data.ts</code></a>. See the <a href="https://ahmed-3m.github.io/research/">research overview</a>, the <a href="https://epub.jku.at/obvulihs/content/titleinfo/14374221">official JKU library record</a>, or drag the threshold yourself in the <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer">interactive explorer</a>.</sub>
+<sub>These are binary detection scores with CIFAR-10 airplanes as the in-distribution class. The external datasets supply out-of-distribution images for the single-seed runs. Table 6.1 in the thesis prints λ = 0.02 and K = 100 for those runs; the evaluation files show λ = 0.01 and K = 50. All figures come from the <a href="https://ahmed-3m.github.io/Mohammed_Ahmed_Thesis_Diffusion_OOD_Detection.pdf">thesis</a> and are mirrored in <a href="src/lib/ood-explorer-data.ts"><code>src/lib/ood-explorer-data.ts</code></a>. See the <a href="https://ahmed-3m.github.io/research/">research overview</a>, the <a href="https://epub.jku.at/obvulihs/content/titleinfo/14374221">official JKU library record</a>, or drag the threshold yourself in the <a href="https://ahmed-3m.github.io/case-studies/diffusion-ood/#ood-explorer">interactive explorer</a>.</sub>
 
 <sub><code>// Writing</code></sub>
 

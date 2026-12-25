@@ -55,6 +55,14 @@ const MEANS = [
 const THREE_SEEDS = QUALIFIERS.threeSeeds.accepts
 const SEED_42 = QUALIFIERS.seed42.accepts
 const FIVE_FOLD = QUALIFIERS.fiveFoldCv.accepts
+/** The headline mean averages validation scores recorded in training, not a final test. */
+const VALIDATION: Record<Language, RegExp> = {
+  en: /best validation score/i,
+  de: /besten? Validierungswert/i,
+  fr: /meilleurs? scores? de validation/i,
+  es: /mejor(?:es)? puntuaci(?:ón|ones) de validación/i,
+  ar: /أفضل (?:نتيجة تحقق|نتائج التحقق)/,
+}
 
 /** Problems with the numbers, spreads and qualifiers in one text. `notResults` lists
  *  numbers that are not results (a table reference, say) and need no backing. */
@@ -71,6 +79,7 @@ function claimProblems(text: string, lang: Language, notResults: ReadonlySet<str
   }
   const has = (n: string) => text.includes(formatLocaleNumber(n, lang))
   if (has(pct(cifarOptimal.withinCifarMean)) && !THREE_SEEDS[lang].test(text)) problems.push('3-seed mean without "3 seeds"')
+  if (has(pct(cifarOptimal.withinCifarMean)) && !VALIDATION[lang].test(text)) problems.push('headline mean without "best validation score"')
   if (has(pct(DATA.BENCHMARK_DATASETS.within_cifar.auroc)) && !SEED_42[lang].test(text)) problems.push('seed-42 run without "seed 42"')
   if (has(inkjetBaseline.aurocMean.toFixed(4)) && !FIVE_FOLD[lang].test(text)) problems.push('inkjet AUROC without 5-fold CV')
   return problems
@@ -121,6 +130,7 @@ describe('prepared replies', () => {
     assert.deepEqual(claimProblems('AUROC reached 99.30% across three seeds.', 'en'), ['99.30 is not in ood-explorer-data.ts'])
     assert.deepEqual(claimProblems('Die AUROC lag bei 99,03 % über drei Läufe.', 'de'), [
       '99,03 % without its spread (99,03 % ± 0,07 %)',
+      'headline mean without "best validation score"',
     ])
     assert.deepEqual(claimProblems('The baseline reached 0.8673 ± 0.0230 AUROC.', 'en'), ['inkjet AUROC without 5-fold CV'])
     assert.deepEqual(claimProblems('AUROC reached 12345.00% across three seeds.', 'en'), ['12345.00 is not in ood-explorer-data.ts'])

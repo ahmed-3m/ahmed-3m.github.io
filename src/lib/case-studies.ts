@@ -16,7 +16,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'diffusion-ood',
-    lastModified: '2026-12-24',
+    lastModified: '2026-12-25',
     stack: ['PyTorch', 'PyTorch Lightning', 'Hydra', 'DDPM / UNet', 'W&B', 'CIFAR-10'],
     pipelineStages: [
       {
@@ -64,11 +64,11 @@ export const caseStudies: CaseStudy[] = [
         ar: `\u2066${claimParts('thesis.gainPp', 'ar').number}\u2069 نقطة مئوية تحسن على خط الأساس بدون فصل (الذي حقق ${formatClaim('thesis.baseline', 'ar', 'metric')} عند lambda=0).`,
       },
       {
-        en: 'Seed-42 generalized zero-shot to CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%), and SVHN (90.50%).',
-        de: 'Seed-42 generalisierte Zero-Shot auf CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) und SVHN (90,50 %).',
-        fr: 'Seed-42 a généralisé en zero-shot sur CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) et SVHN (90,50 %).',
-        es: 'Seed-42 generalizó zero-shot a CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%) y SVHN (90.50%).',
-        ar: 'عممت البذرة 42 بنمط zero-shot على CIFAR-100 (96.97%)، وPlaces365 (96.50%)، وFashionMNIST (94.03%)، وTextures (92.84%)، وSVHN (90.50%).',
+        en: 'In a separate evaluation, the seed-42 model trained with λ = 0.01 (K = 50) generalized zero-shot to CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%), and SVHN (90.50%).',
+        de: 'In einer separaten Auswertung generalisierte das mit λ = 0,01 trainierte Seed-42-Modell (K = 50) Zero-Shot auf CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) und SVHN (90,50 %).',
+        fr: 'Dans une évaluation séparée, le modèle seed-42 entraîné avec λ = 0,01 (K = 50) a généralisé en zero-shot sur CIFAR-100 (96,97 %), Places365 (96,50 %), FashionMNIST (94,03 %), Textures (92,84 %) et SVHN (90,50 %).',
+        es: 'En una evaluación aparte, el modelo seed-42 entrenado con λ = 0.01 (K = 50) generalizó zero-shot a CIFAR-100 (96.97%), Places365 (96.50%), FashionMNIST (94.03%), Textures (92.84%) y SVHN (90.50%).',
+        ar: 'في تقييم منفصل، عمّم نموذج البذرة 42 المدرَّب عند \u2066λ = 0.01\u2069 (\u2066K = 50\u2069) بنمط zero-shot على CIFAR-100 (96.97%)، وPlaces365 (96.50%)، وFashionMNIST (94.03%)، وTextures (92.84%)، وSVHN (90.50%).',
       },
     ],
     lessons: [

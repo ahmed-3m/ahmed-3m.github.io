@@ -240,9 +240,10 @@ sanctioned exception to the "agents never merge their own PRs" rule.
   matrix and ground truth in `specs/002-*` remain the reference (the remaining tasks
   there wait for the owner's answers).
 - Keep qualifiers next to headline numbers. Example: the hero's **99.03% ± 0.07 AUROC
-  is the 3-seed mean** at λ = 0.02 (`CIFAR_LAMBDA_SWEEP`). The histogram in
-  `HeroSignal` is the **single seed-42 run (98.98%)**. When both appear, label which
-  is which.
+  is the 3-seed mean** at λ = 0.02 (`CIFAR_LAMBDA_SWEEP`), from each run's best validation
+  score during training (K = 15), not a final test. The histogram in `HeroSignal` is the
+  **single seed-42 run (98.98%)**: the λ = 0.01 model scored after training with K = 50
+  (thesis Table 6.1 prints λ = 0.02, K = 100). When both appear, label which is which.
 - Genie is held to the same rules by `tests/genie/claims.test.ts`, in all 5 languages.
   It checks the prepared replies, typed questions answered without a model, and the
   knowledge the model is given. Every decimal must come from (or be computed from)

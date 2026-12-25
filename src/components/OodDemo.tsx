@@ -152,11 +152,11 @@ const RESNET_MULTIPLE_COPY: Record<KAblationEntry['k'], TranslationMap> = {
     ar: '\u2066492.4× ResNet-18\u2069 (مقيس، قيمة K الافتراضية)',
   },
   100: {
-    en: '≈ 985× ResNet-18 (estimate, K of the main evaluation)',
-    de: '≈ 985× ResNet-18 (Schätzung, K der Hauptauswertung)',
-    fr: '≈ 985× ResNet-18 (estimation, K de l’évaluation principale)',
-    es: '≈ 985× ResNet-18 (estimación, K de la evaluación principal)',
-    ar: '\u2066≈ 985× ResNet-18\u2069 (تقدير، قيمة K في التقييم الأساسي)',
+    en: '≈ 985× ResNet-18 (estimate)',
+    de: '≈ 985× ResNet-18 (Schätzung)',
+    fr: '≈ 985× ResNet-18 (estimation)',
+    es: '≈ 985× ResNet-18 (estimación)',
+    ar: '\u2066≈ 985× ResNet-18\u2069 (تقدير)',
   },
 }
 
@@ -250,11 +250,11 @@ const copy = {
     ar: 'نظام هدف التدريب (معادلة 3.24: L = L_diffusion + λ · L_sep)',
   },
   regimeSep: {
-    en: `λ = 0.02 · With Separation Loss (${formatClaim('thesis.mean', 'en')} 3-seed · ${formatClaim('thesis.seed42', 'en', 'value')} seed-42)`,
-    de: `λ = 0,02 · Mit Separation Loss (${formatClaim('thesis.mean', 'de')} 3-Seeds · ${formatClaim('thesis.seed42', 'de', 'value')} Seed-42)`,
-    fr: `λ = 0,02 · Avec Separation Loss (${formatClaim('thesis.mean', 'fr')} 3 graines · ${formatClaim('thesis.seed42', 'fr', 'value')} seed-42)`,
-    es: `λ = 0.02 · Con Separation Loss (${formatClaim('thesis.mean', 'es')} 3 semillas · ${formatClaim('thesis.seed42', 'es', 'value')} seed-42)`,
-    ar: `λ = 0.02 · مع خسارة الفصل (${formatClaim('thesis.mean', 'ar')} لـ 3 بذور · ${formatClaim('thesis.seed42', 'ar', 'value')} لبذرة 42)`,
+    en: `λ = 0.01 · With Separation Loss (${formatClaim('thesis.seed42', 'en', 'value')} seed-42 within-CIFAR) · best mean at λ = 0.02: ${formatClaim('thesis.mean', 'en')} 3-seed`,
+    de: `λ = 0,01 · Mit Separation Loss (${formatClaim('thesis.seed42', 'de', 'value')} Seed-42 within-CIFAR) · bestes Mittel bei λ = 0,02: ${formatClaim('thesis.mean', 'de')} 3-Seeds`,
+    fr: `λ = 0,01 · Avec Separation Loss (${formatClaim('thesis.seed42', 'fr', 'value')} seed-42 within-CIFAR) · meilleure moyenne à λ = 0,02 : ${formatClaim('thesis.mean', 'fr')} 3 graines`,
+    es: `λ = 0.01 · Con Separation Loss (${formatClaim('thesis.seed42', 'es', 'value')} seed-42 within-CIFAR) · mejor media con λ = 0.02: ${formatClaim('thesis.mean', 'es')} 3 semillas`,
+    ar: `λ = 0.01 · مع خسارة الفصل (${formatClaim('thesis.seed42', 'ar', 'value')} لبذرة 42 داخل CIFAR) · أفضل متوسط عند λ = 0.02: ${formatClaim('thesis.mean', 'ar')} لـ 3 بذور`,
   },
   regimeBase: {
     en: `λ = 0.00 · Baseline No Sep. Loss (${formatClaim('thesis.baseline', 'en')} 3-seed · ${baselineSeed42('en')} seed-42)`,
@@ -264,11 +264,11 @@ const copy = {
     ar: `λ = 0.00 · خط الأساس بدون فصل (${formatClaim('thesis.baseline', 'ar')} لـ 3 بذور · \u2066${baselineSeed42('ar')}\u2069 لبذرة 42)`,
   },
   datasetHeading: {
-    en: 'Evaluation Benchmark (Table 6.1 · Seed 42 Raw Score Tensors, K = 100)',
-    de: 'Evaluations-Benchmark (Tabelle 6.1 · Seed-42 Raw-Score-Tensoren, K = 100)',
-    fr: "Benchmark d'évaluation (Tableau 6.1 · Tenseurs bruts Seed 42, K = 100)",
-    es: 'Benchmark de evaluación (Tabla 6.1 · Tensores crudos Seed 42, K = 100)',
-    ar: 'معيار التقييم (جدول 6.1 · موترات النتائج الخام للبذرة 42، K = 100)',
+    en: 'Evaluation Benchmark (Seed 42 Raw Score Tensors, λ = 0.01, K = 50 · Table 6.1 prints λ = 0.02, K = 100)',
+    de: 'Evaluations-Benchmark (Seed-42 Raw-Score-Tensoren, λ = 0,01, K = 50 · Tabelle 6.1 nennt λ = 0,02, K = 100)',
+    fr: "Benchmark d'évaluation (Tenseurs bruts Seed 42, λ = 0,01, K = 50 · le tableau 6.1 indique λ = 0,02, K = 100)",
+    es: 'Benchmark de evaluación (Tensores crudos Seed 42, λ = 0.01, K = 50 · la Tabla 6.1 indica λ = 0.02, K = 100)',
+    ar: 'معيار التقييم (موترات النتائج الخام للبذرة 42، \u2066λ = 0.01\u2069، \u2066K = 50\u2069 · يذكر الجدول 6.1 القيمتين \u2066λ = 0.02\u2069 و\u2066K = 100\u2069)',
   },
   thresholdHeading: {
     en: 'Decision Threshold τ on s_OOD(x) = ê₀(x) − ê₁(x)',
@@ -299,11 +299,11 @@ const copy = {
     ar: 'الحد الصفري (τ = 0 · ê₀ = ê₁)',
   },
   kpiAurocLabel: {
-    en: 'AUROC (Seed 42 · K=100)',
-    de: 'AUROC (Seed 42 · K=100)',
-    fr: 'AUROC (Seed 42 · K=100)',
-    es: 'AUROC (Seed 42 · K=100)',
-    ar: 'AUROC (بذرة 42 · K=100)',
+    en: 'AUROC (Seed 42)',
+    de: 'AUROC (Seed 42)',
+    fr: 'AUROC (Seed 42)',
+    es: 'AUROC (Seed 42)',
+    ar: 'AUROC (بذرة 42)',
   },
   kpiThreeSeed: {
     en: '3-seed',
@@ -578,6 +578,13 @@ const copy = {
     es: 'Barrido del peso λ ∈ {0.0 … 0.1} (Tabla 6.6 y Fig. 6.6)',
     ar: 'مسح معامل خسارة الفصل λ ∈ {0.0 … 0.1} (جدول 6.6 وشكل 6.6)',
   },
+  lambdaSweepNote: {
+    en: 'For λ > 0, each run’s value is its best validation score during training (K = 15). The λ = 0 runs were scored separately after training.',
+    de: 'Bei λ > 0 ist der Wert jedes Laufs sein bester Validierungswert während des Trainings (K = 15). Die Läufe mit λ = 0 wurden nach dem Training separat ausgewertet.',
+    fr: 'Pour λ > 0, la valeur de chaque essai est son meilleur score de validation pendant l’entraînement (K = 15). Les essais avec λ = 0 ont été évalués séparément après l’entraînement.',
+    es: 'Para λ > 0, el valor de cada ejecución es su mejor puntuación de validación durante el entrenamiento (K = 15). Las ejecuciones con λ = 0 se evaluaron aparte después del entrenamiento.',
+    ar: 'عند \u2066λ > 0\u2069، قيمة كل تجربة هي أفضل نتيجة تحقق أثناء التدريب (\u2066K = 15\u2069). أما تجارب \u2066λ = 0\u2069 فقُيّمت على حدة بعد التدريب.',
+  },
   seed42Paren: {
     en: '(seed 42)',
     de: '(Seed 42)',
@@ -814,7 +821,7 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
   const activeMeta = BENCHMARK_DATASETS[datasetKey]
   const activeHist = regime === 'base' ? LAMBDA0_SEED42_HISTOGRAM : activeMeta.histogram
 
-  /** Switches between the separation-loss (lambda=0.02) and baseline (lambda=0.0) regimes. */
+  /** Switches between the separation-loss (lambda=0.01) and baseline (lambda=0.0) regimes. */
   const handleRegimeChange = (next: 'sep' | 'base') => {
     setRegime(next)
     if (next === 'base') {
@@ -1216,11 +1223,11 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
               <div style={{ fontSize: 11, color: 'var(--cd-fg3)' }}>
                 {regime === 'base' ? (
                   <>
-                    {t(copy.kpiThreeSeed)}: <bdi dir="ltr">{bareClaim('thesis.baseline', lang)}</bdi>
+                    {t(copy.kpiThreeSeed)} (<bdi dir="ltr">λ = 0</bdi>): <bdi dir="ltr">{bareClaim('thesis.baseline', lang)}</bdi>
                   </>
                 ) : datasetKey === 'within_cifar' ? (
                   <>
-                    {t(copy.kpiThreeSeed)}: <bdi dir="ltr">{bareClaim('thesis.mean', lang)}</bdi>
+                    {t(copy.kpiThreeSeed)} (<bdi dir="ltr">λ = {num('0.02')}</bdi>): <bdi dir="ltr">{bareClaim('thesis.mean', lang)}</bdi>
                   </>
                 ) : (
                   <bdi dir="ltr">AUPRC: {num(`${activeMeta.auprc.toFixed(2)}%`)}</bdi>
@@ -1744,6 +1751,9 @@ export default function OodDemo({ id, heading: Heading = 'h3' }: { id?: string; 
                 </span>
               </div>
             </div>
+            <p style={{ margin: '10px 0 0', fontSize: 11.5, lineHeight: 1.5, color: 'var(--cd-fg3)' }}>
+              {t(copy.lambdaSweepNote)}
+            </p>
           </div>
 
           {/* Monte Carlo Trials K Sweep (Table 6.3 & D.2) */}
