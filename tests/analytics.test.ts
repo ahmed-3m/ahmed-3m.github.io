@@ -33,7 +33,7 @@ describe('outboundEventName', () => {
   it('ignores every other link', () => {
     for (const href of [
       'https://ahmed-3m.github.io/about/',
-      'https://ahmed-3m.github.io/research-poster.pdf',
+      'https://ahmed-3m.github.io/Reading%20Thoughts%20Using%20GANs.pdf',
       'https://notgithub.com/x',
       'https://github.com.evil.example/x',
       'mailto:ahmed.mo.0595@gmail.com',

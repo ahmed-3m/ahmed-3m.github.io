@@ -82,13 +82,6 @@ const evidenceItems: Array<{
     label: 'Proof',
   },
   {
-    id: 'research-poster',
-    title: { en: 'Research poster', de: 'Forschungsposter', fr: 'Poster de recherche', es: 'Poster de investigación', ar: 'الملصق البحثي' },
-    meta: { en: 'Visual summary of the thesis', de: 'Visuelle Zusammenfassung der Thesis', fr: 'Résumé visuel du mémoire', es: 'Resumen visual de la tesis', ar: 'ملخص بصري للرسالة' },
-    href: '/research-poster.pdf',
-    label: 'Proof',
-  },
-  {
     id: 'sihem-case-study',
     title: { en: 'Sihem — invitation-only beta', de: 'Sihem — Beta mit Einladung', fr: 'Sihem — bêta sur invitation', es: 'Sihem — beta por invitación', ar: 'Sihem — نسخة تجريبية بدعوة' },
     meta: { en: 'Telegram bot and PWA — access by invitation', de: 'Telegram-Bot und PWA — Zugang mit Einladung', fr: 'Bot Telegram et PWA — accès sur invitation', es: 'Bot de Telegram y PWA — acceso por invitación', ar: 'بوت تيليجرام وتطبيق PWA — الوصول بدعوة' },
