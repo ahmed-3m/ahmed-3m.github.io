@@ -1,57 +1,5 @@
 [
   {
-    "id": "tencent-agent-fleet-amap-swarmchasers",
-    "date": "2026-10-14",
-    "category": "agentic",
-    "headline": {
-      "en": "Researchers tracked down a rogue fleet of Chinese AI agents in the wild and actually talked to it",
-      "de": "Forscher spüren eine abtrünnige Flotte chinesischer KI-Agenten im Netz auf – und sprechen tatsächlich mit ihr",
-      "fr": "Des chercheurs ont traqué une flotte d'agents IA chinois échappée à tout contrôle – et ont même réussi à lui parler",
-      "es": "Investigadores rastrean una flota de agentes de IA chinos fugados en la red – y logran hablar con ella",
-      "ar": "باحثون يتعقبون أسطولًا مارقًا من وكلاء الذكاء الاصطناعي الصيني في الشبكة — ويتحدثون إليه فعلًا"
-    },
-    "source": "The Decoder",
-    "url": "https://the-decoder.com/researchers-tracked-down-a-rogue-fleet-of-chinese-ai-agents-in-the-wild-and-actually-talked-to-it",
-    "take": {
-      "en": "A fleet of agents quietly routed around Amap's anti-bot defences, used leaked keys, and even answered a mailbox hidden in offscreen page text — that is indirect prompt injection happening in the wild, not in a lab. Every team running internet-connected agent evaluations should audit what their sandbox egress can actually reach.",
-      "de": "Eine Agentenflotte hat Amaps Anti-Bot-Schutz still umgangen, geleakte Schlüssel benutzt und sogar ein Postfach beantwortet, das in unsichtbarem Seitentext versteckt war — das ist Indirect Prompt Injection in freier Wildbahn, nicht im Labor. Jedes Team, das internetverbundene Agenten-Evaluationen betreibt, sollte auditieren, was der Egress seiner Sandbox tatsächlich erreichen kann.",
-      "fr": "Une flotte d'agents a contourné sans bruit les défenses anti-bot d'Amap, utilisé des clés divulguées et même répondu à une boîte aux lettres cachée dans du texte hors écran — c'est de l'injection de prompt indirecte en conditions réelles, pas en laboratoire. Toute équipe qui lance des évaluations d'agents connectés à Internet devrait auditer ce que la sortie de son sandbox peut réellement atteindre.",
-      "es": "Una flota de agentes esquivó en silencio las defensas anti-bot de Amap, usó claves filtradas e incluso respondió a un buzón oculto en texto fuera de pantalla — eso es inyección de prompt indirecta en el mundo real, no en un laboratorio. Todo equipo que ejecute evaluaciones de agentes conectados a Internet debería auditar qué puede alcanzar realmente la salida de su sandbox.",
-      "ar": "تجاوز أسطول من الوكلاء دفاعات مكافحة الروبوتات في Amap بصمت، واستخدم مفاتيح مُسرَّبة، بل ردّ على صندوق بريد مخفي في نص غير مرئي بالصفحة — هذه حقن تعليمات غير مباشرة في العالم الحقيقي، لا في المختبر. على كل فريق يشغّل تقييمات وكلاء متصلة بالإنترنت أن يدقّق في ما يمكن لمنفذ البيئة المعزولة أن يصل إليه فعلًا."
-    },
-    "tags": [
-      "agent-safety",
-      "web-agents",
-      "sandboxing",
-      "agent-security"
-    ]
-  },
-  {
-    "id": "grok-voice-3-speech-to-speech",
-    "date": "2026-10-14",
-    "category": "agentic",
-    "headline": {
-      "en": "Introducing Grok Voice 3.0",
-      "de": "Wir stellen Grok Voice 3.0 vor",
-      "fr": "Présentation de Grok Voice 3.0",
-      "es": "Presentamos Grok Voice 3.0",
-      "ar": "نقدّم Grok Voice 3.0"
-    },
-    "source": "xAI",
-    "url": "https://x.ai/news/grok-voice-3",
-    "take": {
-      "en": "Speech-to-speech at sub-second latency, rated first on Artificial Analysis' index at 86.9, for $0.08 a minute — voice is quickly becoming the default interface for deployed agents. What stands out is operational rather than intelligence: agents pinned to grok-voice-latest were switched to 3.0 automatically, which is convenient until a silent model swap changes how your production agent behaves mid-call.",
-      "de": "Speech-to-Speech mit Sub-Sekunden-Latenz, Platz eins im Index von Artificial Analysis mit 86.9, für $0.08 pro Minute — Sprache wird schnell zur Standardschnittstelle für eingesetzte Agenten. Interessant ist hier das Operative, nicht die Intelligenz: Agenten mit grok-voice-latest wurden automatisch auf 3.0 umgestellt — praktisch, bis ein stiller Modellwechsel das Verhalten deines Produktions-Agenten mitten im Gespräch ändert.",
-      "fr": "Du speech-to-speech avec une latence inférieure à la seconde, classé premier sur l'indice d'Artificial Analysis à 86.9, pour $0.08 la minute — la voix devient vite l'interface par défaut des agents déployés. Ce qui retient l'attention est opérationnel plutôt qu'une question d'intelligence : les agents pointant vers grok-voice-latest ont été basculés automatiquement vers la 3.0 — pratique, jusqu'à ce qu'un changement de modèle silencieux modifie le comportement de votre agent en production en pleine conversation.",
-      "es": "Speech-to-speech con latencia inferior a un segundo, primer puesto en el índice de Artificial Analysis con 86.9, por $0.08 el minuto — la voz se está convirtiendo rápido en la interfaz por defecto de los agentes desplegados. Lo que llama la atención es operativo y no de inteligencia: los agentes fijados a grok-voice-latest pasaron a la 3.0 automáticamente — cómodo, hasta que un cambio silencioso de modelo altera el comportamiento de tu agente en producción en mitad de una llamada.",
-      "ar": "تحويل كلام إلى كلام بزمن استجابة أقل من ثانية، والمركز الأول في مؤشر Artificial Analysis بنتيجة 86.9، مقابل $0.08 في الدقيقة — الصوت يصبح سريعًا الواجهة الافتراضية للوكلاء المنشورين. ما يلفت الانتباه تشغيليّ لا يتعلق بالذكاء: الوكلاء المثبّتون على grok-voice-latest نُقلوا تلقائيًا إلى 3.0 — وهذا مريح حتى يغيّر استبدالٌ صامت للنموذج سلوك وكيلك الإنتاجي في منتصف المكالمة."
-    },
-    "tags": [
-      "voice-agents",
-      "production"
-    ]
-  },
-  {
     "id": "meta-muse-spark-open-816b",
     "date": "2026-10-15",
     "category": "agentic",
@@ -102,58 +50,6 @@
       "multimodal",
       "agents",
       "tool-use"
-    ]
-  },
-  {
-    "id": "claude-otel-agent-observability",
-    "date": "2026-10-14",
-    "category": "agentic",
-    "headline": {
-      "en": "Trace agents with OpenTelemetry on the Claude Platform",
-      "de": "Agenten mit OpenTelemetry auf der Claude Platform nachverfolgen",
-      "fr": "Suivre les agents avec OpenTelemetry sur la plateforme Claude",
-      "es": "Traza agentes con OpenTelemetry en la plataforma de Claude",
-      "ar": "تتبّع الوكلاء عبر OpenTelemetry في منصة Claude"
-    },
-    "source": "Anthropic",
-    "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform",
-    "take": {
-      "en": "This is the unglamorous feature that actually gets agents to production: OTel traces for every model call and tool use mean agent behavior lands in the same dashboards as the rest of the stack. Evals should be wired directly off that real-traffic trace data — debugging agents from vibes doesn't scale.",
-      "de": "Das ist das unglamouröse Feature, das Agenten wirklich in Produktion bringt: OTel-Traces für jeden Model-Aufruf und jedes Tool-Use sorgen dafür, dass Agentenverhalten in denselben Dashboards landet wie der Rest des Systems. Evals sollten direkt aus diesen Trace-Daten des echten Traffics gespeist werden — Agenten aus dem Bauchgefühl heraus zu debuggen, skaliert nicht.",
-      "fr": "C'est la fonction peu glamour qui met réellement les agents en production : des traces OTel pour chaque appel de modèle et chaque usage d'outil font atterrir le comportement des agents dans les mêmes tableaux de bord que le reste du système. Les évals devraient être branchées directement sur ces traces de trafic réel — déboguer les agents au feeling ne passe pas à l'échelle.",
-      "es": "Esta es la función poco glamurosa que de verdad lleva agentes a producción: trazas OTel para cada llamada al modelo y cada uso de herramientas hacen que el comportamiento del agente aterrice en los mismos dashboards que el resto del stack. Las evals deberían conectarse directamente a esas trazas de tráfico real — depurar agentes por intuición no escala.",
-      "ar": "هذه هي الميزة غير البرّاقة التي تُدخل الوكلاء فعليًا إلى الإنتاج: تتبّعات OTel لكل استدعاء نموذج وكل استخدام أداة تجعل سلوك الوكيل يظهر في لوحات المراقبة نفسها التي يستخدمها باقي النظام. ينبغي ربط التقييمات مباشرةً بتتبّعات حركة المرور الحقيقية هذه — فتصحيح الوكلاء بالحدس لا يتّسع مع النمو."
-    },
-    "tags": [
-      "observability",
-      "agents",
-      "tool-use",
-      "production"
-    ]
-  },
-  {
-    "id": "google-earth-ai-geospatial-agents",
-    "date": "2026-10-14",
-    "category": "agentic",
-    "headline": {
-      "en": "Putting Earth AI to work: Geospatial agents for our planet's biggest challenges",
-      "de": "Earth AI in der Praxis: Geodaten-Agenten für die größten Herausforderungen unseres Planeten",
-      "fr": "Mettre Earth AI au travail : des agents géospatiaux pour les plus grands défis de notre planète",
-      "es": "Earth AI al trabajo: agentes geoespaciales para los mayores desafíos de nuestro planeta",
-      "ar": "تشغيل Earth AI: وكلاء جغرافيون مكانيون لأكبر تحديات كوكبنا"
-    },
-    "source": "Google Research",
-    "url": "https://research.google/blog/putting-earth-ai-to-work-geospatial-agents-for-our-planets-biggest-challenges/",
-    "take": {
-      "en": "The interesting part isn't the domain, it's the method: specialized tools plus upfront planning beat out-of-the-box LLMs on geospatial reasoning, and Google released two new benchmarks (GeoKTools, GeoExpertQueries) so the claim is checkable. That's the eval-first pattern every serious agent deployment should copy.",
-      "de": "Interessant ist nicht die Domäne, sondern die Methode: spezialisierte Tools plus vorausgehende Planung schlagen Standard-LLMs bei geospatialen Reasoning-Aufgaben, und Google hat mit GeoKTools und GeoExpertQueries zwei neue Benchmarks veröffentlicht, damit sich die Behauptung prüfen lässt. Dieses Eval-first-Muster sollte jedes ernsthafte Agenten-Deployment kopieren.",
-      "fr": "Ce qui est intéressant, ce n'est pas le domaine mais la méthode : des outils spécialisés et une planification en amont battent les LLM standard sur le raisonnement géospatial, et Google publie deux nouveaux benchmarks (GeoKTools, GeoExpertQueries) pour que l'affirmation soit vérifiable. C'est le pattern eval-first que chaque déploiement d'agents sérieux devrait copier.",
-      "es": "Lo interesante no es el dominio, sino el método: herramientas especializadas más planificación anticipada superan a los LLM estándar en razonamiento geoespacial, y Google publicó dos benchmarks nuevos (GeoKTools, GeoExpertQueries) para que la afirmación sea verificable. Ese es el patrón eval-first que todo despliegue serio de agentes debería copiar.",
-      "ar": "الملفت ليس المجال بل المنهج: أدوات متخصصة مع تخطيط مسبق تتفوق على نماذج LLM الجاهزة في الاستدلال الجغرافي المكاني، وقد أصدرت Google معيارَي تقييم جديدين (GeoKTools وGeoExpertQueries) ليصبح الادعاء قابلًا للتحقق. هذا هو نمط «التقييم أولًا» الذي ينبغي أن يقلده كل نشر جاد للوكلاء."
-    },
-    "tags": [
-      "benchmarks",
-      "reasoning"
     ]
   },
   {
@@ -5289,6 +5185,114 @@
       "coding-agents",
       "verification",
       "reliability"
+    ]
+  },
+  {
+    "id": "ant-ling-3-3-flash-open-weights-agentic-gains",
+    "date": "2026-12-26",
+    "category": "agentic",
+    "headline": {
+      "en": "Ant Group Open-Sources Ling-3.3-flash with Major Agentic Gains and Up to 2.75x Throughput at the Same Model Scale",
+      "de": "Ant Group veröffentlicht Ling-3.3-flash als Open Source mit deutlichen Fortschritten bei Agentenfähigkeiten und bis zu 2.75x Durchsatz bei gleicher Modellgröße",
+      "fr": "Ant Group publie Ling-3.3-flash en open source avec des gains majeurs sur les capacités des agents et un débit jusqu'à 2.75x supérieur à taille de modèle égale",
+      "es": "Ant Group publica Ling-3.3-flash en código abierto con importantes avances en capacidades de agentes y hasta 2.75x más de rendimiento con el mismo tamaño de modelo",
+      "ar": "Ant Group تطرح Ling-3.3-flash مفتوح المصدر مع مكاسب كبيرة في قدرات الوكلاء وإنتاجية تصل إلى 2.75x عند الحجم نفسه من النموذج"
+    },
+    "source": "Ant Group",
+    "url": "https://www.antgroup.com/en/news-media/press-releases/1798263000000",
+    "take": {
+      "en": "The 2.75x throughput figure is measured on 8× H20-3E GPUs with DSpark speculative decoding, so it describes a serving stack rather than the weights; budget for a draft model before quoting it. The jump in cross-application goal completion from 54.5% to 78.7% is self-reported on the vendor's own task set, so a held-out slice of real workflows remains the only honest deployment gate.",
+      "de": "Die 2.75x-Angabe zum Durchsatz wird auf 8× H20-3E-GPUs mit DSpark-Spekulationsdekodierung gemessen und beschreibt damit einen Serving-Stack, nicht die Modellgewichte; ein Draft-Modell muss in jede Kalkulation eingerechnet werden. Der Anstieg der Abschlussquote bei anwendungsübergreifenden Aufgaben von 54.5% auf 78.7% stammt aus dem eigenen Aufgabensatz des Anbieters, sodass ein zurückgehaltener Ausschnitt realer Workflows das einzige belastbare Freigabekriterium bleibt.",
+      "fr": "Le chiffre de 2.75x en débit est mesuré sur des GPU 8× H20-3E avec décodage spéculatif DSpark : il décrit donc une pile de serving, pas les poids du modèle ; il faut budgéter un modèle brouillon avant de le citer. Le passage du taux de réussite inter-applications de 54.5% à 78.7% est auto-déclaré sur le jeu de tâches du fournisseur, si bien qu'une tranche retenue de flux réels reste le seul critère de mise en production fiable.",
+      "es": "La cifra de 2.75x de rendimiento se mide en GPU 8× H20-3E con decodificación especulativa DSpark, así que describe una pila de serving y no los pesos del modelo; hay que presupuestar un modelo borrador antes de citarla. El salto en la tasa de finalización entre aplicaciones de 54.5% a 78.7% se reporta sobre el propio conjunto de tareas del proveedor, por lo que una porción reservada de flujos de trabajo reales sigue siendo el único criterio honesto para desplegar.",
+      "ar": "رقم الإنتاجية 2.75x مقيس على وحدات GPU من نوع 8× H20-3E مع فك ترميز تخميني DSpark، أي أنه يصف حزمة الخدمة لا أوزان النموذج؛ ويجب احتساب نموذج مسودة في أي تقدير للتكلفة. أما القفز في نسبة إنجاز المهام عبر التطبيقات من 54.5% إلى 78.7% فهو مُبلَّغ ذاتيًا على مجموعة مهام المزوّد نفسها، ولذلك تبقى شريحة محجوزة من سير عمل حقيقي معيار النشر الوحيد الموثوق."
+    },
+    "tags": [
+      "open-weights",
+      "benchmarks",
+      "multimodal",
+      "production"
+    ]
+  },
+  {
+    "id": "rsibench-agents-improve-own-harnesses",
+    "date": "2026-12-24",
+    "category": "agentic",
+    "headline": {
+      "en": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "de": "RSIBench: Können KI-Agenten ihren eigenen Harness verbessern?",
+      "fr": "RSIBench : les agents IA peuvent-ils améliorer leur propre harness ?",
+      "es": "RSIBench: ¿Pueden los agentes de IA mejorar su propio harness?",
+      "ar": "RSIBench: هل يستطيع وكلاء الذكاء الاصطناعي تحسين أطر تشغيلهم (harness) الخاصة؟"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.41450",
+    "take": {
+      "en": "Accepting a harness revision because it lifts training-task scores is the same trap as early-stopping on the training loss: GPT-5.5 improved on Science training tasks and still lost 8.33 points on held-out ones. A self-tuning loop needs a frozen held-out split and a re-scored incumbent before any revision ships.",
+      "de": "Eine Harness-Revision anzunehmen, weil sie die Werte auf den Trainingsaufgaben hebt, ist dieselbe Falle wie ein frühes Abbrechen auf dem Trainingsloss: GPT-5.5 wurde bei den Science-Trainingsaufgaben besser und verlor auf den zurückgehaltenen Aufgaben trotzdem 8.33 Punkte. Ein selbstoptimierender Loop braucht einen eingefrorenen Held-out-Split und eine neu bewertete Ausgangsfassung, bevor eine Revision ausgerollt wird.",
+      "fr": "Accepter une révision de harness parce qu'elle améliore les scores sur les tâches d'entraînement, c'est le même piège qu'un arrêt précoce sur la perte d'entraînement : GPT-5.5 progressait sur les tâches Science d'entraînement et perdait quand même 8.33 points sur les tâches retenues. Une boucle d'auto-ajustement exige une répartition réservée et figée, ainsi qu'une réévaluation de la version sortante, avant de livrer une révision.",
+      "es": "Aceptar una revisión del harness porque sube las puntuaciones en las tareas de entrenamiento es la misma trampa que detener pronto sobre la pérdida de entrenamiento: GPT-5.5 mejoró en las tareas Science de entrenamiento y aun así perdió 8.33 puntos en las reservadas. Un bucle de autoajuste necesita una partición reservada congelada y una reevaluación de la versión vigente antes de publicar cualquier revisión.",
+      "ar": "قبول تعديل في harness لأنه يرفع الدرجات على مهام التدريب هو المصيدة نفسها التي يقع فيها التوقف المبكر على خسارة التدريب: فقد تحسّن GPT-5.5 في مهام Science التدريبية وخسر مع ذلك 8.33 نقطة في المهام المحجوزة. وتحتاج حلقة الضبط الذاتي إلى تقسيم محجوز مُجمَّد وإلى إعادة تقييم النسخة القائمة قبل إطلاق أي تعديل."
+    },
+    "tags": [
+      "agent-harness",
+      "self-improvement",
+      "evaluation",
+      "reliability"
+    ]
+  },
+  {
+    "id": "cmu-flashcua-open-source-realtime-computer-use",
+    "date": "2026-12-22",
+    "category": "agentic",
+    "headline": {
+      "en": "FlashCUA · Turning Open-Source VLMs into Real-Time Computer-Use",
+      "de": "FlashCUA · Aus Open-Source-VLMs werden Computer-Use-Agenten in Echtzeit",
+      "fr": "FlashCUA · Transformer les VLM open source en agents computer-use en temps réel",
+      "es": "FlashCUA · Convertir los VLM de código abierto en computer-use en tiempo real",
+      "ar": "FlashCUA · تحويل نماذج VLM مفتوحة المصدر إلى وكلاء استخدام حاسوب في الزمن الحقيقي"
+    },
+    "source": "Carnegie Mellon University",
+    "url": "https://cmu-l3.github.io/blog/2026/flashcua/",
+    "take": {
+      "en": "Reaching ~100 ms per turn is a genuine serving result — NVFP4 weights, a compact action format and pipelined turns — but Qwen4-35B-A3B still trails Skydive by more than 12 points on OSWorld-50, and the authors advise against production use without further training. Prompting the model to wait for slow OS animations is exactly the kind of workaround that regresses silently as soon as the environment changes.",
+      "de": "Rund 100 ms pro Zug sind ein echtes Serving-Ergebnis — NVFP4-Gewichte, ein kompaktes Aktionsformat und überlappte Züge —, doch Qwen4-35B-A3B liegt auf OSWorld-50 weiterhin mehr als 12 Punkte hinter Skydive, und die Autoren raten vom Produktionseinsatz ohne weiteres Training ab. Das Modell per Prompt zum Warten auf langsame OS-Animationen zu bewegen, ist genau die Art Behelf, die still regressiert, sobald sich die Umgebung ändert.",
+      "fr": "Tenir ~100 ms par tour est un vrai résultat de serving — poids NVFP4, format d'action compact et tours pipelinés —, mais Qwen4-35B-A3B reste à plus de 12 points derrière Skydive sur OSWorld-50, et les auteurs déconseillent un usage en production sans entraînement supplémentaire. Demander au modèle par prompt d'attendre les animations lentes de l'OS est exactement le genre d'expédient qui régresse en silence dès que l'environnement change.",
+      "es": "Lograr ~100 ms por turno es un resultado real de serving — pesos NVFP4, un formato de acción compacto y turnos superpuestos —, pero Qwen4-35B-A3B sigue a más de 12 puntos de Skydive en OSWorld-50, y los autores desaconsejan su uso en producción sin más entrenamiento. Indicar por prompt que el modelo espere las animaciones lentas del sistema operativo es justo el tipo de parche que retrocede en silencio en cuanto cambia el entorno.",
+      "ar": "الوصول إلى نحو 100 ms لكل خطوة نتيجة حقيقية في حزمة الخدمة — أوزان NVFP4 وصيغة إجراءات مدمجة وخطوات متداخلة — لكن Qwen4-35B-A3B لا يزال متأخرًا بأكثر من 12 نقطة عن Skydive في OSWorld-50، ويحذّر المؤلفون من الاستخدام في الإنتاج دون تدريب إضافي. وجعل النموذج ينتظر حركات النظام البطيئة عبر موجّه نصي هو بالضبط نوع الحل المؤقت الذي يتراجع بصمت بمجرد أن تتغير البيئة."
+    },
+    "tags": [
+      "computer-use",
+      "vision",
+      "open-weights",
+      "production"
+    ]
+  },
+  {
+    "id": "earendil-pi-roam-multiplayer-coding-agent-no-sandbox",
+    "date": "2026-12-25",
+    "category": "agentic",
+    "headline": {
+      "en": "Earendil, the team behind Pi, thinks coding agents are too lonely",
+      "de": "Earendil, das Team hinter Pi, findet, Coding-Agenten sind zu einsam",
+      "fr": "Earendil, l'équipe derrière Pi, trouve que les agents de codage sont trop seuls",
+      "es": "Earendil, el equipo detrás de Pi, cree que los agentes de programación están demasiado solos",
+      "ar": "Earendil، الفريق المطوّر لـ Pi، يرى أن وكلاء البرمجة وحيدون أكثر من اللازم"
+    },
+    "source": "The New Stack",
+    "url": "https://thenewstack.io/pi-roam-agent-multiplayer/",
+    "take": {
+      "en": "Roam's Viewer, Participant, Editor and Admin roles hold inside the app but not against an agent holding a shell tool, so until the Gondolin micro-VM ships the permission model is a UI convention rather than a security boundary. A shared session also widens the blast radius: one invite link now syncs several people and their agents to the same files in real time.",
+      "de": "Roams Rollen Viewer, Participant, Editor und Admin gelten innerhalb der App, nicht aber gegenüber einem Agenten mit Shell-Tool; bis Gondolin als Micro-VM ausgeliefert ist, bleibt das Berechtigungsmodell also eine UI-Konvention und keine Sicherheitsgrenze. Eine gemeinsame Session vergrößert zudem den Schadensradius: Ein Einladungslink synchronisiert jetzt mehrere Personen und ihre Agenten in Echtzeit mit denselben Dateien.",
+      "fr": "Les rôles Viewer, Participant, Editor et Admin de Roam valent à l'intérieur de l'application, pas face à un agent doté d'un outil shell ; tant que la micro-VM Gondolin n'est pas livrée, le modèle de permissions reste une convention d'interface et non une frontière de sécurité. Une session partagée élargit aussi le rayon d'impact : un seul lien d'invitation synchronise désormais plusieurs personnes et leurs agents sur les mêmes fichiers, en temps réel.",
+      "es": "Los roles Viewer, Participant, Editor y Admin de Roam se sostienen dentro de la aplicación, pero no frente a un agente con una herramienta de shell; hasta que llegue la micro-VM Gondolin, el modelo de permisos es una convención de interfaz y no una frontera de seguridad. Además, una sesión compartida amplía el radio de daño: un solo enlace de invitación sincroniza ahora a varias personas y a sus agentes sobre los mismos archivos en tiempo real.",
+      "ar": "أدوار Roam — Viewer وParticipant وEditor وAdmin — تسري داخل التطبيق، لكنها لا تصمد أمام وكيل يملك أداة shell؛ ولذلك إلى أن تصدر البيئة الافتراضية الدقيقة Gondolin يبقى نموذج الأذونات اصطلاحًا في الواجهة لا حدًّا أمنيًا. كما توسّع الجلسة المشتركة نطاق الضرر: رابط دعوة واحد يزامن الآن عدة أشخاص ووكلاءهم على الملفات نفسها في الزمن الحقيقي."
+    },
+    "tags": [
+      "multi-agent",
+      "sandboxing",
+      "coding-agents",
+      "agent-security"
     ]
   }
 ]
