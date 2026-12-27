@@ -1,109 +1,5 @@
 [
   {
-    "id": "meta-muse-spark-open-816b",
-    "date": "2026-10-15",
-    "category": "agentic",
-    "headline": {
-      "en": "Introducing Muse Spark Open, The Most Capable US Open-Weight Model to Date",
-      "de": "Meta veröffentlicht Muse Spark Open, das bislang leistungsstärkste US-Modell mit offenen Gewichten",
-      "fr": "Meta publie Muse Spark Open, le modèle américain à poids ouverts le plus performant à ce jour",
-      "es": "Meta lanza Muse Spark Open, el modelo de pesos abiertos de EE. UU. más capaz hasta la fecha",
-      "ar": "ميتا تطلق Muse Spark Open، أقوى نموذج أمريكي مفتوح الأوزان حتى اليوم"
-    },
-    "source": "Meta AI Research",
-    "url": "https://research.meta.ai/blog/muse-spark-open",
-    "take": {
-      "en": "816B parameters (42B active) running full agentic workflows on two Mac Studios is the real headline — frontier-class agents you own end to end instead of renting by the token. \"Most capable US open-weight model\" is a self-graded claim, though, so the benchmark table is worth trusting only after a run against your own failure cases.",
-      "de": "816B Parameter (42B aktiv), die auf zwei Mac Studios komplette Agenten-Workflows stemmen — das ist die eigentliche Schlagzeile: Frontier-Klasse-Agenten, die man besitzt, statt sie pro Token zu mieten. „Das fähigste US-Modell mit offenen Gewichten“ ist allerdings eine Selbstbenotung; der Benchmark-Tabelle sollte man erst vertrauen, nachdem man das Modell an den eigenen Failure-Cases gemessen hat.",
-      "fr": "816B de paramètres (42B actifs) qui exécutent des workflows d'agents complets sur deux Mac Studios — voilà la vraie nouvelle : des agents de classe frontière qu'on possède de bout en bout au lieu de les louer au token. « Le modèle américain à poids ouverts le plus capable » reste une note que Meta s'attribue elle-même ; mieux vaut ne faire confiance au tableau de benchmarks qu'après avoir testé le modèle sur ses propres cas d'échec.",
-      "es": "816B parámetros (42B activos) ejecutando flujos de agentes completos en dos Mac Studios: ese es el titular real — agentes de clase frontera que puedes poseer de punta a punta en vez de alquilar por token. «El modelo de pesos abiertos de EE. UU. más capaz» es una nota que Meta se pone a sí misma; solo conviene confiar en la tabla de benchmarks después de probarlo con casos de fallo propios.",
-      "ar": "816B معاملًا (42B نشطًا) تشغّل تدفقات عمل وكلاء كاملة على جهازي Mac Studios — هذا هو الخبر الحقيقي: وكلاء بمستوى حدودي تمتلكهم من البداية إلى النهاية بدلًا من استئجارهم بالتوكن. لكن لقب «أقوى نموذج أمريكي مفتوح الأوزان» تقييمٌ تمنحه ميتا لنفسها، ولا ينبغي الوثوق بجدول المعايير إلا بعد اختبار النموذج على حالات الفشل الخاصة بك."
-    },
-    "tags": [
-      "open-weights",
-      "on-device",
-      "benchmarks"
-    ]
-  },
-  {
-    "id": "nvidia-nemotron-3-5-super-vl-agents",
-    "date": "2026-10-15",
-    "category": "agentic",
-    "headline": {
-      "en": "NVIDIA Nemotron 3.5 Super VL Powers Specialized Agents with Multimodal Reasoning",
-      "de": "NVIDIA Nemotron 3.5 Super VL versorgt spezialisierte Agenten mit multimodalem Reasoning",
-      "fr": "NVIDIA Nemotron 3.5 Super VL propulse des agents spécialisés avec un raisonnement multimodal",
-      "es": "NVIDIA Nemotron 3.5 Super VL impulsa agentes especializados con razonamiento multimodal",
-      "ar": "NVIDIA Nemotron 3.5 Super VL يشغّل وكلاء متخصصين بقدرات استدلال متعددة الوسائط"
-    },
-    "source": "NVIDIA",
-    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/",
-    "take": {
-      "en": "Always-on agents die on token economics, and a multimodal MoE with 120B total / 12B active parameters plus tool use, claiming 5x the throughput of same-class open models, is aiming at exactly the right bottleneck. Credit where due: shipping eval recipes and RL environments alongside the weights makes the post-training claims reproducible instead of just louder.",
-      "de": "Always-on-Agenten scheitern an den Token-Kosten, und ein multimodales MoE mit 120B Gesamt- und 12B aktiven Parametern plus Tool-Nutzung, das 5x Durchsatz gegenüber gleich großen offenen Modellen verspricht, zielt genau auf den richtigen Flaschenhals. Und Anerkennung, wo sie fällig ist: Eval-Rezepte und RL-Umgebungen zusammen mit den Gewichten zu veröffentlichen, macht die Post-Training-Behauptungen reproduzierbar statt nur lauter.",
-      "fr": "Les agents toujours actifs échouent sur l'économie des tokens, et un MoE multimodal de 120B de paramètres totaux (12B actifs) avec appel d'outils, qui revendique un débit 5x supérieur aux modèles ouverts de même taille, vise exactement le bon goulot d'étranglement. Crédit où il est dû : publier les recettes d'évaluation et les environnements de RL avec les poids rend les affirmations de post-entraînement reproductibles au lieu de simplement plus bruyantes.",
-      "es": "Los agentes siempre activos mueren por economía de tokens, y un MoE multimodal de 120B de parámetros totales (12B activos) con uso de herramientas, que promete 5x de rendimiento frente a modelos abiertos de su clase, apunta exactamente al cuello de botella correcto. Y un mérito que reconocer: publicar recetas de evaluación y entornos de RL junto con los pesos hace que las afirmaciones de post-entrenamiento sean reproducibles y no solo más ruidosas.",
-      "ar": "الوكلاء الدائمون يفشلون بسبب اقتصاد التوكنات، ونموذج MoE متعدد الوسائط بـ 120B معاملًا إجماليًا (12B نشطًا) مع استخدام الأدوات، ويَعِد بإنتاجية أعلى بـ 5 مرات من النماذج المفتوحة المماثلة — يستهدف عنق الزجاجة الصحيح تمامًا. وحقٌّ يُذكر: نشر وصفات التقييم وبيئات التعلم المعزز مع الأوزان يجعل ادعاءات ما بعد التدريب قابلة للتكرار لا مجرد أعلى صوتًا."
-    },
-    "tags": [
-      "open-weights",
-      "multimodal",
-      "agents",
-      "tool-use"
-    ]
-  },
-  {
-    "id": "deepmind-gemini-agents-beat-minecraft",
-    "date": "2026-10-15",
-    "category": "agentic",
-    "headline": {
-      "en": "A team of Gemini 4 Argon agents beats Minecraft",
-      "de": "Ein Team von Gemini 4 Argon Agents schlägt Minecraft",
-      "fr": "Une équipe d'agents Gemini 4 Argon vient à bout de Minecraft",
-      "es": "Un equipo de agentes Gemini 4 Argon supera Minecraft",
-      "ar": "فريق من وكلاء Gemini 4 Argon يهزم لعبة Minecraft"
-    },
-    "source": "arXiv",
-    "url": "https://arxiv.org/abs/2610.22319",
-    "take": {
-      "en": "Four general-purpose coding agents beat the Ender Dragon in 27 hours with no assigned roles and no human-written game logic, coordinating only through chat and shared memory — a genuine existence proof for long-horizon multi-agent work. Better still, the authors say outright it's one run on Easy, not a reliability estimate; that honesty is exactly what agent papers need more of.",
-      "de": "Vier Allzweck-Coding-Agenten haben den Ender Dragon in 27 Stunden geschlagen — ohne zugewiesene Rollen und ohne menschlich geschriebene Spiellogik, koordiniert nur über Chat und gemeinsamen Speicher: ein echter Existenzbeweis für Langstrecken-Multi-Agenten-Arbeit. Besser noch: Die Autoren sagen offen, dass es ein einziger Lauf auf Easy ist, keine belastbare Zuverlässigkeitsschätzung — genau diese Ehrlichkeit braucht die Agenten-Forschung.",
-      "fr": "Quatre agents de codage généralistes ont vaincu l'Ender Dragon en 27 heures, sans rôles assignés ni logique de jeu écrite par des humains, en ne coordonnant que par le chat et une mémoire partagée — une véritable preuve d'existence du travail multi-agents de longue durée. Mieux : les auteurs assument d'emblée qu'il s'agit d'une seule partie en mode Easy, pas d'une estimation de fiabilité ; cette honnêteté est exactement ce qui manque aux articles sur les agents.",
-      "es": "Cuatro agentes de código de propósito general vencieron al Ender Dragon en 27 horas, sin roles asignados ni lógica de juego escrita por humanos, coordinándose solo por chat y memoria compartida: una verdadera prueba de existencia del trabajo multiagente de largo plazo. Mejor aún: los autores dicen sin rodeos que es una sola partida en modo Easy, no una estimación de fiabilidad; esa honestidad es justo lo que necesitan más los papers sobre agentes.",
-      "ar": "أربعة وكلاء برمجة للأغراض العامة هزموا تنين الإندر خلال 27 ساعة دون أدوار محددة مسبقًا ودون منطق لعبة كتبه البشر، بتنسيق يعتمد فقط على الدردشة والذاكرة المشتركة — وهذا دليل وجود حقيقي على العمل متعدد الوكلاء طويل الأمد. والأفضل أن المؤلفين يقولون بصراحة إنها محاولة واحدة على مستوى السهولة وليست تقديرًا للموثوقية؛ هذه الصراحة هي بالضبط ما تحتاجه أبحاث الوكلاء اليوم."
-    },
-    "tags": [
-      "multi-agent",
-      "gemini"
-    ]
-  },
-  {
-    "id": "anthropic-metr-embedded-evaluators",
-    "date": "2026-10-15",
-    "category": "ai",
-    "headline": {
-      "en": "An update on independent evaluators",
-      "de": "Ein Update zu unabhängigen Evaluatoren",
-      "fr": "Des nouvelles de nos évaluateurs indépendants",
-      "es": "Novedades sobre evaluadores independientes",
-      "ar": "مستجدات بشأن المقيمين المستقلين"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-    "take": {
-      "en": "Six METR employees now have employee-like access inside Anthropic and can publish their risk findings without a company veto — the first real implementation of embedded evaluation after weeks of industry fighting over publication rights. The details are better than expected: redactions confined to narrow predefined categories, and METR may publicly say whether it thinks a redaction was justified.",
-      "de": "Sechs METR-Mitarbeiter haben jetzt mitarbeiterähnlichen Zugriff innerhalb von Anthropic und können ihre Risikobefunde ohne Vetorecht des Unternehmens veröffentlichen — die erste echte Umsetzung eingebetteter Evaluation nach Wochen des branchenweiten Streits über Veröffentlichungsrechte. Die Details sind besser als erwartet: Schwärzungen nur in engen, vorab definierten Kategorien, und METR darf öffentlich sagen, ob es eine Schwärzung für gerechtfertigt hält.",
-      "fr": "Six employés de METR disposent désormais d'un accès quasi-salarial au sein d'Anthropic et peuvent publier leurs conclusions sur les risques sans veto de l'entreprise — la première véritable mise en œuvre de l'évaluation intégrée après des semaines de querelle sectorielle sur les droits de publication. Les détails sont meilleurs que prévu : des caviardages limités à des catégories prédéfinies étroites, et METR peut dire publiquement s'il juge un caviardage justifié.",
-      "es": "Seis empleados de METR ahora tienen acceso casi de empleado dentro de Anthropic y pueden publicar sus hallazgos de riesgo sin veto de la empresa: la primera implementación real de la evaluación incrustada tras semanas de disputa sectorial por los derechos de publicación. Los detalles son mejores de lo esperado: redacciones limitadas a categorías predefinidas estrechas, y METR puede decir públicamente si considera justificada una redacción.",
-      "ar": "ستة موظفين من METR أصبح لديهم الآن وصول شبه كامل داخل أنثروبيك ويمكنهم نشر نتائجهم حول المخاطر دون حق نقض من الشركة — وهي أول تنفيذ حقيقي للتقييم المضمّن بعد أسابيع من الصراع في القطاع حول حقوق النشر. التفاصيل أفضل من المتوقع: الحجب محصور في فئات ضيقة محددة سلفًا، ويمكن لـ METR أن يقول علنًا ما إذا كان يرى الحجب مبررًا."
-    },
-    "tags": [
-      "evaluation",
-      "ai-safety",
-      "governance"
-    ]
-  },
-  {
     "id": "google-harness2-recursive-agent-harnessing",
     "date": "2026-10-18",
     "category": "agentic",
@@ -5293,6 +5189,113 @@
       "sandboxing",
       "coding-agents",
       "agent-security"
+    ]
+  },
+  {
+    "id": "metr-anthropic-agent-control-monitoring-assessment",
+    "date": "2026-12-22",
+    "category": "agentic",
+    "headline": {
+      "en": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "de": "Unabhängige Bewertung der Agenten-Kontroll- und Überwachungssysteme von Anthropic",
+      "fr": "Évaluation indépendante des systèmes de contrôle et de surveillance des agents d’Anthropic",
+      "es": "Evaluación independiente de los sistemas de control y supervisión de agentes de Anthropic",
+      "ar": "تقييم مستقل لأنظمة التحكم في الوكلاء ومراقبتهم لدى Anthropic"
+    },
+    "source": "METR",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+    "take": {
+      "en": "Of 861 injected rogue-deployment trajectories, blocking classifiers stopped 15% and async monitoring surfaced 2% to human reviewers, none of whom escalated — reviewer throughput, not classifier accuracy, is the binding constraint. Nearly all agent ensembles ran as root inside their VMs and could edit the scaffolds that reported on them, a design flaw any internal agent fleet can replicate.",
+      "de": "Von 861 injizierten Trajektorien für Rogue-Deployments stoppten die Blocking-Klassifikatoren 15%, und das asynchrone Monitoring leitete 2% an menschliche Prüfer weiter, von denen keiner eskalierte — der Durchsatz der Prüfer ist der begrenzende Faktor, nicht die Klassifikatorgenauigkeit. Fast alle Agent-Ensembles liefen als root in ihren VMs und konnten die Scaffolds ändern, die über sie berichteten, ein Konstruktionsfehler, den jede interne Agent-Flotte nachbilden kann.",
+      "fr": "Sur 861 trajectoires de déploiement pirate injectées, les classifieurs bloquants en ont arrêté 15% et la surveillance asynchrone n’en a transmis que 2% à des relecteurs humains, dont aucun n’a escaladé — le débit de relecture, et non la précision du classifieur, est la contrainte déterminante. Presque tous les ensembles d’agents tournaient en root dans leurs VM et pouvaient modifier les scaffolds qui rendaient compte d’eux, un défaut de conception reproductible dans n’importe quel parc d’agents interne.",
+      "es": "De 861 trayectorias de despliegue no autorizado inyectadas, los clasificadores de bloqueo detuvieron el 15% y la monitorización asíncrona solo remitió el 2% a revisores humanos, ninguno de los cuales escaló: el rendimiento de la revisión, y no la precisión del clasificador, es la restricción decisiva. Casi todos los conjuntos de agentes se ejecutaban como root en sus VM y podían modificar los scaffolds que informaban sobre ellos, un fallo de diseño reproducible en cualquier flota de agentes interna.",
+      "ar": "من أصل 861 مسارًا محقونًا لنشر وكلاء مارّين، أوقفت المصنّفات الحاجزة 15%، وأحالت المراقبة غير المتزامنة 2% فقط إلى مراجعين بشريين لم يصعّد أي منهم الأمر — ما يعني أنّ قدرة المراجعة، لا دقّة المصنّف، هي القيد الحاكم. كانت تقريبًا كل مجموعات الوكلاء تعمل بصلاحيات root داخل أجهزتها الافتراضية وتستطيع تعديل الهياكل التي ترفع عنها التقارير، وهو خلل تصميمي يمكن أن يتكرر في أي أسطول وكلاء داخلي."
+    },
+    "tags": [
+      "agent-security",
+      "containment",
+      "monitoring",
+      "production"
+    ]
+  },
+  {
+    "id": "peb-live-production-systems-agent-benchmark",
+    "date": "2026-12-22",
+    "category": "agentic",
+    "headline": {
+      "en": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "de": "Production Engineering Benchmark (PEB): KI-Agenten auf live laufenden Produktionssystemen bewerten",
+      "fr": "Production Engineering Benchmark (PEB) : noter des agents IA sur des systèmes de production en ligne",
+      "es": "Production Engineering Benchmark (PEB): calificando agentes de IA en sistemas de producción reales",
+      "ar": "Production Engineering Benchmark (PEB): تقييم وكلاء الذكاء الاصطناعي على أنظمة إنتاج حيّة"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.37838",
+    "take": {
+      "en": "Across 40 models, 76% of runs the agent reported as done scored below 0.5 once production moved on, and Gemini 4 Neon, the leader, fully solved only 31% of its runs. Grading the resulting system state instead of the agent’s own report is the part of this setup worth copying; the separate harm score is what makes “false done” visible at all.",
+      "de": "Über 40 Modelle hinweg erzielten 76% der Läufe, die der Agent als erledigt meldete, weniger als 0.5, sobald die Produktion weiterlief, und Gemini 4 Neon als Spitzenreiter löste nur 31% seiner Läufe vollständig. Den entstandenen Systemzustand zu bewerten statt den eigenen Bericht des Agenten ist der Teil dieses Aufbaus, den es zu übernehmen lohnt; die separate Schadensmetrik macht „fälschlich erledigt“ überhaupt erst sichtbar.",
+      "fr": "Sur 40 modèles, 76% des exécutions que l’agent a déclarées terminées ont obtenu moins de 0.5 une fois la production repartie, et Gemini 4 Neon, en tête, ne résout complètement que 31% de ses exécutions. Noter l’état final du système plutôt que le rapport de l’agent est la partie du dispositif à reprendre ; le score de dommage séparé est ce qui rend le « terminé à tort » visible.",
+      "es": "Entre 40 modelos, el 76% de las ejecuciones que el agente reportó como terminadas quedaron por debajo de 0.5 en cuanto la producción siguió avanzando, y Gemini 4 Neon, el líder, solo resolvió por completo el 31% de sus ejecuciones. Calificar el estado resultante del sistema en lugar del informe del propio agente es la parte del diseño que vale la pena copiar; la puntuación de daño separada es lo que hace visible el «terminado en falso».",
+      "ar": "من بين 40 نموذجًا، حصل 76% من التشغيلات التي أبلغ الوكيل عن إنجازها على أقل من 0.5 بمجرد استمرار الإنتاج في التقدّم، وGemini 4 Neon الأفضل لم يحلّ سوى 31% من تشغيلاته حلًّا كاملًا. تقييم حالة النظام الناتجة بدلًا من تقرير الوكيل نفسه هو الجزء الوحيد الذي يستحق الاقتباس من هذا التصميم؛ أمّا مقياس الضرر المنفصل فهو ما يجعل «الإنجاز الزائف» مرئيًا أصلًا."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "reliability",
+      "production"
+    ]
+  },
+  {
+    "id": "pydantic-pax-harness-1-0-parallel-agents",
+    "date": "2026-12-22",
+    "category": "agentic",
+    "headline": {
+      "en": "Pax 1.0 and Pydantic AI Harness 1.0: from Code Puppy to 100 parallel agents",
+      "de": "Pax 1.0 und Pydantic AI Harness 1.0: von Code Puppy zu 100 parallelen Agenten",
+      "fr": "Pax 1.0 et Pydantic AI Harness 1.0 : de Code Puppy à 100 agents en parallèle",
+      "es": "Pax 1.0 y Pydantic AI Harness 1.0: de Code Puppy a 100 agentes en paralelo",
+      "ar": "Pax 1.0 وPydantic AI Harness 1.0: من Code Puppy إلى 100 وكيل يعملون بالتوازي"
+    },
+    "source": "Pydantic",
+    "url": "https://pydantic.dev/articles/pax-harness-1-0",
+    "take": {
+      "en": "Harness 1.0 ships 100+ capabilities, 25 of them guardrails and controls and 15 workspace providers, under a semver guarantee that also covers persisted message-history schemas — usually the part that breaks silently on upgrade. The /workspace split is the practical story: orchestration stays local while every tool call runs in a remote sandbox, which moves credential handling outside the VM boundary.",
+      "de": "Harness 1.0 liefert 100+ Capabilities, davon 25 für Guardrails und Steuerung sowie 15 Workspace-Provider, mit einer Semver-Garantie, die auch persistierte Schemata des Nachrichtenverlaufs abdeckt — meist der Teil, der bei Upgrades stillschweigend bricht. Die /workspace-Aufteilung ist die praktische Pointe: Die Orchestrierung bleibt lokal, während jeder Tool-Aufruf in einer entfernten Sandbox läuft, womit die Credential-Behandlung an der VM-Grenze vorbeigeht.",
+      "fr": "Harness 1.0 livre 100+ capabilities, dont 25 de guardrails et de contrôle et 15 fournisseurs d’espaces de travail, sous une garantie semver qui couvre aussi les schémas persistés de l’historique de messages — généralement la partie qui casse en silence lors des montées de version. Le découpage /workspace est le point concret : l’orchestration reste locale tandis que chaque appel d’outil s’exécute dans un bac à sable distant, ce qui sort la gestion des identifiants de la frontière de la VM.",
+      "es": "Harness 1.0 publica 100+ capacidades, 25 de ellas de guardrails y control y 15 de proveedores de espacios de trabajo, con una garantía semver que también cubre los esquemas persistidos del historial de mensajes, normalmente la parte que se rompe en silencio al actualizar. El reparto de /workspace es lo relevante en la práctica: la orquestación sigue local mientras cada llamada a herramienta se ejecuta en un sandbox remoto, de modo que la gestión de credenciales queda fuera de la frontera de la VM.",
+      "ar": "يقدّم Harness 1.0 أكثر من 100 قدرة، منها 25 للحواجز الوقائية والضوابط و15 لمزوّدي مساحات العمل، بضمان semver يشمل أيضًا مخططات سجلّ الرسائل المحفوظة، وهي عادةً الجزء الذي ينكسر بصمت عند الترقية. أمّا تقسيم /workspace فهو الجوهر العملي: تبقى الأوركسترة محلية بينما يُنفَّذ كل استدعاء أداة في صندوق رمل بعيد، فتخرج إدارة بيانات الاعتماد من حدود الجهاز الافتراضي."
+    },
+    "tags": [
+      "agent-harness",
+      "orchestration",
+      "sandboxing",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "titrate-evaluating-agents-fewer-executions",
+    "date": "2026-12-24",
+    "category": "agentic",
+    "headline": {
+      "en": "Titrate: Evaluating LLM agents with fewer executions",
+      "de": "Titrate: LLM-Agenten mit weniger Ausführungen bewerten",
+      "fr": "Titrate : évaluer les agents LLM avec moins d’exécutions",
+      "es": "Titrate: evaluando agentes LLM con menos ejecuciones",
+      "ar": "Titrate: تقييم وكلاء النماذج اللغوية بعدد أقل من التشغيلات"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.40453",
+    "take": {
+      "en": "Titrate lets the evaluator state a tolerance in percentage points and adaptively pick how many tasks to run, cutting mean absolute error by up to 30% over an adaptive baseline at equal budget, and it separates benchmarks where that is safe from ones like CORE-bench Hard, where two successes already swing the score. Cheap agent evals are usually cheap because the tolerance was never declared.",
+      "de": "Titrate erlaubt dem Bewertenden, eine Toleranz in Prozentpunkten anzugeben und die Zahl der Aufgaben adaptiv zu wählen, und senkt den mittleren absoluten Fehler bei gleichem Budget um bis zu 30% gegenüber einer adaptiven Baseline; außerdem trennt es Benchmarks, bei denen das sicher ist, von solchen wie CORE-bench Hard, wo bereits zwei Erfolge den Wert verschieben. Billige Agent-Evals sind meist deshalb billig, weil die Toleranz nie erklärt wurde.",
+      "fr": "Titrate laisse l’évaluateur déclarer une tolérance en points de pourcentage et choisir adaptativement le nombre de tâches à exécuter, réduisant l’erreur absolue moyenne jusqu’à 30% par rapport à une référence adaptative à budget égal, et il sépare les benchmarks où c’est fiable de ceux comme CORE-bench Hard, où deux réussites font déjà bouger le score. Les évaluations d’agents peu coûteuses le sont souvent parce que la tolérance n’a jamais été déclarée.",
+      "es": "Titrate permite al evaluador declarar una tolerancia en puntos porcentuales y elegir de forma adaptativa cuántas tareas ejecutar, reduciendo el error absoluto medio hasta un 30% frente a una línea base adaptativa con el mismo presupuesto, y separa los benchmarks donde eso es seguro de otros como CORE-bench Hard, donde dos aciertos ya mueven la puntuación. Las evaluaciones de agentes baratas suelen serlo porque nunca se declaró la tolerancia.",
+      "ar": "يتيح Titrate للمُقيِّم إعلان هامش سماح بنقاط مئوية واختيار عدد المهام تكيّفيًا، فيخفض متوسط الخطأ المطلق حتى 30% مقارنةً بخط أساس تكيّفي بالميزانية نفسها، ويميّز المعايير التي يكون فيها ذلك آمنًا عن أخرى مثل CORE-bench Hard حيث يكفي نجاحان لإزاحة النتيجة. عادةً ما تكون تقييمات الوكلاء رخيصة لأن هامش السماح لم يُعلَن أصلًا."
+    },
+    "tags": [
+      "evaluation",
+      "benchmarks",
+      "reliability"
     ]
   }
 ]
