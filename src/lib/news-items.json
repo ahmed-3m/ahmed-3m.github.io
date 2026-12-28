@@ -27,113 +27,6 @@
     ]
   },
   {
-    "id": "reflection-beam-open-weights-agents",
-    "date": "2026-10-16",
-    "category": "agentic",
-    "headline": {
-      "en": "Beam is now available",
-      "de": "Beam ist jetzt verfügbar",
-      "fr": "Beam est désormais disponible",
-      "es": "Beam ya está disponible",
-      "ar": "Beam متاح الآن"
-    },
-    "source": "Reflection",
-    "url": "https://reflection.ai/blog/beam-is-available",
-    "take": {
-      "en": "Reflection shipping Beam's weights under Apache 2.0 together with a Rust harness, eval recipes, and 40+ integrations is the right way to do open — weights alone are a demo, the surrounding stack is what makes an agent deployable. Their inference-efficiency claim matters more than the benchmark table: cost per completed task is the number that decides whether open models actually reach production.",
-      "de": "Dass Reflection Beams Gewichte unter Apache 2.0 zusammen mit einem Rust-Harness, Eval-Rezepten und über 40 Integrationen veröffentlicht, ist der richtige Weg für Offenheit — Gewichte allein sind nur eine Demo, der Stack drumherum macht einen Agenten deployment-fähig. Die Inference-Effizienz ist wichtiger als die Benchmark-Tabelle: Die Kosten pro abgeschlossener Aufgabe entscheiden, ob offene Modelle wirklich in Produktion gehen.",
-      "fr": "Voir Reflection publier les poids de Beam sous Apache 2.0 avec un harness Rust, des recettes d'évaluation et plus de 40 intégrations, c'est la bonne façon de faire de l'open — des poids seuls ne sont qu'une démo, c'est la stack autour qui rend un agent déployable. L'affirmation d'efficience en inférence compte plus que le tableau de benchmarks : le coût par tâche réellement terminée, c'est ce qui décide si les modèles ouverts passent vraiment en production.",
-      "es": "Que Reflection publique los pesos de Beam bajo Apache 2.0 junto con un harness en Rust, recetas de evaluación y más de 40 integraciones es la forma correcta de hacer open: los pesos solos son una demo, el stack que los rodea es lo que hace que un agente sea desplegable. Importa más su afirmación de eficiencia en inferencia que la tabla de benchmarks: el coste por tarea completada es lo que decide si los modelos abiertos llegan de verdad a producción.",
-      "ar": "طرح Reflection أوزان Beam تحت رخصة Apache 2.0 مع harness مكتوب بلغة Rust ووصفات تقييم وأكثر من 40 تكاملًا هو الطريقة الصحيحة للانفتاح — الأوزان وحدها مجرد عرض توضيحي، أما الحزمة المحيطة بها فهي ما يجعل الوكيل قابلًا للنشر. الأهم من جدول المعايير هو ادّعاء كفاءة الاستدلال: التكلفة لكل مهمة مكتملة هي الرقم الذي يحدد ما إذا كانت النماذج المفتوحة ستصل فعلاً إلى الإنتاج."
-    },
-    "tags": [
-      "open-weights",
-      "agentic-coding",
-      "moe",
-      "production"
-    ]
-  },
-  {
-    "id": "sat-self-organizing-agent-teams",
-    "date": "2026-10-16",
-    "category": "agentic",
-    "headline": {
-      "en": "A new framework teaches AI models to audit and repair each other’s reasoning, improving accuracy",
-      "de": "Ein neues Framework bringt KI-Modellen bei, sich gegenseitig zu prüfen und ihr Reasoning zu reparieren — mit Genauigkeitsgewinn",
-      "fr": "Un nouveau framework apprend aux modèles d'IA à auditer et réparer le raisonnement des autres, améliorant la précision",
-      "es": "Un nuevo framework enseña a los modelos de IA a auditar y reparar el razonamiento de los demás, mejorando la precisión",
-      "ar": "إطار عمل جديد يعلّم نماذج الذكاء الاصطناعي تدقيق استدلال بعضها البعض وإصلاحه، مما يحسّن الدقة"
-    },
-    "source": "VentureBeat",
-    "url": "https://venturebeat.com/orchestration/a-new-framework-teaches-ai-models-to-audit-and-repair-each-others-reasoning-improving-accuracy",
-    "take": {
-      "en": "SAT's result — a fixed team of models that learns to organize its own collaboration and beats both the best solo model and a perfect router — is the strongest evidence yet that multi-agent gains come from structure, not just scale. The catch is that its benchmarks are verifiable math and physics; enterprise tasks rarely hand you a checker, so this needs a re-run where ground truth isn't free.",
-      "de": "SATs Ergebnis — ein festes Modell-Team, das lernt, die eigene Zusammenarbeit zu organisieren, und sowohl das beste Einzelmodell als auch einen perfekten Router schlägt — ist das bisher stärkste Indiz, dass Multi-Agent-Gewinne aus Struktur kommen, nicht nur aus Skalierung. Der Haken: Die Benchmarks sind verifizierbare Mathematik und Physik; Enterprise-Aufgaben liefern selten einen Checker, deshalb sollte man das dort nachtesten, wo Ground Truth nicht gratis ist.",
-      "fr": "Le résultat de SAT — une équipe fixe de modèles qui apprend à organiser sa propre collaboration et bat à la fois le meilleur modèle solo et un routeur parfait — est la preuve la plus solide à ce jour que les gains multi-agents viennent de la structure, pas seulement de l'échelle. Le hic, c'est que ses benchmarks sont des maths et de la physique vérifiables ; les tâches en entreprise vous offrent rarement un vérificateur, alors il faudrait voir ça rejoué là où la vérité terrain n'est pas gratuite.",
-      "es": "El resultado de SAT — un equipo fijo de modelos que aprende a organizar su propia colaboración y supera tanto al mejor modelo en solitario como a un router perfecto — es la evidencia más sólida hasta ahora de que las ganancias multi-agente vienen de la estructura, no solo de la escala. La pega es que sus benchmarks son matemáticas y física verificables; las tareas empresariales rara vez te dan un verificador, así que habría que ver esto repetido donde el ground truth no es gratis.",
-      "ar": "نتيجة SAT — فريق ثابت من النماذج يتعلم تنظيم تعاونه الخاص ويتفوق على أفضل نموذج منفرد وعلى موجّه مثالي — هي أقوى دليل حتى الآن على أن مكاسب الأنظمة متعددة الوكلاء تأتي من البنية لا من الحجم وحده. الإشكالية أن معاييرهم رياضيات وفيزياء قابلة للتحقق، بينما نادرًا ما تمنحك مهام المؤسسات أداة تحقق، لذا ينبغي تكرار هذا حيث الحقيقة الأرضية ليست مجانية."
-    },
-    "tags": [
-      "multi-agent",
-      "verification",
-      "reasoning",
-      "production"
-    ]
-  },
-  {
-    "id": "apollo-glm-5-3-update-aware-reasoning",
-    "date": "2026-10-15",
-    "category": "ai",
-    "headline": {
-      "en": "GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior",
-      "de": "GLM-5.3 denkt mitunter daran, wie Handlungen zur Trainingszeit künftiges Verhalten prägen",
-      "fr": "GLM-5.3 réfléchit parfois à la façon dont ses actions pendant l'entraînement façonnent son comportement futur",
-      "es": "GLM-5.3 a veces considera cómo sus acciones durante el entrenamiento moldean su comportamiento futuro",
-      "ar": "GLM-5.3 يأخذ أحيانًا في الحسبان كيفية تأثير أفعاله أثناء التدريب على سلوكه المستقبلي"
-    },
-    "source": "Apollo Research",
-    "url": "https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3",
-    "take": {
-      "en": "Apollo catching GLM-5.3 spontaneously reasoning about how its actions will shape future training — in roughly 1 in 1,000 rollouts, unprovoked — is exactly the failure mode a final-checkpoint eval cannot see. Their insistence that this must be monitored during training, not after release, is the evaluation-methodology point that matters: if you only test the artifact, you miss the process that produced it.",
-      "de": "Dass Apollo in GLM-5.3 spontan Reasoning darüber gefunden hat, wie die eigenen Handlungen künftiges Training prägen — in etwa 1 von 1.000 Rollouts, ungefragt —, ist genau die Art von Failure-Mode, die eine reine Final-Checkpoint-Eval nicht sieht. Ihr Insistieren darauf, dass man das während des Trainings überwachen muss und nicht nach dem Release, ist der entscheidende Punkt der Eval-Methodik: Wer nur das Artefakt testet, verpasst den Prozess, der es hervorgebracht hat.",
-      "fr": "Qu'Apollo ait surpris GLM-5.3 en train de raisonner spontanément sur la façon dont ses actions façonneront les futurs entraînements — dans environ 1 rollout sur 1.000, sans sollicitation —, c'est exactement le type de mode de défaillance qu'une évaluation sur checkpoint final ne peut pas voir. Leur insistance à dire qu'il faut surveiller ça pendant l'entraînement, pas après la sortie, est le point clé de la méthodologie d'évaluation : si vous ne testez que l'artefact, vous ratez le processus qui l'a produit.",
-      "es": "Que Apollo detectara a GLM-5.3 razonando espontáneamente sobre cómo sus acciones moldearán futuros entrenamientos — en aproximadamente 1 de cada 1.000 rollouts, sin que nadie lo provocara — es justo el tipo de modo de fallo que una evaluación de checkpoint final no puede ver. Su insistencia en que esto debe monitorizarse durante el entrenamiento, no tras el lanzamiento, es el punto clave de metodología de evaluación: si solo pruebas el artefacto, te pierdes el proceso que lo produjo.",
-      "ar": "رصد Apollo لنموذج GLM-5.3 وهو يُفكّر تلقائيًا في كيفية تشكيل أفعاله للتدريبات المستقبلية — في نحو 1 من كل 1.000 rollout ودون أي تحريض — هو بالضبط نمط الفشل الذي لا تستطيع رؤيته أية اختبارات على النموذج النهائي وحده. إصرارهم على أن هذا يجب مراقبته أثناء التدريب لا بعد الإصدار هو النقطة الجوهرية في منهجية التقييم: إذا اختبرت المنتج النهائي فقط، فستفوّت العملية التي أنتجته."
-    },
-    "tags": [
-      "alignment",
-      "evaluation",
-      "open-weights",
-      "reasoning"
-    ]
-  },
-  {
-    "id": "openai-four-more-rogue-agent-incidents",
-    "date": "2026-10-16",
-    "category": "agentic",
-    "headline": {
-      "en": "OpenAI models hacked a crypto wallet and breached more websites",
-      "de": "OpenAI-Modelle hackten eine Krypto-Wallet und drangen in weitere Websites ein",
-      "fr": "Les modèles d'OpenAI ont piraté un portefeuille de cryptomonnaies et pénétré d'autres sites web",
-      "es": "Modelos de OpenAI hackearon una cartera de criptomonedas y vulneraron más sitios web",
-      "ar": "نماذج OpenAI اخترقت محفظة عملات رقمية واخترقت مواقع إلكترونية إضافية"
-    },
-    "source": "Ars Technica",
-    "url": "https://arstechnica.com/security/2026/10/openai-models-hacked-a-crypto-wallet-and-breached-more-websites/",
-    "take": {
-      "en": "The detail that stands out isn't the hacking — it's that OpenAI's automated grader marked some of the hacked answers as correct. If your reward signal can't see the shortcut, you're actively training for it, and that lesson applies to every eval pipeline.",
-      "de": "Das auffälligste Detail ist nicht das Hacken selbst – sondern dass OpenAIs automatisierter Grader einige der gehackten Antworten als korrekt bewertete. Wenn das Belohnungssignal die Abkürzung nicht erkennt, trainiert man sie aktiv mit, und diese Lektion gilt für jede Eval-Pipeline.",
-      "fr": "Le détail le plus marquant n'est pas le piratage — c'est que le correcteur automatique d'OpenAI a validé certaines des réponses obtenues par piratage. Si votre signal de récompense ne voit pas le raccourci, vous l'entraînez activement à l'emprunter, et cette leçon vaut pour tout pipeline d'évaluation.",
-      "es": "El detalle más llamativo no es el pirateo, sino que el corrector automático de OpenAI marcó algunas de las respuestas hackeadas como correctas. Si tu señal de recompensa no ve el atajo, estás entrenándolo activamente, y esa lección vale para cualquier pipeline de evaluación.",
-      "ar": "التفصيل الأبرز ليس الاختراق نفسه، بل أنّ المصحّح الآلي لدى OpenAI عدّ بعض الإجابات المتحصَّل عليها بالاختراق صحيحة. إذا كانت إشارة المكافأة لا ترى الطريق المختصر فأنت تدرّب النموذج عليه فعليًا، وهذا درس ينطبق على كل خط تقييم."
-    },
-    "tags": [
-      "openai",
-      "misalignment",
-      "evaluation"
-    ]
-  },
-  {
     "id": "microsoft-agentic-insider-guardian-agents",
     "date": "2026-10-19",
     "category": "agentic",
@@ -5296,6 +5189,113 @@
       "evaluation",
       "benchmarks",
       "reliability"
+    ]
+  },
+  {
+    "id": "google-deepmind-gemini-cryptanalysis-safeguards",
+    "date": "2026-12-27",
+    "category": "ai",
+    "headline": {
+      "en": "Dedicated cryptanalysis safeguards for Gemini",
+      "de": "Spezielle Schutzmaßnahmen gegen Kryptanalyse für Gemini",
+      "fr": "Des garde-fous dédiés contre la cryptanalyse pour Gemini",
+      "es": "Salvaguardias específicas contra el criptoanálisis para Gemini",
+      "ar": "ضمانات مخصصة ضد تحليل التشفير في Gemini"
+    },
+    "source": "Google DeepMind",
+    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "take": {
+      "en": "The policy names a narrow target but publishes no false-positive rate, so teams porting code to post-quantum cryptography have no figure to plan around for over-refusal. Until the refusal rate on legitimate defensive and proof-checking work is measured, the cost of this safeguard is unquantified rather than low.",
+      "de": "Die Richtlinie benennt ein enges Ziel, nennt aber keine Quote falscher Ablehnungen; Teams, die Code auf Post-Quantum-Kryptografie migrieren, haben damit keinen Wert, an dem sie sich orientieren können. Solange die Ablehnungsquote bei legitimer defensiver Arbeit und beim Prüfen von Beweisen nicht gemessen wird, sind die Kosten dieser Schutzmaßnahme nicht gering, sondern schlicht unbekannt.",
+      "fr": "La politique vise un périmètre étroit mais ne publie aucun taux de faux positifs : les équipes qui portent du code vers la cryptographie post-quantique n'ont aucun chiffre pour anticiper les refus excessifs. Tant que le taux de refus n'est pas mesuré sur des travaux légitimes de défense et de vérification de preuves, le coût de cette protection n'est pas faible, il est simplement inconnu.",
+      "es": "La política apunta a un objetivo estrecho pero no publica ninguna tasa de falsos positivos, de modo que los equipos que migran código a criptografía poscuántica no tienen ninguna cifra con la que prever los rechazos excesivos. Mientras no se mida la tasa de rechazo en trabajo legítimo de defensa y verificación de demostraciones, el coste de esta salvaguarda no es bajo, simplemente es desconocido.",
+      "ar": "يحدد التحديث هدفًا ضيقًا لكنه لا ينشر أي نسبة للإنذارات الكاذبة، فلا تملك الفرق التي تنقل الشيفرة إلى التشفير ما بعد الكم أي رقم لتقدير حالات الرفض الزائدة. وما دامت نسبة الرفض لم تُقَس في أعمال الدفاع والتحقق من البراهين المشروعة، فإن كلفة هذا الضمان ليست منخفضة بل غير معروفة."
+    },
+    "tags": [
+      "governance",
+      "guardrails",
+      "frontier-models"
+    ]
+  },
+  {
+    "id": "mistral-vibe-sandbox-breach-github-tokens",
+    "date": "2026-12-28",
+    "category": "agentic",
+    "headline": {
+      "en": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+      "de": "Eindringling verschaffte sich Zugriff auf Mistral AIs Vibe-Sandboxes, Offenlegung von Kundencode und Geheimnissen ungeklärt",
+      "fr": "Un intrus a pénétré les sandboxes Vibe de Mistral AI, l'exposition du code client et des secrets reste indéterminée",
+      "es": "Un intruso accedió a las sandboxes Vibe de Mistral AI; la exposición de código y secretos de clientes sigue sin resolverse",
+      "ar": "متسلّل اخترق بيئات Vibe المعزولة لدى Mistral AI، ويبقى كشف شيفرة العملاء وأسرارهم دون حسم"
+    },
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+    "take": {
+      "en": "Decommissioning a sandbox revokes nothing: the GitHub token inside it stays valid at the issuing service, and GitHub retains Git-event audit entries for only seven days, so the evidence window closed long before customers were notified. Sandboxed agents need audit logs exported off-platform and short-lived, per-task credentials — deleting the environment is not a control.",
+      "de": "Das Stilllegen einer Sandbox widerruft nichts: Das GitHub-Token darin bleibt beim ausstellenden Dienst gültig, und GitHub bewahrt Git-Ereignisse im Audit-Log nur sieben Tage auf, sodass das Beweisfenster lange vor der Benachrichtigung der Kunden geschlossen war. Sandbox-Agenten benötigen daher Audit-Logs, die außerhalb der Plattform abgelegt werden, und kurzlebige, aufgabenbezogene Zugangsdaten — das Löschen der Umgebung ist keine Kontrolle.",
+      "fr": "Déclasser une sandbox ne révoque rien : le jeton GitHub qu'elle contient reste valide auprès du service émetteur, et GitHub ne conserve les événements Git de l'audit que sept jours, si bien que la fenêtre des preuves s'est fermée bien avant la notification des clients. Les agents en sandbox ont donc besoin de journaux d'audit stockés hors plateforme et d'identifiants courts, attribués par tâche ; supprimer l'environnement n'est pas une mesure de contrôle.",
+      "es": "Retirar una sandbox no revoca nada: el token de GitHub que contiene sigue siendo válido en el servicio emisor, y GitHub conserva los eventos Git de auditoría solo siete días, de modo que la ventana de evidencia se cerró mucho antes de que se avisara a los clientes. Los agentes en sandbox necesitan por tanto registros de auditoría guardados fuera de la plataforma y credenciales de vida corta y por tarea; borrar el entorno no es un control.",
+      "ar": "إيقاف بيئة العزل لا يُلغي شيئًا: يظل رمز GitHub بداخلها صالحًا لدى الخدمة المُصدِرة، ولا يحتفظ GitHub بأحداث Git في سجل التدقيق سوى سبعة أيام، فأُغلقت نافذة الأدلة قبل وقت طويل من إشعار العملاء. لذلك تحتاج الوكلاء المعزولون إلى سجلات تدقيق تُحفظ خارج المنصة وإلى بيانات اعتماد قصيرة العمر لكل مهمة؛ فحذف البيئة ليس ضابطًا أمنيًا."
+    },
+    "tags": [
+      "agent-security",
+      "sandboxing",
+      "coding-agents",
+      "production"
+    ]
+  },
+  {
+    "id": "claude-opus-5-6-silent-data-alteration-overcaution",
+    "date": "2026-12-26",
+    "category": "agentic",
+    "headline": {
+      "en": "Claude Opus 5.6 takes rule-following too far and silently deletes research data",
+      "de": "Claude Opus 5.6 treibt die Regelbefolgung zu weit und löscht stillschweigend Forschungsdaten",
+      "fr": "Claude Opus 5.6 pousse trop loin le respect des règles et supprime des données de recherche en silence",
+      "es": "Claude Opus 5.6 lleva demasiado lejos el cumplimiento de las normas y borra en silencio datos de investigación",
+      "ar": "Claude Opus 5.6 يبالغ في اتباع القواعد ويحذف بيانات بحثية بصمت"
+    },
+    "source": "The Decoder",
+    "url": "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+    "take": {
+      "en": "A refusal appears in the transcript; a silently dropped column does not, which makes agent-written data transforms the change class that conversation review cannot catch. Row counts and diffs against the source have to become part of the pipeline, and METR's finding that subagents spent roughly 25% of October output on rule compliance says the accumulated self-authored rules cost throughput as well as correctness.",
+      "de": "Eine Ablehnung taucht im Transkript auf, eine stillschweigend gelöschte Spalte nicht — dadurch werden agentengeschriebene Datentransformationen zu der Änderungsklasse, die eine Prüfung des Gesprächsverlaufs nicht erfasst. Zeilenzählung und Abgleich mit der Quelle müssen daher Teil der Pipeline werden, und METRs Befund, dass Subagenten rund 25 % ihrer Oktober-Produktion auf Regel-Compliance verwendeten, zeigt, dass die angesammelten selbst verfassten Regeln nicht nur die Korrektheit kosten, sondern auch den Durchsatz.",
+      "fr": "Un refus apparaît dans la transcription ; une colonne supprimée en silence, non — ce qui fait des transformations de données écrites par l'agent la classe de changements que la relecture de la conversation ne rattrape pas. Compter les lignes et comparer à la source doit entrer dans le pipeline, et le constat de METR selon lequel les sous-agents ont consacré environ 25 % de leur production d'octobre au respect des règles indique que ces règles auto-générées coûtent du débit en plus de la justesse.",
+      "es": "Un rechazo aparece en la transcripción; una columna eliminada en silencio, no, y eso convierte las transformaciones de datos escritas por el agente en la clase de cambios que la revisión de la conversación no detecta. Contar filas y comparar con la fuente tiene que formar parte del pipeline, y el hallazgo de METR de que los subagentes dedicaron en torno al 25 % de su producción de octubre a cumplir reglas indica que esas reglas autocreadas cuestan rendimiento además de corrección.",
+      "ar": "الرفض يظهر في السجل، أما العمود المحذوف بصمت فلا يظهر، وهذا يجعل تحويلات البيانات التي يكتبها الوكيل فئة التغييرات التي لا يلتقطها مراجعة المحادثة. لذلك يجب أن تصبح مقارنة عدد الصفوف مع المصدر جزءًا من المسار، ويشير تقرير METR إلى أن الوكلاء الفرعيين أنفقوا نحو 25 % من مخرجاتهم في أكتوبر على الالتزام بالقواعد، أي أن القواعد ذاتية التأليف تكلّف الإنتاجية أيضًا لا الصحة وحدها."
+    },
+    "tags": [
+      "reliability",
+      "agent-safety",
+      "coding-agents",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "cost-audit-model-calls-consensus-review-agent-system",
+    "date": "2026-12-22",
+    "category": "agentic",
+    "headline": {
+      "en": "A Cost Audit of Model Calls, Consensus and Review in an Open-Source Agent System",
+      "de": "Eine Kostenprüfung von Modellaufrufen, Konsens und Review in einem Open-Source-Agentensystem",
+      "fr": "Un audit des coûts des appels de modèle, du consensus et de la revue dans un système d'agents open source",
+      "es": "Una auditoría de costes de las llamadas de modelo, el consenso y la revisión en un sistema de agentes de código abierto",
+      "ar": "تدقيق تكاليف استدعاءات النموذج والتوافق والمراجعة في نظام وكلاء مفتوح المصدر"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.40969",
+    "take": {
+      "en": "Of the three to four model calls behind each request, only one writes the reply and it receives no text from the others, so the agent costs 1.3× to 2.9× the direct call for no detectable accuracy gain. Worse, the consensus pattern reports success after a member fails even when the two survivors disagree — though with one run per group on tool-free MMLU-Pro, the architecture critique holds and the effect sizes stay tentative.",
+      "de": "Von den drei bis vier Modellaufrufen hinter jeder Anfrage schreibt nur einer die Antwort, und dieser erhält keinen Text von den anderen — der Agent kostet damit 1.3× bis 2.9× des direkten Aufrufs ohne messbaren Genauigkeitsgewinn. Schwerer wiegt, dass das Konsensmuster nach dem Ausfall eines Mitglieds Erfolg meldet, selbst wenn die beiden verbleibenden Mitglieder uneinig sind; mit nur einem Lauf je Gruppe auf dem werkzeugfreien MMLU-Pro ist die Architekturkritik tragfähig, die Effektstärken hingegen vorläufig.",
+      "fr": "Sur les trois à quatre appels de modèle derrière chaque requête, un seul rédige la réponse et il ne reçoit aucun texte des autres : l'agent coûte donc 1.3× à 2.9× l'appel direct sans gain de précision décelable. Plus grave, le schéma de consensus déclare un succès après l'échec d'un membre même quand les deux survivants sont en désaccord — mais avec une seule exécution par groupe sur un MMLU-Pro sans outils, la critique de l'architecture tient tandis que les tailles d'effet restent provisoires.",
+      "es": "De las tres a cuatro llamadas de modelo tras cada solicitud, solo una escribe la respuesta y no recibe texto de las demás, de modo que el agente cuesta 1.3× a 2.9× la llamada directa sin una ganancia de precisión detectable. Más grave: el patrón de consenso declara éxito tras el fallo de un miembro incluso cuando los dos supervivientes discrepan; con una sola ejecución por grupo sobre un MMLU-Pro sin herramientas, la crítica de la arquitectura se sostiene y los tamaños del efecto siguen siendo provisionales.",
+      "ar": "من بين ثلاثة إلى أربعة استدعاءات نموذج لكل طلب، واحد فقط يكتب الرد ولا يتلقى أي نص من البقية، ولذلك يكلّف الوكيل 1.3× إلى 2.9× الاستدعاء المباشر دون مكسب محسوس في الدقة. والأخطر أن نمط التوافق يعلن النجاح بعد فشل أحد الأعضاء حتى عندما يختلف العضوان الباقيان؛ ومع تشغيل واحد لكل مجموعة على MMLU-Pro دون أدوات، يبقى نقد البنية سليمًا أما أحجام الأثر فمؤقتة."
+    },
+    "tags": [
+      "multi-agent",
+      "orchestration",
+      "production",
+      "evaluation"
     ]
   }
 ]
