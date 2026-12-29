@@ -1,107 +1,5 @@
 [
   {
-    "id": "google-harness2-recursive-agent-harnessing",
-    "date": "2026-10-18",
-    "category": "agentic",
-    "headline": {
-      "en": "Google Open-Sources Harness2, a Recursive Agent Harnessing Framework",
-      "de": "Google open-sourct Harness2, ein rekursives Agent-Harnessing-Framework",
-      "fr": "Google rend Harness2 open source, un framework récursif de harnessing d'agents",
-      "es": "Google libera como open source Harness2, un framework recursivo de harnessing de agentes",
-      "ar": "جوجل تطرح Harness2 مفتوح المصدر، وهو إطار عمل تكراري لتحسين أغلفة الوكلاء"
-    },
-    "source": "MarkTechPost",
-    "url": "https://www.marktechpost.com/2026/10/18/google-harness2-recursive-agent-harnessing-framework/",
-    "take": {
-      "en": "Harness2 lifting agents by up to +11.5 points on professional benchmarks while the model weights stay frozen is the most production-relevant result of the week — it's cheaper than a new checkpoint and you keep your model. The refinement cost and how well the harness generalizes across domains still need to be shown before it goes near a live system.",
-      "de": "Dass Harness2 Agenten um bis zu +11.5 Punkte auf professionellen Benchmarks verbessert, während die Modellgewichte eingefroren bleiben, ist das produktionsrelevanteste Ergebnis der Woche — es ist günstiger als ein neuer Checkpoint und das eigene Modell bleibt. Trotzdem sollten zuerst die Verfeinerungskosten und die Generalisierung des Harness über Domänen hinweg belegt sein, bevor es in die Nähe eines Livesystems kommt.",
-      "fr": "Voir Harness2 améliorer des agents de jusqu'à +11.5 points sur des benchmarks professionnels alors que les poids du modèle restent gelés, c'est le résultat de la semaine le plus pertinent pour la production — c'est moins cher qu'un nouveau checkpoint et on garde son modèle. Il faudrait quand même connaître le coût du raffinement et la façon dont le harness se généralise entre domaines avant de lui confier un système en production.",
-      "es": "Que Harness2 mejore a los agentes hasta en +11.5 puntos en benchmarks profesionales mientras los pesos del modelo permanecen congelados es el resultado de la semana más relevante para producción — es más barato que un checkpoint nuevo y conservas tu modelo. Aun así, habría que ver el coste del refinamiento y cómo generaliza el harness entre dominios antes de dejarlo acercarse a un sistema en producción.",
-      "ar": "تحقيق Harness2 تحسينًا يصل إلى +11.5 نقطة للوكلاء في معايير مهنية بينما تبقى أوزان النموذج مجمّدة هو أكثر نتيجة ذات صلة بالإنتاج هذا الأسبوع — فهو أرخص من إصدار checkpoint جديد وتحتفظ بنموذجك. مع ذلك ينبغي معرفة تكلفة التحسين ومدى تعميم الـharness عبر المجالات قبل السماح له بالاقتراب من نظام حي."
-    },
-    "tags": [
-      "agent-harness",
-      "open-source",
-      "google",
-      "production"
-    ]
-  },
-  {
-    "id": "microsoft-agentic-insider-guardian-agents",
-    "date": "2026-10-19",
-    "category": "agentic",
-    "headline": {
-      "en": "Securing the agentic insider",
-      "de": "Den agentic Insider absichern",
-      "fr": "Sécuriser l'initié agentique",
-      "es": "Asegurar el insider agéntico",
-      "ar": "تأمين الوكيل باعتباره تهديدًا داخليًا"
-    },
-    "source": "Microsoft",
-    "url": "https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/",
-    "take": {
-      "en": "Microsoft calling the agents it deployed itself untrusted \"agentic insiders\" is the framing shift security teams have needed — treat your agents as overprivileged adversaries until proven otherwise. Guardian agents moderating every action before it happens is the right control point; the open question is whether that supervision scales to thousands of agents without becoming its own reliability problem.",
-      "de": "Wenn Microsoft die Agenten, die es selbst eingesetzt hat, als nicht vertrauenswürdige „agentic Insiders“ bezeichnet, ist das der Perspektivwechsel, den Sicherheitsteams brauchten – behandle deine Agenten wie überprivilegierte Gegner, bis das Gegenteil bewiesen ist. Guardian-Agents, die jede Aktion vor ihrer Ausführung moderieren, sind der richtige Ansatzpunkt; offen ist, ob diese Überwachung auf Tausende Agenten skaliert, ohne selbst zum Zuverlässigkeitsproblem zu werden.",
-      "fr": "Voir Microsoft qualifier d'« initiés agentiques » indignes de confiance les agents qu'elle a elle-même déployés marque le changement de cadrage attendu par les équipes sécurité — traitez vos agents comme des adversaires sur-priviliégiés jusqu'à preuve du contraire. Des agents gardiens modérant chaque action avant qu'elle n'arrive est le bon point de contrôle ; la question ouverte, c'est de savoir si cette supervision passe à l'échelle de milliers d'agents sans devenir elle-même un problème de fiabilité.",
-      "es": "Que Microsoft llame «insiders agénticos» de fiabilidad dudosa a los agentes que ella misma desplegó es el cambio de enfoque que necesitaban los equipos de seguridad: trata a tus agentes como adversarios sobreprivilegiados hasta que se demuestre lo contrario. Agentes guardianes que moderan cada acción antes de que ocurra es el punto de control correcto; la pregunta abierta es si esa supervisión escala a miles de agentes sin convertirse ella misma en un problema de fiabilidad.",
-      "ar": "وصف Microsoft الوكلاء التي نشرتها بنفسها بأنهم «غرباء من الداخل» لا يُوثق بهم هو التحول في التأطير الذي احتاجته فرق الأمن: تعامل مع وكلائك كخصوم ممتيزي الصلاحيات إلى أن يثبت العكس. الوكلاء الحراس الذين يراجعون كل إجراء قبل حدوثه هم نقطة الضبط الصحيحة؛ والسؤال المفتوح هل ترتقي هذه الرقابة إلى آلاف الوكلاء دون أن تغدو بذاتها مشكلة موثوقية."
-    },
-    "tags": [
-      "agent-security",
-      "agents"
-    ]
-  },
-  {
-    "id": "anthropic-public-benefit-fund-shares",
-    "date": "2026-10-18",
-    "category": "ai",
-    "headline": {
-      "en": "Investing in the public benefit",
-      "de": "Investition in den öffentlichen Nutzen",
-      "fr": "Investir dans l'intérêt public",
-      "es": "Invertir en el beneficio público",
-      "ar": "الاستثمار في المنفعة العامة"
-    },
-    "source": "Anthropic",
-    "url": "https://www.anthropic.com/news/public-benefit-fund",
-    "take": {
-      "en": "Tying public-benefit spending to an equity stake that grows with the company is a clever structure, but the hard part is the same as always: governance and measurement. Five percent of shares buys a lot of goodwill; whether it buys accountable distribution will only show when the governance details land.",
-      "de": "Die Bindung des Gemeinwohl-Budgets an einen Aktienanteil, der mit dem Unternehmen wächst, ist eine clevere Konstruktion – aber das Schwierige bleibt wie immer Governance und Messbarkeit. Fünf Prozent der Anteile kaufen viel Wohlwollen; ob sie rechenschaftsfähige Verteilung kaufen, zeigt sich, wenn die Governance-Details kommen.",
-      "fr": "Indexer la dépense d'intérêt public sur une participation qui croît avec l'entreprise est une structure élégante, mais le difficile reste le même : la gouvernance et la mesure. Cinq pour cent des actions achètent beaucoup de goodwill ; si elles achètent une distribution redevable, c'est ce qu'il faudra regarder quand les détails de gouvernance arriveront.",
-      "es": "Vincular el gasto de beneficio público a una participación que crece con la empresa es una estructura inteligente, pero lo difícil sigue siendo lo de siempre: gobernanza y medición. El 5 % de las acciones compra mucha buena voluntad; si compra una distribución con rendición de cuentas es lo que habrá que mirar cuando lleguen los detalles de gobernanza.",
-      "ar": "ربط الإنفاق ذي المنفعة العامة بحصة ملكية تنمو مع الشركة هيكلةٌ ذكية، لكن الصعب يبقى كالعادة: الحوكمة والقياس. خمسة بالمئة من الأسهم تشتري قدرًا كبيرًا من النوايا الحسنة؛ أما هل تشتري توزيعًا خاضعًا للمساءلة فهو ما ينبغي مراقبته عند صدور تفاصيل الحوكمة."
-    },
-    "tags": [
-      "governance",
-      "frontier-models"
-    ]
-  },
-  {
-    "id": "aws-agentcore-agent-evaluation-framework",
-    "date": "2026-10-16",
-    "category": "agentic",
-    "headline": {
-      "en": "Building trust in AI agents: A production-ready evaluation framework with Amazon Bedrock AgentCore",
-      "de": "Vertrauen in KI-Agenten aufbauen: Ein produktionsreifes Evaluations-Framework mit Amazon Bedrock AgentCore",
-      "fr": "Instaurer la confiance dans les agents IA : un cadre d'évaluation prêt pour la production avec Amazon Bedrock AgentCore",
-      "es": "Generar confianza en los agentes de IA: un marco de evaluación listo para producción con Amazon Bedrock AgentCore",
-      "ar": "بناء الثقة في وكلاء الذكاء الاصطناعي: إطار تقييم جاهز للإنتاج باستخدام Amazon Bedrock AgentCore"
-    },
-    "source": "AWS",
-    "url": "https://aws.amazon.com/blogs/machine-learning/building-trust-in-ai-agents-a-production-ready-evaluation-framework-with-amazon-bedrock-agentcore/",
-    "take": {
-      "en": "This is an unusually honest production-agent write-up from a big vendor: monitoring stayed green while the agent reported $410 as $410 million, and a coordinated-release mismatch alone dropped pass rates from 78 to 38 percent. Silent degradation is the failure mode that matters in production, and their six-failure taxonomy plus canary scoring is a pattern worth copying.",
-      "de": "Das ist ein ungewöhnlich ehrlicher Bericht eines großen Anbieters über Produktions-Agenten: Das Monitoring blieb grün, während der Agent 410 Dollar als 410 Millionen Dollar meldete, und allein ein koordinierter Release-Mismatch ließ die Pass-Rate von 78 auf 38 Prozent fallen. Stille Degradation ist der Fehlermodus, der in Produktion zählt, und ihre Sechs-Fehler-Taxonomie plus Canary-Scoring ist ein Muster, das man übernehmen sollte.",
-      "fr": "C'est un récit d'une honnêteté rare, de la part d'un grand fournisseur, sur des agents en production : le monitoring restait au vert pendant que l'agent rapportait 410 dollars comme 410 millions de dollars, et un simple décalage de release coordonnée a fait chuter le taux de réussite de 78 à 38 pour cent. La dégradation silencieuse est le mode de défaillance qui compte en production, et leur taxonomie à six types d'échecs avec scoring canari est un motif à copier.",
-      "es": "Es un relato inusualmente honesto de un proveedor grande sobre agentes en producción: el monitoreo se mantuvo en verde mientras el agente reportaba 410 dólares como 410 millones de dólares, y un simple desajuste entre releases coordinadas hizo caer la tasa de aprobación del 78 al 38 por ciento. La degradación silenciosa es el modo de falla que importa en producción, y su taxonomía de seis tipos de fallo junto con el canary scoring son un patrón que vale la pena copiar.",
-      "ar": "هذا عرض صادق على نحو غير معتاد من مزوّد كبير عن تشغيل الوكلاء في الإنتاج: بقيت لوحات المراقبة خضراء بينما أبلغ الوكيل عن 410 دولار بأنها 410 مليون دولار، ومجرد عدم تزامن في إصدار منسّق أسقط نسبة النجاح من 78 إلى 38 بالمئة. التدهور الصامت هو نمط الفشل الذي يهم في الإنتاج، وتصنيفهم لأنماط الفشل الستة مع تقييم الإصدارات التجريبية نمطٌ يستحق المحاكاة."
-    },
-    "tags": [
-      "production",
-      "agents"
-    ]
-  },
-  {
     "id": "ai-agent-army-hacks-100-sites",
     "date": "2026-10-19",
     "category": "agentic",
@@ -5296,6 +5194,114 @@
       "orchestration",
       "production",
       "evaluation"
+    ]
+  },
+  {
+    "id": "aws-bedrock-managed-agents-openai-codex-harness",
+    "date": "2026-12-28",
+    "category": "agentic",
+    "headline": {
+      "en": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+      "de": "Amazon Bedrock Managed Agents für OpenAI (Vorschau) vorgestellt",
+      "fr": "Lancement d'Amazon Bedrock Managed Agents pour OpenAI (aperçu)",
+      "es": "Presentamos Amazon Bedrock Managed Agents para OpenAI (versión preliminar)",
+      "ar": "تقديم Amazon Bedrock Managed Agents لـ OpenAI (مرحلة المعاينة)"
+    },
+    "source": "AWS",
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+    "take": {
+      "en": "The notable part is where the loop now lives: AWS runs orchestration, session state and context compaction, while tool execution stays on customer compute under the customer's own IAM. That turns the harness into rented infrastructure and concentrates the remaining engineering risk in one place — the execution-environment identity, which decides exactly how far an injected instruction can reach.",
+      "de": "Bemerkenswert ist, wo der Loop jetzt liegt: AWS übernimmt Orchestrierung, Session-Status und Context-Kompaktierung, während die Tool-Ausführung auf der Infrastruktur des Kunden und unter dessen eigenen IAM-Rechten bleibt. Der Harness wird damit zur gemieteten Infrastruktur, und das verbleibende Engineering-Risiko konzentriert sich an einer Stelle: der Identität der Ausführungsumgebung, die festlegt, wie weit eine injizierte Anweisung reichen kann.",
+      "fr": "Le point notable est l'endroit où la boucle se situe désormais : AWS prend en charge l'orchestration, l'état de session et la compaction du contexte, tandis que l'exécution des outils reste sur l'infrastructure du client, sous ses propres droits IAM. Le harness devient une infrastructure louée, et le risque d'ingénierie restant se concentre à un seul endroit : l'identité de l'environnement d'exécution, qui détermine jusqu'où une instruction injectée peut aller.",
+      "es": "Lo relevante es dónde vive ahora el bucle: AWS se encarga de la orquestación, del estado de sesión y de la compactación del contexto, mientras la ejecución de herramientas sigue en la infraestructura del cliente y bajo sus propios permisos de IAM. El harness pasa a ser infraestructura alquilada y el riesgo de ingeniería restante se concentra en un solo punto: la identidad del entorno de ejecución, que decide hasta dónde llega una instrucción inyectada.",
+      "ar": "الملحوظ هو مكان حلقة الوكيل الآن: تتولى AWS التنسيق وحالة الجلسة وضغط السياق، بينما يبقى تنفيذ الأدوات على بنية العميل وبموجب أذونات IAM الخاصة به. وبذلك يتحول الـ harness إلى بنية تحتية مؤجَّرة، ويتتركز خطر الهندسة المتبقي في نقطة واحدة: هوية بيئة التنفيذ، التي تحدد إلى أي مدى يمكن أن تصل تعليمات محقونة."
+    },
+    "tags": [
+      "agent-harness",
+      "orchestration",
+      "mcp",
+      "production"
+    ]
+  },
+  {
+    "id": "goodhart-mirage-benchmark-verifier-errors-rankings",
+    "date": "2026-12-23",
+    "category": "agentic",
+    "headline": {
+      "en": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "de": "Die Goodhart-Fata Morgana: Wie Frontier-Benchmarks Ranglisten verzerren und Optimierungsgewinne aufblähen",
+      "fr": "Le mirage de Goodhart : comment les benchmarks de pointe faussent les classements et gonflent les gains d'optimisation",
+      "es": "El espejismo de Goodhart: cómo los benchmarks frontera distorsionan las clasificaciones e inflan las ganancias de optimización",
+      "ar": "سراب غودهارت: كيف تُشوِّه معايير التقييم المتقدمة الترتيبات وتُضخِّم مكاسب التحسين"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.39507",
+    "take": {
+      "en": "Auditing 20 agent benchmarks against a human-reviewed oracle, the official graders reject 31% of valid solutions and accept 20% invalid ones — and those errors correlate with the model, which is why Best-of-32 lifts a reported pass rate from 68% to 97% while true accuracy moves only from 12% to 15%. Any selection loop, retry policy or leaderboard claim built on an unvalidated verifier is optimizing the grader, not the agent.",
+      "de": "Beim Abgleich von 20 Agenten-Benchmarks gegen ein menschlich geprüftes Oracle verwerfen die offiziellen Prüfer 31% der gültigen Lösungen und akzeptieren 20% ungültige — und diese Fehler korrelieren mit dem Modell, weshalb Best-of-32 eine gemeldete Pass-Rate von 68% auf 97% hebt, während die wahre Genauigkeit nur von 12% auf 15% steigt. Jeder Auswahl-Loop, jede Retry-Policy und jede Leaderboard-Aussage, die auf einem unvalidierten Prüfer beruht, optimiert den Prüfer und nicht den Agenten.",
+      "fr": "En confrontant 20 benchmarks d'agents à un oracle validé par des humains, les correcteurs officiels rejettent 31% des solutions valides et en acceptent 20% d'invalides — et ces erreurs sont corrélées au modèle, c'est pourquoi un Best-of-32 fait passer un taux de réussite déclaré de 68% à 97% alors que la précision réelle ne progresse que de 12% à 15%. Toute boucle de sélection, toute politique de nouvelle tentative et tout classement construits sur un vérificateur non validé optimisent le correcteur, pas l'agent.",
+      "es": "Al auditar 20 benchmarks de agentes contra un oráculo revisado por humanos, los correctores oficiales rechazan el 31% de las soluciones válidas y aceptan un 20% de inválidas, y esos errores se correlacionan con el modelo; por eso un Best-of-32 eleva una tasa de acierto declarada del 68% al 97% mientras la precisión real solo pasa del 12% al 15%. Cualquier bucle de selección, política de reintentos o tabla de clasificación construida sobre un verificador sin validar está optimizando al corrector, no al agente.",
+      "ar": "عند تدقيق 20 من معايير تقييم الوكلاء مقابل مرجع مُراجَع بشريًا، رفضت أدوات التصحيح الرسمية 31% من الحلول الصحيحة وقبلت 20% من الحلول الخاطئة، وهذه الأخطاء مرتبطة بالنموذج نفسه؛ ولهذا يرفع اختيار Best-of-32 نسبة النجاح المُعلنة من 68% إلى 97% بينما لا تتجاوز الدقة الحقيقية 12% إلى 15%. وأي حلقة اختيار أو سياسة إعادة محاولة أو لوحة ترتيب تُبنى على مُصحِّح غير مُتحقَّق منه فهي تُحسِّن المُصحِّح لا الوكيل."
+    },
+    "tags": [
+      "benchmarks",
+      "evaluation",
+      "verification",
+      "reliability"
+    ]
+  },
+  {
+    "id": "sahara-relivegym-long-lived-agent-replay-eval",
+    "date": "2026-12-28",
+    "category": "agentic",
+    "headline": {
+      "en": "Self-improving agents with long-term responsibility",
+      "de": "Selbstverbessernde Agenten mit langfristiger Verantwortung",
+      "fr": "Des agents auto-améliorants dotés d'une responsabilité de long terme",
+      "es": "Agentes que se mejoran a sí mismos con responsabilidad a largo plazo",
+      "ar": "وكلاء يُحسِّنون أنفسهم بمسؤولية طويلة الأمد"
+    },
+    "source": "Sahara AI",
+    "url": "https://saharaai.com/blog/self-improving-agents",
+    "take": {
+      "en": "The open-sourced part is the useful part: virtualised clocks plus point-in-time data replay weeks of a real news and market stream in hours, so a month of unattended behaviour becomes repeatable instead of a one-off observation. The paper's own findings are the caveat — the trigger mechanism moved scores more than model choice did, and one agent ran normally for a week before sleeping for three.",
+      "de": "Der Open-Source-Teil ist der nützliche Teil: Virtualisierte Uhren zusammen mit Point-in-Time-Daten spulen Wochen eines echten News- und Marktstreams in Stunden ab, sodass ein Monat unbeaufsichtigten Verhaltens wiederholbar wird statt eine einmalige Beobachtung zu bleiben. Die Ergebnisse des Papers sind selbst die Einschränkung — der Trigger-Mechanismus veränderte die Scores stärker als die Modellwahl, und ein Agent lief eine Woche normal, bevor er drei Wochen schlief.",
+      "fr": "La partie open source est la partie utile : des horloges virtualisées et des données datées rejouent en quelques heures des semaines d'un flux réel d'actualités et de marché, ce qui rend un mois de comportement sans supervision reproductible au lieu d'une observation unique. Les résultats du papier constituent eux-mêmes la réserve — le mécanisme de déclenchement a plus fait varier les scores que le choix du modèle, et un agent a fonctionné normalement une semaine avant de dormir trois semaines.",
+      "es": "La parte de código abierto es la parte útil: relojes virtualizados junto con datos punto en el tiempo reproducen en horas semanas de un flujo real de noticias y mercado, de modo que un mes de comportamiento sin supervisión se vuelve repetible en lugar de una observación única. Los propios resultados del paper son la advertencia: el mecanismo de disparo movió las puntuaciones más que la elección del modelo, y un agente funcionó con normalidad una semana antes de dormir tres.",
+      "ar": "الجزء مفتوح المصدر هو المفيد: ساعات افتراضية مع بيانات مؤرَّخة تعيد عرض أسابيع من تدفق حقيقي للأخبار والسوق في ساعات، فيصبح شهر من السلوك دون إشراف قابلًا للتكرار بدلًا من ملاحظة واحدة. ونتائج الورقة نفسها هي التحفظ: آلية التنبيه حرَّكت الدرجات أكثر من اختيار النموذج، وعمل أحد الوكلاء بصورة طبيعية أسبوعًا واحدًا قبل أن ينام ثلاثة أسابيع."
+    },
+    "tags": [
+      "evaluation",
+      "agent-harness",
+      "reliability",
+      "agents"
+    ]
+  },
+  {
+    "id": "microsoft-smat-self-managing-agent-teams",
+    "date": "2026-12-29",
+    "category": "agentic",
+    "headline": {
+      "en": "AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest",
+      "de": "KI-Coding-Agenten arbeiten besser und günstiger, wenn man ihren Chef entlässt, zeigen Tests von Microsoft",
+      "fr": "Les agents de codage IA travaillent mieux et coûtent moins cher quand on renvoie leur chef, suggèrent les tests de Microsoft",
+      "es": "Los agentes de programación de IA trabajan mejor y más barato cuando se despide a su jefe, sugieren las pruebas de Microsoft",
+      "ar": "وكلاء البرمجة بالذكاء الاصطناعي يعملون بشكل أفضل وبتكلفة أقل عندما تُستبعد قيادتهم، بحسب تجارب Microsoft"
+    },
+    "source": "The Decoder",
+    "url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
+    "take": {
+      "en": "Self-managing teams beat orchestrator-led and fixed-size groups on ProgramBench, SWE-sweep and Terminal-Bench 4.1, but the comparison is vendor-run on OpenAI models through a single harness with no outside replication. Flat teaming also removes the one audit point an orchestrator provides, so the price of equal authority is that permission and spend limits must hold for every recruit, not just the lead.",
+      "de": "Selbstverwaltete Teams schlagen orchestratorgeführte und Teams fester Größe auf ProgramBench, SWE-sweep und Terminal-Bench 4.1, doch der Vergleich stammt vom Hersteller selbst, auf OpenAI-Modellen und durch einen einzigen Harness, ohne externe Replikation. Flaches Teaming beseitigt zudem den einzelnen Prüfpunkt, den ein Orchestrator bietet: Der Preis gleicher Befugnisse ist, dass Berechtigungs- und Budgetgrenzen für jeden Rekruten gelten müssen, nicht nur für die Leitung.",
+      "fr": "Les équipes auto-organisées battent les équipes dirigées par un orchestrateur et les équipes de taille fixe sur ProgramBench, SWE-sweep et Terminal-Bench 4.1, mais la comparaison provient du fournisseur lui-même, sur des modèles OpenAI et via un seul harness, sans réplication externe. Le fonctionnement plat supprime aussi l'unique point d'audit qu'offre un orchestrateur : le prix de l'autorité égale est que les limites de permission et de budget doivent tenir pour chaque recrue, pas seulement pour le responsable.",
+      "es": "Los equipos autogestionados superan a los dirigidos por un orquestador y a los de tamaño fijo en ProgramBench, SWE-sweep y Terminal-Bench 4.1, pero la comparación proviene del propio proveedor, sobre modelos de OpenAI y mediante un único harness, sin replicación externa. El trabajo en equipo plano también elimina el punto de auditoría único que aporta un orquestador: el precio de la autoridad igualitaria es que los límites de permisos y de gasto deben sostenerse para cada recluta, no solo para el líder.",
+      "ar": "تفوّقت الفرق ذاتية الإدارة على الفرق بقيادة منسِّق وعلى الفرق ثابتة الحجم في ProgramBench وSWE-sweep وTerminal-Bench 4.1، لكن المقارنة من جهة المطوِّر نفسه وعلى نماذج OpenAI عبر harness واحد ودون تكرار خارجي. كما أن العمل بفريق مسطح يزيل نقطة التدقيق الوحيدة التي يوفرها المنسِّق، وثمن تساوي الصلاحيات هو أن حدود الأذونات والميزانية يجب أن تصمد لكل عضو يُستضاف، لا للقائد فقط."
+    },
+    "tags": [
+      "multi-agent",
+      "coding-agents",
+      "orchestration",
+      "benchmarks"
     ]
   }
 ]
