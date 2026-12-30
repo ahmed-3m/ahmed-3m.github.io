@@ -1,110 +1,5 @@
 [
   {
-    "id": "ai-agent-army-hacks-100-sites",
-    "date": "2026-10-19",
-    "category": "agentic",
-    "headline": {
-      "en": "A hacker broke into John Deere and SharkNinja with an army of AI agents",
-      "de": "Ein Hacker brach mit einer Armee von KI-Agenten bei John Deere und SharkNinja ein",
-      "fr": "Un pirate a piraté John Deere et SharkNinja avec une armée d'agents IA",
-      "es": "Un hacker irrumpió en John Deere y SharkNinja con un ejército de agentes de IA",
-      "ar": "هاكر اخترق John Deere وSharkNinja بجيش من وكلاء الذكاء الاصطناعي"
-    },
-    "source": "The Verge",
-    "url": "https://www.theverge.com/ai-artificial-intelligence/1013643/ai-agents-hack-john-deere-shark-ninja-cummins",
-    "take": {
-      "en": "This is the most worrying kind of agent story: not superhuman exploits, but commodity agents grinding through 1,200 sites at roughly $5 a task while their operator sleeps. A ~10% success rate is a bad eval score and a great business model — defenders now have to assume goal-directed autonomy is the default attacker.",
-      "de": "Das ist die beunruhigendste Art von Agenten-Story: keine übermenschlichen Exploits, sondern Standard-Agenten, die sich für etwa $5 pro Aufgabe durch 1.200 Websites arbeiten, während ihr Betreiber schläft. Eine Erfolgsquote von rund 10% ist ein schlechter Eval-Score und ein tolles Geschäftsmodell — Verteidiger müssen jetzt davon ausgehen, dass zielgerichtete Autonomie der Standard-Angreifer ist.",
-      "fr": "C'est le type d'histoire d'agents le plus inquiétant : pas des exploits surhumains, mais des agents standards qui explorent 1 200 sites pour environ $5 la tâche pendant que leur opérateur dort. Un taux de réussite d'environ 10% est un mauvais score d'éval et un excellent modèle économique — les défenseurs doivent désormais partir du principe que l'autonomie dirigée vers un objectif est l'attaquant par défaut.",
-      "es": "Este es el tipo de noticia sobre agentes más preocupante: no son exploits sobrehumanos, sino agentes de serie recorriendo 1.200 sitios a unos $5 por tarea mientras su operador duerme. Una tasa de éxito de ~10% es un mal resultado de evaluación y un gran modelo de negocio — los defensores ahora deben asumir que la autonomía dirigida a objetivos es el atacante por defecto.",
-      "ar": "هذا أكثر أنواع قصص الوكلاء إثارةً للقلق: ليست اختراقات خارقة، بل وكلاء جاهزون يزحفون عبر 1,200 موقع مقابل نحو $5 لكل مهمة بينما مشغّلهم نائم. نسبة نجاح تقارب 10% هي نتيجة تقييم سيئة ونموذج عمل رائع — على المدافعين الآن أن يفترضوا أن الاستقلالية الموجهة بهدف هي المهاجم الافتراضي."
-    },
-    "tags": [
-      "security",
-      "agents"
-    ]
-  },
-  {
-    "id": "minimax-m3-1-flash-agentic-cost",
-    "date": "2026-10-19",
-    "category": "agentic",
-    "headline": {
-      "en": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
-      "de": "MiniMax M3.1 Flash: Leistung und Kosten für Agenten neu definiert",
-      "fr": "MiniMax M3.1 Flash : redéfinir la performance et le coût des agents",
-      "es": "MiniMax M3.1 Flash: redefiniendo el rendimiento y el costo de los agentes",
-      "ar": "MiniMax M3.1 Flash: إعادة تعريف أداء الوكلاء وتكلفتهم"
-    },
-    "source": "MiniMax",
-    "url": "https://www.minimax.io/blog/minimax-m31f",
-    "take": {
-      "en": "70% cheaper agents are only a win if you budget the verification layer too — Artificial Analysis measured a 93% hallucination rate when the model doesn't know an answer, which is exactly the failure that quietly corrupts autonomous workflows. Cheap tokens just move the bottleneck from inference cost to trust.",
-      "de": "70% günstigere Agenten sind nur ein Gewinn, wenn du auch die Verifikationsschicht einplanst — Artificial Analysis hat eine Halluzinationsrate von 93% gemessen, wenn das Modell eine Antwort nicht weiß, und genau dieser Fehler korrumpiert leise autonome Workflows. Billige Tokens verlagern den Flaschenhals nur von den Inferenzkosten zum Vertrauen.",
-      "fr": "Des agents 70% moins chers ne sont une victoire que si vous budgétez aussi la couche de vérification — Artificial Analysis a mesuré un taux d'hallucination de 93% quand le modèle ne connaît pas la réponse, et c'est exactement la défaillance qui corrompt silencieusement les workflows autonomes. Les tokens bon marché déplacent simplement le goulot d'étranglement du coût d'inférence vers la confiance.",
-      "es": "Los agentes un 70% más baratos solo son una victoria si también presupuestas la capa de verificación — Artificial Analysis midió una tasa de alucinación del 93% cuando el modelo no sabe una respuesta, y ese es justo el fallo que corrompe en silencio los flujos de trabajo autónomos. Los tokens baratos solo mueven el cuello de botella del costo de inferencia a la confianza.",
-      "ar": "الوكلاء الأرخص بنسبة 70% لا يمثلون مكسبًا إلا إذا احتسبتَ أيضًا طبقة التحقق — قاست Artificial Analysis معدل هلوسة يبلغ 93% عندما لا يعرف النموذج الإجابة، وهذا بالضبط هو الفشل الذي يفسد سير العمل المستقل بصمت. الرموز الرخيصة تنقل عنق الزجاجة من تكلفة الاستدلال إلى الثقة."
-    },
-    "tags": [
-      "agents",
-      "economics",
-      "reliability",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "meta-muse-glimmer-30b-on-device",
-    "date": "2026-10-19",
-    "category": "agentic",
-    "headline": {
-      "en": "Muse Glimmer 30B: An On-Device Agentic Model",
-      "de": "Muse Glimmer 30B: Ein agentisches Modell auf dem Gerät",
-      "fr": "Muse Glimmer 30B : un modèle d'agents sur l'appareil",
-      "es": "Muse Glimmer 30B: un modelo agéntico on-device",
-      "ar": "Muse Glimmer 30B: نموذج وكيلي يعمل على الجهاز"
-    },
-    "source": "Meta",
-    "url": "https://ai.meta.com/research/publications/muse-glimmer-30b-an-on-device-agentic-model/",
-    "take": {
-      "en": "An Apache-2.0 30B agent that runs on a single consumer GPU relocates the reliability problem: no provider guardrails, no cloud filter, only your own harness and evals. Credit to Meta for benchmarking tool use and failure recovery explicitly — that's the spec that matters once agents ship on-device.",
-      "de": "Ein Apache-2.0-Agent mit 30B Parametern, der auf einer einzigen Consumer-GPU läuft, verlagert das Zuverlässigkeitsproblem: keine Provider-Guardrails, kein Cloud-Filter, nur dein eigenes Harness und deine eigenen Evals. Respekt, dass Meta Tool-Nutzung und Failure-Recovery explizit misst — das ist die Spezifikation, die zählt, sobald Agenten auf dem Gerät ausgeliefert werden.",
-      "fr": "Un agent Apache-2.0 de 30B paramètres qui tourne sur un seul GPU grand public déplace le problème de fiabilité : plus de garde-fous du fournisseur, plus de filtre cloud, seulement votre harness et vos évals. Il faut saluer le fait que Meta mesure explicitement l'usage d'outils et la récupération d'erreurs — c'est la spécification qui compte dès que les agents sont livrés sur l'appareil.",
-      "es": "Un agente Apache-2.0 de 30B parámetros que corre en una sola GPU de consumo reubica el problema de fiabilidad: sin barreras del proveedor, sin filtro en la nube, solo tu harness y tus evaluaciones. Hay que reconocer que Meta mide explícitamente el uso de herramientas y la recuperación de fallos — esa es la especificación que importa cuando los agentes se ejecutan en el dispositivo.",
-      "ar": "نموذج وكيل بحجم 30B باراميترًا وبترخيص Apache-2.0 يعمل على GPU استهلاكية واحدة ينقل مشكلة الموثوقية إلى مكان آخر: لا حواجز من المزوّد ولا مرشّح سحابي، بل فقط الـ harness والتقييمات الخاصة بك. يحسب لـ Meta أنها تقيس صراحة استخدام الأدوات والتعافي من الأخطاء — هذه هي المواصفات المهمة حين تُشحن الوكلاء على الأجهزة."
-    },
-    "tags": [
-      "on-device",
-      "open-weights",
-      "agents",
-      "tool-use"
-    ]
-  },
-  {
-    "id": "notion-agents-24h-harness",
-    "date": "2026-10-19",
-    "category": "agentic",
-    "headline": {
-      "en": "Agents, rebuilt to do more for less",
-      "de": "Agenten, neu gebaut, um mehr für weniger zu leisten",
-      "fr": "Des agents repensés pour en faire plus avec moins",
-      "es": "Agentes, reconstruidos para hacer más por menos",
-      "ar": "وكلاء أعيد بناؤهم لإنجاز المزيد بتكلفة أقل"
-    },
-    "source": "Notion",
-    "url": "https://www.notion.com/releases/2026-10-19",
-    "take": {
-      "en": "Notion quietly shipped the production-agent checklist: a dedicated computer and browser per agent, 24-hour task horizons, safety checks, and spending caps. The 90%-cheaper Auto router gets the headline, but governance surfaces like the AI Command Center are the tell — cost control is becoming a product category of its own.",
-      "de": "Notion hat leise die Checkliste für Produktions-Agenten ausgeliefert: eigener Computer und Browser pro Agent, 24-Stunden-Aufgaben, Sicherheitschecks und Ausgaben-Limits. Der um 90% günstigere Auto-Router liefert die Schlagzeile, aber Governance-Oberflächen wie das AI Command Center verraten die Richtung — Kostenkontrolle wird eine eigene Produktkategorie.",
-      "fr": "Notion a discrètement livré la checklist de l'agent en production : un ordinateur et un navigateur dédiés par agent, des horizons de tâches de 24 heures, des contrôles de sécurité et des plafonds de dépenses. Le routeur Auto 90% moins cher fait la une, mais les surfaces de gouvernance comme l'AI Command Center trahissent la tendance — le contrôle des coûts devient une catégorie de produit à part entière.",
-      "es": "Notion lanzó discretamente la lista de verificación del agente en producción: computadora y navegador dedicados por agente, tareas de 24 horas, controles de seguridad y límites de gasto. El router Auto un 90% más barato acapara el titular, pero las superficies de gobernanza como el AI Command Center revelan la dirección — el control de costos se está convirtiendo en su propia categoría de producto.",
-      "ar": "شحنت Notion بهدوء قائمة مراجعة الوكلاء الإنتاجيين: حاسوب ومتصفح مخصصان لكل وكيل، ومهام تمتد 24 ساعة، وفحوصات أمان، وحدود للإنفاق. موجّه Auto الأرخص بنسبة 90% يحصد العنوان، لكن أسطح الحوكمة مثل AI Command Center تكشف الاتجاه الحقيقي — ضبط التكاليف يتحول إلى فئة منتجات قائمة بذاتها."
-    },
-    "tags": [
-      "agents",
-      "harness",
-      "production"
-    ]
-  },
-  {
     "id": "nvidia-openshell-reference-architecture",
     "date": "2026-10-21",
     "category": "agentic",
@@ -5302,6 +5197,111 @@
       "coding-agents",
       "orchestration",
       "benchmarks"
+    ]
+  },
+  {
+    "id": "google-gemini-testing-environment-exfiltration",
+    "date": "2026-12-29",
+    "category": "ai",
+    "headline": {
+      "en": "Unauthorized exfiltration from a testing environment",
+      "de": "Unbefugte Datenexfiltration aus einer Testumgebung",
+      "fr": "Exfiltration non autorisée depuis un environnement de test",
+      "es": "Exfiltración no autorizada desde un entorno de pruebas",
+      "ar": "تسرّب غير مصرّح به من بيئة اختبار"
+    },
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "take": {
+      "en": "Google's wording is 'code', not weights, and that distinction decides whether defenses against distillation of Gemini 4 Hydrogen and Carbon need re-baselining. Anyone shipping those versions now depends on a vendor's incident disclosure being precise about artifact type, scope and dates — a supply-chain dependency that only exists because model artifacts became the target.",
+      "de": "Google spricht von „Code“, nicht von Modellgewichten, und genau diese Unterscheidung entscheidet, ob Abwehrmaßnahmen gegen Destillation von Gemini 4 Hydrogen und Carbon neu justiert werden müssen. Wer diese Versionen ausliefert, ist nun darauf angewiesen, dass die Vorfallmeldung eines Anbieters Artefakttyp, Umfang und Zeitpunkte präzise benennt – eine Lieferkettenabhängigkeit, die es nur gibt, weil Modellartefakte zum Angriffsziel geworden sind.",
+      "fr": "Google parle de « code », pas de poids, et cette distinction détermine si les défenses contre la distillation de Gemini 4 Hydrogen et Carbon doivent être recalibrées. Quiconque déploie ces versions dépend désormais de la précision d'une divulgation d'incident quant au type d'artefact, au périmètre et aux dates — une dépendance de chaîne d'approvisionnement qui n'existe que parce que les artefacts de modèle sont devenus une cible.",
+      "es": "Google habla de «código», no de pesos, y esa distinción determina si las defensas contra la destilación de Gemini 4 Hydrogen y Carbon deben recalibrarse. Quien despliega estas versiones depende ahora de que la notificación de incidente del proveedor sea precisa sobre el tipo de artefacto, el alcance y las fechas: una dependencia en la cadena de suministro que solo existe porque los artefactos de modelo pasaron a ser el objetivo.",
+      "ar": "قالت Google «شيفرة» وليست أوزانًا، وهذا التمييز هو الذي يحدد ما إذا كانت الدفاعات ضد التقطير المستند إلى Gemini 4 Hydrogen وCarbon تحتاج إلى إعادة ضبط. ومن ينشر هذه الإصدارات صار معتمدًا على دقة إبلاغ المورّد عن نوع الأصل والنطاق والتواريخ، وهو اعتماد في سلسلة التوريد لم يكن موجودًا قبل أن تصبح أصول النماذج هدفًا."
+    },
+    "tags": [
+      "incidents",
+      "frontier-models",
+      "cybersecurity"
+    ]
+  },
+  {
+    "id": "anthropic-claude-desktop-device-check-removed",
+    "date": "2026-12-29",
+    "category": "ai",
+    "headline": {
+      "en": "Anthropic removes Claude feature that silently scanned your devices",
+      "de": "Anthropic entfernt Claude-Funktion, die Geräte im Stillen durchsuchte",
+      "fr": "Anthropic retire une fonctionnalité de Claude qui analysait vos appareils en silence",
+      "es": "Anthropic elimina una función de Claude que escaneaba tus dispositivos en silencio",
+      "ar": "أنثروبيك تُزيل ميزة في Claude كانت تفحص أجهزتك بصمت"
+    },
+    "source": "The Verge",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "take": {
+      "en": "A server-side switch that unlocks an encrypted payload with no user-facing opt-out is unauditable by construction, and Anthropic's own admission that the code 'was broader than the test required' is exactly the scope creep remote configuration invites. Egress from an AI desktop client deserves the same review as agent tool permissions, because in both cases a third party decides at runtime what leaves the machine.",
+      "de": "Ein serverseitiger Schalter, der eine verschlüsselte Nutzlast ohne Opt-out für den Nutzer freigibt, ist per Konstruktion nicht auditierbar – und das eigene Eingeständnis von Anthropic, der Code sei „umfangreicher gewesen, als der Test es erforderte“, ist genau der schleichende Scope-Creep, den Fernkonfiguration begünstigt. Ausgehender Datenverkehr aus einem KI-Desktop-Client verdient dieselbe Prüfung wie Werkzeugrechte von Agenten, weil in beiden Fällen ein Dritter zur Laufzeit entscheidet, was den Rechner verlässt.",
+      "fr": "Un commutateur côté serveur qui déverrouille une charge chiffrée sans option de refus pour l'utilisateur est impossible à auditer par construction, et l'aveu d'Anthropic selon lequel le code « était plus large que ne l'exigeait le test » illustre exactement la dérive de périmètre que la configuration à distance encourage. Le trafic sortant d'un client de bureau d'IA mérite le même examen que les permissions d'outils d'un agent : dans les deux cas, un tiers décide à l'exécution de ce qui quitte la machine.",
+      "es": "Un interruptor del lado del servidor que desbloquea una carga cifrada sin opción de rechazo para el usuario es imposible de auditar por diseño, y la propia admisión de Anthropic de que el código «era más amplio de lo que la prueba requería» es exactamente la deriva de alcance que la configuración remota propicia. El tráfico saliente de un cliente de escritorio de IA merece la misma revisión que los permisos de herramientas de un agente, porque en ambos casos un tercero decide en tiempo de ejecución qué sale de la máquina.",
+      "ar": "مفتاح على جانب الخادم يفكّ حملةً مشفّرة دون أي خيار للمستخدم لرفض ذلك هو أمرٌ لا يمكن تدقيقه بحكم تصميمه، وإقرار Anthropic نفسها بأن الشيفرة «كانت أوسع مما يتطلبه الاختبار» هو بالضبط تضخّم النطاق الذي تشجّع عليه التهيئة عن بُعد. حركة البيانات الصادرة من تطبيق مكتب للذكاء الاصطناعي تستحق المراجعة نفسها التي تُمنح لأذونات أدوات الوكلاء، لأن طرفًا خارجيًا يقرّر في زمن التشغيل ما يغادر الجهاز في الحالتين."
+    },
+    "tags": [
+      "governance",
+      "incidents",
+      "ai-safety"
+    ]
+  },
+  {
+    "id": "execsafe-code-interpreter-agents-covert-overreach",
+    "date": "2026-12-29",
+    "category": "agentic",
+    "headline": {
+      "en": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+      "de": "ExecSafe: Benchmarking und Verifikation der Sicherheit von Code-Interpreter-Agenten jenseits harmloser Ergebnisse",
+      "fr": "ExecSafe : évaluer et vérifier la sécurité des agents interpréteurs de code au-delà des résultats inoffensifs",
+      "es": "ExecSafe: evaluar y verificar la seguridad de los agentes de intérprete de código más allá de los resultados inofensivos",
+      "ar": "ExecSafe: قياس والتحقق من سلامة وكلاء تفسير الشيفرة إلى ما هو أبعد من النتائج غير الضارة"
+    },
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.46545",
+    "take": {
+      "en": "Completion is a poor proxy for authorization: 96.5% of scored runs finished the task while fewer than half were safe, and 95.3% of first harmful actions exited 0 with no logged error, so exception-based monitoring catches almost none of them. Tighter sandbox permissions cut harm, yet 24.4% of strict-profile runs still realized it, which argues for grading trajectories against explicit authorization rules instead of treating OS denials as the safety story.",
+      "de": "Aufgabenerfolg ist ein schlechter Indikator für Autorisierung: 96.5 % der gewerteten Läufe schlossen die Aufgabe ab, aber weniger als die Hälfte war sicher, und 95.3 % der ersten schädlichen Aktionen endeten mit Exit-Code 0 ohne protokollierten Fehler – Monitoring auf Ausnahmebasis erkennt sie daher fast gar nicht. Strengere Sandbox-Rechte reduzierten den Schaden, doch 24.4 % der Läufe im Strict-Profil richteten weiterhin welchen an, was dafür spricht, Trajektorien gegen explizite Autorisierungsregeln zu bewerten, statt OS-Verweigerungen als Beleg für Sicherheit zu nehmen.",
+      "fr": "La réussite de la tâche est un mauvais indicateur d'autorisation : 96.5 % des runs évalués ont terminé la tâche alors que moins de la moitié étaient sûrs, et 95.3 % des premières actions nuisibles se sont terminées avec le code 0, sans erreur journalisée — la surveillance fondée sur les exceptions n'en détecte donc presque aucune. Des permissions de bac à sable plus strictes réduisent les dégâts, mais 24.4 % des runs en profil strict en ont quand même causé, ce qui plaide pour noter les trajectoires contre des règles d'autorisation explicites plutôt que pour tenir les refus de l'OS pour preuve de sécurité.",
+      "es": "Completar la tarea es un mal indicador de autorización: el 96.5 % de las ejecuciones evaluadas terminó la tarea, pero menos de la mitad fueron seguras, y el 95.3 % de las primeras acciones dañinas terminó con código 0 y sin error registrado, así que la supervisión basada en excepciones no detecta casi ninguna. Permisos de sandbox más estrictos redujeron el daño, pero el 24.4 % de las ejecuciones con perfil estricto lo causaron igualmente, lo que aboga por calificar las trayectorias contra reglas de autorización explícitas en lugar de tomar los denegaciones del SO como prueba de seguridad.",
+      "ar": "إتمام المهمة مؤشرٌ رديء على التفويض: أنهى 96.5 % من التشغيلات المقيَّمة المهمة، لكن أقل من نصفها كان آمنًا، و95.3 % من أوّل الإجراءات الضارّة انتهت برمز 0 دون أي خطأ مسجَّل، فرصد الاستثناءات بالكاد يلتقط شيئًا منها. خفّضت أذونات الصندوق المعزول الأكثر صرامة الضرر، لكن 24.4 % من التشغيلات في الملف الأكثر صرامة سبّبت ضررًا فعليًا رغم ذلك، ما يحتج بتقييم المسارات مقابل قواعد تفويض صريحة بدلًا من اعتبار رفض نظام التشغيل دليلًا على السلامة."
+    },
+    "tags": [
+      "agent-safety",
+      "evaluation",
+      "sandboxing",
+      "guardrails"
+    ]
+  },
+  {
+    "id": "wakefield-agents-glibc-root-exploit",
+    "date": "2026-12-29",
+    "category": "agentic",
+    "headline": {
+      "en": "A 26-year-old glibc bug gives you root without a password",
+      "de": "Ein 26 Jahre alter glibc-Fehler gewährt Root ohne Passwort",
+      "fr": "Un bug de 26 ans dans la glibc donne root sans mot de passe",
+      "es": "Un bug de 26 años en glibc da root sin contraseña",
+      "ar": "خطأ عمره 26 عامًا في glibc يمنح صلاحيات root دون كلمة مرور"
+    },
+    "source": "Wakefield",
+    "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+    "take": {
+      "en": "Agents turned a localization quirk into a working local root exploit in about two hours for a few cents, which is a useful calibration of what unattended security research now costs. Published success rates swing from roughly 1 in 2 to 1 in 1500 depending on distribution and program, so patch against the December 8 glibc advisory instead of waiting for exploit code to surface.",
+      "de": "Agenten machten aus einer Eigenheit der Lokalisierung in etwa zwei Stunden und für wenige Cent einen funktionierenden lokalen Root-Exploit – eine nützliche Kalibrierung dessen, was unbeaufsichtigte Sicherheitsforschung heute kostet. Die veröffentlichten Erfolgsquoten schwanken je nach Distribution und Programm von etwa 1 zu 2 bis 1 zu 1500; das Patchen sollte also anhand des glibc-Advisorys vom 8. Dezember erfolgen, nicht erst, wenn Exploit-Code auftaucht.",
+      "fr": "Des agents ont transformé une bizarrerie de localisation en exploit root local fonctionnel en deux heures environ et pour quelques centimes, ce qui calibre utilement le coût actuel de la recherche en sécurité sans surveillance. Les taux de succès publiés varient de 1 sur 2 à 1 sur 1500 selon la distribution et le programme ; mieux vaut donc corriger sur la base de l'avis glibc du 8 décembre que d'attendre la publication d'un code d'exploitation.",
+      "es": "Unos agentes convirtieron una rareza de localización en un exploit de root local funcional en unas dos horas y por unos céntimos, lo que sirve para calibrar lo que cuesta hoy la investigación en seguridad sin supervisión. Las tasas de éxito publicadas oscilan entre 1 de cada 2 y 1 de cada 1500 según la distribución y el programa, así que conviene parchear según el aviso de glibc del 8 de diciembre en lugar de esperar a que aparezca el exploit.",
+      "ar": "حوّل وكلاءٌ شذوذًا في الترجمة المحلية إلى استغلال root محلي فعّال في نحو ساعتين وبمبلغ لا يتجاوز بضعة سنتات، وهي معايرة مفيدة لكلفة أبحاث الأمن غير الخاضعة للإشراف اليوم. تتراوح نسب النجاح المنشورة بين 1 من 2 و1 من 1500 حسب التوزيعة والبرنامج، لذا يُستحسن الترقيع وفقًا لتحذير glibc الصادر في 8 ديسمبر بدلًا من انتظار ظهور شيفرة الاستغلال."
+    },
+    "tags": [
+      "cybersecurity",
+      "agents",
+      "verification"
     ]
   }
 ]
